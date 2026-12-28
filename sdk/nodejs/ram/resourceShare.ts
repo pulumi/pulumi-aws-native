@@ -128,6 +128,10 @@ export class ResourceShare extends pulumi.CustomResource {
      */
     declare public readonly permissionArns: pulumi.Output<string[] | undefined>;
     /**
+     * Specifies the permission template parameters for managed permissions associated with the resource share. Each entry maps a permission ARN to its template parameter inputs.
+     */
+    declare public readonly permissionTemplateParameters: pulumi.Output<outputs.ram.ResourceSharePermissionArnTemplateParameters[] | undefined>;
+    /**
      * Specifies the principals to associate with the resource share. The possible values are:
      *
      * - An AWS account ID
@@ -176,6 +180,7 @@ export class ResourceShare extends pulumi.CustomResource {
             resourceInputs["allowExternalPrincipals"] = args?.allowExternalPrincipals;
             resourceInputs["name"] = args?.name;
             resourceInputs["permissionArns"] = args?.permissionArns;
+            resourceInputs["permissionTemplateParameters"] = args?.permissionTemplateParameters;
             resourceInputs["principals"] = args?.principals;
             resourceInputs["resourceArns"] = args?.resourceArns;
             resourceInputs["resourceShareConfiguration"] = args?.resourceShareConfiguration;
@@ -196,6 +201,7 @@ export class ResourceShare extends pulumi.CustomResource {
             resourceInputs["name"] = undefined /*out*/;
             resourceInputs["owningAccountId"] = undefined /*out*/;
             resourceInputs["permissionArns"] = undefined /*out*/;
+            resourceInputs["permissionTemplateParameters"] = undefined /*out*/;
             resourceInputs["principals"] = undefined /*out*/;
             resourceInputs["resourceArns"] = undefined /*out*/;
             resourceInputs["resourceShareConfiguration"] = undefined /*out*/;
@@ -226,6 +232,10 @@ export interface ResourceShareArgs {
      * Specifies the [Amazon Resource Names (ARNs)](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html) of the AWS RAM permission to associate with the resource share. If you do not specify an ARN for the permission, AWS RAM automatically attaches the default version of the permission for each resource type. You can associate only one permission with each resource type included in the resource share.
      */
     permissionArns?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Specifies the permission template parameters for managed permissions associated with the resource share. Each entry maps a permission ARN to its template parameter inputs.
+     */
+    permissionTemplateParameters?: pulumi.Input<pulumi.Input<inputs.ram.ResourceSharePermissionArnTemplateParametersArgs>[] | undefined>;
     /**
      * Specifies the principals to associate with the resource share. The possible values are:
      *

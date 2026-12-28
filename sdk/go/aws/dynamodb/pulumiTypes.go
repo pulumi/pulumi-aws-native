@@ -1911,8 +1911,8 @@ type GlobalTableReplicaSpecification struct {
 	DeletionProtectionEnabled       *bool `pulumi:"deletionProtectionEnabled"`
 	DisassociationProtectionEnabled *bool `pulumi:"disassociationProtectionEnabled"`
 	// Defines additional settings for the global secondary indexes of this replica.
-	GlobalSecondaryIndexes             []GlobalTableReplicaGlobalSecondaryIndexSpecification              `pulumi:"globalSecondaryIndexes"`
-	GlobalTableSettingsReplicationMode *GlobalTableReplicaSpecificationGlobalTableSettingsReplicationMode `pulumi:"globalTableSettingsReplicationMode"`
+	GlobalSecondaryIndexes             []GlobalTableReplicaGlobalSecondaryIndexSpecification `pulumi:"globalSecondaryIndexes"`
+	GlobalTableSettingsReplicationMode *string                                               `pulumi:"globalTableSettingsReplicationMode"`
 	// Defines the Kinesis Data Streams configuration for the specified replica.
 	KinesisStreamSpecification *GlobalTableKinesisStreamSpecification `pulumi:"kinesisStreamSpecification"`
 	// The settings used to enable point in time recovery. When not specified, defaults to point in time recovery disabled for the replica.
@@ -1957,8 +1957,8 @@ type GlobalTableReplicaSpecificationArgs struct {
 	DeletionProtectionEnabled       pulumi.BoolPtrInput `pulumi:"deletionProtectionEnabled"`
 	DisassociationProtectionEnabled pulumi.BoolPtrInput `pulumi:"disassociationProtectionEnabled"`
 	// Defines additional settings for the global secondary indexes of this replica.
-	GlobalSecondaryIndexes             GlobalTableReplicaGlobalSecondaryIndexSpecificationArrayInput             `pulumi:"globalSecondaryIndexes"`
-	GlobalTableSettingsReplicationMode GlobalTableReplicaSpecificationGlobalTableSettingsReplicationModePtrInput `pulumi:"globalTableSettingsReplicationMode"`
+	GlobalSecondaryIndexes             GlobalTableReplicaGlobalSecondaryIndexSpecificationArrayInput `pulumi:"globalSecondaryIndexes"`
+	GlobalTableSettingsReplicationMode pulumi.StringPtrInput                                         `pulumi:"globalTableSettingsReplicationMode"`
 	// Defines the Kinesis Data Streams configuration for the specified replica.
 	KinesisStreamSpecification GlobalTableKinesisStreamSpecificationPtrInput `pulumi:"kinesisStreamSpecification"`
 	// The settings used to enable point in time recovery. When not specified, defaults to point in time recovery disabled for the replica.
@@ -2059,10 +2059,8 @@ func (o GlobalTableReplicaSpecificationOutput) GlobalSecondaryIndexes() GlobalTa
 	}).(GlobalTableReplicaGlobalSecondaryIndexSpecificationArrayOutput)
 }
 
-func (o GlobalTableReplicaSpecificationOutput) GlobalTableSettingsReplicationMode() GlobalTableReplicaSpecificationGlobalTableSettingsReplicationModePtrOutput {
-	return o.ApplyT(func(v GlobalTableReplicaSpecification) *GlobalTableReplicaSpecificationGlobalTableSettingsReplicationMode {
-		return v.GlobalTableSettingsReplicationMode
-	}).(GlobalTableReplicaSpecificationGlobalTableSettingsReplicationModePtrOutput)
+func (o GlobalTableReplicaSpecificationOutput) GlobalTableSettingsReplicationMode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GlobalTableReplicaSpecification) *string { return v.GlobalTableSettingsReplicationMode }).(pulumi.StringPtrOutput)
 }
 
 // Defines the Kinesis Data Streams configuration for the specified replica.

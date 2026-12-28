@@ -19,17 +19,17 @@ type DiscoveryConfigurationTag struct {
 	Value string `pulumi:"value"`
 }
 
-// Identifies a discovered API by its source resource, method, hostname, port, and path.
+// The attributes that identify an API.
 type ManagedApiApiSignature struct {
-	// The front-door hostname of the API.
+	// The host name the API is served on.
 	Hostname string `pulumi:"hostname"`
 	// The HTTP method of the API.
 	Method ManagedApiApiSignatureMethod `pulumi:"method"`
-	// The route path of the API.
+	// The request path of the API.
 	Path string `pulumi:"path"`
-	// The port the API is served on.
+	// The port the API listens on, from 0 to 65535.
 	Port int `pulumi:"port"`
-	// ARN of the source-service resource (API Gateway stage, load balancer, or CloudFront distribution).
+	// The ARN of the resource that serves the API.
 	ResourceArn string `pulumi:"resourceArn"`
 }
 
@@ -44,17 +44,17 @@ type ManagedApiApiSignatureInput interface {
 	ToManagedApiApiSignatureOutputWithContext(context.Context) ManagedApiApiSignatureOutput
 }
 
-// Identifies a discovered API by its source resource, method, hostname, port, and path.
+// The attributes that identify an API.
 type ManagedApiApiSignatureArgs struct {
-	// The front-door hostname of the API.
+	// The host name the API is served on.
 	Hostname pulumi.StringInput `pulumi:"hostname"`
 	// The HTTP method of the API.
 	Method ManagedApiApiSignatureMethodInput `pulumi:"method"`
-	// The route path of the API.
+	// The request path of the API.
 	Path pulumi.StringInput `pulumi:"path"`
-	// The port the API is served on.
+	// The port the API listens on, from 0 to 65535.
 	Port pulumi.IntInput `pulumi:"port"`
-	// ARN of the source-service resource (API Gateway stage, load balancer, or CloudFront distribution).
+	// The ARN of the resource that serves the API.
 	ResourceArn pulumi.StringInput `pulumi:"resourceArn"`
 }
 
@@ -70,7 +70,7 @@ func (i ManagedApiApiSignatureArgs) ToManagedApiApiSignatureOutputWithContext(ct
 	return pulumi.ToOutputWithContext(ctx, i).(ManagedApiApiSignatureOutput)
 }
 
-// Identifies a discovered API by its source resource, method, hostname, port, and path.
+// The attributes that identify an API.
 type ManagedApiApiSignatureOutput struct{ *pulumi.OutputState }
 
 func (ManagedApiApiSignatureOutput) ElementType() reflect.Type {
@@ -85,7 +85,7 @@ func (o ManagedApiApiSignatureOutput) ToManagedApiApiSignatureOutputWithContext(
 	return o
 }
 
-// The front-door hostname of the API.
+// The host name the API is served on.
 func (o ManagedApiApiSignatureOutput) Hostname() pulumi.StringOutput {
 	return o.ApplyT(func(v ManagedApiApiSignature) string { return v.Hostname }).(pulumi.StringOutput)
 }
@@ -95,17 +95,17 @@ func (o ManagedApiApiSignatureOutput) Method() ManagedApiApiSignatureMethodOutpu
 	return o.ApplyT(func(v ManagedApiApiSignature) ManagedApiApiSignatureMethod { return v.Method }).(ManagedApiApiSignatureMethodOutput)
 }
 
-// The route path of the API.
+// The request path of the API.
 func (o ManagedApiApiSignatureOutput) Path() pulumi.StringOutput {
 	return o.ApplyT(func(v ManagedApiApiSignature) string { return v.Path }).(pulumi.StringOutput)
 }
 
-// The port the API is served on.
+// The port the API listens on, from 0 to 65535.
 func (o ManagedApiApiSignatureOutput) Port() pulumi.IntOutput {
 	return o.ApplyT(func(v ManagedApiApiSignature) int { return v.Port }).(pulumi.IntOutput)
 }
 
-// ARN of the source-service resource (API Gateway stage, load balancer, or CloudFront distribution).
+// The ARN of the resource that serves the API.
 func (o ManagedApiApiSignatureOutput) ResourceArn() pulumi.StringOutput {
 	return o.ApplyT(func(v ManagedApiApiSignature) string { return v.ResourceArn }).(pulumi.StringOutput)
 }
@@ -116,7 +116,7 @@ type ManagedApiTag struct {
 	Value string `pulumi:"value"`
 }
 
-// Scopes organization-wide discovery. Exactly one of ExclusionFilters or InclusionFilters is set.
+// Limits organization-scoped discovery. Set exactly one member: InclusionFilters to discover only the matching targets, or ExclusionFilters to discover everything except them.
 type OrganizationDiscoveryConfigurationDiscoveryFilters struct {
 	ExclusionFilters *OrganizationDiscoveryConfigurationExclusionFilters `pulumi:"exclusionFilters"`
 	InclusionFilters *OrganizationDiscoveryConfigurationInclusionFilters `pulumi:"inclusionFilters"`
@@ -133,7 +133,7 @@ type OrganizationDiscoveryConfigurationDiscoveryFiltersInput interface {
 	ToOrganizationDiscoveryConfigurationDiscoveryFiltersOutputWithContext(context.Context) OrganizationDiscoveryConfigurationDiscoveryFiltersOutput
 }
 
-// Scopes organization-wide discovery. Exactly one of ExclusionFilters or InclusionFilters is set.
+// Limits organization-scoped discovery. Set exactly one member: InclusionFilters to discover only the matching targets, or ExclusionFilters to discover everything except them.
 type OrganizationDiscoveryConfigurationDiscoveryFiltersArgs struct {
 	ExclusionFilters OrganizationDiscoveryConfigurationExclusionFiltersPtrInput `pulumi:"exclusionFilters"`
 	InclusionFilters OrganizationDiscoveryConfigurationInclusionFiltersPtrInput `pulumi:"inclusionFilters"`
@@ -192,7 +192,7 @@ func (i *organizationDiscoveryConfigurationDiscoveryFiltersPtrType) ToOrganizati
 	return pulumi.ToOutputWithContext(ctx, i).(OrganizationDiscoveryConfigurationDiscoveryFiltersPtrOutput)
 }
 
-// Scopes organization-wide discovery. Exactly one of ExclusionFilters or InclusionFilters is set.
+// Limits organization-scoped discovery. Set exactly one member: InclusionFilters to discover only the matching targets, or ExclusionFilters to discover everything except them.
 type OrganizationDiscoveryConfigurationDiscoveryFiltersOutput struct{ *pulumi.OutputState }
 
 func (OrganizationDiscoveryConfigurationDiscoveryFiltersOutput) ElementType() reflect.Type {
@@ -614,9 +614,9 @@ type OrganizationDiscoveryConfigurationTag struct {
 	Value string `pulumi:"value"`
 }
 
-// Represents a domain name and certificate for a portal.
+// A custom domain for the portal and the ACM certificate that covers it.
 type PortalAcmManaged struct {
-	// The certificate ARN.
+	// The ARN of the ACM certificate for the domain. The certificate must be in us-east-1, issued, not private, and must cover the domain name.
 	CertificateArn string `pulumi:"certificateArn"`
 	// The domain name.
 	DomainName string `pulumi:"domainName"`
@@ -633,9 +633,9 @@ type PortalAcmManagedInput interface {
 	ToPortalAcmManagedOutputWithContext(context.Context) PortalAcmManagedOutput
 }
 
-// Represents a domain name and certificate for a portal.
+// A custom domain for the portal and the ACM certificate that covers it.
 type PortalAcmManagedArgs struct {
-	// The certificate ARN.
+	// The ARN of the ACM certificate for the domain. The certificate must be in us-east-1, issued, not private, and must cover the domain name.
 	CertificateArn pulumi.StringInput `pulumi:"certificateArn"`
 	// The domain name.
 	DomainName pulumi.StringInput `pulumi:"domainName"`
@@ -694,7 +694,7 @@ func (i *portalAcmManagedPtrType) ToPortalAcmManagedPtrOutputWithContext(ctx con
 	return pulumi.ToOutputWithContext(ctx, i).(PortalAcmManagedPtrOutput)
 }
 
-// Represents a domain name and certificate for a portal.
+// A custom domain for the portal and the ACM certificate that covers it.
 type PortalAcmManagedOutput struct{ *pulumi.OutputState }
 
 func (PortalAcmManagedOutput) ElementType() reflect.Type {
@@ -719,7 +719,7 @@ func (o PortalAcmManagedOutput) ToPortalAcmManagedPtrOutputWithContext(ctx conte
 	}).(PortalAcmManagedPtrOutput)
 }
 
-// The certificate ARN.
+// The ARN of the ACM certificate for the domain. The certificate must be in us-east-1, issued, not private, and must cover the domain name.
 func (o PortalAcmManagedOutput) CertificateArn() pulumi.StringOutput {
 	return o.ApplyT(func(v PortalAcmManaged) string { return v.CertificateArn }).(pulumi.StringOutput)
 }
@@ -753,7 +753,7 @@ func (o PortalAcmManagedPtrOutput) Elem() PortalAcmManagedOutput {
 	}).(PortalAcmManagedOutput)
 }
 
-// The certificate ARN.
+// The ARN of the ACM certificate for the domain. The certificate must be in us-east-1, issued, not private, and must cover the domain name.
 func (o PortalAcmManagedPtrOutput) CertificateArn() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *PortalAcmManaged) *string {
 		if v == nil {
@@ -773,10 +773,10 @@ func (o PortalAcmManagedPtrOutput) DomainName() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// Represents an authorization configuration for a portal.
+// How readers sign in to a portal.
 type PortalAuthorization struct {
 	AuthorizationConfig PortalAuthorizationConfig `pulumi:"authorizationConfig"`
-	// Whether fine-grained access control is enforced for the portal. No default: the template states the posture explicitly.
+	// Whether access to individual products in the portal is controlled per reader.
 	FineGrainedAccessControl PortalAuthorizationFineGrainedAccessControl `pulumi:"fineGrainedAccessControl"`
 }
 
@@ -791,10 +791,10 @@ type PortalAuthorizationInput interface {
 	ToPortalAuthorizationOutputWithContext(context.Context) PortalAuthorizationOutput
 }
 
-// Represents an authorization configuration for a portal.
+// How readers sign in to a portal.
 type PortalAuthorizationArgs struct {
 	AuthorizationConfig PortalAuthorizationConfigInput `pulumi:"authorizationConfig"`
-	// Whether fine-grained access control is enforced for the portal. No default: the template states the posture explicitly.
+	// Whether access to individual products in the portal is controlled per reader.
 	FineGrainedAccessControl PortalAuthorizationFineGrainedAccessControlInput `pulumi:"fineGrainedAccessControl"`
 }
 
@@ -810,7 +810,7 @@ func (i PortalAuthorizationArgs) ToPortalAuthorizationOutputWithContext(ctx cont
 	return pulumi.ToOutputWithContext(ctx, i).(PortalAuthorizationOutput)
 }
 
-// Represents an authorization configuration for a portal.
+// How readers sign in to a portal.
 type PortalAuthorizationOutput struct{ *pulumi.OutputState }
 
 func (PortalAuthorizationOutput) ElementType() reflect.Type {
@@ -829,7 +829,7 @@ func (o PortalAuthorizationOutput) AuthorizationConfig() PortalAuthorizationConf
 	return o.ApplyT(func(v PortalAuthorization) PortalAuthorizationConfig { return v.AuthorizationConfig }).(PortalAuthorizationConfigOutput)
 }
 
-// Whether fine-grained access control is enforced for the portal. No default: the template states the posture explicitly.
+// Whether access to individual products in the portal is controlled per reader.
 func (o PortalAuthorizationOutput) FineGrainedAccessControl() PortalAuthorizationFineGrainedAccessControlOutput {
 	return o.ApplyT(func(v PortalAuthorization) PortalAuthorizationFineGrainedAccessControl {
 		return v.FineGrainedAccessControl
@@ -869,7 +869,7 @@ func (o PortalAuthorizationPtrOutput) AuthorizationConfig() PortalAuthorizationC
 	}).(PortalAuthorizationConfigPtrOutput)
 }
 
-// Whether fine-grained access control is enforced for the portal. No default: the template states the posture explicitly.
+// Whether access to individual products in the portal is controlled per reader.
 func (o PortalAuthorizationPtrOutput) FineGrainedAccessControl() PortalAuthorizationFineGrainedAccessControlPtrOutput {
 	return o.ApplyT(func(v *PortalAuthorization) *PortalAuthorizationFineGrainedAccessControl {
 		if v == nil {
@@ -881,8 +881,10 @@ func (o PortalAuthorizationPtrOutput) FineGrainedAccessControl() PortalAuthoriza
 
 // Exactly one of the members is set: None for no authorization, or CognitoConfig for Amazon Cognito.
 type PortalAuthorizationConfig struct {
+	// Readers sign in through an Amazon Cognito user pool.
 	CognitoConfig *PortalCognitoConfig `pulumi:"cognitoConfig"`
-	None          *PortalNone          `pulumi:"none"`
+	// The portal is public and readers do not sign in.
+	None *PortalNone `pulumi:"none"`
 }
 
 // PortalAuthorizationConfigInput is an input type that accepts PortalAuthorizationConfigArgs and PortalAuthorizationConfigOutput values.
@@ -898,8 +900,10 @@ type PortalAuthorizationConfigInput interface {
 
 // Exactly one of the members is set: None for no authorization, or CognitoConfig for Amazon Cognito.
 type PortalAuthorizationConfigArgs struct {
+	// Readers sign in through an Amazon Cognito user pool.
 	CognitoConfig PortalCognitoConfigPtrInput `pulumi:"cognitoConfig"`
-	None          PortalNonePtrInput          `pulumi:"none"`
+	// The portal is public and readers do not sign in.
+	None PortalNonePtrInput `pulumi:"none"`
 }
 
 func (PortalAuthorizationConfigArgs) ElementType() reflect.Type {
@@ -929,10 +933,12 @@ func (o PortalAuthorizationConfigOutput) ToPortalAuthorizationConfigOutputWithCo
 	return o
 }
 
+// Readers sign in through an Amazon Cognito user pool.
 func (o PortalAuthorizationConfigOutput) CognitoConfig() PortalCognitoConfigPtrOutput {
 	return o.ApplyT(func(v PortalAuthorizationConfig) *PortalCognitoConfig { return v.CognitoConfig }).(PortalCognitoConfigPtrOutput)
 }
 
+// The portal is public and readers do not sign in.
 func (o PortalAuthorizationConfigOutput) None() PortalNonePtrOutput {
 	return o.ApplyT(func(v PortalAuthorizationConfig) *PortalNone { return v.None }).(PortalNonePtrOutput)
 }
@@ -961,6 +967,7 @@ func (o PortalAuthorizationConfigPtrOutput) Elem() PortalAuthorizationConfigOutp
 	}).(PortalAuthorizationConfigOutput)
 }
 
+// Readers sign in through an Amazon Cognito user pool.
 func (o PortalAuthorizationConfigPtrOutput) CognitoConfig() PortalCognitoConfigPtrOutput {
 	return o.ApplyT(func(v *PortalAuthorizationConfig) *PortalCognitoConfig {
 		if v == nil {
@@ -970,6 +977,7 @@ func (o PortalAuthorizationConfigPtrOutput) CognitoConfig() PortalCognitoConfigP
 	}).(PortalCognitoConfigPtrOutput)
 }
 
+// The portal is public and readers do not sign in.
 func (o PortalAuthorizationConfigPtrOutput) None() PortalNonePtrOutput {
 	return o.ApplyT(func(v *PortalAuthorizationConfig) *PortalNone {
 		if v == nil {
@@ -979,13 +987,15 @@ func (o PortalAuthorizationConfigPtrOutput) None() PortalNonePtrOutput {
 	}).(PortalNonePtrOutput)
 }
 
-// The configuration for using Amazon Cognito user pools to control access to your portal.
+// The Amazon Cognito resources readers use to sign in to a portal.
 type PortalCognitoConfig struct {
-	// The app client ID.
+	// The ID of the user pool app client the portal uses.
 	AppClientId string `pulumi:"appClientId"`
-	// The user pool ARN.
+	// The ID of the Cognito identity pool. Required only for fine-grained access control.
+	IdentityPoolId *string `pulumi:"identityPoolId"`
+	// The ARN of the Cognito user pool.
 	UserPoolArn string `pulumi:"userPoolArn"`
-	// The user pool domain.
+	// The domain of the user pool's hosted sign-in pages.
 	UserPoolDomain string `pulumi:"userPoolDomain"`
 }
 
@@ -1000,13 +1010,15 @@ type PortalCognitoConfigInput interface {
 	ToPortalCognitoConfigOutputWithContext(context.Context) PortalCognitoConfigOutput
 }
 
-// The configuration for using Amazon Cognito user pools to control access to your portal.
+// The Amazon Cognito resources readers use to sign in to a portal.
 type PortalCognitoConfigArgs struct {
-	// The app client ID.
+	// The ID of the user pool app client the portal uses.
 	AppClientId pulumi.StringInput `pulumi:"appClientId"`
-	// The user pool ARN.
+	// The ID of the Cognito identity pool. Required only for fine-grained access control.
+	IdentityPoolId pulumi.StringPtrInput `pulumi:"identityPoolId"`
+	// The ARN of the Cognito user pool.
 	UserPoolArn pulumi.StringInput `pulumi:"userPoolArn"`
-	// The user pool domain.
+	// The domain of the user pool's hosted sign-in pages.
 	UserPoolDomain pulumi.StringInput `pulumi:"userPoolDomain"`
 }
 
@@ -1063,7 +1075,7 @@ func (i *portalCognitoConfigPtrType) ToPortalCognitoConfigPtrOutputWithContext(c
 	return pulumi.ToOutputWithContext(ctx, i).(PortalCognitoConfigPtrOutput)
 }
 
-// The configuration for using Amazon Cognito user pools to control access to your portal.
+// The Amazon Cognito resources readers use to sign in to a portal.
 type PortalCognitoConfigOutput struct{ *pulumi.OutputState }
 
 func (PortalCognitoConfigOutput) ElementType() reflect.Type {
@@ -1088,17 +1100,22 @@ func (o PortalCognitoConfigOutput) ToPortalCognitoConfigPtrOutputWithContext(ctx
 	}).(PortalCognitoConfigPtrOutput)
 }
 
-// The app client ID.
+// The ID of the user pool app client the portal uses.
 func (o PortalCognitoConfigOutput) AppClientId() pulumi.StringOutput {
 	return o.ApplyT(func(v PortalCognitoConfig) string { return v.AppClientId }).(pulumi.StringOutput)
 }
 
-// The user pool ARN.
+// The ID of the Cognito identity pool. Required only for fine-grained access control.
+func (o PortalCognitoConfigOutput) IdentityPoolId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PortalCognitoConfig) *string { return v.IdentityPoolId }).(pulumi.StringPtrOutput)
+}
+
+// The ARN of the Cognito user pool.
 func (o PortalCognitoConfigOutput) UserPoolArn() pulumi.StringOutput {
 	return o.ApplyT(func(v PortalCognitoConfig) string { return v.UserPoolArn }).(pulumi.StringOutput)
 }
 
-// The user pool domain.
+// The domain of the user pool's hosted sign-in pages.
 func (o PortalCognitoConfigOutput) UserPoolDomain() pulumi.StringOutput {
 	return o.ApplyT(func(v PortalCognitoConfig) string { return v.UserPoolDomain }).(pulumi.StringOutput)
 }
@@ -1127,7 +1144,7 @@ func (o PortalCognitoConfigPtrOutput) Elem() PortalCognitoConfigOutput {
 	}).(PortalCognitoConfigOutput)
 }
 
-// The app client ID.
+// The ID of the user pool app client the portal uses.
 func (o PortalCognitoConfigPtrOutput) AppClientId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *PortalCognitoConfig) *string {
 		if v == nil {
@@ -1137,7 +1154,17 @@ func (o PortalCognitoConfigPtrOutput) AppClientId() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// The user pool ARN.
+// The ID of the Cognito identity pool. Required only for fine-grained access control.
+func (o PortalCognitoConfigPtrOutput) IdentityPoolId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PortalCognitoConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.IdentityPoolId
+	}).(pulumi.StringPtrOutput)
+}
+
+// The ARN of the Cognito user pool.
 func (o PortalCognitoConfigPtrOutput) UserPoolArn() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *PortalCognitoConfig) *string {
 		if v == nil {
@@ -1147,7 +1174,7 @@ func (o PortalCognitoConfigPtrOutput) UserPoolArn() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// The user pool domain.
+// The domain of the user pool's hosted sign-in pages.
 func (o PortalCognitoConfigPtrOutput) UserPoolDomain() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *PortalCognitoConfig) *string {
 		if v == nil {
@@ -1157,13 +1184,14 @@ func (o PortalCognitoConfigPtrOutput) UserPoolDomain() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// Contains the content that is visible to portal consumers including the themes, display names, and description.
+// The display settings of a portal.
 type PortalContent struct {
-	// A description of the portal.
+	// A description of the portal, up to 1024 characters.
 	Description *string `pulumi:"description"`
-	// The display name for the portal.
-	DisplayName string      `pulumi:"displayName"`
-	Theme       PortalTheme `pulumi:"theme"`
+	// The name shown in the portal, from 3 to 255 characters.
+	DisplayName string `pulumi:"displayName"`
+	// The colors and logo of the portal.
+	Theme PortalTheme `pulumi:"theme"`
 }
 
 // PortalContentInput is an input type that accepts PortalContentArgs and PortalContentOutput values.
@@ -1177,13 +1205,14 @@ type PortalContentInput interface {
 	ToPortalContentOutputWithContext(context.Context) PortalContentOutput
 }
 
-// Contains the content that is visible to portal consumers including the themes, display names, and description.
+// The display settings of a portal.
 type PortalContentArgs struct {
-	// A description of the portal.
+	// A description of the portal, up to 1024 characters.
 	Description pulumi.StringPtrInput `pulumi:"description"`
-	// The display name for the portal.
+	// The name shown in the portal, from 3 to 255 characters.
 	DisplayName pulumi.StringInput `pulumi:"displayName"`
-	Theme       PortalThemeInput   `pulumi:"theme"`
+	// The colors and logo of the portal.
+	Theme PortalThemeInput `pulumi:"theme"`
 }
 
 func (PortalContentArgs) ElementType() reflect.Type {
@@ -1198,7 +1227,7 @@ func (i PortalContentArgs) ToPortalContentOutputWithContext(ctx context.Context)
 	return pulumi.ToOutputWithContext(ctx, i).(PortalContentOutput)
 }
 
-// Contains the content that is visible to portal consumers including the themes, display names, and description.
+// The display settings of a portal.
 type PortalContentOutput struct{ *pulumi.OutputState }
 
 func (PortalContentOutput) ElementType() reflect.Type {
@@ -1213,16 +1242,17 @@ func (o PortalContentOutput) ToPortalContentOutputWithContext(ctx context.Contex
 	return o
 }
 
-// A description of the portal.
+// A description of the portal, up to 1024 characters.
 func (o PortalContentOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PortalContent) *string { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// The display name for the portal.
+// The name shown in the portal, from 3 to 255 characters.
 func (o PortalContentOutput) DisplayName() pulumi.StringOutput {
 	return o.ApplyT(func(v PortalContent) string { return v.DisplayName }).(pulumi.StringOutput)
 }
 
+// The colors and logo of the portal.
 func (o PortalContentOutput) Theme() PortalThemeOutput {
 	return o.ApplyT(func(v PortalContent) PortalTheme { return v.Theme }).(PortalThemeOutput)
 }
@@ -1251,7 +1281,7 @@ func (o PortalContentPtrOutput) Elem() PortalContentOutput {
 	}).(PortalContentOutput)
 }
 
-// A description of the portal.
+// A description of the portal, up to 1024 characters.
 func (o PortalContentPtrOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *PortalContent) *string {
 		if v == nil {
@@ -1261,7 +1291,7 @@ func (o PortalContentPtrOutput) Description() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// The display name for the portal.
+// The name shown in the portal, from 3 to 255 characters.
 func (o PortalContentPtrOutput) DisplayName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *PortalContent) *string {
 		if v == nil {
@@ -1271,6 +1301,7 @@ func (o PortalContentPtrOutput) DisplayName() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
+// The colors and logo of the portal.
 func (o PortalContentPtrOutput) Theme() PortalThemePtrOutput {
 	return o.ApplyT(func(v *PortalContent) *PortalTheme {
 		if v == nil {
@@ -1280,14 +1311,20 @@ func (o PortalContentPtrOutput) Theme() PortalThemePtrOutput {
 	}).(PortalThemePtrOutput)
 }
 
-// Represents custom colors for a published portal.
+// The colors of a portal. Each value is a color string of up to 16 characters.
 type PortalCustomColors struct {
-	AccentColor          string `pulumi:"accentColor"`
-	BackgroundColor      string `pulumi:"backgroundColor"`
+	// The color of links, buttons, and other highlighted elements.
+	AccentColor string `pulumi:"accentColor"`
+	// The page background color.
+	BackgroundColor string `pulumi:"backgroundColor"`
+	// The color of error and validation messages.
 	ErrorValidationColor string `pulumi:"errorValidationColor"`
-	HeaderColor          string `pulumi:"headerColor"`
-	NavigationColor      string `pulumi:"navigationColor"`
-	TextColor            string `pulumi:"textColor"`
+	// The header color.
+	HeaderColor string `pulumi:"headerColor"`
+	// The navigation pane color.
+	NavigationColor string `pulumi:"navigationColor"`
+	// The text color.
+	TextColor string `pulumi:"textColor"`
 }
 
 // PortalCustomColorsInput is an input type that accepts PortalCustomColorsArgs and PortalCustomColorsOutput values.
@@ -1301,14 +1338,20 @@ type PortalCustomColorsInput interface {
 	ToPortalCustomColorsOutputWithContext(context.Context) PortalCustomColorsOutput
 }
 
-// Represents custom colors for a published portal.
+// The colors of a portal. Each value is a color string of up to 16 characters.
 type PortalCustomColorsArgs struct {
-	AccentColor          pulumi.StringInput `pulumi:"accentColor"`
-	BackgroundColor      pulumi.StringInput `pulumi:"backgroundColor"`
+	// The color of links, buttons, and other highlighted elements.
+	AccentColor pulumi.StringInput `pulumi:"accentColor"`
+	// The page background color.
+	BackgroundColor pulumi.StringInput `pulumi:"backgroundColor"`
+	// The color of error and validation messages.
 	ErrorValidationColor pulumi.StringInput `pulumi:"errorValidationColor"`
-	HeaderColor          pulumi.StringInput `pulumi:"headerColor"`
-	NavigationColor      pulumi.StringInput `pulumi:"navigationColor"`
-	TextColor            pulumi.StringInput `pulumi:"textColor"`
+	// The header color.
+	HeaderColor pulumi.StringInput `pulumi:"headerColor"`
+	// The navigation pane color.
+	NavigationColor pulumi.StringInput `pulumi:"navigationColor"`
+	// The text color.
+	TextColor pulumi.StringInput `pulumi:"textColor"`
 }
 
 func (PortalCustomColorsArgs) ElementType() reflect.Type {
@@ -1323,7 +1366,7 @@ func (i PortalCustomColorsArgs) ToPortalCustomColorsOutputWithContext(ctx contex
 	return pulumi.ToOutputWithContext(ctx, i).(PortalCustomColorsOutput)
 }
 
-// Represents custom colors for a published portal.
+// The colors of a portal. Each value is a color string of up to 16 characters.
 type PortalCustomColorsOutput struct{ *pulumi.OutputState }
 
 func (PortalCustomColorsOutput) ElementType() reflect.Type {
@@ -1338,26 +1381,32 @@ func (o PortalCustomColorsOutput) ToPortalCustomColorsOutputWithContext(ctx cont
 	return o
 }
 
+// The color of links, buttons, and other highlighted elements.
 func (o PortalCustomColorsOutput) AccentColor() pulumi.StringOutput {
 	return o.ApplyT(func(v PortalCustomColors) string { return v.AccentColor }).(pulumi.StringOutput)
 }
 
+// The page background color.
 func (o PortalCustomColorsOutput) BackgroundColor() pulumi.StringOutput {
 	return o.ApplyT(func(v PortalCustomColors) string { return v.BackgroundColor }).(pulumi.StringOutput)
 }
 
+// The color of error and validation messages.
 func (o PortalCustomColorsOutput) ErrorValidationColor() pulumi.StringOutput {
 	return o.ApplyT(func(v PortalCustomColors) string { return v.ErrorValidationColor }).(pulumi.StringOutput)
 }
 
+// The header color.
 func (o PortalCustomColorsOutput) HeaderColor() pulumi.StringOutput {
 	return o.ApplyT(func(v PortalCustomColors) string { return v.HeaderColor }).(pulumi.StringOutput)
 }
 
+// The navigation pane color.
 func (o PortalCustomColorsOutput) NavigationColor() pulumi.StringOutput {
 	return o.ApplyT(func(v PortalCustomColors) string { return v.NavigationColor }).(pulumi.StringOutput)
 }
 
+// The text color.
 func (o PortalCustomColorsOutput) TextColor() pulumi.StringOutput {
 	return o.ApplyT(func(v PortalCustomColors) string { return v.TextColor }).(pulumi.StringOutput)
 }
@@ -1386,6 +1435,7 @@ func (o PortalCustomColorsPtrOutput) Elem() PortalCustomColorsOutput {
 	}).(PortalCustomColorsOutput)
 }
 
+// The color of links, buttons, and other highlighted elements.
 func (o PortalCustomColorsPtrOutput) AccentColor() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *PortalCustomColors) *string {
 		if v == nil {
@@ -1395,6 +1445,7 @@ func (o PortalCustomColorsPtrOutput) AccentColor() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
+// The page background color.
 func (o PortalCustomColorsPtrOutput) BackgroundColor() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *PortalCustomColors) *string {
 		if v == nil {
@@ -1404,6 +1455,7 @@ func (o PortalCustomColorsPtrOutput) BackgroundColor() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
+// The color of error and validation messages.
 func (o PortalCustomColorsPtrOutput) ErrorValidationColor() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *PortalCustomColors) *string {
 		if v == nil {
@@ -1413,6 +1465,7 @@ func (o PortalCustomColorsPtrOutput) ErrorValidationColor() pulumi.StringPtrOutp
 	}).(pulumi.StringPtrOutput)
 }
 
+// The header color.
 func (o PortalCustomColorsPtrOutput) HeaderColor() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *PortalCustomColors) *string {
 		if v == nil {
@@ -1422,6 +1475,7 @@ func (o PortalCustomColorsPtrOutput) HeaderColor() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
+// The navigation pane color.
 func (o PortalCustomColorsPtrOutput) NavigationColor() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *PortalCustomColors) *string {
 		if v == nil {
@@ -1431,6 +1485,7 @@ func (o PortalCustomColorsPtrOutput) NavigationColor() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
+// The text color.
 func (o PortalCustomColorsPtrOutput) TextColor() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *PortalCustomColors) *string {
 		if v == nil {
@@ -1440,17 +1495,19 @@ func (o PortalCustomColorsPtrOutput) TextColor() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// Represents an endpoint configuration for a portal.
+// The domains a portal is served on.
 type PortalEndpointConfiguration struct {
+	// Serve the portal on your own domain, using a certificate from AWS Certificate Manager.
 	AcmManaged *PortalAcmManaged `pulumi:"acmManaged"`
-	// The ARN of the ACM certificate.
+	// The ARN of the ACM certificate for the custom domain. Absent if the portal has no custom domain.
 	CertificateArn *string `pulumi:"certificateArn"`
 	// The domain name.
-	DomainName *string     `pulumi:"domainName"`
-	None       *PortalNone `pulumi:"none"`
-	// The portal default domain name. Generated and managed by API Portal.
+	DomainName *string `pulumi:"domainName"`
+	// Serve the portal only on its default domain.
+	None *PortalNone `pulumi:"none"`
+	// The default domain name assigned to the portal.
 	PortalDefaultDomainName *string `pulumi:"portalDefaultDomainName"`
-	// The portal domain hosted zone identifier.
+	// The ID of the hosted zone for the portal's distribution. Use it to create an alias record for a custom domain.
 	PortalDomainHostedZoneId *string `pulumi:"portalDomainHostedZoneId"`
 }
 
@@ -1465,17 +1522,19 @@ type PortalEndpointConfigurationInput interface {
 	ToPortalEndpointConfigurationOutputWithContext(context.Context) PortalEndpointConfigurationOutput
 }
 
-// Represents an endpoint configuration for a portal.
+// The domains a portal is served on.
 type PortalEndpointConfigurationArgs struct {
+	// Serve the portal on your own domain, using a certificate from AWS Certificate Manager.
 	AcmManaged PortalAcmManagedPtrInput `pulumi:"acmManaged"`
-	// The ARN of the ACM certificate.
+	// The ARN of the ACM certificate for the custom domain. Absent if the portal has no custom domain.
 	CertificateArn pulumi.StringPtrInput `pulumi:"certificateArn"`
 	// The domain name.
 	DomainName pulumi.StringPtrInput `pulumi:"domainName"`
-	None       PortalNonePtrInput    `pulumi:"none"`
-	// The portal default domain name. Generated and managed by API Portal.
+	// Serve the portal only on its default domain.
+	None PortalNonePtrInput `pulumi:"none"`
+	// The default domain name assigned to the portal.
 	PortalDefaultDomainName pulumi.StringPtrInput `pulumi:"portalDefaultDomainName"`
-	// The portal domain hosted zone identifier.
+	// The ID of the hosted zone for the portal's distribution. Use it to create an alias record for a custom domain.
 	PortalDomainHostedZoneId pulumi.StringPtrInput `pulumi:"portalDomainHostedZoneId"`
 }
 
@@ -1491,7 +1550,7 @@ func (i PortalEndpointConfigurationArgs) ToPortalEndpointConfigurationOutputWith
 	return pulumi.ToOutputWithContext(ctx, i).(PortalEndpointConfigurationOutput)
 }
 
-// Represents an endpoint configuration for a portal.
+// The domains a portal is served on.
 type PortalEndpointConfigurationOutput struct{ *pulumi.OutputState }
 
 func (PortalEndpointConfigurationOutput) ElementType() reflect.Type {
@@ -1506,11 +1565,12 @@ func (o PortalEndpointConfigurationOutput) ToPortalEndpointConfigurationOutputWi
 	return o
 }
 
+// Serve the portal on your own domain, using a certificate from AWS Certificate Manager.
 func (o PortalEndpointConfigurationOutput) AcmManaged() PortalAcmManagedPtrOutput {
 	return o.ApplyT(func(v PortalEndpointConfiguration) *PortalAcmManaged { return v.AcmManaged }).(PortalAcmManagedPtrOutput)
 }
 
-// The ARN of the ACM certificate.
+// The ARN of the ACM certificate for the custom domain. Absent if the portal has no custom domain.
 func (o PortalEndpointConfigurationOutput) CertificateArn() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PortalEndpointConfiguration) *string { return v.CertificateArn }).(pulumi.StringPtrOutput)
 }
@@ -1520,16 +1580,17 @@ func (o PortalEndpointConfigurationOutput) DomainName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PortalEndpointConfiguration) *string { return v.DomainName }).(pulumi.StringPtrOutput)
 }
 
+// Serve the portal only on its default domain.
 func (o PortalEndpointConfigurationOutput) None() PortalNonePtrOutput {
 	return o.ApplyT(func(v PortalEndpointConfiguration) *PortalNone { return v.None }).(PortalNonePtrOutput)
 }
 
-// The portal default domain name. Generated and managed by API Portal.
+// The default domain name assigned to the portal.
 func (o PortalEndpointConfigurationOutput) PortalDefaultDomainName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PortalEndpointConfiguration) *string { return v.PortalDefaultDomainName }).(pulumi.StringPtrOutput)
 }
 
-// The portal domain hosted zone identifier.
+// The ID of the hosted zone for the portal's distribution. Use it to create an alias record for a custom domain.
 func (o PortalEndpointConfigurationOutput) PortalDomainHostedZoneId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PortalEndpointConfiguration) *string { return v.PortalDomainHostedZoneId }).(pulumi.StringPtrOutput)
 }
@@ -1558,6 +1619,7 @@ func (o PortalEndpointConfigurationPtrOutput) Elem() PortalEndpointConfiguration
 	}).(PortalEndpointConfigurationOutput)
 }
 
+// Serve the portal on your own domain, using a certificate from AWS Certificate Manager.
 func (o PortalEndpointConfigurationPtrOutput) AcmManaged() PortalAcmManagedPtrOutput {
 	return o.ApplyT(func(v *PortalEndpointConfiguration) *PortalAcmManaged {
 		if v == nil {
@@ -1567,7 +1629,7 @@ func (o PortalEndpointConfigurationPtrOutput) AcmManaged() PortalAcmManagedPtrOu
 	}).(PortalAcmManagedPtrOutput)
 }
 
-// The ARN of the ACM certificate.
+// The ARN of the ACM certificate for the custom domain. Absent if the portal has no custom domain.
 func (o PortalEndpointConfigurationPtrOutput) CertificateArn() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *PortalEndpointConfiguration) *string {
 		if v == nil {
@@ -1587,6 +1649,7 @@ func (o PortalEndpointConfigurationPtrOutput) DomainName() pulumi.StringPtrOutpu
 	}).(pulumi.StringPtrOutput)
 }
 
+// Serve the portal only on its default domain.
 func (o PortalEndpointConfigurationPtrOutput) None() PortalNonePtrOutput {
 	return o.ApplyT(func(v *PortalEndpointConfiguration) *PortalNone {
 		if v == nil {
@@ -1596,7 +1659,7 @@ func (o PortalEndpointConfigurationPtrOutput) None() PortalNonePtrOutput {
 	}).(PortalNonePtrOutput)
 }
 
-// The portal default domain name. Generated and managed by API Portal.
+// The default domain name assigned to the portal.
 func (o PortalEndpointConfigurationPtrOutput) PortalDefaultDomainName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *PortalEndpointConfiguration) *string {
 		if v == nil {
@@ -1606,7 +1669,7 @@ func (o PortalEndpointConfigurationPtrOutput) PortalDefaultDomainName() pulumi.S
 	}).(pulumi.StringPtrOutput)
 }
 
-// The portal domain hosted zone identifier.
+// The ID of the hosted zone for the portal's distribution. Use it to create an alias record for a custom domain.
 func (o PortalEndpointConfigurationPtrOutput) PortalDomainHostedZoneId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *PortalEndpointConfiguration) *string {
 		if v == nil {
@@ -1616,7 +1679,7 @@ func (o PortalEndpointConfigurationPtrOutput) PortalDomainHostedZoneId() pulumi.
 	}).(pulumi.StringPtrOutput)
 }
 
-// Provide no authorization for your portal. This makes your portal publicly accessible on the web.
+// An empty value, used in a union to choose the option that has no settings.
 type PortalNone struct {
 }
 
@@ -1631,7 +1694,7 @@ type PortalNoneInput interface {
 	ToPortalNoneOutputWithContext(context.Context) PortalNoneOutput
 }
 
-// Provide no authorization for your portal. This makes your portal publicly accessible on the web.
+// An empty value, used in a union to choose the option that has no settings.
 type PortalNoneArgs struct {
 }
 
@@ -1688,7 +1751,7 @@ func (i *portalNonePtrType) ToPortalNonePtrOutputWithContext(ctx context.Context
 	return pulumi.ToOutputWithContext(ctx, i).(PortalNonePtrOutput)
 }
 
-// Provide no authorization for your portal. This makes your portal publicly accessible on the web.
+// An empty value, used in a union to choose the option that has no settings.
 type PortalNoneOutput struct{ *pulumi.OutputState }
 
 func (PortalNoneOutput) ElementType() reflect.Type {
@@ -1741,7 +1804,8 @@ func (o PortalNonePtrOutput) Elem() PortalNoneOutput {
 type PortalStatusException struct {
 	// The reason the portal's last publish or disable failed.
 	Exception *PortalStatusExceptionException `pulumi:"exception"`
-	Message   *string                         `pulumi:"message"`
+	// A description of the failure.
+	Message *string `pulumi:"message"`
 }
 
 // Failure detail for the portal's publish status.
@@ -1764,6 +1828,7 @@ func (o PortalStatusExceptionOutput) Exception() PortalStatusExceptionExceptionP
 	return o.ApplyT(func(v PortalStatusException) *PortalStatusExceptionException { return v.Exception }).(PortalStatusExceptionExceptionPtrOutput)
 }
 
+// A description of the failure.
 func (o PortalStatusExceptionOutput) Message() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PortalStatusException) *string { return v.Message }).(pulumi.StringPtrOutput)
 }
@@ -1802,6 +1867,7 @@ func (o PortalStatusExceptionPtrOutput) Exception() PortalStatusExceptionExcepti
 	}).(PortalStatusExceptionExceptionPtrOutput)
 }
 
+// A description of the failure.
 func (o PortalStatusExceptionPtrOutput) Message() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *PortalStatusException) *string {
 		if v == nil {
@@ -1817,10 +1883,11 @@ type PortalTag struct {
 	Value string `pulumi:"value"`
 }
 
-// Defines the theme for a portal.
+// The visual theme of a portal.
 type PortalTheme struct {
+	// The colors used in the portal.
 	CustomColors PortalCustomColors `pulumi:"customColors"`
-	// The timestamp when the logo was last uploaded.
+	// When the portal logo was last uploaded. Absent if the portal has no logo.
 	LogoUploadedAt *string `pulumi:"logoUploadedAt"`
 }
 
@@ -1835,10 +1902,11 @@ type PortalThemeInput interface {
 	ToPortalThemeOutputWithContext(context.Context) PortalThemeOutput
 }
 
-// Defines the theme for a portal.
+// The visual theme of a portal.
 type PortalThemeArgs struct {
+	// The colors used in the portal.
 	CustomColors PortalCustomColorsInput `pulumi:"customColors"`
-	// The timestamp when the logo was last uploaded.
+	// When the portal logo was last uploaded. Absent if the portal has no logo.
 	LogoUploadedAt pulumi.StringPtrInput `pulumi:"logoUploadedAt"`
 }
 
@@ -1854,7 +1922,7 @@ func (i PortalThemeArgs) ToPortalThemeOutputWithContext(ctx context.Context) Por
 	return pulumi.ToOutputWithContext(ctx, i).(PortalThemeOutput)
 }
 
-// Defines the theme for a portal.
+// The visual theme of a portal.
 type PortalThemeOutput struct{ *pulumi.OutputState }
 
 func (PortalThemeOutput) ElementType() reflect.Type {
@@ -1869,11 +1937,12 @@ func (o PortalThemeOutput) ToPortalThemeOutputWithContext(ctx context.Context) P
 	return o
 }
 
+// The colors used in the portal.
 func (o PortalThemeOutput) CustomColors() PortalCustomColorsOutput {
 	return o.ApplyT(func(v PortalTheme) PortalCustomColors { return v.CustomColors }).(PortalCustomColorsOutput)
 }
 
-// The timestamp when the logo was last uploaded.
+// When the portal logo was last uploaded. Absent if the portal has no logo.
 func (o PortalThemeOutput) LogoUploadedAt() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PortalTheme) *string { return v.LogoUploadedAt }).(pulumi.StringPtrOutput)
 }
@@ -1902,6 +1971,7 @@ func (o PortalThemePtrOutput) Elem() PortalThemeOutput {
 	}).(PortalThemeOutput)
 }
 
+// The colors used in the portal.
 func (o PortalThemePtrOutput) CustomColors() PortalCustomColorsPtrOutput {
 	return o.ApplyT(func(v *PortalTheme) *PortalCustomColors {
 		if v == nil {
@@ -1911,7 +1981,7 @@ func (o PortalThemePtrOutput) CustomColors() PortalCustomColorsPtrOutput {
 	}).(PortalCustomColorsPtrOutput)
 }
 
-// The timestamp when the logo was last uploaded.
+// When the portal logo was last uploaded. Absent if the portal has no logo.
 func (o PortalThemePtrOutput) LogoUploadedAt() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *PortalTheme) *string {
 		if v == nil {
@@ -1921,12 +1991,13 @@ func (o PortalThemePtrOutput) LogoUploadedAt() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// The route (Path + Method) on the source-service resource, resolved from the Managed API's signature. One ResourceArn covers API Gateway, ALB, and CloudFront.
+// Identifies the API an API page documents.
 type ProductApiPageApiId struct {
+	// The resource, method, and path that identify the API.
 	IdentifierParts ProductApiPageIdentifierParts `pulumi:"identifierParts"`
 }
 
-// The route (Path + Method) on the source-service resource, resolved from the Managed API's signature. One ResourceArn covers API Gateway, ALB, and CloudFront.
+// Identifies the API an API page documents.
 type ProductApiPageApiIdOutput struct{ *pulumi.OutputState }
 
 func (ProductApiPageApiIdOutput) ElementType() reflect.Type {
@@ -1941,6 +2012,7 @@ func (o ProductApiPageApiIdOutput) ToProductApiPageApiIdOutputWithContext(ctx co
 	return o
 }
 
+// The resource, method, and path that identify the API.
 func (o ProductApiPageApiIdOutput) IdentifierParts() ProductApiPageIdentifierPartsOutput {
 	return o.ApplyT(func(v ProductApiPageApiId) ProductApiPageIdentifierParts { return v.IdentifierParts }).(ProductApiPageIdentifierPartsOutput)
 }
@@ -1969,6 +2041,7 @@ func (o ProductApiPageApiIdPtrOutput) Elem() ProductApiPageApiIdOutput {
 	}).(ProductApiPageApiIdOutput)
 }
 
+// The resource, method, and path that identify the API.
 func (o ProductApiPageApiIdPtrOutput) IdentifierParts() ProductApiPageIdentifierPartsPtrOutput {
 	return o.ApplyT(func(v *ProductApiPageApiId) *ProductApiPageIdentifierParts {
 		if v == nil {
@@ -1978,16 +2051,18 @@ func (o ProductApiPageApiIdPtrOutput) IdentifierParts() ProductApiPageIdentifier
 	}).(ProductApiPageIdentifierPartsPtrOutput)
 }
 
-// Three-mode content: write with either Overrides or None; the service populates ApiUrl, OperationName and Body on Read.
+// The content shown on the page.
 type ProductApiPageDisplayContent struct {
-	// Service-rendered API URL. Read-only.
+	// The invoke URL shown on the page and used by Try-It.
 	ApiUrl *string `pulumi:"apiUrl"`
-	// Service-rendered documentation body. Read-only.
-	Body *string             `pulumi:"body"`
+	// The Markdown body of the page. Absent while the page is IN_PROGRESS.
+	Body *string `pulumi:"body"`
+	// Use the content generated from the Managed API.
 	None *ProductApiPageNone `pulumi:"none"`
-	// Service-rendered operation name. Read-only.
-	OperationName *string                                `pulumi:"operationName"`
-	Overrides     *ProductApiPageDisplayContentOverrides `pulumi:"overrides"`
+	// The operation name shown as the page title.
+	OperationName *string `pulumi:"operationName"`
+	// Replace the generated content with your own.
+	Overrides *ProductApiPageDisplayContentOverrides `pulumi:"overrides"`
 }
 
 // ProductApiPageDisplayContentInput is an input type that accepts ProductApiPageDisplayContentArgs and ProductApiPageDisplayContentOutput values.
@@ -2001,16 +2076,18 @@ type ProductApiPageDisplayContentInput interface {
 	ToProductApiPageDisplayContentOutputWithContext(context.Context) ProductApiPageDisplayContentOutput
 }
 
-// Three-mode content: write with either Overrides or None; the service populates ApiUrl, OperationName and Body on Read.
+// The content shown on the page.
 type ProductApiPageDisplayContentArgs struct {
-	// Service-rendered API URL. Read-only.
+	// The invoke URL shown on the page and used by Try-It.
 	ApiUrl pulumi.StringPtrInput `pulumi:"apiUrl"`
-	// Service-rendered documentation body. Read-only.
-	Body pulumi.StringPtrInput      `pulumi:"body"`
+	// The Markdown body of the page. Absent while the page is IN_PROGRESS.
+	Body pulumi.StringPtrInput `pulumi:"body"`
+	// Use the content generated from the Managed API.
 	None ProductApiPageNonePtrInput `pulumi:"none"`
-	// Service-rendered operation name. Read-only.
-	OperationName pulumi.StringPtrInput                         `pulumi:"operationName"`
-	Overrides     ProductApiPageDisplayContentOverridesPtrInput `pulumi:"overrides"`
+	// The operation name shown as the page title.
+	OperationName pulumi.StringPtrInput `pulumi:"operationName"`
+	// Replace the generated content with your own.
+	Overrides ProductApiPageDisplayContentOverridesPtrInput `pulumi:"overrides"`
 }
 
 func (ProductApiPageDisplayContentArgs) ElementType() reflect.Type {
@@ -2066,7 +2143,7 @@ func (i *productApiPageDisplayContentPtrType) ToProductApiPageDisplayContentPtrO
 	return pulumi.ToOutputWithContext(ctx, i).(ProductApiPageDisplayContentPtrOutput)
 }
 
-// Three-mode content: write with either Overrides or None; the service populates ApiUrl, OperationName and Body on Read.
+// The content shown on the page.
 type ProductApiPageDisplayContentOutput struct{ *pulumi.OutputState }
 
 func (ProductApiPageDisplayContentOutput) ElementType() reflect.Type {
@@ -2091,25 +2168,27 @@ func (o ProductApiPageDisplayContentOutput) ToProductApiPageDisplayContentPtrOut
 	}).(ProductApiPageDisplayContentPtrOutput)
 }
 
-// Service-rendered API URL. Read-only.
+// The invoke URL shown on the page and used by Try-It.
 func (o ProductApiPageDisplayContentOutput) ApiUrl() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ProductApiPageDisplayContent) *string { return v.ApiUrl }).(pulumi.StringPtrOutput)
 }
 
-// Service-rendered documentation body. Read-only.
+// The Markdown body of the page. Absent while the page is IN_PROGRESS.
 func (o ProductApiPageDisplayContentOutput) Body() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ProductApiPageDisplayContent) *string { return v.Body }).(pulumi.StringPtrOutput)
 }
 
+// Use the content generated from the Managed API.
 func (o ProductApiPageDisplayContentOutput) None() ProductApiPageNonePtrOutput {
 	return o.ApplyT(func(v ProductApiPageDisplayContent) *ProductApiPageNone { return v.None }).(ProductApiPageNonePtrOutput)
 }
 
-// Service-rendered operation name. Read-only.
+// The operation name shown as the page title.
 func (o ProductApiPageDisplayContentOutput) OperationName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ProductApiPageDisplayContent) *string { return v.OperationName }).(pulumi.StringPtrOutput)
 }
 
+// Replace the generated content with your own.
 func (o ProductApiPageDisplayContentOutput) Overrides() ProductApiPageDisplayContentOverridesPtrOutput {
 	return o.ApplyT(func(v ProductApiPageDisplayContent) *ProductApiPageDisplayContentOverrides { return v.Overrides }).(ProductApiPageDisplayContentOverridesPtrOutput)
 }
@@ -2138,7 +2217,7 @@ func (o ProductApiPageDisplayContentPtrOutput) Elem() ProductApiPageDisplayConte
 	}).(ProductApiPageDisplayContentOutput)
 }
 
-// Service-rendered API URL. Read-only.
+// The invoke URL shown on the page and used by Try-It.
 func (o ProductApiPageDisplayContentPtrOutput) ApiUrl() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ProductApiPageDisplayContent) *string {
 		if v == nil {
@@ -2148,7 +2227,7 @@ func (o ProductApiPageDisplayContentPtrOutput) ApiUrl() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// Service-rendered documentation body. Read-only.
+// The Markdown body of the page. Absent while the page is IN_PROGRESS.
 func (o ProductApiPageDisplayContentPtrOutput) Body() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ProductApiPageDisplayContent) *string {
 		if v == nil {
@@ -2158,6 +2237,7 @@ func (o ProductApiPageDisplayContentPtrOutput) Body() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
+// Use the content generated from the Managed API.
 func (o ProductApiPageDisplayContentPtrOutput) None() ProductApiPageNonePtrOutput {
 	return o.ApplyT(func(v *ProductApiPageDisplayContent) *ProductApiPageNone {
 		if v == nil {
@@ -2167,7 +2247,7 @@ func (o ProductApiPageDisplayContentPtrOutput) None() ProductApiPageNonePtrOutpu
 	}).(ProductApiPageNonePtrOutput)
 }
 
-// Service-rendered operation name. Read-only.
+// The operation name shown as the page title.
 func (o ProductApiPageDisplayContentPtrOutput) OperationName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ProductApiPageDisplayContent) *string {
 		if v == nil {
@@ -2177,6 +2257,7 @@ func (o ProductApiPageDisplayContentPtrOutput) OperationName() pulumi.StringPtrO
 	}).(pulumi.StringPtrOutput)
 }
 
+// Replace the generated content with your own.
 func (o ProductApiPageDisplayContentPtrOutput) Overrides() ProductApiPageDisplayContentOverridesPtrOutput {
 	return o.ApplyT(func(v *ProductApiPageDisplayContent) *ProductApiPageDisplayContentOverrides {
 		if v == nil {
@@ -2186,13 +2267,13 @@ func (o ProductApiPageDisplayContentPtrOutput) Overrides() ProductApiPageDisplay
 	}).(ProductApiPageDisplayContentOverridesPtrOutput)
 }
 
-// Customer-supplied overrides for the service-rendered API documentation.
+// Content that replaces the defaults generated for an API page.
 type ProductApiPageDisplayContentOverrides struct {
-	// Override for the API URL.
+	// The invoke URL shown on the page and used by Try-It.
 	ApiUrl *string `pulumi:"apiUrl"`
 	// Override for the documentation body.
 	Body *string `pulumi:"body"`
-	// Override for the operation name.
+	// The operation name shown as the page title, from 1 to 255 characters.
 	OperationName *string `pulumi:"operationName"`
 }
 
@@ -2207,13 +2288,13 @@ type ProductApiPageDisplayContentOverridesInput interface {
 	ToProductApiPageDisplayContentOverridesOutputWithContext(context.Context) ProductApiPageDisplayContentOverridesOutput
 }
 
-// Customer-supplied overrides for the service-rendered API documentation.
+// Content that replaces the defaults generated for an API page.
 type ProductApiPageDisplayContentOverridesArgs struct {
-	// Override for the API URL.
+	// The invoke URL shown on the page and used by Try-It.
 	ApiUrl pulumi.StringPtrInput `pulumi:"apiUrl"`
 	// Override for the documentation body.
 	Body pulumi.StringPtrInput `pulumi:"body"`
-	// Override for the operation name.
+	// The operation name shown as the page title, from 1 to 255 characters.
 	OperationName pulumi.StringPtrInput `pulumi:"operationName"`
 }
 
@@ -2270,7 +2351,7 @@ func (i *productApiPageDisplayContentOverridesPtrType) ToProductApiPageDisplayCo
 	return pulumi.ToOutputWithContext(ctx, i).(ProductApiPageDisplayContentOverridesPtrOutput)
 }
 
-// Customer-supplied overrides for the service-rendered API documentation.
+// Content that replaces the defaults generated for an API page.
 type ProductApiPageDisplayContentOverridesOutput struct{ *pulumi.OutputState }
 
 func (ProductApiPageDisplayContentOverridesOutput) ElementType() reflect.Type {
@@ -2295,7 +2376,7 @@ func (o ProductApiPageDisplayContentOverridesOutput) ToProductApiPageDisplayCont
 	}).(ProductApiPageDisplayContentOverridesPtrOutput)
 }
 
-// Override for the API URL.
+// The invoke URL shown on the page and used by Try-It.
 func (o ProductApiPageDisplayContentOverridesOutput) ApiUrl() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ProductApiPageDisplayContentOverrides) *string { return v.ApiUrl }).(pulumi.StringPtrOutput)
 }
@@ -2305,7 +2386,7 @@ func (o ProductApiPageDisplayContentOverridesOutput) Body() pulumi.StringPtrOutp
 	return o.ApplyT(func(v ProductApiPageDisplayContentOverrides) *string { return v.Body }).(pulumi.StringPtrOutput)
 }
 
-// Override for the operation name.
+// The operation name shown as the page title, from 1 to 255 characters.
 func (o ProductApiPageDisplayContentOverridesOutput) OperationName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ProductApiPageDisplayContentOverrides) *string { return v.OperationName }).(pulumi.StringPtrOutput)
 }
@@ -2334,7 +2415,7 @@ func (o ProductApiPageDisplayContentOverridesPtrOutput) Elem() ProductApiPageDis
 	}).(ProductApiPageDisplayContentOverridesOutput)
 }
 
-// Override for the API URL.
+// The invoke URL shown on the page and used by Try-It.
 func (o ProductApiPageDisplayContentOverridesPtrOutput) ApiUrl() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ProductApiPageDisplayContentOverrides) *string {
 		if v == nil {
@@ -2354,7 +2435,7 @@ func (o ProductApiPageDisplayContentOverridesPtrOutput) Body() pulumi.StringPtrO
 	}).(pulumi.StringPtrOutput)
 }
 
-// Override for the operation name.
+// The operation name shown as the page title, from 1 to 255 characters.
 func (o ProductApiPageDisplayContentOverridesPtrOutput) OperationName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ProductApiPageDisplayContentOverrides) *string {
 		if v == nil {
@@ -2364,15 +2445,17 @@ func (o ProductApiPageDisplayContentOverridesPtrOutput) OperationName() pulumi.S
 	}).(pulumi.StringPtrOutput)
 }
 
+// The parts that together identify an API.
 type ProductApiPageIdentifierParts struct {
-	// The HTTP method of the route.
+	// The HTTP method of the API.
 	Method string `pulumi:"method"`
-	// The route path within the source-service resource.
+	// The request path of the API.
 	Path string `pulumi:"path"`
-	// ARN of the source-service resource (API Gateway RestApi+Stage, ALB, or CloudFront distribution).
+	// The ARN of the resource that serves the API.
 	ResourceArn string `pulumi:"resourceArn"`
 }
 
+// The parts that together identify an API.
 type ProductApiPageIdentifierPartsOutput struct{ *pulumi.OutputState }
 
 func (ProductApiPageIdentifierPartsOutput) ElementType() reflect.Type {
@@ -2387,17 +2470,17 @@ func (o ProductApiPageIdentifierPartsOutput) ToProductApiPageIdentifierPartsOutp
 	return o
 }
 
-// The HTTP method of the route.
+// The HTTP method of the API.
 func (o ProductApiPageIdentifierPartsOutput) Method() pulumi.StringOutput {
 	return o.ApplyT(func(v ProductApiPageIdentifierParts) string { return v.Method }).(pulumi.StringOutput)
 }
 
-// The route path within the source-service resource.
+// The request path of the API.
 func (o ProductApiPageIdentifierPartsOutput) Path() pulumi.StringOutput {
 	return o.ApplyT(func(v ProductApiPageIdentifierParts) string { return v.Path }).(pulumi.StringOutput)
 }
 
-// ARN of the source-service resource (API Gateway RestApi+Stage, ALB, or CloudFront distribution).
+// The ARN of the resource that serves the API.
 func (o ProductApiPageIdentifierPartsOutput) ResourceArn() pulumi.StringOutput {
 	return o.ApplyT(func(v ProductApiPageIdentifierParts) string { return v.ResourceArn }).(pulumi.StringOutput)
 }
@@ -2426,7 +2509,7 @@ func (o ProductApiPageIdentifierPartsPtrOutput) Elem() ProductApiPageIdentifierP
 	}).(ProductApiPageIdentifierPartsOutput)
 }
 
-// The HTTP method of the route.
+// The HTTP method of the API.
 func (o ProductApiPageIdentifierPartsPtrOutput) Method() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ProductApiPageIdentifierParts) *string {
 		if v == nil {
@@ -2436,7 +2519,7 @@ func (o ProductApiPageIdentifierPartsPtrOutput) Method() pulumi.StringPtrOutput 
 	}).(pulumi.StringPtrOutput)
 }
 
-// The route path within the source-service resource.
+// The request path of the API.
 func (o ProductApiPageIdentifierPartsPtrOutput) Path() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ProductApiPageIdentifierParts) *string {
 		if v == nil {
@@ -2446,7 +2529,7 @@ func (o ProductApiPageIdentifierPartsPtrOutput) Path() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// ARN of the source-service resource (API Gateway RestApi+Stage, ALB, or CloudFront distribution).
+// The ARN of the resource that serves the API.
 func (o ProductApiPageIdentifierPartsPtrOutput) ResourceArn() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ProductApiPageIdentifierParts) *string {
 		if v == nil {
@@ -2654,11 +2737,11 @@ type ProductApiPageTag struct {
 	Value string `pulumi:"value"`
 }
 
-// Configuration controlling how APIs are selected for the product.
+// How Managed APIs are selected for a product. With CUSTOM, you associate APIs yourself. With RULE_BASED, the APIs that match RuleFilters are selected.
 type ProductApiSelectionConfiguration struct {
 	// The mode used to select APIs for the product.
 	ApiSelectionMode ProductApiSelectionConfigurationApiSelectionMode `pulumi:"apiSelectionMode"`
-	// The filters that select the product's Managed APIs. Required for RULE_BASED, rejected for CUSTOM. Filters are combined with AND, the values within one filter with OR, and evaluated only over the account's Managed APIs. Replaced as a whole on update, not merged.
+	// The filters that select the product's Managed APIs.
 	RuleFilters []ProductRuleFilter `pulumi:"ruleFilters"`
 }
 
@@ -2673,11 +2756,11 @@ type ProductApiSelectionConfigurationInput interface {
 	ToProductApiSelectionConfigurationOutputWithContext(context.Context) ProductApiSelectionConfigurationOutput
 }
 
-// Configuration controlling how APIs are selected for the product.
+// How Managed APIs are selected for a product. With CUSTOM, you associate APIs yourself. With RULE_BASED, the APIs that match RuleFilters are selected.
 type ProductApiSelectionConfigurationArgs struct {
 	// The mode used to select APIs for the product.
 	ApiSelectionMode ProductApiSelectionConfigurationApiSelectionModeInput `pulumi:"apiSelectionMode"`
-	// The filters that select the product's Managed APIs. Required for RULE_BASED, rejected for CUSTOM. Filters are combined with AND, the values within one filter with OR, and evaluated only over the account's Managed APIs. Replaced as a whole on update, not merged.
+	// The filters that select the product's Managed APIs.
 	RuleFilters ProductRuleFilterArrayInput `pulumi:"ruleFilters"`
 }
 
@@ -2734,7 +2817,7 @@ func (i *productApiSelectionConfigurationPtrType) ToProductApiSelectionConfigura
 	return pulumi.ToOutputWithContext(ctx, i).(ProductApiSelectionConfigurationPtrOutput)
 }
 
-// Configuration controlling how APIs are selected for the product.
+// How Managed APIs are selected for a product. With CUSTOM, you associate APIs yourself. With RULE_BASED, the APIs that match RuleFilters are selected.
 type ProductApiSelectionConfigurationOutput struct{ *pulumi.OutputState }
 
 func (ProductApiSelectionConfigurationOutput) ElementType() reflect.Type {
@@ -2766,7 +2849,7 @@ func (o ProductApiSelectionConfigurationOutput) ApiSelectionMode() ProductApiSel
 	}).(ProductApiSelectionConfigurationApiSelectionModeOutput)
 }
 
-// The filters that select the product's Managed APIs. Required for RULE_BASED, rejected for CUSTOM. Filters are combined with AND, the values within one filter with OR, and evaluated only over the account's Managed APIs. Replaced as a whole on update, not merged.
+// The filters that select the product's Managed APIs.
 func (o ProductApiSelectionConfigurationOutput) RuleFilters() ProductRuleFilterArrayOutput {
 	return o.ApplyT(func(v ProductApiSelectionConfiguration) []ProductRuleFilter { return v.RuleFilters }).(ProductRuleFilterArrayOutput)
 }
@@ -2805,7 +2888,7 @@ func (o ProductApiSelectionConfigurationPtrOutput) ApiSelectionMode() ProductApi
 	}).(ProductApiSelectionConfigurationApiSelectionModePtrOutput)
 }
 
-// The filters that select the product's Managed APIs. Required for RULE_BASED, rejected for CUSTOM. Filters are combined with AND, the values within one filter with OR, and evaluated only over the account's Managed APIs. Replaced as a whole on update, not merged.
+// The filters that select the product's Managed APIs.
 func (o ProductApiSelectionConfigurationPtrOutput) RuleFilters() ProductRuleFilterArrayOutput {
 	return o.ApplyT(func(v *ProductApiSelectionConfiguration) []ProductRuleFilter {
 		if v == nil {
@@ -2815,9 +2898,8 @@ func (o ProductApiSelectionConfigurationPtrOutput) RuleFilters() ProductRuleFilt
 	}).(ProductRuleFilterArrayOutput)
 }
 
-// A named grouping of ProductApiPage ARNs inside DisplayOrder.Contents. To represent a labeled placeholder section without endpoints, supply an empty ProductApiPageArns list.
+// A named group of API pages in the portal navigation.
 type ProductDisplayOrderSection struct {
-	// Ordered ProductApiPage ARNs shown under this section. Required; use an empty list for a placeholder section.
 	ProductApiPageArns []string `pulumi:"productApiPageArns"`
 	SectionName        string   `pulumi:"sectionName"`
 }
@@ -2833,9 +2915,8 @@ type ProductDisplayOrderSectionInput interface {
 	ToProductDisplayOrderSectionOutputWithContext(context.Context) ProductDisplayOrderSectionOutput
 }
 
-// A named grouping of ProductApiPage ARNs inside DisplayOrder.Contents. To represent a labeled placeholder section without endpoints, supply an empty ProductApiPageArns list.
+// A named group of API pages in the portal navigation.
 type ProductDisplayOrderSectionArgs struct {
-	// Ordered ProductApiPage ARNs shown under this section. Required; use an empty list for a placeholder section.
 	ProductApiPageArns pulumi.StringArrayInput `pulumi:"productApiPageArns"`
 	SectionName        pulumi.StringInput      `pulumi:"sectionName"`
 }
@@ -2877,7 +2958,7 @@ func (i ProductDisplayOrderSectionArray) ToProductDisplayOrderSectionArrayOutput
 	return pulumi.ToOutputWithContext(ctx, i).(ProductDisplayOrderSectionArrayOutput)
 }
 
-// A named grouping of ProductApiPage ARNs inside DisplayOrder.Contents. To represent a labeled placeholder section without endpoints, supply an empty ProductApiPageArns list.
+// A named group of API pages in the portal navigation.
 type ProductDisplayOrderSectionOutput struct{ *pulumi.OutputState }
 
 func (ProductDisplayOrderSectionOutput) ElementType() reflect.Type {
@@ -2892,7 +2973,6 @@ func (o ProductDisplayOrderSectionOutput) ToProductDisplayOrderSectionOutputWith
 	return o
 }
 
-// Ordered ProductApiPage ARNs shown under this section. Required; use an empty list for a placeholder section.
 func (o ProductDisplayOrderSectionOutput) ProductApiPageArns() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v ProductDisplayOrderSection) []string { return v.ProductApiPageArns }).(pulumi.StringArrayOutput)
 }
@@ -2921,11 +3001,11 @@ func (o ProductDisplayOrderSectionArrayOutput) Index(i pulumi.IntInput) ProductD
 	}).(ProductDisplayOrderSectionOutput)
 }
 
-// The displayed content of the product page.
+// The content of a product page.
 type ProductPageDisplayContent struct {
-	// Markdown-formatted body of the product page.
+	// The Markdown body of the page, from 1 to 32,768 characters.
 	Body string `pulumi:"body"`
-	// The title of the product page.
+	// The page title, from 1 to 255 characters.
 	Title string `pulumi:"title"`
 }
 
@@ -2940,11 +3020,11 @@ type ProductPageDisplayContentInput interface {
 	ToProductPageDisplayContentOutputWithContext(context.Context) ProductPageDisplayContentOutput
 }
 
-// The displayed content of the product page.
+// The content of a product page.
 type ProductPageDisplayContentArgs struct {
-	// Markdown-formatted body of the product page.
+	// The Markdown body of the page, from 1 to 32,768 characters.
 	Body pulumi.StringInput `pulumi:"body"`
-	// The title of the product page.
+	// The page title, from 1 to 255 characters.
 	Title pulumi.StringInput `pulumi:"title"`
 }
 
@@ -2960,7 +3040,7 @@ func (i ProductPageDisplayContentArgs) ToProductPageDisplayContentOutputWithCont
 	return pulumi.ToOutputWithContext(ctx, i).(ProductPageDisplayContentOutput)
 }
 
-// The displayed content of the product page.
+// The content of a product page.
 type ProductPageDisplayContentOutput struct{ *pulumi.OutputState }
 
 func (ProductPageDisplayContentOutput) ElementType() reflect.Type {
@@ -2975,12 +3055,12 @@ func (o ProductPageDisplayContentOutput) ToProductPageDisplayContentOutputWithCo
 	return o
 }
 
-// Markdown-formatted body of the product page.
+// The Markdown body of the page, from 1 to 32,768 characters.
 func (o ProductPageDisplayContentOutput) Body() pulumi.StringOutput {
 	return o.ApplyT(func(v ProductPageDisplayContent) string { return v.Body }).(pulumi.StringOutput)
 }
 
-// The title of the product page.
+// The page title, from 1 to 255 characters.
 func (o ProductPageDisplayContentOutput) Title() pulumi.StringOutput {
 	return o.ApplyT(func(v ProductPageDisplayContent) string { return v.Title }).(pulumi.StringOutput)
 }
@@ -3009,7 +3089,7 @@ func (o ProductPageDisplayContentPtrOutput) Elem() ProductPageDisplayContentOutp
 	}).(ProductPageDisplayContentOutput)
 }
 
-// Markdown-formatted body of the product page.
+// The Markdown body of the page, from 1 to 32,768 characters.
 func (o ProductPageDisplayContentPtrOutput) Body() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ProductPageDisplayContent) *string {
 		if v == nil {
@@ -3019,7 +3099,7 @@ func (o ProductPageDisplayContentPtrOutput) Body() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// The title of the product page.
+// The page title, from 1 to 255 characters.
 func (o ProductPageDisplayContentPtrOutput) Title() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ProductPageDisplayContent) *string {
 		if v == nil {
@@ -3035,7 +3115,7 @@ type ProductPageTag struct {
 	Value string `pulumi:"value"`
 }
 
-// A filter that selects Managed APIs by one attribute. Values are compared to the attribute as literals: exact and case-sensitive, no wildcards.
+// A filter that selects Managed APIs by one attribute.
 type ProductRuleFilter struct {
 	// The Managed API attribute to match on.
 	Key ProductRuleFilterKey `pulumi:"key"`
@@ -3054,7 +3134,7 @@ type ProductRuleFilterInput interface {
 	ToProductRuleFilterOutputWithContext(context.Context) ProductRuleFilterOutput
 }
 
-// A filter that selects Managed APIs by one attribute. Values are compared to the attribute as literals: exact and case-sensitive, no wildcards.
+// A filter that selects Managed APIs by one attribute.
 type ProductRuleFilterArgs struct {
 	// The Managed API attribute to match on.
 	Key ProductRuleFilterKeyInput `pulumi:"key"`
@@ -3099,7 +3179,7 @@ func (i ProductRuleFilterArray) ToProductRuleFilterArrayOutputWithContext(ctx co
 	return pulumi.ToOutputWithContext(ctx, i).(ProductRuleFilterArrayOutput)
 }
 
-// A filter that selects Managed APIs by one attribute. Values are compared to the attribute as literals: exact and case-sensitive, no wildcards.
+// A filter that selects Managed APIs by one attribute.
 type ProductRuleFilterOutput struct{ *pulumi.OutputState }
 
 func (ProductRuleFilterOutput) ElementType() reflect.Type {

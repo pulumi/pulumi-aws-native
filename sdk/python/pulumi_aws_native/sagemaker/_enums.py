@@ -19,6 +19,7 @@ __all__ = [
     'ClusterAutoScalingConfigAutoScalerType',
     'ClusterAutoScalingConfigMode',
     'ClusterDeepHealthCheckType',
+    'ClusterDrainPolicyOnDrainTimeout',
     'ClusterKubernetesTaintEffect',
     'ClusterNetworkInterfaceInterfaceType',
     'ClusterNodeProvisioningMode',
@@ -410,10 +411,11 @@ class ArtifactSourceTypeSourceIdType(_builtins.str, Enum):
 @pulumi.type_token("aws-native:sagemaker:ClusterAutoPatchConfigPatchingStrategy")
 class ClusterAutoPatchConfigPatchingStrategy(_builtins.str, Enum):
     """
-    The patching strategy that determines when and how instances are patched. WhenIdle patches instances as they become idle. WhenAllIdle patches all instances when they are all idle.
+    The patching strategy that determines when and how instances are patched. WhenIdle patches instances as they become idle. WhenAllIdle patches all instances when they are all idle. DrainFirst evicts the running pods and then patches instances in batches; it requires MaximumBatchSize in DeploymentConfig and is available only for clusters that use Amazon EKS as the orchestrator.
     """
     WHEN_IDLE = "WhenIdle"
     WHEN_ALL_IDLE = "WhenAllIdle"
+    DRAIN_FIRST = "DrainFirst"
 
 
 @pulumi.type_token("aws-native:sagemaker:ClusterAutoScalingConfigAutoScalerType")
@@ -441,6 +443,15 @@ class ClusterDeepHealthCheckType(_builtins.str, Enum):
     INSTANCE_STRESS = "InstanceStress"
     INSTANCE_CONNECTIVITY = "InstanceConnectivity"
     MULTI_NODE_TRAINING_VALIDATION = "MultiNodeTrainingValidation"
+
+
+@pulumi.type_token("aws-native:sagemaker:ClusterDrainPolicyOnDrainTimeout")
+class ClusterDrainPolicyOnDrainTimeout(_builtins.str, Enum):
+    """
+    The action to take if the pods on an instance don't drain within DrainTimeoutInSeconds. Skip leaves the instance on the previous AMI version. Force deletes the remaining pods without respecting Pod Disruption Budgets, and then patches the instance. The default is Skip.
+    """
+    SKIP = "Skip"
+    FORCE = "Force"
 
 
 @pulumi.type_token("aws-native:sagemaker:ClusterKubernetesTaintEffect")
@@ -865,6 +876,12 @@ class DomainAppInstanceType(_builtins.str, Enum):
     ML_R6ID32XLARGE = "ml.r6id.32xlarge"
     ML_P54XLARGE = "ml.p5.4xlarge"
     ML_P6B20048XLARGE = "ml.p6-b200.48xlarge"
+    ML_G72XLARGE = "ml.g7.2xlarge"
+    ML_G74XLARGE = "ml.g7.4xlarge"
+    ML_G78XLARGE = "ml.g7.8xlarge"
+    ML_G712XLARGE = "ml.g7.12xlarge"
+    ML_G724XLARGE = "ml.g7.24xlarge"
+    ML_G748XLARGE = "ml.g7.48xlarge"
     ML_G7E2XLARGE = "ml.g7e.2xlarge"
     ML_G7E4XLARGE = "ml.g7e.4xlarge"
     ML_G7E8XLARGE = "ml.g7e.8xlarge"

@@ -25,35 +25,44 @@ export interface GetPortalArgs {
 }
 
 export interface GetPortalResult {
+    /**
+     * How readers sign in to the portal, and whether fine-grained access control is on.
+     */
     readonly authorization?: outputs.apiportal.PortalAuthorization;
+    /**
+     * The domain configuration of the portal.
+     */
     readonly endpointConfiguration?: outputs.apiportal.PortalEndpointConfiguration;
     /**
-     * The ARNs of the products included in the portal.
+     * The ARNs of the products the portal includes.
      */
     readonly includedProductArns?: string[];
     /**
      * The ARN of the portal.
      */
     readonly portalArn?: string;
+    /**
+     * The portal's display name, description, and theme.
+     */
     readonly portalContent?: outputs.apiportal.PortalContent;
     /**
-     * The portal identifier.
+     * The identifier of the portal.
      */
     readonly portalId?: string;
     /**
-     * A user-written description of the changes made in the last published version of the portal.
+     * The description supplied with the most recent publish request.
      */
     readonly publishDescription?: string;
     /**
-     * The current publishing status of the portal.
+     * The publish status of the portal. Absent if the portal has never been published.
      */
     readonly publishStatus?: enums.apiportal.PortalPublishStatus;
     /**
-     * The timestamp when the portal was last published.
+     * When the portal was last published.
      */
     readonly publishedAt?: string;
     /**
-     * The name of the Amazon CloudWatch RUM app monitor.
+     * The name of the CloudWatch RUM app monitor that collects reader telemetry for the portal.
      */
     readonly rumAppMonitorName?: string;
     readonly statusException?: outputs.apiportal.PortalStatusException;
@@ -62,7 +71,7 @@ export interface GetPortalResult {
      */
     readonly tags?: outputs.Tag[];
     /**
-     * The timestamp when the portal configuration was last modified.
+     * When the resource was last updated.
      */
     readonly updatedAt?: string;
 }

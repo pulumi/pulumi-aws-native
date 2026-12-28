@@ -33,6 +33,8 @@ type LookupSecurityGroupResult struct {
 	GroupId *string `pulumi:"groupId"`
 	// The group name or group ID depending on whether the SG is created in default or specific VPC
 	Id *string `pulumi:"id"`
+	// Overrides the account-level quota for the maximum number of inbound or outbound rules in this security group.
+	MaxRules *int `pulumi:"maxRules"`
 	// [VPC only] The outbound rules associated with the security group. There is a short interruption during which you cannot connect to the security group.
 	SecurityGroupEgress []SecurityGroupEgressType `pulumi:"securityGroupEgress"`
 	// The inbound rules associated with the security group. There is a short interruption during which you cannot connect to the security group.
@@ -77,6 +79,11 @@ func (o LookupSecurityGroupResultOutput) GroupId() pulumi.StringPtrOutput {
 // The group name or group ID depending on whether the SG is created in default or specific VPC
 func (o LookupSecurityGroupResultOutput) Id() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupSecurityGroupResult) *string { return v.Id }).(pulumi.StringPtrOutput)
+}
+
+// Overrides the account-level quota for the maximum number of inbound or outbound rules in this security group.
+func (o LookupSecurityGroupResultOutput) MaxRules() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v LookupSecurityGroupResult) *int { return v.MaxRules }).(pulumi.IntPtrOutput)
 }
 
 // [VPC only] The outbound rules associated with the security group. There is a short interruption during which you cannot connect to the security group.

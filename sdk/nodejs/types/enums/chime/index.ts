@@ -197,3 +197,31 @@ export const MediaPipelineKinesisVideoStreamPoolPoolStatus = {
  * The status of the Kinesis Video Stream Pool.
  */
 export type MediaPipelineKinesisVideoStreamPoolPoolStatus = (typeof MediaPipelineKinesisVideoStreamPoolPoolStatus)[keyof typeof MediaPipelineKinesisVideoStreamPoolPoolStatus];
+
+export const VoiceConnectorAwsRegion = {
+    UsEast1: "us-east-1",
+    UsWest2: "us-west-2",
+    CaCentral1: "ca-central-1",
+    EuCentral1: "eu-central-1",
+    EuWest1: "eu-west-1",
+    EuWest2: "eu-west-2",
+    ApNortheast2: "ap-northeast-2",
+    ApNortheast1: "ap-northeast-1",
+    ApSoutheast1: "ap-southeast-1",
+    ApSoutheast2: "ap-southeast-2",
+} as const;
+
+/**
+ * The AWS Region in which the Voice Connector is created.
+ */
+export type VoiceConnectorAwsRegion = (typeof VoiceConnectorAwsRegion)[keyof typeof VoiceConnectorAwsRegion];
+
+export const VoiceConnectorNetworkType = {
+    Ipv4Only: "IPV4_ONLY",
+    DualStack: "DUAL_STACK",
+} as const;
+
+/**
+ * The type of network for the Voice Connector.
+ */
+export type VoiceConnectorNetworkType = (typeof VoiceConnectorNetworkType)[keyof typeof VoiceConnectorNetworkType];

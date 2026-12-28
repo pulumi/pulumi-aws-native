@@ -31,6 +31,9 @@ export const getDeploymentGroupOutput: typeof import("./getDeploymentGroup").get
 utilities.lazyLoad(exports, ["getDeploymentGroup","getDeploymentGroupOutput"], () => require("./getDeploymentGroup"));
 
 
+// Export enums:
+export * from "../types/enums/codedeploy";
+
 const _module = {
     version: utilities.getVersion(),
     construct: (name: string, type: string, urn: string): pulumi.Resource => {

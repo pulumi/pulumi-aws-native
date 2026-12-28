@@ -1526,100 +1526,225 @@ func (in *influxDbClusterFailoverModePtr) ToInfluxDbClusterFailoverModePtrOutput
 	return pulumi.ToOutputWithContext(ctx, in).(InfluxDbClusterFailoverModePtrOutput)
 }
 
-// The instance mode reported by DB cluster members.
-type InfluxDbClusterMemberModeCountMode string
+// A role performed by a Timestream for InfluxDB DB cluster member.
+type InfluxDbClusterInstanceMode string
 
 const (
-	InfluxDbClusterMemberModeCountModePrimary = InfluxDbClusterMemberModeCountMode("PRIMARY")
-	InfluxDbClusterMemberModeCountModeStandby = InfluxDbClusterMemberModeCountMode("STANDBY")
-	InfluxDbClusterMemberModeCountModeReplica = InfluxDbClusterMemberModeCountMode("REPLICA")
-	InfluxDbClusterMemberModeCountModeIngest  = InfluxDbClusterMemberModeCountMode("INGEST")
-	InfluxDbClusterMemberModeCountModeQuery   = InfluxDbClusterMemberModeCountMode("QUERY")
-	InfluxDbClusterMemberModeCountModeCompact = InfluxDbClusterMemberModeCountMode("COMPACT")
-	InfluxDbClusterMemberModeCountModeProcess = InfluxDbClusterMemberModeCountMode("PROCESS")
+	InfluxDbClusterInstanceModePrimary = InfluxDbClusterInstanceMode("PRIMARY")
+	InfluxDbClusterInstanceModeStandby = InfluxDbClusterInstanceMode("STANDBY")
+	InfluxDbClusterInstanceModeReplica = InfluxDbClusterInstanceMode("REPLICA")
+	InfluxDbClusterInstanceModeIngest  = InfluxDbClusterInstanceMode("INGEST")
+	InfluxDbClusterInstanceModeQuery   = InfluxDbClusterInstanceMode("QUERY")
+	InfluxDbClusterInstanceModeCompact = InfluxDbClusterInstanceMode("COMPACT")
+	InfluxDbClusterInstanceModeProcess = InfluxDbClusterInstanceMode("PROCESS")
 )
 
-type InfluxDbClusterMemberModeCountModeOutput struct{ *pulumi.OutputState }
-
-func (InfluxDbClusterMemberModeCountModeOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*InfluxDbClusterMemberModeCountMode)(nil)).Elem()
+func (InfluxDbClusterInstanceMode) ElementType() reflect.Type {
+	return reflect.TypeOf((*InfluxDbClusterInstanceMode)(nil)).Elem()
 }
 
-func (o InfluxDbClusterMemberModeCountModeOutput) ToInfluxDbClusterMemberModeCountModeOutput() InfluxDbClusterMemberModeCountModeOutput {
+func (e InfluxDbClusterInstanceMode) ToInfluxDbClusterInstanceModeOutput() InfluxDbClusterInstanceModeOutput {
+	return pulumi.ToOutput(e).(InfluxDbClusterInstanceModeOutput)
+}
+
+func (e InfluxDbClusterInstanceMode) ToInfluxDbClusterInstanceModeOutputWithContext(ctx context.Context) InfluxDbClusterInstanceModeOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(InfluxDbClusterInstanceModeOutput)
+}
+
+func (e InfluxDbClusterInstanceMode) ToInfluxDbClusterInstanceModePtrOutput() InfluxDbClusterInstanceModePtrOutput {
+	return e.ToInfluxDbClusterInstanceModePtrOutputWithContext(context.Background())
+}
+
+func (e InfluxDbClusterInstanceMode) ToInfluxDbClusterInstanceModePtrOutputWithContext(ctx context.Context) InfluxDbClusterInstanceModePtrOutput {
+	return InfluxDbClusterInstanceMode(e).ToInfluxDbClusterInstanceModeOutputWithContext(ctx).ToInfluxDbClusterInstanceModePtrOutputWithContext(ctx)
+}
+
+func (e InfluxDbClusterInstanceMode) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e InfluxDbClusterInstanceMode) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e InfluxDbClusterInstanceMode) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e InfluxDbClusterInstanceMode) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type InfluxDbClusterInstanceModeOutput struct{ *pulumi.OutputState }
+
+func (InfluxDbClusterInstanceModeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*InfluxDbClusterInstanceMode)(nil)).Elem()
+}
+
+func (o InfluxDbClusterInstanceModeOutput) ToInfluxDbClusterInstanceModeOutput() InfluxDbClusterInstanceModeOutput {
 	return o
 }
 
-func (o InfluxDbClusterMemberModeCountModeOutput) ToInfluxDbClusterMemberModeCountModeOutputWithContext(ctx context.Context) InfluxDbClusterMemberModeCountModeOutput {
+func (o InfluxDbClusterInstanceModeOutput) ToInfluxDbClusterInstanceModeOutputWithContext(ctx context.Context) InfluxDbClusterInstanceModeOutput {
 	return o
 }
 
-func (o InfluxDbClusterMemberModeCountModeOutput) ToInfluxDbClusterMemberModeCountModePtrOutput() InfluxDbClusterMemberModeCountModePtrOutput {
-	return o.ToInfluxDbClusterMemberModeCountModePtrOutputWithContext(context.Background())
+func (o InfluxDbClusterInstanceModeOutput) ToInfluxDbClusterInstanceModePtrOutput() InfluxDbClusterInstanceModePtrOutput {
+	return o.ToInfluxDbClusterInstanceModePtrOutputWithContext(context.Background())
 }
 
-func (o InfluxDbClusterMemberModeCountModeOutput) ToInfluxDbClusterMemberModeCountModePtrOutputWithContext(ctx context.Context) InfluxDbClusterMemberModeCountModePtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v InfluxDbClusterMemberModeCountMode) *InfluxDbClusterMemberModeCountMode {
+func (o InfluxDbClusterInstanceModeOutput) ToInfluxDbClusterInstanceModePtrOutputWithContext(ctx context.Context) InfluxDbClusterInstanceModePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v InfluxDbClusterInstanceMode) *InfluxDbClusterInstanceMode {
 		return &v
-	}).(InfluxDbClusterMemberModeCountModePtrOutput)
+	}).(InfluxDbClusterInstanceModePtrOutput)
 }
 
-func (o InfluxDbClusterMemberModeCountModeOutput) ToStringOutput() pulumi.StringOutput {
+func (o InfluxDbClusterInstanceModeOutput) ToStringOutput() pulumi.StringOutput {
 	return o.ToStringOutputWithContext(context.Background())
 }
 
-func (o InfluxDbClusterMemberModeCountModeOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, e InfluxDbClusterMemberModeCountMode) string {
+func (o InfluxDbClusterInstanceModeOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e InfluxDbClusterInstanceMode) string {
 		return string(e)
 	}).(pulumi.StringOutput)
 }
 
-func (o InfluxDbClusterMemberModeCountModeOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+func (o InfluxDbClusterInstanceModeOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
 	return o.ToStringPtrOutputWithContext(context.Background())
 }
 
-func (o InfluxDbClusterMemberModeCountModeOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, e InfluxDbClusterMemberModeCountMode) *string {
+func (o InfluxDbClusterInstanceModeOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e InfluxDbClusterInstanceMode) *string {
 		v := string(e)
 		return &v
 	}).(pulumi.StringPtrOutput)
 }
 
-type InfluxDbClusterMemberModeCountModePtrOutput struct{ *pulumi.OutputState }
+type InfluxDbClusterInstanceModePtrOutput struct{ *pulumi.OutputState }
 
-func (InfluxDbClusterMemberModeCountModePtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**InfluxDbClusterMemberModeCountMode)(nil)).Elem()
+func (InfluxDbClusterInstanceModePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**InfluxDbClusterInstanceMode)(nil)).Elem()
 }
 
-func (o InfluxDbClusterMemberModeCountModePtrOutput) ToInfluxDbClusterMemberModeCountModePtrOutput() InfluxDbClusterMemberModeCountModePtrOutput {
+func (o InfluxDbClusterInstanceModePtrOutput) ToInfluxDbClusterInstanceModePtrOutput() InfluxDbClusterInstanceModePtrOutput {
 	return o
 }
 
-func (o InfluxDbClusterMemberModeCountModePtrOutput) ToInfluxDbClusterMemberModeCountModePtrOutputWithContext(ctx context.Context) InfluxDbClusterMemberModeCountModePtrOutput {
+func (o InfluxDbClusterInstanceModePtrOutput) ToInfluxDbClusterInstanceModePtrOutputWithContext(ctx context.Context) InfluxDbClusterInstanceModePtrOutput {
 	return o
 }
 
-func (o InfluxDbClusterMemberModeCountModePtrOutput) Elem() InfluxDbClusterMemberModeCountModeOutput {
-	return o.ApplyT(func(v *InfluxDbClusterMemberModeCountMode) InfluxDbClusterMemberModeCountMode {
+func (o InfluxDbClusterInstanceModePtrOutput) Elem() InfluxDbClusterInstanceModeOutput {
+	return o.ApplyT(func(v *InfluxDbClusterInstanceMode) InfluxDbClusterInstanceMode {
 		if v != nil {
 			return *v
 		}
-		var ret InfluxDbClusterMemberModeCountMode
+		var ret InfluxDbClusterInstanceMode
 		return ret
-	}).(InfluxDbClusterMemberModeCountModeOutput)
+	}).(InfluxDbClusterInstanceModeOutput)
 }
 
-func (o InfluxDbClusterMemberModeCountModePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+func (o InfluxDbClusterInstanceModePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
 	return o.ToStringPtrOutputWithContext(context.Background())
 }
 
-func (o InfluxDbClusterMemberModeCountModePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, e *InfluxDbClusterMemberModeCountMode) *string {
+func (o InfluxDbClusterInstanceModePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *InfluxDbClusterInstanceMode) *string {
 		if e == nil {
 			return nil
 		}
 		v := string(*e)
 		return &v
 	}).(pulumi.StringPtrOutput)
+}
+
+// InfluxDbClusterInstanceModeInput is an input type that accepts values of the InfluxDbClusterInstanceMode enum
+// A concrete instance of `InfluxDbClusterInstanceModeInput` can be one of the following:
+//
+//	InfluxDbClusterInstanceModePrimary
+//	InfluxDbClusterInstanceModeStandby
+//	InfluxDbClusterInstanceModeReplica
+//	InfluxDbClusterInstanceModeIngest
+//	InfluxDbClusterInstanceModeQuery
+//	InfluxDbClusterInstanceModeCompact
+//	InfluxDbClusterInstanceModeProcess
+type InfluxDbClusterInstanceModeInput interface {
+	pulumi.Input
+
+	ToInfluxDbClusterInstanceModeOutput() InfluxDbClusterInstanceModeOutput
+	ToInfluxDbClusterInstanceModeOutputWithContext(context.Context) InfluxDbClusterInstanceModeOutput
+}
+
+var influxDbClusterInstanceModePtrType = reflect.TypeOf((**InfluxDbClusterInstanceMode)(nil)).Elem()
+
+type InfluxDbClusterInstanceModePtrInput interface {
+	pulumi.Input
+
+	ToInfluxDbClusterInstanceModePtrOutput() InfluxDbClusterInstanceModePtrOutput
+	ToInfluxDbClusterInstanceModePtrOutputWithContext(context.Context) InfluxDbClusterInstanceModePtrOutput
+}
+
+type influxDbClusterInstanceModePtr string
+
+func InfluxDbClusterInstanceModePtr(v string) InfluxDbClusterInstanceModePtrInput {
+	return (*influxDbClusterInstanceModePtr)(&v)
+}
+
+func (*influxDbClusterInstanceModePtr) ElementType() reflect.Type {
+	return influxDbClusterInstanceModePtrType
+}
+
+func (in *influxDbClusterInstanceModePtr) ToInfluxDbClusterInstanceModePtrOutput() InfluxDbClusterInstanceModePtrOutput {
+	return pulumi.ToOutput(in).(InfluxDbClusterInstanceModePtrOutput)
+}
+
+func (in *influxDbClusterInstanceModePtr) ToInfluxDbClusterInstanceModePtrOutputWithContext(ctx context.Context) InfluxDbClusterInstanceModePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(InfluxDbClusterInstanceModePtrOutput)
+}
+
+// InfluxDbClusterInstanceModeArrayInput is an input type that accepts InfluxDbClusterInstanceModeArray and InfluxDbClusterInstanceModeArrayOutput values.
+// You can construct a concrete instance of `InfluxDbClusterInstanceModeArrayInput` via:
+//
+//	InfluxDbClusterInstanceModeArray{ InfluxDbClusterInstanceModeArgs{...} }
+type InfluxDbClusterInstanceModeArrayInput interface {
+	pulumi.Input
+
+	ToInfluxDbClusterInstanceModeArrayOutput() InfluxDbClusterInstanceModeArrayOutput
+	ToInfluxDbClusterInstanceModeArrayOutputWithContext(context.Context) InfluxDbClusterInstanceModeArrayOutput
+}
+
+type InfluxDbClusterInstanceModeArray []InfluxDbClusterInstanceMode
+
+func (InfluxDbClusterInstanceModeArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]InfluxDbClusterInstanceMode)(nil)).Elem()
+}
+
+func (i InfluxDbClusterInstanceModeArray) ToInfluxDbClusterInstanceModeArrayOutput() InfluxDbClusterInstanceModeArrayOutput {
+	return i.ToInfluxDbClusterInstanceModeArrayOutputWithContext(context.Background())
+}
+
+func (i InfluxDbClusterInstanceModeArray) ToInfluxDbClusterInstanceModeArrayOutputWithContext(ctx context.Context) InfluxDbClusterInstanceModeArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(InfluxDbClusterInstanceModeArrayOutput)
+}
+
+type InfluxDbClusterInstanceModeArrayOutput struct{ *pulumi.OutputState }
+
+func (InfluxDbClusterInstanceModeArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]InfluxDbClusterInstanceMode)(nil)).Elem()
+}
+
+func (o InfluxDbClusterInstanceModeArrayOutput) ToInfluxDbClusterInstanceModeArrayOutput() InfluxDbClusterInstanceModeArrayOutput {
+	return o
+}
+
+func (o InfluxDbClusterInstanceModeArrayOutput) ToInfluxDbClusterInstanceModeArrayOutputWithContext(ctx context.Context) InfluxDbClusterInstanceModeArrayOutput {
+	return o
+}
+
+func (o InfluxDbClusterInstanceModeArrayOutput) Index(i pulumi.IntInput) InfluxDbClusterInstanceModeOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) InfluxDbClusterInstanceMode {
+		return vs[0].([]InfluxDbClusterInstanceMode)[vs[1].(int)]
+	}).(InfluxDbClusterInstanceModeOutput)
 }
 
 // Network type of the InfluxDB cluster.
@@ -1786,6 +1911,186 @@ func (in *influxDbClusterNetworkTypePtr) ToInfluxDbClusterNetworkTypePtrOutput()
 
 func (in *influxDbClusterNetworkTypePtr) ToInfluxDbClusterNetworkTypePtrOutputWithContext(ctx context.Context) InfluxDbClusterNetworkTypePtrOutput {
 	return pulumi.ToOutputWithContext(ctx, in).(InfluxDbClusterNetworkTypePtrOutput)
+}
+
+// The compute instance type used by nodes in this group.
+type InfluxDbClusterNodeGroupInstanceType string
+
+const (
+	InfluxDbClusterNodeGroupInstanceTypeDbInfluxMedium   = InfluxDbClusterNodeGroupInstanceType("db.influx.medium")
+	InfluxDbClusterNodeGroupInstanceTypeDbInfluxLarge    = InfluxDbClusterNodeGroupInstanceType("db.influx.large")
+	InfluxDbClusterNodeGroupInstanceTypeDbInfluxXlarge   = InfluxDbClusterNodeGroupInstanceType("db.influx.xlarge")
+	InfluxDbClusterNodeGroupInstanceTypeDbInflux2xlarge  = InfluxDbClusterNodeGroupInstanceType("db.influx.2xlarge")
+	InfluxDbClusterNodeGroupInstanceTypeDbInflux4xlarge  = InfluxDbClusterNodeGroupInstanceType("db.influx.4xlarge")
+	InfluxDbClusterNodeGroupInstanceTypeDbInflux8xlarge  = InfluxDbClusterNodeGroupInstanceType("db.influx.8xlarge")
+	InfluxDbClusterNodeGroupInstanceTypeDbInflux12xlarge = InfluxDbClusterNodeGroupInstanceType("db.influx.12xlarge")
+	InfluxDbClusterNodeGroupInstanceTypeDbInflux16xlarge = InfluxDbClusterNodeGroupInstanceType("db.influx.16xlarge")
+	InfluxDbClusterNodeGroupInstanceTypeDbInflux24xlarge = InfluxDbClusterNodeGroupInstanceType("db.influx.24xlarge")
+)
+
+func (InfluxDbClusterNodeGroupInstanceType) ElementType() reflect.Type {
+	return reflect.TypeOf((*InfluxDbClusterNodeGroupInstanceType)(nil)).Elem()
+}
+
+func (e InfluxDbClusterNodeGroupInstanceType) ToInfluxDbClusterNodeGroupInstanceTypeOutput() InfluxDbClusterNodeGroupInstanceTypeOutput {
+	return pulumi.ToOutput(e).(InfluxDbClusterNodeGroupInstanceTypeOutput)
+}
+
+func (e InfluxDbClusterNodeGroupInstanceType) ToInfluxDbClusterNodeGroupInstanceTypeOutputWithContext(ctx context.Context) InfluxDbClusterNodeGroupInstanceTypeOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(InfluxDbClusterNodeGroupInstanceTypeOutput)
+}
+
+func (e InfluxDbClusterNodeGroupInstanceType) ToInfluxDbClusterNodeGroupInstanceTypePtrOutput() InfluxDbClusterNodeGroupInstanceTypePtrOutput {
+	return e.ToInfluxDbClusterNodeGroupInstanceTypePtrOutputWithContext(context.Background())
+}
+
+func (e InfluxDbClusterNodeGroupInstanceType) ToInfluxDbClusterNodeGroupInstanceTypePtrOutputWithContext(ctx context.Context) InfluxDbClusterNodeGroupInstanceTypePtrOutput {
+	return InfluxDbClusterNodeGroupInstanceType(e).ToInfluxDbClusterNodeGroupInstanceTypeOutputWithContext(ctx).ToInfluxDbClusterNodeGroupInstanceTypePtrOutputWithContext(ctx)
+}
+
+func (e InfluxDbClusterNodeGroupInstanceType) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e InfluxDbClusterNodeGroupInstanceType) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e InfluxDbClusterNodeGroupInstanceType) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e InfluxDbClusterNodeGroupInstanceType) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type InfluxDbClusterNodeGroupInstanceTypeOutput struct{ *pulumi.OutputState }
+
+func (InfluxDbClusterNodeGroupInstanceTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*InfluxDbClusterNodeGroupInstanceType)(nil)).Elem()
+}
+
+func (o InfluxDbClusterNodeGroupInstanceTypeOutput) ToInfluxDbClusterNodeGroupInstanceTypeOutput() InfluxDbClusterNodeGroupInstanceTypeOutput {
+	return o
+}
+
+func (o InfluxDbClusterNodeGroupInstanceTypeOutput) ToInfluxDbClusterNodeGroupInstanceTypeOutputWithContext(ctx context.Context) InfluxDbClusterNodeGroupInstanceTypeOutput {
+	return o
+}
+
+func (o InfluxDbClusterNodeGroupInstanceTypeOutput) ToInfluxDbClusterNodeGroupInstanceTypePtrOutput() InfluxDbClusterNodeGroupInstanceTypePtrOutput {
+	return o.ToInfluxDbClusterNodeGroupInstanceTypePtrOutputWithContext(context.Background())
+}
+
+func (o InfluxDbClusterNodeGroupInstanceTypeOutput) ToInfluxDbClusterNodeGroupInstanceTypePtrOutputWithContext(ctx context.Context) InfluxDbClusterNodeGroupInstanceTypePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v InfluxDbClusterNodeGroupInstanceType) *InfluxDbClusterNodeGroupInstanceType {
+		return &v
+	}).(InfluxDbClusterNodeGroupInstanceTypePtrOutput)
+}
+
+func (o InfluxDbClusterNodeGroupInstanceTypeOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o InfluxDbClusterNodeGroupInstanceTypeOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e InfluxDbClusterNodeGroupInstanceType) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o InfluxDbClusterNodeGroupInstanceTypeOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o InfluxDbClusterNodeGroupInstanceTypeOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e InfluxDbClusterNodeGroupInstanceType) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type InfluxDbClusterNodeGroupInstanceTypePtrOutput struct{ *pulumi.OutputState }
+
+func (InfluxDbClusterNodeGroupInstanceTypePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**InfluxDbClusterNodeGroupInstanceType)(nil)).Elem()
+}
+
+func (o InfluxDbClusterNodeGroupInstanceTypePtrOutput) ToInfluxDbClusterNodeGroupInstanceTypePtrOutput() InfluxDbClusterNodeGroupInstanceTypePtrOutput {
+	return o
+}
+
+func (o InfluxDbClusterNodeGroupInstanceTypePtrOutput) ToInfluxDbClusterNodeGroupInstanceTypePtrOutputWithContext(ctx context.Context) InfluxDbClusterNodeGroupInstanceTypePtrOutput {
+	return o
+}
+
+func (o InfluxDbClusterNodeGroupInstanceTypePtrOutput) Elem() InfluxDbClusterNodeGroupInstanceTypeOutput {
+	return o.ApplyT(func(v *InfluxDbClusterNodeGroupInstanceType) InfluxDbClusterNodeGroupInstanceType {
+		if v != nil {
+			return *v
+		}
+		var ret InfluxDbClusterNodeGroupInstanceType
+		return ret
+	}).(InfluxDbClusterNodeGroupInstanceTypeOutput)
+}
+
+func (o InfluxDbClusterNodeGroupInstanceTypePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o InfluxDbClusterNodeGroupInstanceTypePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *InfluxDbClusterNodeGroupInstanceType) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// InfluxDbClusterNodeGroupInstanceTypeInput is an input type that accepts values of the InfluxDbClusterNodeGroupInstanceType enum
+// A concrete instance of `InfluxDbClusterNodeGroupInstanceTypeInput` can be one of the following:
+//
+//	InfluxDbClusterNodeGroupInstanceTypeDbInfluxMedium
+//	InfluxDbClusterNodeGroupInstanceTypeDbInfluxLarge
+//	InfluxDbClusterNodeGroupInstanceTypeDbInfluxXlarge
+//	InfluxDbClusterNodeGroupInstanceTypeDbInflux2xlarge
+//	InfluxDbClusterNodeGroupInstanceTypeDbInflux4xlarge
+//	InfluxDbClusterNodeGroupInstanceTypeDbInflux8xlarge
+//	InfluxDbClusterNodeGroupInstanceTypeDbInflux12xlarge
+//	InfluxDbClusterNodeGroupInstanceTypeDbInflux16xlarge
+//	InfluxDbClusterNodeGroupInstanceTypeDbInflux24xlarge
+type InfluxDbClusterNodeGroupInstanceTypeInput interface {
+	pulumi.Input
+
+	ToInfluxDbClusterNodeGroupInstanceTypeOutput() InfluxDbClusterNodeGroupInstanceTypeOutput
+	ToInfluxDbClusterNodeGroupInstanceTypeOutputWithContext(context.Context) InfluxDbClusterNodeGroupInstanceTypeOutput
+}
+
+var influxDbClusterNodeGroupInstanceTypePtrType = reflect.TypeOf((**InfluxDbClusterNodeGroupInstanceType)(nil)).Elem()
+
+type InfluxDbClusterNodeGroupInstanceTypePtrInput interface {
+	pulumi.Input
+
+	ToInfluxDbClusterNodeGroupInstanceTypePtrOutput() InfluxDbClusterNodeGroupInstanceTypePtrOutput
+	ToInfluxDbClusterNodeGroupInstanceTypePtrOutputWithContext(context.Context) InfluxDbClusterNodeGroupInstanceTypePtrOutput
+}
+
+type influxDbClusterNodeGroupInstanceTypePtr string
+
+func InfluxDbClusterNodeGroupInstanceTypePtr(v string) InfluxDbClusterNodeGroupInstanceTypePtrInput {
+	return (*influxDbClusterNodeGroupInstanceTypePtr)(&v)
+}
+
+func (*influxDbClusterNodeGroupInstanceTypePtr) ElementType() reflect.Type {
+	return influxDbClusterNodeGroupInstanceTypePtrType
+}
+
+func (in *influxDbClusterNodeGroupInstanceTypePtr) ToInfluxDbClusterNodeGroupInstanceTypePtrOutput() InfluxDbClusterNodeGroupInstanceTypePtrOutput {
+	return pulumi.ToOutput(in).(InfluxDbClusterNodeGroupInstanceTypePtrOutput)
+}
+
+func (in *influxDbClusterNodeGroupInstanceTypePtr) ToInfluxDbClusterNodeGroupInstanceTypePtrOutputWithContext(ctx context.Context) InfluxDbClusterNodeGroupInstanceTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(InfluxDbClusterNodeGroupInstanceTypePtrOutput)
 }
 
 // Status of the InfluxDB cluster.
@@ -3684,8 +3989,13 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*InfluxDbClusterDeploymentTypePtrInput)(nil)).Elem(), InfluxDbClusterDeploymentType("MULTI_NODE_READ_REPLICAS"))
 	pulumi.RegisterInputType(reflect.TypeOf((*InfluxDbClusterFailoverModeInput)(nil)).Elem(), InfluxDbClusterFailoverMode("AUTOMATIC"))
 	pulumi.RegisterInputType(reflect.TypeOf((*InfluxDbClusterFailoverModePtrInput)(nil)).Elem(), InfluxDbClusterFailoverMode("AUTOMATIC"))
+	pulumi.RegisterInputType(reflect.TypeOf((*InfluxDbClusterInstanceModeInput)(nil)).Elem(), InfluxDbClusterInstanceMode("PRIMARY"))
+	pulumi.RegisterInputType(reflect.TypeOf((*InfluxDbClusterInstanceModePtrInput)(nil)).Elem(), InfluxDbClusterInstanceMode("PRIMARY"))
+	pulumi.RegisterInputType(reflect.TypeOf((*InfluxDbClusterInstanceModeArrayInput)(nil)).Elem(), InfluxDbClusterInstanceModeArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*InfluxDbClusterNetworkTypeInput)(nil)).Elem(), InfluxDbClusterNetworkType("IPV4"))
 	pulumi.RegisterInputType(reflect.TypeOf((*InfluxDbClusterNetworkTypePtrInput)(nil)).Elem(), InfluxDbClusterNetworkType("IPV4"))
+	pulumi.RegisterInputType(reflect.TypeOf((*InfluxDbClusterNodeGroupInstanceTypeInput)(nil)).Elem(), InfluxDbClusterNodeGroupInstanceType("db.influx.medium"))
+	pulumi.RegisterInputType(reflect.TypeOf((*InfluxDbClusterNodeGroupInstanceTypePtrInput)(nil)).Elem(), InfluxDbClusterNodeGroupInstanceType("db.influx.medium"))
 	pulumi.RegisterInputType(reflect.TypeOf((*InfluxDbInstanceDbInstanceTypeInput)(nil)).Elem(), InfluxDbInstanceDbInstanceType("db.influx.medium"))
 	pulumi.RegisterInputType(reflect.TypeOf((*InfluxDbInstanceDbInstanceTypePtrInput)(nil)).Elem(), InfluxDbInstanceDbInstanceType("db.influx.medium"))
 	pulumi.RegisterInputType(reflect.TypeOf((*InfluxDbInstanceDbStorageTypeInput)(nil)).Elem(), InfluxDbInstanceDbStorageType("InfluxIOIncludedT1"))
@@ -3732,10 +4042,13 @@ func init() {
 	pulumi.RegisterOutputType(InfluxDbClusterEngineTypePtrOutput{})
 	pulumi.RegisterOutputType(InfluxDbClusterFailoverModeOutput{})
 	pulumi.RegisterOutputType(InfluxDbClusterFailoverModePtrOutput{})
-	pulumi.RegisterOutputType(InfluxDbClusterMemberModeCountModeOutput{})
-	pulumi.RegisterOutputType(InfluxDbClusterMemberModeCountModePtrOutput{})
+	pulumi.RegisterOutputType(InfluxDbClusterInstanceModeOutput{})
+	pulumi.RegisterOutputType(InfluxDbClusterInstanceModePtrOutput{})
+	pulumi.RegisterOutputType(InfluxDbClusterInstanceModeArrayOutput{})
 	pulumi.RegisterOutputType(InfluxDbClusterNetworkTypeOutput{})
 	pulumi.RegisterOutputType(InfluxDbClusterNetworkTypePtrOutput{})
+	pulumi.RegisterOutputType(InfluxDbClusterNodeGroupInstanceTypeOutput{})
+	pulumi.RegisterOutputType(InfluxDbClusterNodeGroupInstanceTypePtrOutput{})
 	pulumi.RegisterOutputType(InfluxDbClusterStatusOutput{})
 	pulumi.RegisterOutputType(InfluxDbClusterStatusPtrOutput{})
 	pulumi.RegisterOutputType(InfluxDbInstanceDbInstanceTypeOutput{})

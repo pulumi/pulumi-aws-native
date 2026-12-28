@@ -11,14 +11,17 @@ namespace Pulumi.AwsNative.ApiPortal.Outputs
 {
 
     /// <summary>
-    /// Defines the theme for a portal.
+    /// The visual theme of a portal.
     /// </summary>
     [OutputType]
     public sealed class PortalTheme
     {
+        /// <summary>
+        /// The colors used in the portal.
+        /// </summary>
         public readonly Outputs.PortalCustomColors CustomColors;
         /// <summary>
-        /// The timestamp when the logo was last uploaded.
+        /// When the portal logo was last uploaded. Absent if the portal has no logo.
         /// </summary>
         public readonly string? LogoUploadedAt;
 

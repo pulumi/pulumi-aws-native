@@ -119,6 +119,33 @@ namespace Pulumi.AwsNative.MediaTailor
     }
 
     [EnumType]
+    public readonly struct FunctionHlsTagProcessorConfigurationTagFilterItem : IEquatable<FunctionHlsTagProcessorConfigurationTagFilterItem>
+    {
+        private readonly string _value;
+
+        private FunctionHlsTagProcessorConfigurationTagFilterItem(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static FunctionHlsTagProcessorConfigurationTagFilterItem ExtXDaterange { get; } = new FunctionHlsTagProcessorConfigurationTagFilterItem("EXT-X-DATERANGE");
+
+        public static bool operator ==(FunctionHlsTagProcessorConfigurationTagFilterItem left, FunctionHlsTagProcessorConfigurationTagFilterItem right) => left.Equals(right);
+        public static bool operator !=(FunctionHlsTagProcessorConfigurationTagFilterItem left, FunctionHlsTagProcessorConfigurationTagFilterItem right) => !left.Equals(right);
+
+        public static explicit operator string(FunctionHlsTagProcessorConfigurationTagFilterItem value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is FunctionHlsTagProcessorConfigurationTagFilterItem other && Equals(other);
+        public bool Equals(FunctionHlsTagProcessorConfigurationTagFilterItem other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    [EnumType]
     public readonly struct FunctionMethodType : IEquatable<FunctionMethodType>
     {
         private readonly string _value;
@@ -192,6 +219,7 @@ namespace Pulumi.AwsNative.MediaTailor
         public static FunctionType ConcurrentExecutor { get; } = new FunctionType("CONCURRENT_EXECUTOR");
         public static FunctionType SequentialExecutor { get; } = new FunctionType("SEQUENTIAL_EXECUTOR");
         public static FunctionType VastRequest { get; } = new FunctionType("VAST_REQUEST");
+        public static FunctionType HlsTagProcessor { get; } = new FunctionType("HLS_TAG_PROCESSOR");
 
         public static bool operator ==(FunctionType left, FunctionType right) => left.Equals(right);
         public static bool operator !=(FunctionType left, FunctionType right) => !left.Equals(right);
@@ -474,6 +502,98 @@ namespace Pulumi.AwsNative.MediaTailor
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override bool Equals(object? obj) => obj is PlaybackConfigurationInsertionMode other && Equals(other);
         public bool Equals(PlaybackConfigurationInsertionMode other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    [EnumType]
+    public readonly struct PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem : IEquatable<PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem>
+    {
+        private readonly string _value;
+
+        private PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem GeneratedManifest { get; } = new PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("GENERATED_MANIFEST");
+        public static PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem OriginManifest { get; } = new PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("ORIGIN_MANIFEST");
+        public static PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem SessionInitialized { get; } = new PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("SESSION_INITIALIZED");
+        public static PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem TrackingResponse { get; } = new PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("TRACKING_RESPONSE");
+        public static PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem ConfigSyntaxError { get; } = new PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("CONFIG_SYNTAX_ERROR");
+        public static PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem ConfigSecurityError { get; } = new PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("CONFIG_SECURITY_ERROR");
+        public static PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem UnknownHost { get; } = new PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("UNKNOWN_HOST");
+        public static PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem TimeoutError { get; } = new PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("TIMEOUT_ERROR");
+        public static PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem ConnectionError { get; } = new PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("CONNECTION_ERROR");
+        public static PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem IoError { get; } = new PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("IO_ERROR");
+        public static PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem UnknownError { get; } = new PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("UNKNOWN_ERROR");
+        public static PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem HostDisallowed { get; } = new PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("HOST_DISALLOWED");
+        public static PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem ParsingError { get; } = new PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("PARSING_ERROR");
+        public static PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem ManifestError { get; } = new PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("MANIFEST_ERROR");
+        public static PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem NoMasterOrMediaPlaylist { get; } = new PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("NO_MASTER_OR_MEDIA_PLAYLIST");
+        public static PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem NoMasterPlaylist { get; } = new PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("NO_MASTER_PLAYLIST");
+        public static PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem NoMediaPlaylist { get; } = new PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("NO_MEDIA_PLAYLIST");
+        public static PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem IncompatibleHlsVersion { get; } = new PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("INCOMPATIBLE_HLS_VERSION");
+        public static PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem Scte35ParsingError { get; } = new PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("SCTE35_PARSING_ERROR");
+        public static PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem InvalidSinglePeriodDashManifest { get; } = new PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("INVALID_SINGLE_PERIOD_DASH_MANIFEST");
+        public static PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem UnsupportedSinglePeriodDashManifest { get; } = new PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("UNSUPPORTED_SINGLE_PERIOD_DASH_MANIFEST");
+        public static PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem LastPeriodMissingAudio { get; } = new PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("LAST_PERIOD_MISSING_AUDIO");
+        public static PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem LastPeriodMissingAudioWarning { get; } = new PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("LAST_PERIOD_MISSING_AUDIO_WARNING");
+        public static PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem ErrorOriginPrefixInterpolation { get; } = new PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("ERROR_ORIGIN_PREFIX_INTERPOLATION");
+        public static PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem ErrorAdsInterpolation { get; } = new PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("ERROR_ADS_INTERPOLATION");
+        public static PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem ErrorLivePreRollAdsInterpolation { get; } = new PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("ERROR_LIVE_PRE_ROLL_ADS_INTERPOLATION");
+        public static PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem ErrorCdnAdSegmentInterpolation { get; } = new PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("ERROR_CDN_AD_SEGMENT_INTERPOLATION");
+        public static PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem ErrorCdnContentSegmentInterpolation { get; } = new PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("ERROR_CDN_CONTENT_SEGMENT_INTERPOLATION");
+        public static PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem ErrorSlateAdUrlInterpolation { get; } = new PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("ERROR_SLATE_AD_URL_INTERPOLATION");
+        public static PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem ErrorProfileNameInterpolation { get; } = new PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("ERROR_PROFILE_NAME_INTERPOLATION");
+        public static PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem ErrorBumperStartInterpolation { get; } = new PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("ERROR_BUMPER_START_INTERPOLATION");
+        public static PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem ErrorBumperEndInterpolation { get; } = new PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("ERROR_BUMPER_END_INTERPOLATION");
+        public static PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem PreSessionInitHookError { get; } = new PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("PRE_SESSION_INIT_HOOK_ERROR");
+        public static PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem PreSessionInitFunctionError { get; } = new PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("PRE_SESSION_INIT_FUNCTION_ERROR");
+        public static PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem PostOriginResponseHookError { get; } = new PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("POST_ORIGIN_RESPONSE_HOOK_ERROR");
+        public static PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem PostOriginResponseFunctionError { get; } = new PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("POST_ORIGIN_RESPONSE_FUNCTION_ERROR");
+
+        public static bool operator ==(PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem left, PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem right) => left.Equals(right);
+        public static bool operator !=(PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem left, PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem right) => !left.Equals(right);
+
+        public static explicit operator string(PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem other && Equals(other);
+        public bool Equals(PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    [EnumType]
+    public readonly struct PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem : IEquatable<PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem>
+    {
+        private readonly string _value;
+
+        private PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem PreSessionInitHookSummary { get; } = new PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem("PRE_SESSION_INIT_HOOK_SUMMARY");
+        public static PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem PreSessionInitFunctionCompleted { get; } = new PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem("PRE_SESSION_INIT_FUNCTION_COMPLETED");
+        public static PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem PostOriginResponseHookSummary { get; } = new PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem("POST_ORIGIN_RESPONSE_HOOK_SUMMARY");
+        public static PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem PostOriginResponseFunctionCompleted { get; } = new PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem("POST_ORIGIN_RESPONSE_FUNCTION_COMPLETED");
+
+        public static bool operator ==(PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem left, PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem right) => left.Equals(right);
+        public static bool operator !=(PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem left, PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem right) => !left.Equals(right);
+
+        public static explicit operator string(PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem other && Equals(other);
+        public bool Equals(PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem other) => string.Equals(_value, other._value, StringComparison.Ordinal);
 
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override int GetHashCode() => _value?.GetHashCode() ?? 0;

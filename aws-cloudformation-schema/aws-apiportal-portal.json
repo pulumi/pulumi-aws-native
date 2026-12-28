@@ -11,29 +11,32 @@
     },
     "PortalId" : {
       "type" : "string",
-      "description" : "The portal identifier.",
+      "description" : "The identifier of the portal.",
       "pattern" : "^[a-z0-9]+$",
       "minLength" : 10,
       "maxLength" : 30
     },
     "Authorization" : {
+      "description" : "How readers sign in to the portal, and whether fine-grained access control is on.",
       "$ref" : "#/definitions/Authorization"
     },
     "PortalContent" : {
+      "description" : "The portal's display name, description, and theme.",
       "$ref" : "#/definitions/PortalContent"
     },
     "EndpointConfiguration" : {
+      "description" : "The domain configuration of the portal.",
       "$ref" : "#/definitions/EndpointConfiguration"
     },
     "LogoUri" : {
       "type" : "string",
-      "description" : "The logo URI",
+      "description" : "The S3 location of the portal logo, in the form s3://bucket/key.",
       "minLength" : 0,
       "maxLength" : 1092
     },
     "IncludedProductArns" : {
       "type" : "array",
-      "description" : "The ARNs of the products included in the portal.",
+      "description" : "The ARNs of the products the portal includes.",
       "items" : {
         "type" : "string",
         "minLength" : 20,
@@ -42,29 +45,29 @@
     },
     "RumAppMonitorName" : {
       "type" : "string",
-      "description" : "The name of the Amazon CloudWatch RUM app monitor.",
+      "description" : "The name of the CloudWatch RUM app monitor that collects reader telemetry for the portal.",
       "minLength" : 0,
       "maxLength" : 255
     },
     "UpdatedAt" : {
       "type" : "string",
-      "description" : "The timestamp when the portal configuration was last modified.",
+      "description" : "When the resource was last updated.",
       "format" : "date-time"
     },
     "PublishedAt" : {
       "type" : "string",
-      "description" : "The timestamp when the portal was last published.",
+      "description" : "When the portal was last published.",
       "format" : "date-time"
     },
     "PublishDescription" : {
       "type" : "string",
-      "description" : "A user-written description of the changes made in the last published version of the portal.",
+      "description" : "The description supplied with the most recent publish request.",
       "minLength" : 0,
       "maxLength" : 1024
     },
     "PublishStatus" : {
       "type" : "string",
-      "description" : "The current publishing status of the portal.",
+      "description" : "The publish status of the portal. Absent if the portal has never been published.",
       "enum" : [ "PUBLISHED", "PUBLISH_IN_PROGRESS", "PUBLISH_FAILED", "DISABLE_IN_PROGRESS", "DISABLE_FAILED", "DISABLED" ]
     },
     "StatusException" : {
@@ -83,14 +86,14 @@
   "definitions" : {
     "Authorization" : {
       "type" : "object",
-      "description" : "Represents an authorization configuration for a portal.",
+      "description" : "How readers sign in to a portal.",
       "properties" : {
         "AuthorizationConfig" : {
           "$ref" : "#/definitions/AuthorizationConfig"
         },
         "FineGrainedAccessControl" : {
           "type" : "string",
-          "description" : "Whether fine-grained access control is enforced for the portal. No default: the template states the posture explicitly.",
+          "description" : "Whether access to individual products in the portal is controlled per reader.",
           "enum" : [ "ENABLED", "DISABLED" ]
         }
       },
@@ -102,9 +105,11 @@
       "description" : "Exactly one of the members is set: None for no authorization, or CognitoConfig for Amazon Cognito.",
       "properties" : {
         "CognitoConfig" : {
+          "description" : "Readers sign in through an Amazon Cognito user pool.",
           "$ref" : "#/definitions/CognitoConfig"
         },
         "None" : {
+          "description" : "The portal is public and readers do not sign in.",
           "$ref" : "#/definitions/None"
         }
       },
@@ -117,23 +122,30 @@
     },
     "CognitoConfig" : {
       "type" : "object",
-      "description" : "The configuration for using Amazon Cognito user pools to control access to your portal.",
+      "description" : "The Amazon Cognito resources readers use to sign in to a portal.",
       "properties" : {
         "AppClientId" : {
           "type" : "string",
-          "description" : "The app client ID.",
+          "description" : "The ID of the user pool app client the portal uses.",
           "minLength" : 1,
           "maxLength" : 256
         },
+        "IdentityPoolId" : {
+          "type" : "string",
+          "description" : "The ID of the Cognito identity pool. Required only for fine-grained access control.",
+          "minLength" : 1,
+          "maxLength" : 64,
+          "pattern" : "^[\\w-]+:[0-9a-f-]+$"
+        },
         "UserPoolArn" : {
           "type" : "string",
-          "description" : "The user pool ARN.",
+          "description" : "The ARN of the Cognito user pool.",
           "minLength" : 20,
           "maxLength" : 2048
         },
         "UserPoolDomain" : {
           "type" : "string",
-          "description" : "The user pool domain.",
+          "description" : "The domain of the user pool's hosted sign-in pages.",
           "minLength" : 20,
           "maxLength" : 2048
         }
@@ -143,26 +155,27 @@
     },
     "None" : {
       "type" : "object",
-      "description" : "Provide no authorization for your portal. This makes your portal publicly accessible on the web.",
+      "description" : "An empty value, used in a union to choose the option that has no settings.",
       "additionalProperties" : false
     },
     "PortalContent" : {
       "type" : "object",
-      "description" : "Contains the content that is visible to portal consumers including the themes, display names, and description.",
+      "description" : "The display settings of a portal.",
       "properties" : {
         "Description" : {
           "type" : "string",
-          "description" : "A description of the portal.",
+          "description" : "A description of the portal, up to 1024 characters.",
           "minLength" : 0,
           "maxLength" : 1024
         },
         "DisplayName" : {
           "type" : "string",
-          "description" : "The display name for the portal.",
+          "description" : "The name shown in the portal, from 3 to 255 characters.",
           "minLength" : 3,
           "maxLength" : 255
         },
         "Theme" : {
+          "description" : "The colors and logo of the portal.",
           "$ref" : "#/definitions/PortalTheme"
         }
       },
@@ -171,14 +184,15 @@
     },
     "PortalTheme" : {
       "type" : "object",
-      "description" : "Defines the theme for a portal.",
+      "description" : "The visual theme of a portal.",
       "properties" : {
         "CustomColors" : {
+          "description" : "The colors used in the portal.",
           "$ref" : "#/definitions/CustomColors"
         },
         "LogoUploadedAt" : {
           "type" : "string",
-          "description" : "The timestamp when the logo was last uploaded.",
+          "description" : "When the portal logo was last uploaded. Absent if the portal has no logo.",
           "format" : "date-time"
         }
       },
@@ -187,35 +201,41 @@
     },
     "CustomColors" : {
       "type" : "object",
-      "description" : "Represents custom colors for a published portal.",
+      "description" : "The colors of a portal. Each value is a color string of up to 16 characters.",
       "properties" : {
         "AccentColor" : {
           "type" : "string",
+          "description" : "The color of links, buttons, and other highlighted elements.",
           "minLength" : 1,
           "maxLength" : 16
         },
         "BackgroundColor" : {
           "type" : "string",
+          "description" : "The page background color.",
           "minLength" : 1,
           "maxLength" : 16
         },
         "ErrorValidationColor" : {
           "type" : "string",
+          "description" : "The color of error and validation messages.",
           "minLength" : 1,
           "maxLength" : 16
         },
         "HeaderColor" : {
           "type" : "string",
+          "description" : "The header color.",
           "minLength" : 1,
           "maxLength" : 16
         },
         "NavigationColor" : {
           "type" : "string",
+          "description" : "The navigation pane color.",
           "minLength" : 1,
           "maxLength" : 16
         },
         "TextColor" : {
           "type" : "string",
+          "description" : "The text color.",
           "minLength" : 1,
           "maxLength" : 16
         }
@@ -225,17 +245,19 @@
     },
     "EndpointConfiguration" : {
       "type" : "object",
-      "description" : "Represents an endpoint configuration for a portal.",
+      "description" : "The domains a portal is served on.",
       "properties" : {
         "ACMManaged" : {
+          "description" : "Serve the portal on your own domain, using a certificate from AWS Certificate Manager.",
           "$ref" : "#/definitions/ACMManaged"
         },
         "None" : {
+          "description" : "Serve the portal only on its default domain.",
           "$ref" : "#/definitions/None"
         },
         "CertificateArn" : {
           "type" : "string",
-          "description" : "The ARN of the ACM certificate.",
+          "description" : "The ARN of the ACM certificate for the custom domain. Absent if the portal has no custom domain.",
           "minLength" : 10,
           "maxLength" : 2048
         },
@@ -247,13 +269,13 @@
         },
         "PortalDefaultDomainName" : {
           "type" : "string",
-          "description" : "The portal default domain name. Generated and managed by API Portal.",
+          "description" : "The default domain name assigned to the portal.",
           "minLength" : 3,
           "maxLength" : 256
         },
         "PortalDomainHostedZoneId" : {
           "type" : "string",
-          "description" : "The portal domain hosted zone identifier.",
+          "description" : "The ID of the hosted zone for the portal's distribution. Use it to create an alias record for a custom domain.",
           "minLength" : 1,
           "maxLength" : 64
         }
@@ -262,11 +284,11 @@
     },
     "ACMManaged" : {
       "type" : "object",
-      "description" : "Represents a domain name and certificate for a portal.",
+      "description" : "A custom domain for the portal and the ACM certificate that covers it.",
       "properties" : {
         "CertificateArn" : {
           "type" : "string",
-          "description" : "The certificate ARN.",
+          "description" : "The ARN of the ACM certificate for the domain. The certificate must be in us-east-1, issued, not private, and must cover the domain name.",
           "minLength" : 10,
           "maxLength" : 2048
         },
@@ -291,6 +313,7 @@
         },
         "Message" : {
           "type" : "string",
+          "description" : "A description of the failure.",
           "minLength" : 1,
           "maxLength" : 2048
         }

@@ -24,25 +24,27 @@ func LookupProductApiPage(ctx *pulumi.Context, args *LookupProductApiPageArgs, o
 }
 
 type LookupProductApiPageArgs struct {
-	// The ARN of the product API page.
+	// The ARN of the API page.
 	ProductApiPageArn string `pulumi:"productApiPageArn"`
 }
 
 type LookupProductApiPageResult struct {
-	ApiId          *ProductApiPageApiId          `pulumi:"apiId"`
+	// The API the page documents.
+	ApiId *ProductApiPageApiId `pulumi:"apiId"`
+	// The content shown on the page.
 	DisplayContent *ProductApiPageDisplayContent `pulumi:"displayContent"`
-	// The ARN of the product API page.
+	// The ARN of the API page.
 	ProductApiPageArn *string `pulumi:"productApiPageArn"`
-	// The product API page identifier.
+	// The identifier of the API page.
 	ProductApiPageId *string `pulumi:"productApiPageId"`
-	// Provisioning status of the API documentation.
+	// The status of the page content: IN_PROGRESS while it is generated, then AVAILABLE or FAILED.
 	Status          *ProductApiPageStatus          `pulumi:"status"`
 	StatusException *ProductApiPageStatusException `pulumi:"statusException"`
 	// The tags associated with the product API page.
 	Tags []aws.Tag `pulumi:"tags"`
-	// Whether the interactive TryIt UI is enabled for this API.
+	// Whether Try-It is enabled on the page.
 	TryItState *ProductApiPageTryItState `pulumi:"tryItState"`
-	// The timestamp when the product API page was last modified.
+	// When the resource was last updated.
 	UpdatedAt *string `pulumi:"updatedAt"`
 }
 
@@ -52,7 +54,7 @@ func LookupProductApiPageOutput(ctx *pulumi.Context, args LookupProductApiPageOu
 }
 
 type LookupProductApiPageOutputArgs struct {
-	// The ARN of the product API page.
+	// The ARN of the API page.
 	ProductApiPageArn pulumi.StringInput `pulumi:"productApiPageArn"`
 }
 
@@ -74,25 +76,27 @@ func (o LookupProductApiPageResultOutput) ToLookupProductApiPageResultOutputWith
 	return o
 }
 
+// The API the page documents.
 func (o LookupProductApiPageResultOutput) ApiId() ProductApiPageApiIdPtrOutput {
 	return o.ApplyT(func(v LookupProductApiPageResult) *ProductApiPageApiId { return v.ApiId }).(ProductApiPageApiIdPtrOutput)
 }
 
+// The content shown on the page.
 func (o LookupProductApiPageResultOutput) DisplayContent() ProductApiPageDisplayContentPtrOutput {
 	return o.ApplyT(func(v LookupProductApiPageResult) *ProductApiPageDisplayContent { return v.DisplayContent }).(ProductApiPageDisplayContentPtrOutput)
 }
 
-// The ARN of the product API page.
+// The ARN of the API page.
 func (o LookupProductApiPageResultOutput) ProductApiPageArn() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupProductApiPageResult) *string { return v.ProductApiPageArn }).(pulumi.StringPtrOutput)
 }
 
-// The product API page identifier.
+// The identifier of the API page.
 func (o LookupProductApiPageResultOutput) ProductApiPageId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupProductApiPageResult) *string { return v.ProductApiPageId }).(pulumi.StringPtrOutput)
 }
 
-// Provisioning status of the API documentation.
+// The status of the page content: IN_PROGRESS while it is generated, then AVAILABLE or FAILED.
 func (o LookupProductApiPageResultOutput) Status() ProductApiPageStatusPtrOutput {
 	return o.ApplyT(func(v LookupProductApiPageResult) *ProductApiPageStatus { return v.Status }).(ProductApiPageStatusPtrOutput)
 }
@@ -106,12 +110,12 @@ func (o LookupProductApiPageResultOutput) Tags() aws.TagArrayOutput {
 	return o.ApplyT(func(v LookupProductApiPageResult) []aws.Tag { return v.Tags }).(aws.TagArrayOutput)
 }
 
-// Whether the interactive TryIt UI is enabled for this API.
+// Whether Try-It is enabled on the page.
 func (o LookupProductApiPageResultOutput) TryItState() ProductApiPageTryItStatePtrOutput {
 	return o.ApplyT(func(v LookupProductApiPageResult) *ProductApiPageTryItState { return v.TryItState }).(ProductApiPageTryItStatePtrOutput)
 }
 
-// The timestamp when the product API page was last modified.
+// When the resource was last updated.
 func (o LookupProductApiPageResultOutput) UpdatedAt() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupProductApiPageResult) *string { return v.UpdatedAt }).(pulumi.StringPtrOutput)
 }

@@ -17,19 +17,21 @@ import (
 type Product struct {
 	pulumi.CustomResourceState
 
-	// Configuration controlling how APIs are selected for the product.
+	// How Managed APIs are selected for a product. With CUSTOM, you associate APIs yourself. With RULE_BASED, the APIs that match RuleFilters are selected.
 	ApiSelectionConfiguration ProductApiSelectionConfigurationPtrOutput `pulumi:"apiSelectionConfiguration"`
-	// A description of the product.
+	// A description of the product, up to 1024 characters.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// The display name of the product.
+	// The name of the product, from 1 to 255 characters.
 	DisplayName pulumi.StringOutput `pulumi:"displayName"`
 	// The ARN of the product.
 	ProductArn pulumi.StringOutput `pulumi:"productArn"`
-	// The product identifier.
+	// The identifier of the product.
 	ProductId pulumi.StringOutput `pulumi:"productId"`
+	// Whether the product's member APIs match its ApiSelectionConfiguration.
+	Status ProductStatusOutput `pulumi:"status"`
 	// The tags associated with the product.
 	Tags aws.TagArrayOutput `pulumi:"tags"`
-	// The timestamp when the product was last modified.
+	// When the resource was last updated.
 	UpdatedAt pulumi.StringOutput `pulumi:"updatedAt"`
 }
 
@@ -86,11 +88,11 @@ func ProductExists(ctx *pulumi.Context,
 }
 
 type productArgs struct {
-	// Configuration controlling how APIs are selected for the product.
+	// How Managed APIs are selected for a product. With CUSTOM, you associate APIs yourself. With RULE_BASED, the APIs that match RuleFilters are selected.
 	ApiSelectionConfiguration *ProductApiSelectionConfiguration `pulumi:"apiSelectionConfiguration"`
-	// A description of the product.
+	// A description of the product, up to 1024 characters.
 	Description *string `pulumi:"description"`
-	// The display name of the product.
+	// The name of the product, from 1 to 255 characters.
 	DisplayName string `pulumi:"displayName"`
 	// The tags associated with the product.
 	Tags []aws.Tag `pulumi:"tags"`
@@ -98,11 +100,11 @@ type productArgs struct {
 
 // The set of arguments for constructing a Product resource.
 type ProductArgs struct {
-	// Configuration controlling how APIs are selected for the product.
+	// How Managed APIs are selected for a product. With CUSTOM, you associate APIs yourself. With RULE_BASED, the APIs that match RuleFilters are selected.
 	ApiSelectionConfiguration ProductApiSelectionConfigurationPtrInput
-	// A description of the product.
+	// A description of the product, up to 1024 characters.
 	Description pulumi.StringPtrInput
-	// The display name of the product.
+	// The name of the product, from 1 to 255 characters.
 	DisplayName pulumi.StringInput
 	// The tags associated with the product.
 	Tags aws.TagArrayInput
@@ -145,17 +147,17 @@ func (o ProductOutput) ToProductOutputWithContext(ctx context.Context) ProductOu
 	return o
 }
 
-// Configuration controlling how APIs are selected for the product.
+// How Managed APIs are selected for a product. With CUSTOM, you associate APIs yourself. With RULE_BASED, the APIs that match RuleFilters are selected.
 func (o ProductOutput) ApiSelectionConfiguration() ProductApiSelectionConfigurationPtrOutput {
 	return o.ApplyT(func(v *Product) ProductApiSelectionConfigurationPtrOutput { return v.ApiSelectionConfiguration }).(ProductApiSelectionConfigurationPtrOutput)
 }
 
-// A description of the product.
+// A description of the product, up to 1024 characters.
 func (o ProductOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Product) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// The display name of the product.
+// The name of the product, from 1 to 255 characters.
 func (o ProductOutput) DisplayName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Product) pulumi.StringOutput { return v.DisplayName }).(pulumi.StringOutput)
 }
@@ -165,9 +167,14 @@ func (o ProductOutput) ProductArn() pulumi.StringOutput {
 	return o.ApplyT(func(v *Product) pulumi.StringOutput { return v.ProductArn }).(pulumi.StringOutput)
 }
 
-// The product identifier.
+// The identifier of the product.
 func (o ProductOutput) ProductId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Product) pulumi.StringOutput { return v.ProductId }).(pulumi.StringOutput)
+}
+
+// Whether the product's member APIs match its ApiSelectionConfiguration.
+func (o ProductOutput) Status() ProductStatusOutput {
+	return o.ApplyT(func(v *Product) ProductStatusOutput { return v.Status }).(ProductStatusOutput)
 }
 
 // The tags associated with the product.
@@ -175,7 +182,7 @@ func (o ProductOutput) Tags() aws.TagArrayOutput {
 	return o.ApplyT(func(v *Product) aws.TagArrayOutput { return v.Tags }).(aws.TagArrayOutput)
 }
 
-// The timestamp when the product was last modified.
+// When the resource was last updated.
 func (o ProductOutput) UpdatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *Product) pulumi.StringOutput { return v.UpdatedAt }).(pulumi.StringOutput)
 }

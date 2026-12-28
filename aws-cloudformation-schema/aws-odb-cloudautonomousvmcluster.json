@@ -72,7 +72,7 @@
           "maxLength" : 256
         }
       },
-      "required" : [ "Key" ]
+      "required" : [ "Key", "Value" ]
     },
     "IamRole" : {
       "description" : "An AWS Identity and Access Management (IAM) service role associated with the Autonomous VM cluster.",

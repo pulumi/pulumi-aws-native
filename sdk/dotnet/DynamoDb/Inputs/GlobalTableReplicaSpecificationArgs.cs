@@ -40,7 +40,7 @@ namespace Pulumi.AwsNative.DynamoDb.Inputs
         }
 
         [Input("globalTableSettingsReplicationMode")]
-        public Input<Pulumi.AwsNative.DynamoDb.GlobalTableReplicaSpecificationGlobalTableSettingsReplicationMode>? GlobalTableSettingsReplicationMode { get; set; }
+        public Input<string>? GlobalTableSettingsReplicationMode { get; set; }
 
         /// <summary>
         /// Defines the Kinesis Data Streams configuration for the specified replica.

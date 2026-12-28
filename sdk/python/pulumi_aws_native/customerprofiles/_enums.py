@@ -39,6 +39,7 @@ __all__ = [
     'IntegrationTaskType',
     'IntegrationTriggerType',
     'IntegrationZendeskConnectorOperator',
+    'IntentDefinitionIntentDomain',
     'ObjectTypeFieldContentType',
     'ObjectTypeKeyStandardIdentifiersItem',
     'RecommenderSchemaFieldContentType',
@@ -476,6 +477,14 @@ class IntegrationZendeskConnectorOperator(_builtins.str, Enum):
     NO_OP = "NO_OP"
 
 
+@pulumi.type_token("aws-native:customerprofiles:IntentDefinitionIntentDomain")
+class IntentDefinitionIntentDomain(_builtins.str, Enum):
+    """
+    The intent domain the intent definition applies to.
+    """
+    DEFAULT = "DEFAULT"
+
+
 @pulumi.type_token("aws-native:customerprofiles:ObjectTypeFieldContentType")
 class ObjectTypeFieldContentType(_builtins.str, Enum):
     """
@@ -565,6 +574,8 @@ class SegmentDefinitionAttributeDimensionType(_builtins.str, Enum):
     GREATER_THAN_OR_EQUAL = "GREATER_THAN_OR_EQUAL"
     LESS_THAN_OR_EQUAL = "LESS_THAN_OR_EQUAL"
     EQUAL = "EQUAL"
+    LIST_CONTAINS = "LIST_CONTAINS"
+    LIST_CONTAINS_ALL = "LIST_CONTAINS_ALL"
 
 
 @pulumi.type_token("aws-native:customerprofiles:SegmentDefinitionDateDimensionType")

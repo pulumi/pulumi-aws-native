@@ -110,6 +110,7 @@ namespace Pulumi.AwsNative.Iam
         ///  Anyone who assumes the role from the CLI or API can use the ``DurationSeconds`` API parameter or the ``duration-seconds``CLI parameter to request a longer session. The ``MaxSessionDuration`` setting determines the maximum duration that can be requested using the ``DurationSeconds`` parameter. If users don't specify a value for the ``DurationSeconds`` parameter, their security credentials are valid for one hour by default. This applies when you use the ``AssumeRole*`` API operations or the ``assume-role*``CLI operations but does not apply when you use those operations to create a console URL. For more information, see [Using IAM roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use.html) in the *IAM User Guide*.
         /// </summary>
         public readonly int? MaxSessionDuration;
+        public readonly int? MaxSigninSessionDuration;
         /// <summary>
         /// The ARN of the policy used to set the permissions boundary for the role.
         ///  For more information about permissions boundaries, see [Permissions boundaries for IAM identities](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html) in the *IAM User Guide*.
@@ -150,6 +151,8 @@ namespace Pulumi.AwsNative.Iam
 
             int? maxSessionDuration,
 
+            int? maxSigninSessionDuration,
+
             string? permissionsBoundary,
 
             ImmutableArray<Outputs.RolePolicy> policies,
@@ -163,6 +166,7 @@ namespace Pulumi.AwsNative.Iam
             Description = description;
             ManagedPolicyArns = managedPolicyArns;
             MaxSessionDuration = maxSessionDuration;
+            MaxSigninSessionDuration = maxSigninSessionDuration;
             PermissionsBoundary = permissionsBoundary;
             Policies = policies;
             RoleId = roleId;

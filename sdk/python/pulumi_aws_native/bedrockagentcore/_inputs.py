@@ -590,6 +590,8 @@ __all__ = [
     'OAuth2CredentialProviderOauth2DiscoveryArgsDict',
     'OAuth2CredentialProviderOauth2ProviderConfigInputArgs',
     'OAuth2CredentialProviderOauth2ProviderConfigInputArgsDict',
+    'OAuth2CredentialProviderOnBehalfOfAuthenticationConfigArgs',
+    'OAuth2CredentialProviderOnBehalfOfAuthenticationConfigArgsDict',
     'OAuth2CredentialProviderOnBehalfOfTokenExchangeConfigArgs',
     'OAuth2CredentialProviderOnBehalfOfTokenExchangeConfigArgsDict',
     'OAuth2CredentialProviderPrivateEndpointArgs',
@@ -614,6 +616,8 @@ __all__ = [
     'OAuth2CredentialProviderSlackOauth2ProviderConfigInputArgsDict',
     'OAuth2CredentialProviderTokenExchangeGrantTypeConfigArgs',
     'OAuth2CredentialProviderTokenExchangeGrantTypeConfigArgsDict',
+    'OAuth2CredentialProviderTokenRefreshConfigArgs',
+    'OAuth2CredentialProviderTokenRefreshConfigArgsDict',
     'OnlineEvaluationConfigCloudWatchLogsInputConfigArgs',
     'OnlineEvaluationConfigCloudWatchLogsInputConfigArgsDict',
     'OnlineEvaluationConfigCloudWatchOutputConfigArgs',
@@ -12906,6 +12910,7 @@ class OAuth2CredentialProviderCustomOauth2ProviderConfigInputArgsDict(TypedDict)
     A list of private endpoint overrides. Each override maps a specific domain to a private endpoint, enabling secure connectivity through VPC Lattice resource configurations.
     """
     private_key_jwt_config: NotRequired[pulumi.Input[Optional['OAuth2CredentialProviderPrivateKeyJwtConfigArgsDict']]]
+    token_refresh_config: NotRequired[pulumi.Input[Optional['OAuth2CredentialProviderTokenRefreshConfigArgsDict']]]
 
 @pulumi.input_type
 class OAuth2CredentialProviderCustomOauth2ProviderConfigInputArgs:
@@ -12920,7 +12925,8 @@ class OAuth2CredentialProviderCustomOauth2ProviderConfigInputArgs:
                  on_behalf_of_token_exchange_config: pulumi.Input[Optional['OAuth2CredentialProviderOnBehalfOfTokenExchangeConfigArgs']] = None,
                  private_endpoint: pulumi.Input[Optional['OAuth2CredentialProviderPrivateEndpointArgs']] = None,
                  private_endpoint_overrides: pulumi.Input[Optional[Sequence[pulumi.Input['OAuth2CredentialProviderPrivateEndpointOverrideArgs']]]] = None,
-                 private_key_jwt_config: pulumi.Input[Optional['OAuth2CredentialProviderPrivateKeyJwtConfigArgs']] = None):
+                 private_key_jwt_config: pulumi.Input[Optional['OAuth2CredentialProviderPrivateKeyJwtConfigArgs']] = None,
+                 token_refresh_config: pulumi.Input[Optional['OAuth2CredentialProviderTokenRefreshConfigArgs']] = None):
         """
         Input configuration for a custom OAuth2 provider
 
@@ -12951,6 +12957,8 @@ class OAuth2CredentialProviderCustomOauth2ProviderConfigInputArgs:
             pulumi.set(__self__, "private_endpoint_overrides", private_endpoint_overrides)
         if private_key_jwt_config is not None:
             pulumi.set(__self__, "private_key_jwt_config", private_key_jwt_config)
+        if token_refresh_config is not None:
+            pulumi.set(__self__, "token_refresh_config", token_refresh_config)
 
     @_builtins.property
     @pulumi.getter(name="oauthDiscovery")
@@ -13065,6 +13073,15 @@ class OAuth2CredentialProviderCustomOauth2ProviderConfigInputArgs:
     @private_key_jwt_config.setter
     def private_key_jwt_config(self, value: pulumi.Input[Optional['OAuth2CredentialProviderPrivateKeyJwtConfigArgs']]):
         pulumi.set(self, "private_key_jwt_config", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tokenRefreshConfig")
+    def token_refresh_config(self) -> pulumi.Input[Optional['OAuth2CredentialProviderTokenRefreshConfigArgs']]:
+        return pulumi.get(self, "token_refresh_config")
+
+    @token_refresh_config.setter
+    def token_refresh_config(self, value: pulumi.Input[Optional['OAuth2CredentialProviderTokenRefreshConfigArgs']]):
+        pulumi.set(self, "token_refresh_config", value)
 
 
 class OAuth2CredentialProviderGithubOauth2ProviderConfigInputArgsDict(TypedDict):
@@ -13901,6 +13918,39 @@ class OAuth2CredentialProviderOauth2ProviderConfigInputArgs:
         pulumi.set(self, "slack_oauth2_provider_config", value)
 
 
+class OAuth2CredentialProviderOnBehalfOfAuthenticationConfigArgsDict(TypedDict):
+    """
+    Specifies the client authentication method to use for the on-behalf-of token exchange. Overrides the provider level client authentication method for the on-behalf-of exchange with the identity provider. If not specified, the provider level client authentication method is used.
+    """
+    client_authentication_method: pulumi.Input['OAuth2CredentialProviderOnBehalfOfAuthenticationConfigClientAuthenticationMethod']
+    """
+    The client authentication method to use during the on-behalf-of token exchange. NO_CLIENT omits the clientId and clientSecret during the on-behalf-of token exchange with the identity provider.
+    """
+
+@pulumi.input_type
+class OAuth2CredentialProviderOnBehalfOfAuthenticationConfigArgs:
+    def __init__(__self__, *,
+                 client_authentication_method: pulumi.Input['OAuth2CredentialProviderOnBehalfOfAuthenticationConfigClientAuthenticationMethod']):
+        """
+        Specifies the client authentication method to use for the on-behalf-of token exchange. Overrides the provider level client authentication method for the on-behalf-of exchange with the identity provider. If not specified, the provider level client authentication method is used.
+
+        :param pulumi.Input['OAuth2CredentialProviderOnBehalfOfAuthenticationConfigClientAuthenticationMethod'] client_authentication_method: The client authentication method to use during the on-behalf-of token exchange. NO_CLIENT omits the clientId and clientSecret during the on-behalf-of token exchange with the identity provider.
+        """
+        pulumi.set(__self__, "client_authentication_method", client_authentication_method)
+
+    @_builtins.property
+    @pulumi.getter(name="clientAuthenticationMethod")
+    def client_authentication_method(self) -> pulumi.Input['OAuth2CredentialProviderOnBehalfOfAuthenticationConfigClientAuthenticationMethod']:
+        """
+        The client authentication method to use during the on-behalf-of token exchange. NO_CLIENT omits the clientId and clientSecret during the on-behalf-of token exchange with the identity provider.
+        """
+        return pulumi.get(self, "client_authentication_method")
+
+    @client_authentication_method.setter
+    def client_authentication_method(self, value: pulumi.Input['OAuth2CredentialProviderOnBehalfOfAuthenticationConfigClientAuthenticationMethod']):
+        pulumi.set(self, "client_authentication_method", value)
+
+
 class OAuth2CredentialProviderOnBehalfOfTokenExchangeConfigArgsDict(TypedDict):
     """
     Configuration for on-behalf-of token exchange
@@ -13909,12 +13959,14 @@ class OAuth2CredentialProviderOnBehalfOfTokenExchangeConfigArgsDict(TypedDict):
     """
     The grant type for on-behalf-of token exchange
     """
+    on_behalf_of_authentication_config: NotRequired[pulumi.Input[Optional['OAuth2CredentialProviderOnBehalfOfAuthenticationConfigArgsDict']]]
     token_exchange_grant_type_config: NotRequired[pulumi.Input[Optional['OAuth2CredentialProviderTokenExchangeGrantTypeConfigArgsDict']]]
 
 @pulumi.input_type
 class OAuth2CredentialProviderOnBehalfOfTokenExchangeConfigArgs:
     def __init__(__self__, *,
                  grant_type: pulumi.Input['OAuth2CredentialProviderOnBehalfOfTokenExchangeConfigGrantType'],
+                 on_behalf_of_authentication_config: pulumi.Input[Optional['OAuth2CredentialProviderOnBehalfOfAuthenticationConfigArgs']] = None,
                  token_exchange_grant_type_config: pulumi.Input[Optional['OAuth2CredentialProviderTokenExchangeGrantTypeConfigArgs']] = None):
         """
         Configuration for on-behalf-of token exchange
@@ -13922,6 +13974,8 @@ class OAuth2CredentialProviderOnBehalfOfTokenExchangeConfigArgs:
         :param pulumi.Input['OAuth2CredentialProviderOnBehalfOfTokenExchangeConfigGrantType'] grant_type: The grant type for on-behalf-of token exchange
         """
         pulumi.set(__self__, "grant_type", grant_type)
+        if on_behalf_of_authentication_config is not None:
+            pulumi.set(__self__, "on_behalf_of_authentication_config", on_behalf_of_authentication_config)
         if token_exchange_grant_type_config is not None:
             pulumi.set(__self__, "token_exchange_grant_type_config", token_exchange_grant_type_config)
 
@@ -13936,6 +13990,15 @@ class OAuth2CredentialProviderOnBehalfOfTokenExchangeConfigArgs:
     @grant_type.setter
     def grant_type(self, value: pulumi.Input['OAuth2CredentialProviderOnBehalfOfTokenExchangeConfigGrantType']):
         pulumi.set(self, "grant_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="onBehalfOfAuthenticationConfig")
+    def on_behalf_of_authentication_config(self) -> pulumi.Input[Optional['OAuth2CredentialProviderOnBehalfOfAuthenticationConfigArgs']]:
+        return pulumi.get(self, "on_behalf_of_authentication_config")
+
+    @on_behalf_of_authentication_config.setter
+    def on_behalf_of_authentication_config(self, value: pulumi.Input[Optional['OAuth2CredentialProviderOnBehalfOfAuthenticationConfigArgs']]):
+        pulumi.set(self, "on_behalf_of_authentication_config", value)
 
     @_builtins.property
     @pulumi.getter(name="tokenExchangeGrantTypeConfig")
@@ -14480,6 +14543,39 @@ class OAuth2CredentialProviderTokenExchangeGrantTypeConfigArgs:
     @actor_token_scopes.setter
     def actor_token_scopes(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "actor_token_scopes", value)
+
+
+class OAuth2CredentialProviderTokenRefreshConfigArgsDict(TypedDict):
+    """
+    Configuration for access token refresh
+    """
+    refresh_before_expiry_seconds: pulumi.Input[_builtins.int]
+    """
+    The number of seconds before the access token expires at which AgentCore Identity attempts to obtain a new access token. When the remaining lifetime of a stored access token is at or below this value, the stored token is no longer returned from the token vault and a new access token is requested.
+    """
+
+@pulumi.input_type
+class OAuth2CredentialProviderTokenRefreshConfigArgs:
+    def __init__(__self__, *,
+                 refresh_before_expiry_seconds: pulumi.Input[_builtins.int]):
+        """
+        Configuration for access token refresh
+
+        :param pulumi.Input[_builtins.int] refresh_before_expiry_seconds: The number of seconds before the access token expires at which AgentCore Identity attempts to obtain a new access token. When the remaining lifetime of a stored access token is at or below this value, the stored token is no longer returned from the token vault and a new access token is requested.
+        """
+        pulumi.set(__self__, "refresh_before_expiry_seconds", refresh_before_expiry_seconds)
+
+    @_builtins.property
+    @pulumi.getter(name="refreshBeforeExpirySeconds")
+    def refresh_before_expiry_seconds(self) -> pulumi.Input[_builtins.int]:
+        """
+        The number of seconds before the access token expires at which AgentCore Identity attempts to obtain a new access token. When the remaining lifetime of a stored access token is at or below this value, the stored token is no longer returned from the token vault and a new access token is requested.
+        """
+        return pulumi.get(self, "refresh_before_expiry_seconds")
+
+    @refresh_before_expiry_seconds.setter
+    def refresh_before_expiry_seconds(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "refresh_before_expiry_seconds", value)
 
 
 class OnlineEvaluationConfigCloudWatchLogsInputConfigArgsDict(TypedDict):

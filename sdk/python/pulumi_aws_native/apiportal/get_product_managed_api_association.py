@@ -49,9 +49,9 @@ class AwaitableGetProductManagedApiAssociationResult(GetProductManagedApiAssocia
 def get_product_managed_api_association(product_id: Optional[_builtins.str] = None,
                                         opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetProductManagedApiAssociationResult:
     """
-    Resource Type definition for AWS::APIPortal::ProductManagedApiAssociation. Associates a set of AWS::APIPortal::ManagedApi resources with an AWS::APIPortal::Product. The resource owns all of the product's Managed API associations.
+    Resource Type definition for AWS::APIPortal::ProductManagedApiAssociation
 
-    :param _builtins.str product_id: The identifier of the product. The product must use CUSTOM API selection.
+    :param _builtins.str product_id: The identifier of the product to associate the Managed APIs with.
     """
     __args__ = dict()
     __args__['productId'] = product_id
@@ -63,9 +63,9 @@ def get_product_managed_api_association(product_id: Optional[_builtins.str] = No
 def get_product_managed_api_association_output(product_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetProductManagedApiAssociationResult]:
     """
-    Resource Type definition for AWS::APIPortal::ProductManagedApiAssociation. Associates a set of AWS::APIPortal::ManagedApi resources with an AWS::APIPortal::Product. The resource owns all of the product's Managed API associations.
+    Resource Type definition for AWS::APIPortal::ProductManagedApiAssociation
 
-    :param _builtins.str product_id: The identifier of the product. The product must use CUSTOM API selection.
+    :param _builtins.str product_id: The identifier of the product to associate the Managed APIs with.
     """
     __args__ = dict()
     __args__['productId'] = product_id

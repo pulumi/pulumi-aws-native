@@ -155,7 +155,8 @@ type LifecyclePolicy struct {
 	// **[Default policies only]** Indicates whether the policy should copy tags from the source resource to the snapshot or AMI. If you do not specify a value, the default is false.
 	CopyTags pulumi.BoolPtrOutput `pulumi:"copyTags"`
 	// **[Default policies only]** Specifies how often the policy should run and create snapshots or AMIs. The creation frequency can range from 1 to 7 days.
-	CreateInterval pulumi.IntPtrOutput `pulumi:"createInterval"`
+	CreateInterval               pulumi.IntPtrOutput                                  `pulumi:"createInterval"`
+	CrossRegionCopyConfiguration LifecyclePolicyCrossRegionCopyConfigurationPtrOutput `pulumi:"crossRegionCopyConfiguration"`
 	// *[Default policies only]* Specifies destination Regions for snapshot or AMI copies. You can specify up to 3 destination Regions. If you do not want to create cross-Region copies, omit this parameter.
 	CrossRegionCopyTargets LifecyclePolicyCrossRegionCopyTargetArrayOutput `pulumi:"crossRegionCopyTargets"`
 	// **[Default policies only]** Specify the type of default policy to create.
@@ -168,6 +169,10 @@ type LifecyclePolicy struct {
 	ExecutionRoleArn pulumi.StringPtrOutput `pulumi:"executionRoleArn"`
 	// **[Default policies only]** Defines the snapshot or AMI retention behavior for the policy if the source volume or instance is deleted, or if the policy enters the error, disabled, or deleted state.
 	ExtendDeletion pulumi.BoolPtrOutput `pulumi:"extendDeletion"`
+	// The policy classification. Currently supported values:
+	//
+	// * `MULTI_AVAILABILITY_ZONE_POLICY` — Creates a Multi-Availability Zone (Multi-AZ) policy that takes a snapshot every 15 minutes of each eligible Multi-AZ volume in the Region and retains only the most recent snapshot. Only one Multi-AZ policy can exist per Region. Cannot be combined with `PolicyDetails` or `DefaultPolicy`.
+	PolicyClass pulumi.StringPtrOutput `pulumi:"policyClass"`
 	// The configuration details of the lifecycle policy.
 	//
 	// > If you create a default policy, you can specify the request parameters either in the request body, or in the PolicyDetails request structure, but not both.
@@ -189,6 +194,10 @@ func NewLifecyclePolicy(ctx *pulumi.Context,
 		args = &LifecyclePolicyArgs{}
 	}
 
+	replaceOnChanges := pulumi.ReplaceOnChanges([]string{
+		"policyClass",
+	})
+	opts = append(opts, replaceOnChanges)
 	opts = internal.PkgResourceDefaultOpts(opts)
 	var resource LifecyclePolicy
 	err := ctx.RegisterResource("aws-native:dlm:LifecyclePolicy", name, args, &resource, opts...)
@@ -231,7 +240,8 @@ type lifecyclePolicyArgs struct {
 	// **[Default policies only]** Indicates whether the policy should copy tags from the source resource to the snapshot or AMI. If you do not specify a value, the default is false.
 	CopyTags *bool `pulumi:"copyTags"`
 	// **[Default policies only]** Specifies how often the policy should run and create snapshots or AMIs. The creation frequency can range from 1 to 7 days.
-	CreateInterval *int `pulumi:"createInterval"`
+	CreateInterval               *int                                         `pulumi:"createInterval"`
+	CrossRegionCopyConfiguration *LifecyclePolicyCrossRegionCopyConfiguration `pulumi:"crossRegionCopyConfiguration"`
 	// *[Default policies only]* Specifies destination Regions for snapshot or AMI copies. You can specify up to 3 destination Regions. If you do not want to create cross-Region copies, omit this parameter.
 	CrossRegionCopyTargets []LifecyclePolicyCrossRegionCopyTarget `pulumi:"crossRegionCopyTargets"`
 	// **[Default policies only]** Specify the type of default policy to create.
@@ -244,6 +254,10 @@ type lifecyclePolicyArgs struct {
 	ExecutionRoleArn *string `pulumi:"executionRoleArn"`
 	// **[Default policies only]** Defines the snapshot or AMI retention behavior for the policy if the source volume or instance is deleted, or if the policy enters the error, disabled, or deleted state.
 	ExtendDeletion *bool `pulumi:"extendDeletion"`
+	// The policy classification. Currently supported values:
+	//
+	// * `MULTI_AVAILABILITY_ZONE_POLICY` — Creates a Multi-Availability Zone (Multi-AZ) policy that takes a snapshot every 15 minutes of each eligible Multi-AZ volume in the Region and retains only the most recent snapshot. Only one Multi-AZ policy can exist per Region. Cannot be combined with `PolicyDetails` or `DefaultPolicy`.
+	PolicyClass *string `pulumi:"policyClass"`
 	// The configuration details of the lifecycle policy.
 	//
 	// > If you create a default policy, you can specify the request parameters either in the request body, or in the PolicyDetails request structure, but not both.
@@ -261,7 +275,8 @@ type LifecyclePolicyArgs struct {
 	// **[Default policies only]** Indicates whether the policy should copy tags from the source resource to the snapshot or AMI. If you do not specify a value, the default is false.
 	CopyTags pulumi.BoolPtrInput
 	// **[Default policies only]** Specifies how often the policy should run and create snapshots or AMIs. The creation frequency can range from 1 to 7 days.
-	CreateInterval pulumi.IntPtrInput
+	CreateInterval               pulumi.IntPtrInput
+	CrossRegionCopyConfiguration LifecyclePolicyCrossRegionCopyConfigurationPtrInput
 	// *[Default policies only]* Specifies destination Regions for snapshot or AMI copies. You can specify up to 3 destination Regions. If you do not want to create cross-Region copies, omit this parameter.
 	CrossRegionCopyTargets LifecyclePolicyCrossRegionCopyTargetArrayInput
 	// **[Default policies only]** Specify the type of default policy to create.
@@ -274,6 +289,10 @@ type LifecyclePolicyArgs struct {
 	ExecutionRoleArn pulumi.StringPtrInput
 	// **[Default policies only]** Defines the snapshot or AMI retention behavior for the policy if the source volume or instance is deleted, or if the policy enters the error, disabled, or deleted state.
 	ExtendDeletion pulumi.BoolPtrInput
+	// The policy classification. Currently supported values:
+	//
+	// * `MULTI_AVAILABILITY_ZONE_POLICY` — Creates a Multi-Availability Zone (Multi-AZ) policy that takes a snapshot every 15 minutes of each eligible Multi-AZ volume in the Region and retains only the most recent snapshot. Only one Multi-AZ policy can exist per Region. Cannot be combined with `PolicyDetails` or `DefaultPolicy`.
+	PolicyClass pulumi.StringPtrInput
 	// The configuration details of the lifecycle policy.
 	//
 	// > If you create a default policy, you can specify the request parameters either in the request body, or in the PolicyDetails request structure, but not both.
@@ -338,6 +357,12 @@ func (o LifecyclePolicyOutput) CreateInterval() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *LifecyclePolicy) pulumi.IntPtrOutput { return v.CreateInterval }).(pulumi.IntPtrOutput)
 }
 
+func (o LifecyclePolicyOutput) CrossRegionCopyConfiguration() LifecyclePolicyCrossRegionCopyConfigurationPtrOutput {
+	return o.ApplyT(func(v *LifecyclePolicy) LifecyclePolicyCrossRegionCopyConfigurationPtrOutput {
+		return v.CrossRegionCopyConfiguration
+	}).(LifecyclePolicyCrossRegionCopyConfigurationPtrOutput)
+}
+
 // *[Default policies only]* Specifies destination Regions for snapshot or AMI copies. You can specify up to 3 destination Regions. If you do not want to create cross-Region copies, omit this parameter.
 func (o LifecyclePolicyOutput) CrossRegionCopyTargets() LifecyclePolicyCrossRegionCopyTargetArrayOutput {
 	return o.ApplyT(func(v *LifecyclePolicy) LifecyclePolicyCrossRegionCopyTargetArrayOutput {
@@ -368,6 +393,13 @@ func (o LifecyclePolicyOutput) ExecutionRoleArn() pulumi.StringPtrOutput {
 // **[Default policies only]** Defines the snapshot or AMI retention behavior for the policy if the source volume or instance is deleted, or if the policy enters the error, disabled, or deleted state.
 func (o LifecyclePolicyOutput) ExtendDeletion() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *LifecyclePolicy) pulumi.BoolPtrOutput { return v.ExtendDeletion }).(pulumi.BoolPtrOutput)
+}
+
+// The policy classification. Currently supported values:
+//
+// * `MULTI_AVAILABILITY_ZONE_POLICY` — Creates a Multi-Availability Zone (Multi-AZ) policy that takes a snapshot every 15 minutes of each eligible Multi-AZ volume in the Region and retains only the most recent snapshot. Only one Multi-AZ policy can exist per Region. Cannot be combined with `PolicyDetails` or `DefaultPolicy`.
+func (o LifecyclePolicyOutput) PolicyClass() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *LifecyclePolicy) pulumi.StringPtrOutput { return v.PolicyClass }).(pulumi.StringPtrOutput)
 }
 
 // The configuration details of the lifecycle policy.

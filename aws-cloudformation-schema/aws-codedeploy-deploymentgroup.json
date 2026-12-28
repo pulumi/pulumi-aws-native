@@ -21,6 +21,19 @@
         }
       }
     },
+    "DeploymentQueue" : {
+      "type" : "object",
+      "description" : "Information about deployment queuing for the deployment group.",
+      "additionalProperties" : false,
+      "required" : [ "Status" ],
+      "properties" : {
+        "Status" : {
+          "type" : "string",
+          "description" : "Indicates whether deployment queuing is turned on for the deployment group. If this option is set to ENABLED, a deployment created while another deployment is in progress in the deployment group can wait with status Queued and start when the deployment group is free, instead of failing with DeploymentLimitExceededException. If this option is set to DISABLED, such a deployment fails with DeploymentLimitExceededException. Removing the DeploymentQueue property from a template sets it to DISABLED.",
+          "enum" : [ "ENABLED", "DISABLED" ]
+        }
+      }
+    },
     "OnPremisesTagSet" : {
       "type" : "object",
       "description" : "Specifies a list containing other lists of on-premises instance tag groups. In order for an instance to be included in the deployment group, it must be identified by all the tag groups in the list.",
@@ -547,6 +560,10 @@
     "Ec2DeploymentOptions" : {
       "$ref" : "#/definitions/Ec2DeploymentOptions",
       "description" : "Options that control how CodeDeploy manages Amazon EC2 Auto Scaling groups during deployments to the deployment group. Applies only to in-place deployment groups on the EC2/On-premises compute platform that include at least one Auto Scaling group."
+    },
+    "DeploymentQueue" : {
+      "$ref" : "#/definitions/DeploymentQueue",
+      "description" : "Information about deployment queuing for the deployment group."
     },
     "ECSServices" : {
       "type" : "array",

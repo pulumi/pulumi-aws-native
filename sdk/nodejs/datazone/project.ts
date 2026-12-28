@@ -100,7 +100,7 @@ export class Project extends pulumi.CustomResource {
      */
     declare public readonly projectExecutionRole: pulumi.Output<string | undefined>;
     /**
-     * The project profile ID.
+     * The project profile ID. Removing this property on update disassociates the project from its project profile. Adding it to, or changing it on, an existing project replaces the project.
      */
     declare public readonly projectProfileId: pulumi.Output<string | undefined>;
     /**
@@ -173,7 +173,7 @@ export class Project extends pulumi.CustomResource {
             resourceInputs["userParameters"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const replaceOnChanges = { replaceOnChanges: ["domainIdentifier", "membershipAssignments[*]", "projectCategory", "projectExecutionRole", "projectProfileId"] };
+        const replaceOnChanges = { replaceOnChanges: ["domainIdentifier", "membershipAssignments[*]", "projectCategory", "projectExecutionRole"] };
         opts = pulumi.mergeOptions(opts, replaceOnChanges);
         super(Project.__pulumiType, name, resourceInputs, opts);
     }
@@ -216,7 +216,7 @@ export interface ProjectArgs {
      */
     projectExecutionRole?: pulumi.Input<string | undefined>;
     /**
-     * The project profile ID.
+     * The project profile ID. Removing this property on update disassociates the project from its project profile. Adding it to, or changing it on, an existing project replaces the project.
      */
     projectProfileId?: pulumi.Input<string | undefined>;
     /**

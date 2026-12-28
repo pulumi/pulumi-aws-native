@@ -84,6 +84,10 @@ export class TestCase extends pulumi.CustomResource {
      */
     declare public readonly status: pulumi.Output<enums.connect.TestCaseStatus | undefined>;
     /**
+     * The configuration for an AI-driven synthetic customer simulation.
+     */
+    declare public readonly syntheticCustomerConfiguration: pulumi.Output<outputs.connect.TestCaseSyntheticCustomerConfiguration | undefined>;
+    /**
      * One or more tags.
      */
     declare public readonly tags: pulumi.Output<outputs.Tag[] | undefined>;
@@ -116,6 +120,7 @@ export class TestCase extends pulumi.CustomResource {
             resourceInputs["instanceArn"] = args?.instanceArn;
             resourceInputs["name"] = args?.name;
             resourceInputs["status"] = args?.status;
+            resourceInputs["syntheticCustomerConfiguration"] = args?.syntheticCustomerConfiguration;
             resourceInputs["tags"] = args?.tags;
             resourceInputs["lastModifiedRegion"] = undefined /*out*/;
             resourceInputs["lastModifiedTime"] = undefined /*out*/;
@@ -130,6 +135,7 @@ export class TestCase extends pulumi.CustomResource {
             resourceInputs["lastModifiedTime"] = undefined /*out*/;
             resourceInputs["name"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;
+            resourceInputs["syntheticCustomerConfiguration"] = undefined /*out*/;
             resourceInputs["tags"] = undefined /*out*/;
             resourceInputs["testCaseArn"] = undefined /*out*/;
         }
@@ -170,6 +176,10 @@ export interface TestCaseArgs {
      * The status of the test case.
      */
     status?: pulumi.Input<enums.connect.TestCaseStatus | undefined>;
+    /**
+     * The configuration for an AI-driven synthetic customer simulation.
+     */
+    syntheticCustomerConfiguration?: pulumi.Input<inputs.connect.TestCaseSyntheticCustomerConfigurationArgs | undefined>;
     /**
      * One or more tags.
      */

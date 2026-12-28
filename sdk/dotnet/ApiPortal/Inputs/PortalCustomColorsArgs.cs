@@ -11,25 +11,43 @@ namespace Pulumi.AwsNative.ApiPortal.Inputs
 {
 
     /// <summary>
-    /// Represents custom colors for a published portal.
+    /// The colors of a portal. Each value is a color string of up to 16 characters.
     /// </summary>
     public sealed class PortalCustomColorsArgs : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// The color of links, buttons, and other highlighted elements.
+        /// </summary>
         [Input("accentColor", required: true)]
         public Input<string> AccentColor { get; set; } = null!;
 
+        /// <summary>
+        /// The page background color.
+        /// </summary>
         [Input("backgroundColor", required: true)]
         public Input<string> BackgroundColor { get; set; } = null!;
 
+        /// <summary>
+        /// The color of error and validation messages.
+        /// </summary>
         [Input("errorValidationColor", required: true)]
         public Input<string> ErrorValidationColor { get; set; } = null!;
 
+        /// <summary>
+        /// The header color.
+        /// </summary>
         [Input("headerColor", required: true)]
         public Input<string> HeaderColor { get; set; } = null!;
 
+        /// <summary>
+        /// The navigation pane color.
+        /// </summary>
         [Input("navigationColor", required: true)]
         public Input<string> NavigationColor { get; set; } = null!;
 
+        /// <summary>
+        /// The text color.
+        /// </summary>
         [Input("textColor", required: true)]
         public Input<string> TextColor { get; set; } = null!;
 

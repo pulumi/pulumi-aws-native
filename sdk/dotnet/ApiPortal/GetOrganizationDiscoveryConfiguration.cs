@@ -12,19 +12,19 @@ namespace Pulumi.AwsNative.ApiPortal
     public static class GetOrganizationDiscoveryConfiguration
     {
         /// <summary>
-        /// Resource Type definition for AWS::APIPortal::OrganizationDiscoveryConfiguration. Organization-wide singleton that configures API discovery across an organization.
+        /// Resource Type definition for AWS::APIPortal::OrganizationDiscoveryConfiguration
         /// </summary>
         public static Task<GetOrganizationDiscoveryConfigurationResult> InvokeAsync(GetOrganizationDiscoveryConfigurationArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetOrganizationDiscoveryConfigurationResult>("aws-native:apiportal:getOrganizationDiscoveryConfiguration", args ?? new GetOrganizationDiscoveryConfigurationArgs(), options.WithDefaults());
 
         /// <summary>
-        /// Resource Type definition for AWS::APIPortal::OrganizationDiscoveryConfiguration. Organization-wide singleton that configures API discovery across an organization.
+        /// Resource Type definition for AWS::APIPortal::OrganizationDiscoveryConfiguration
         /// </summary>
         public static Output<GetOrganizationDiscoveryConfigurationResult> Invoke(GetOrganizationDiscoveryConfigurationInvokeArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetOrganizationDiscoveryConfigurationResult>("aws-native:apiportal:getOrganizationDiscoveryConfiguration", args ?? new GetOrganizationDiscoveryConfigurationInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// Resource Type definition for AWS::APIPortal::OrganizationDiscoveryConfiguration. Organization-wide singleton that configures API discovery across an organization.
+        /// Resource Type definition for AWS::APIPortal::OrganizationDiscoveryConfiguration
         /// </summary>
         public static Output<GetOrganizationDiscoveryConfigurationResult> Invoke(GetOrganizationDiscoveryConfigurationInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetOrganizationDiscoveryConfigurationResult>("aws-native:apiportal:getOrganizationDiscoveryConfiguration", args ?? new GetOrganizationDiscoveryConfigurationInvokeArgs(), options.WithDefaults());
@@ -68,7 +68,7 @@ namespace Pulumi.AwsNative.ApiPortal
         /// </summary>
         public readonly string? Arn;
         /// <summary>
-        /// The timestamp when the organization discovery configuration was created.
+        /// When the resource was created.
         /// </summary>
         public readonly string? CreatedAt;
         /// <summary>
@@ -79,9 +79,12 @@ namespace Pulumi.AwsNative.ApiPortal
         /// Optional discovery capabilities to enable.
         /// </summary>
         public readonly ImmutableArray<Pulumi.AwsNative.ApiPortal.OrganizationDiscoveryConfigurationDiscoveryFeature> DiscoveryFeatures;
+        /// <summary>
+        /// The accounts or organizational units included in or excluded from discovery.
+        /// </summary>
         public readonly Outputs.OrganizationDiscoveryConfigurationDiscoveryFilters? DiscoveryFilters;
         /// <summary>
-        /// The AWS services whose resources are scanned to discover APIs.
+        /// The sources APIs are discovered from.
         /// </summary>
         public readonly ImmutableArray<Pulumi.AwsNative.ApiPortal.OrganizationDiscoveryConfigurationDiscoverySource> DiscoverySources;
         /// <summary>
@@ -89,7 +92,7 @@ namespace Pulumi.AwsNative.ApiPortal
         /// </summary>
         public readonly ImmutableArray<Pulumi.AwsNative.Outputs.Tag> Tags;
         /// <summary>
-        /// The timestamp when the organization discovery configuration was last modified.
+        /// When the resource was last updated.
         /// </summary>
         public readonly string? UpdatedAt;
 

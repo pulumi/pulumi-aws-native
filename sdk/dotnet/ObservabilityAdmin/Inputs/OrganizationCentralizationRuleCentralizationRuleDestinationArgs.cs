@@ -27,6 +27,9 @@ namespace Pulumi.AwsNative.ObservabilityAdmin.Inputs
         [Input("destinationMetricsConfiguration")]
         public Input<Inputs.OrganizationCentralizationRuleDestinationMetricsConfigurationArgs>? DestinationMetricsConfiguration { get; set; }
 
+        [Input("destinationProfilesConfiguration")]
+        public Input<Inputs.OrganizationCentralizationRuleDestinationProfilesConfigurationArgs>? DestinationProfilesConfiguration { get; set; }
+
         /// <summary>
         /// The primary destination region to which telemetry data should be centralized.
         /// </summary>

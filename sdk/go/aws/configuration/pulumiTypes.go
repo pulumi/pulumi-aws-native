@@ -3991,6 +3991,14 @@ func (o OrganizationConfigRuleOrganizationManagedRuleMetadataPtrOutput) TagValue
 	}).(pulumi.StringPtrOutput)
 }
 
+// A key-value pair to associate with a resource.
+type OrganizationConfigRuleTag struct {
+	// The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:.
+	Key string `pulumi:"key"`
+	// The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:.
+	Value string `pulumi:"value"`
+}
+
 // Input parameters in the form of key-value pairs for the conformance pack.
 type OrganizationConformancePackConformancePackInputParameter struct {
 	// One part of a key-value pair.

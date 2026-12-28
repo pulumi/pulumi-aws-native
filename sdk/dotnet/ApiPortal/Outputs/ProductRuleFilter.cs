@@ -11,7 +11,7 @@ namespace Pulumi.AwsNative.ApiPortal.Outputs
 {
 
     /// <summary>
-    /// A filter that selects Managed APIs by one attribute. Values are compared to the attribute as literals: exact and case-sensitive, no wildcards.
+    /// A filter that selects Managed APIs by one attribute.
     /// </summary>
     [OutputType]
     public sealed class ProductRuleFilter

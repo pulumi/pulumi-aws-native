@@ -47,9 +47,12 @@ export class ProductPage extends pulumi.CustomResource {
         return obj['__pulumiType'] === ProductPage.__pulumiType;
     }
 
+    /**
+     * The title and body of the page.
+     */
     declare public readonly displayContent: pulumi.Output<outputs.apiportal.ProductPageDisplayContent>;
     /**
-     * The identifier of the parent Product.
+     * The identifier of the product.
      */
     declare public readonly productId: pulumi.Output<string>;
     /**
@@ -57,7 +60,7 @@ export class ProductPage extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly productPageArn: pulumi.Output<string>;
     /**
-     * The product page identifier.
+     * The identifier of the product page.
      */
     declare public /*out*/ readonly productPageId: pulumi.Output<string>;
     /**
@@ -65,7 +68,7 @@ export class ProductPage extends pulumi.CustomResource {
      */
     declare public readonly tags: pulumi.Output<outputs.Tag[] | undefined>;
     /**
-     * The timestamp when the product page was last modified.
+     * When the resource was last updated.
      */
     declare public /*out*/ readonly updatedAt: pulumi.Output<string>;
 
@@ -111,9 +114,12 @@ export class ProductPage extends pulumi.CustomResource {
  * The set of arguments for constructing a ProductPage resource.
  */
 export interface ProductPageArgs {
+    /**
+     * The title and body of the page.
+     */
     displayContent: pulumi.Input<inputs.apiportal.ProductPageDisplayContentArgs>;
     /**
-     * The identifier of the parent Product.
+     * The identifier of the product.
      */
     productId: pulumi.Input<string>;
     /**

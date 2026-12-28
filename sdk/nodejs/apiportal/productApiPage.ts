@@ -47,26 +47,32 @@ export class ProductApiPage extends pulumi.CustomResource {
         return obj['__pulumiType'] === ProductApiPage.__pulumiType;
     }
 
+    /**
+     * The API the page documents.
+     */
     declare public /*out*/ readonly apiId: pulumi.Output<outputs.apiportal.ProductApiPageApiId>;
+    /**
+     * The content shown on the page.
+     */
     declare public readonly displayContent: pulumi.Output<outputs.apiportal.ProductApiPageDisplayContent | undefined>;
     /**
-     * Identifier of the Managed API this page documents.
+     * The identifier of the Managed API.
      */
     declare public readonly managedApiId: pulumi.Output<string | undefined>;
     /**
-     * The ARN of the product API page.
+     * The ARN of the API page.
      */
     declare public /*out*/ readonly productApiPageArn: pulumi.Output<string>;
     /**
-     * The product API page identifier.
+     * The identifier of the API page.
      */
     declare public /*out*/ readonly productApiPageId: pulumi.Output<string>;
     /**
-     * The identifier of the parent Product.
+     * The identifier of the product.
      */
     declare public readonly productId: pulumi.Output<string>;
     /**
-     * Provisioning status of the API documentation.
+     * The status of the page content: IN_PROGRESS while it is generated, then AVAILABLE or FAILED.
      */
     declare public /*out*/ readonly status: pulumi.Output<enums.apiportal.ProductApiPageStatus>;
     declare public /*out*/ readonly statusException: pulumi.Output<outputs.apiportal.ProductApiPageStatusException>;
@@ -75,11 +81,11 @@ export class ProductApiPage extends pulumi.CustomResource {
      */
     declare public readonly tags: pulumi.Output<outputs.Tag[] | undefined>;
     /**
-     * Whether the interactive TryIt UI is enabled for this API.
+     * Whether Try-It is enabled on the page.
      */
     declare public readonly tryItState: pulumi.Output<enums.apiportal.ProductApiPageTryItState | undefined>;
     /**
-     * The timestamp when the product API page was last modified.
+     * When the resource was last updated.
      */
     declare public /*out*/ readonly updatedAt: pulumi.Output<string>;
 
@@ -132,13 +138,16 @@ export class ProductApiPage extends pulumi.CustomResource {
  * The set of arguments for constructing a ProductApiPage resource.
  */
 export interface ProductApiPageArgs {
+    /**
+     * The content shown on the page.
+     */
     displayContent?: pulumi.Input<inputs.apiportal.ProductApiPageDisplayContentArgs | undefined>;
     /**
-     * Identifier of the Managed API this page documents.
+     * The identifier of the Managed API.
      */
     managedApiId?: pulumi.Input<string | undefined>;
     /**
-     * The identifier of the parent Product.
+     * The identifier of the product.
      */
     productId: pulumi.Input<string>;
     /**
@@ -146,7 +155,7 @@ export interface ProductApiPageArgs {
      */
     tags?: pulumi.Input<pulumi.Input<inputs.TagArgs>[] | undefined>;
     /**
-     * Whether the interactive TryIt UI is enabled for this API.
+     * Whether Try-It is enabled on the page.
      */
     tryItState?: pulumi.Input<enums.apiportal.ProductApiPageTryItState | undefined>;
 }

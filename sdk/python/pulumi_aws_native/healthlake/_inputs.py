@@ -346,7 +346,7 @@ class FhirDatastoreKmsEncryptionConfigArgsDict(TypedDict):
     """
     kms_key_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The KMS encryption key id/alias used to encrypt the Data Store contents at rest.
+    The ARN of the KMS key used to encrypt the Data Store contents at rest. A key ID or alias is also accepted, but the Data Store always returns the key ARN, so specify the ARN to avoid drift.
     """
 
 @pulumi.input_type
@@ -358,7 +358,7 @@ class FhirDatastoreKmsEncryptionConfigArgs:
         The customer-managed-key (CMK) used when creating a Data Store. If a customer owned key is not specified, an AWS owned key will be used for encryption.
 
         :param pulumi.Input['FhirDatastoreKmsEncryptionConfigCmkType'] cmk_type: The type of customer-managed-key (CMK) used for encryption. The two types of supported CMKs are customer owned CMKs and AWS owned CMKs.
-        :param pulumi.Input[_builtins.str] kms_key_id: The KMS encryption key id/alias used to encrypt the Data Store contents at rest.
+        :param pulumi.Input[_builtins.str] kms_key_id: The ARN of the KMS key used to encrypt the Data Store contents at rest. A key ID or alias is also accepted, but the Data Store always returns the key ARN, so specify the ARN to avoid drift.
         """
         pulumi.set(__self__, "cmk_type", cmk_type)
         if kms_key_id is not None:
@@ -380,7 +380,7 @@ class FhirDatastoreKmsEncryptionConfigArgs:
     @pulumi.getter(name="kmsKeyId")
     def kms_key_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The KMS encryption key id/alias used to encrypt the Data Store contents at rest.
+        The ARN of the KMS key used to encrypt the Data Store contents at rest. A key ID or alias is also accepted, but the Data Store always returns the key ARN, so specify the ARN to avoid drift.
         """
         return pulumi.get(self, "kms_key_id")
 

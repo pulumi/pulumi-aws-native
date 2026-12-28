@@ -8,7 +8,7 @@ import * as enums from "../types/enums";
 import * as utilities from "../utilities";
 
 /**
- * Resource Type definition for AWS::APIPortal::ProductDisplayOrder. Singleton sub-property of an AWS::APIPortal::Product capturing its display layout (overview page, top-level ProductPage ordering, and sectioned ProductApiPage arrangement).
+ * Resource Type definition for AWS::APIPortal::ProductDisplayOrder
  */
 export function getProductDisplayOrder(args: GetProductDisplayOrderArgs, opts?: pulumi.InvokeOptions): Promise<GetProductDisplayOrderResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -19,27 +19,21 @@ export function getProductDisplayOrder(args: GetProductDisplayOrderArgs, opts?: 
 
 export interface GetProductDisplayOrderArgs {
     /**
-     * The identifier of the parent Product. Singleton key for this CFN type.
+     * The identifier of the product.
      */
     productId: string;
 }
 
 export interface GetProductDisplayOrderResult {
-    /**
-     * Sectioned arrangement of ProductApiPage ARNs.
-     */
     readonly contents?: outputs.apiportal.ProductDisplayOrderSection[];
     /**
-     * ARN of the ProductPage rendered as the overview/landing page.
+     * The ARN of the product page shown as the product overview.
      */
     readonly overviewPageArn?: string;
-    /**
-     * Top-level ProductPage ARNs in display order.
-     */
     readonly productPageArns?: string[];
 }
 /**
- * Resource Type definition for AWS::APIPortal::ProductDisplayOrder. Singleton sub-property of an AWS::APIPortal::Product capturing its display layout (overview page, top-level ProductPage ordering, and sectioned ProductApiPage arrangement).
+ * Resource Type definition for AWS::APIPortal::ProductDisplayOrder
  */
 export function getProductDisplayOrderOutput(args: GetProductDisplayOrderOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetProductDisplayOrderResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -50,7 +44,7 @@ export function getProductDisplayOrderOutput(args: GetProductDisplayOrderOutputA
 
 export interface GetProductDisplayOrderOutputArgs {
     /**
-     * The identifier of the parent Product. Singleton key for this CFN type.
+     * The identifier of the product.
      */
     productId: pulumi.Input<string>;
 }

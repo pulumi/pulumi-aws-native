@@ -25,13 +25,16 @@ __all__ = [
 
 @pulumi.output_type
 class GetSecurityGroupResult:
-    def __init__(__self__, group_id=None, id=None, security_group_egress=None, security_group_ingress=None, tags=None):
+    def __init__(__self__, group_id=None, id=None, max_rules=None, security_group_egress=None, security_group_ingress=None, tags=None):
         if group_id and not isinstance(group_id, str):
             raise TypeError("Expected argument 'group_id' to be a str")
         pulumi.set(__self__, "group_id", group_id)
         if id and not isinstance(id, str):
             raise TypeError("Expected argument 'id' to be a str")
         pulumi.set(__self__, "id", id)
+        if max_rules and not isinstance(max_rules, int):
+            raise TypeError("Expected argument 'max_rules' to be a int")
+        pulumi.set(__self__, "max_rules", max_rules)
         if security_group_egress and not isinstance(security_group_egress, list):
             raise TypeError("Expected argument 'security_group_egress' to be a list")
         pulumi.set(__self__, "security_group_egress", security_group_egress)
@@ -57,6 +60,14 @@ class GetSecurityGroupResult:
         The group name or group ID depending on whether the SG is created in default or specific VPC
         """
         return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="maxRules")
+    def max_rules(self) -> Optional[_builtins.int]:
+        """
+        Overrides the account-level quota for the maximum number of inbound or outbound rules in this security group.
+        """
+        return pulumi.get(self, "max_rules")
 
     @_builtins.property
     @pulumi.getter(name="securityGroupEgress")
@@ -91,6 +102,7 @@ class AwaitableGetSecurityGroupResult(GetSecurityGroupResult):
         return GetSecurityGroupResult(
             group_id=self.group_id,
             id=self.id,
+            max_rules=self.max_rules,
             security_group_egress=self.security_group_egress,
             security_group_ingress=self.security_group_ingress,
             tags=self.tags)
@@ -111,6 +123,7 @@ def get_security_group(id: Optional[_builtins.str] = None,
     return AwaitableGetSecurityGroupResult(
         group_id=pulumi.get(__ret__, 'group_id'),
         id=pulumi.get(__ret__, 'id'),
+        max_rules=pulumi.get(__ret__, 'max_rules'),
         security_group_egress=pulumi.get(__ret__, 'security_group_egress'),
         security_group_ingress=pulumi.get(__ret__, 'security_group_ingress'),
         tags=pulumi.get(__ret__, 'tags'))
@@ -128,6 +141,7 @@ def get_security_group_output(id: pulumi.Input[Optional[_builtins.str]] = None,
     return __ret__.apply(lambda __response__: GetSecurityGroupResult(
         group_id=pulumi.get(__response__, 'group_id'),
         id=pulumi.get(__response__, 'id'),
+        max_rules=pulumi.get(__response__, 'max_rules'),
         security_group_egress=pulumi.get(__response__, 'security_group_egress'),
         security_group_ingress=pulumi.get(__response__, 'security_group_ingress'),
         tags=pulumi.get(__response__, 'tags')))

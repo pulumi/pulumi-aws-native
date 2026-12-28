@@ -20,11 +20,19 @@ namespace Pulumi.AwsNative.S3Tables.Outputs
         /// The ARN of the destination table bucket
         /// </summary>
         public readonly string DestinationTableBucketArn;
+        /// <summary>
+        /// The replication metrics configuration for the destination. If you don't specify Metrics, Amazon S3 Tables doesn't publish replication metrics for the destination.
+        /// </summary>
+        public readonly Outputs.TableBucketReplicationMetrics? Metrics;
 
         [OutputConstructor]
-        private TableBucketReplicationDestination(string destinationTableBucketArn)
+        private TableBucketReplicationDestination(
+            string destinationTableBucketArn,
+
+            Outputs.TableBucketReplicationMetrics? metrics)
         {
             DestinationTableBucketArn = destinationTableBucketArn;
+            Metrics = metrics;
         }
     }
 }

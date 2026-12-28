@@ -38,6 +38,7 @@ __all__ = [
     'GatewayInterceptionPoint',
     'GatewayInterceptorPayloadExclusion',
     'GatewayPolicyEngineMode',
+    'GatewayProtocolType',
     'GatewayRateLimitPeriod',
     'GatewayRateLimitStatus',
     'GatewayResponseInterceptionMode',
@@ -97,6 +98,7 @@ __all__ = [
     'OAuth2CredentialProviderManagedVpcResourceEndpointIpAddressType',
     'OAuth2CredentialProviderMicrosoftOauth2ProviderConfigInputClientSecretSource',
     'OAuth2CredentialProviderOauth2ProviderConfigOutputClientAuthenticationMethod',
+    'OAuth2CredentialProviderOnBehalfOfAuthenticationConfigClientAuthenticationMethod',
     'OAuth2CredentialProviderOnBehalfOfTokenExchangeConfigGrantType',
     'OAuth2CredentialProviderPrivateKeyJwtConfigSigningAlgorithm',
     'OAuth2CredentialProviderSalesforceOauth2ProviderConfigInputClientSecretSource',
@@ -430,6 +432,14 @@ class GatewayInterceptorPayloadExclusion(_builtins.str, Enum):
 class GatewayPolicyEngineMode(_builtins.str, Enum):
     LOG_ONLY = "LOG_ONLY"
     ENFORCE = "ENFORCE"
+
+
+@pulumi.type_token("aws-native:bedrockagentcore:GatewayProtocolType")
+class GatewayProtocolType(_builtins.str, Enum):
+    """
+    The protocol type for the gateway target.
+    """
+    MCP = "MCP"
 
 
 @pulumi.type_token("aws-native:bedrockagentcore:GatewayRateLimitPeriod")
@@ -961,6 +971,14 @@ class OAuth2CredentialProviderOauth2ProviderConfigOutputClientAuthenticationMeth
     CLIENT_SECRET_POST = "CLIENT_SECRET_POST"
     AWS_IAM_ID_TOKEN_JWT = "AWS_IAM_ID_TOKEN_JWT"
     PRIVATE_KEY_JWT = "PRIVATE_KEY_JWT"
+
+
+@pulumi.type_token("aws-native:bedrockagentcore:OAuth2CredentialProviderOnBehalfOfAuthenticationConfigClientAuthenticationMethod")
+class OAuth2CredentialProviderOnBehalfOfAuthenticationConfigClientAuthenticationMethod(_builtins.str, Enum):
+    """
+    The client authentication method to use during the on-behalf-of token exchange. NO_CLIENT omits the clientId and clientSecret during the on-behalf-of token exchange with the identity provider.
+    """
+    NO_CLIENT = "NO_CLIENT"
 
 
 @pulumi.type_token("aws-native:bedrockagentcore:OAuth2CredentialProviderOnBehalfOfTokenExchangeConfigGrantType")

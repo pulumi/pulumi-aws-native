@@ -19,24 +19,30 @@ export function getProductApiPage(args: GetProductApiPageArgs, opts?: pulumi.Inv
 
 export interface GetProductApiPageArgs {
     /**
-     * The ARN of the product API page.
+     * The ARN of the API page.
      */
     productApiPageArn: string;
 }
 
 export interface GetProductApiPageResult {
+    /**
+     * The API the page documents.
+     */
     readonly apiId?: outputs.apiportal.ProductApiPageApiId;
+    /**
+     * The content shown on the page.
+     */
     readonly displayContent?: outputs.apiportal.ProductApiPageDisplayContent;
     /**
-     * The ARN of the product API page.
+     * The ARN of the API page.
      */
     readonly productApiPageArn?: string;
     /**
-     * The product API page identifier.
+     * The identifier of the API page.
      */
     readonly productApiPageId?: string;
     /**
-     * Provisioning status of the API documentation.
+     * The status of the page content: IN_PROGRESS while it is generated, then AVAILABLE or FAILED.
      */
     readonly status?: enums.apiportal.ProductApiPageStatus;
     readonly statusException?: outputs.apiportal.ProductApiPageStatusException;
@@ -45,11 +51,11 @@ export interface GetProductApiPageResult {
      */
     readonly tags?: outputs.Tag[];
     /**
-     * Whether the interactive TryIt UI is enabled for this API.
+     * Whether Try-It is enabled on the page.
      */
     readonly tryItState?: enums.apiportal.ProductApiPageTryItState;
     /**
-     * The timestamp when the product API page was last modified.
+     * When the resource was last updated.
      */
     readonly updatedAt?: string;
 }
@@ -65,7 +71,7 @@ export function getProductApiPageOutput(args: GetProductApiPageOutputArgs, opts?
 
 export interface GetProductApiPageOutputArgs {
     /**
-     * The ARN of the product API page.
+     * The ARN of the API page.
      */
     productApiPageArn: pulumi.Input<string>;
 }

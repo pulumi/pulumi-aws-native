@@ -81,6 +81,10 @@ namespace Pulumi.AwsNative.MediaTailor
         /// The type of the function. Determines which configuration object is used.
         /// </summary>
         public readonly Pulumi.AwsNative.MediaTailor.FunctionType? FunctionType;
+        /// <summary>
+        /// The configuration for an HLS_TAG_PROCESSOR function. Required when FunctionType is HLS_TAG_PROCESSOR.
+        /// </summary>
+        public readonly Outputs.FunctionHlsTagProcessorConfiguration? HlsTagProcessorConfiguration;
         public readonly Outputs.FunctionHttpRequestConfiguration? HttpRequestConfiguration;
         public readonly Outputs.FunctionSequentialExecutorConfiguration? SequentialExecutorConfiguration;
         /// <summary>
@@ -103,6 +107,8 @@ namespace Pulumi.AwsNative.MediaTailor
 
             Pulumi.AwsNative.MediaTailor.FunctionType? functionType,
 
+            Outputs.FunctionHlsTagProcessorConfiguration? hlsTagProcessorConfiguration,
+
             Outputs.FunctionHttpRequestConfiguration? httpRequestConfiguration,
 
             Outputs.FunctionSequentialExecutorConfiguration? sequentialExecutorConfiguration,
@@ -117,6 +123,7 @@ namespace Pulumi.AwsNative.MediaTailor
             CustomOutputConfiguration = customOutputConfiguration;
             Description = description;
             FunctionType = functionType;
+            HlsTagProcessorConfiguration = hlsTagProcessorConfiguration;
             HttpRequestConfiguration = httpRequestConfiguration;
             SequentialExecutorConfiguration = sequentialExecutorConfiguration;
             Tags = tags;

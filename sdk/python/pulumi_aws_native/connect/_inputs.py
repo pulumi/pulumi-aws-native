@@ -192,6 +192,8 @@ __all__ = [
     'RuleAssignSlaActionArgsDict',
     'RuleAssignSlaActionCaseSlaConfigurationPropertiesArgs',
     'RuleAssignSlaActionCaseSlaConfigurationPropertiesArgsDict',
+    'RuleAutoEvaluationParticipantSelectionArgs',
+    'RuleAutoEvaluationParticipantSelectionArgsDict',
     'RuleCreateCaseActionArgs',
     'RuleCreateCaseActionArgsDict',
     'RuleEndAssociatedTasksActionArgs',
@@ -258,6 +260,16 @@ __all__ = [
     'TestCaseEntryPointChatEntryPointParametersPropertiesArgsDict',
     'TestCaseEntryPointVoiceCallEntryPointParametersPropertiesArgs',
     'TestCaseEntryPointVoiceCallEntryPointParametersPropertiesArgsDict',
+    'TestCaseScenarioKnownInputArgs',
+    'TestCaseScenarioKnownInputArgsDict',
+    'TestCaseScenarioStopConditionsArgs',
+    'TestCaseScenarioStopConditionsArgsDict',
+    'TestCaseSyntheticCustomerConfigurationArgs',
+    'TestCaseSyntheticCustomerConfigurationArgsDict',
+    'TestCaseSyntheticCustomerPersonaArgs',
+    'TestCaseSyntheticCustomerPersonaArgsDict',
+    'TestCaseSyntheticCustomerScenarioArgs',
+    'TestCaseSyntheticCustomerScenarioArgsDict',
     'UserAfterContactWorkConfigArgs',
     'UserAfterContactWorkConfigArgsDict',
     'UserAfterContactWorkConfigPerChannelArgs',
@@ -3409,17 +3421,21 @@ class EvaluationFormTargetConfigurationArgsDict(TypedDict):
     """
     The contact interaction type for this evaluation form.
     """
+    automated_participant_role: NotRequired[pulumi.Input[Optional['EvaluationFormTargetConfigurationAutomatedParticipantRole']]]
 
 @pulumi.input_type
 class EvaluationFormTargetConfigurationArgs:
     def __init__(__self__, *,
-                 contact_interaction_type: pulumi.Input['EvaluationFormTargetConfigurationContactInteractionType']):
+                 contact_interaction_type: pulumi.Input['EvaluationFormTargetConfigurationContactInteractionType'],
+                 automated_participant_role: pulumi.Input[Optional['EvaluationFormTargetConfigurationAutomatedParticipantRole']] = None):
         """
         Configuration that specifies the target for an evaluation form.
 
         :param pulumi.Input['EvaluationFormTargetConfigurationContactInteractionType'] contact_interaction_type: The contact interaction type for this evaluation form.
         """
         pulumi.set(__self__, "contact_interaction_type", contact_interaction_type)
+        if automated_participant_role is not None:
+            pulumi.set(__self__, "automated_participant_role", automated_participant_role)
 
     @_builtins.property
     @pulumi.getter(name="contactInteractionType")
@@ -3432,6 +3448,15 @@ class EvaluationFormTargetConfigurationArgs:
     @contact_interaction_type.setter
     def contact_interaction_type(self, value: pulumi.Input['EvaluationFormTargetConfigurationContactInteractionType']):
         pulumi.set(self, "contact_interaction_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="automatedParticipantRole")
+    def automated_participant_role(self) -> pulumi.Input[Optional['EvaluationFormTargetConfigurationAutomatedParticipantRole']]:
+        return pulumi.get(self, "automated_participant_role")
+
+    @automated_participant_role.setter
+    def automated_participant_role(self, value: pulumi.Input[Optional['EvaluationFormTargetConfigurationAutomatedParticipantRole']]):
+        pulumi.set(self, "automated_participant_role", value)
 
 
 class EvaluationFormTextQuestionAutomationArgsDict(TypedDict):
@@ -6022,6 +6047,73 @@ class RuleAssignSlaActionCaseSlaConfigurationPropertiesArgs:
         pulumi.set(self, "target_field_values", value)
 
 
+class RuleAutoEvaluationParticipantSelectionArgsDict(TypedDict):
+    participant_type: pulumi.Input['RuleAutoEvaluationParticipantSelectionParticipantType']
+    """
+    The type of automated participant to evaluate.
+    """
+    selection_mode: pulumi.Input['RuleAutoEvaluationParticipantSelectionSelectionMode']
+    """
+    Whether to evaluate all participants of the given type (ALL) or only the participants listed in ParticipantIdentifiers (SPECIFIC).
+    """
+    participant_identifiers: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    The identifiers of the participants to evaluate. Required for SPECIFIC and not allowed for ALL. Use the AI agent ID or the Lex bot alias ID, without a version qualifier.
+    """
+
+@pulumi.input_type
+class RuleAutoEvaluationParticipantSelectionArgs:
+    def __init__(__self__, *,
+                 participant_type: pulumi.Input['RuleAutoEvaluationParticipantSelectionParticipantType'],
+                 selection_mode: pulumi.Input['RuleAutoEvaluationParticipantSelectionSelectionMode'],
+                 participant_identifiers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
+        """
+        :param pulumi.Input['RuleAutoEvaluationParticipantSelectionParticipantType'] participant_type: The type of automated participant to evaluate.
+        :param pulumi.Input['RuleAutoEvaluationParticipantSelectionSelectionMode'] selection_mode: Whether to evaluate all participants of the given type (ALL) or only the participants listed in ParticipantIdentifiers (SPECIFIC).
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] participant_identifiers: The identifiers of the participants to evaluate. Required for SPECIFIC and not allowed for ALL. Use the AI agent ID or the Lex bot alias ID, without a version qualifier.
+        """
+        pulumi.set(__self__, "participant_type", participant_type)
+        pulumi.set(__self__, "selection_mode", selection_mode)
+        if participant_identifiers is not None:
+            pulumi.set(__self__, "participant_identifiers", participant_identifiers)
+
+    @_builtins.property
+    @pulumi.getter(name="participantType")
+    def participant_type(self) -> pulumi.Input['RuleAutoEvaluationParticipantSelectionParticipantType']:
+        """
+        The type of automated participant to evaluate.
+        """
+        return pulumi.get(self, "participant_type")
+
+    @participant_type.setter
+    def participant_type(self, value: pulumi.Input['RuleAutoEvaluationParticipantSelectionParticipantType']):
+        pulumi.set(self, "participant_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="selectionMode")
+    def selection_mode(self) -> pulumi.Input['RuleAutoEvaluationParticipantSelectionSelectionMode']:
+        """
+        Whether to evaluate all participants of the given type (ALL) or only the participants listed in ParticipantIdentifiers (SPECIFIC).
+        """
+        return pulumi.get(self, "selection_mode")
+
+    @selection_mode.setter
+    def selection_mode(self, value: pulumi.Input['RuleAutoEvaluationParticipantSelectionSelectionMode']):
+        pulumi.set(self, "selection_mode", value)
+
+    @_builtins.property
+    @pulumi.getter(name="participantIdentifiers")
+    def participant_identifiers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        The identifiers of the participants to evaluate. Required for SPECIFIC and not allowed for ALL. Use the AI agent ID or the Lex bot alias ID, without a version qualifier.
+        """
+        return pulumi.get(self, "participant_identifiers")
+
+    @participant_identifiers.setter
+    def participant_identifiers(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "participant_identifiers", value)
+
+
 class RuleCreateCaseActionArgsDict(TypedDict):
     fields: pulumi.Input[Sequence[pulumi.Input['RuleFieldArgsDict']]]
     template_id: pulumi.Input[_builtins.str]
@@ -6852,12 +6944,16 @@ class RuleSlaTargetFieldValueArgs:
 
 class RuleSubmitAutoEvaluationActionArgsDict(TypedDict):
     evaluation_form_arn: pulumi.Input[_builtins.str]
+    participant_selection: NotRequired[pulumi.Input[Optional['RuleAutoEvaluationParticipantSelectionArgsDict']]]
 
 @pulumi.input_type
 class RuleSubmitAutoEvaluationActionArgs:
     def __init__(__self__, *,
-                 evaluation_form_arn: pulumi.Input[_builtins.str]):
+                 evaluation_form_arn: pulumi.Input[_builtins.str],
+                 participant_selection: pulumi.Input[Optional['RuleAutoEvaluationParticipantSelectionArgs']] = None):
         pulumi.set(__self__, "evaluation_form_arn", evaluation_form_arn)
+        if participant_selection is not None:
+            pulumi.set(__self__, "participant_selection", participant_selection)
 
     @_builtins.property
     @pulumi.getter(name="evaluationFormArn")
@@ -6867,6 +6963,15 @@ class RuleSubmitAutoEvaluationActionArgs:
     @evaluation_form_arn.setter
     def evaluation_form_arn(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "evaluation_form_arn", value)
+
+    @_builtins.property
+    @pulumi.getter(name="participantSelection")
+    def participant_selection(self) -> pulumi.Input[Optional['RuleAutoEvaluationParticipantSelectionArgs']]:
+        return pulumi.get(self, "participant_selection")
+
+    @participant_selection.setter
+    def participant_selection(self, value: pulumi.Input[Optional['RuleAutoEvaluationParticipantSelectionArgs']]):
+        pulumi.set(self, "participant_selection", value)
 
 
 class RuleTaskActionArgsDict(TypedDict):
@@ -7731,19 +7836,25 @@ class TestCaseEntryPointVoiceCallEntryPointParametersPropertiesArgsDict(TypedDic
     """
     The source phonenumber of the EntryPoint
     """
+    transcription_language_codes: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    Amazon Transcribe streaming language codes (for example en-US, zh-CN) used for transcription in the voice simulation. Multiple codes enable automatic language identification.
+    """
 
 @pulumi.input_type
 class TestCaseEntryPointVoiceCallEntryPointParametersPropertiesArgs:
     def __init__(__self__, *,
                  destination_phone_number: pulumi.Input[Optional[_builtins.str]] = None,
                  flow_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 source_phone_number: pulumi.Input[Optional[_builtins.str]] = None):
+                 source_phone_number: pulumi.Input[Optional[_builtins.str]] = None,
+                 transcription_language_codes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
         The voice call entry point parameters for the test case
 
         :param pulumi.Input[_builtins.str] destination_phone_number: The destination phonenumber of the EntryPoint
         :param pulumi.Input[_builtins.str] flow_id: The flow id used for the TestCase
         :param pulumi.Input[_builtins.str] source_phone_number: The source phonenumber of the EntryPoint
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] transcription_language_codes: Amazon Transcribe streaming language codes (for example en-US, zh-CN) used for transcription in the voice simulation. Multiple codes enable automatic language identification.
         """
         if destination_phone_number is not None:
             pulumi.set(__self__, "destination_phone_number", destination_phone_number)
@@ -7751,6 +7862,8 @@ class TestCaseEntryPointVoiceCallEntryPointParametersPropertiesArgs:
             pulumi.set(__self__, "flow_id", flow_id)
         if source_phone_number is not None:
             pulumi.set(__self__, "source_phone_number", source_phone_number)
+        if transcription_language_codes is not None:
+            pulumi.set(__self__, "transcription_language_codes", transcription_language_codes)
 
     @_builtins.property
     @pulumi.getter(name="destinationPhoneNumber")
@@ -7787,6 +7900,464 @@ class TestCaseEntryPointVoiceCallEntryPointParametersPropertiesArgs:
     @source_phone_number.setter
     def source_phone_number(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "source_phone_number", value)
+
+    @_builtins.property
+    @pulumi.getter(name="transcriptionLanguageCodes")
+    def transcription_language_codes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Amazon Transcribe streaming language codes (for example en-US, zh-CN) used for transcription in the voice simulation. Multiple codes enable automatic language identification.
+        """
+        return pulumi.get(self, "transcription_language_codes")
+
+    @transcription_language_codes.setter
+    def transcription_language_codes(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "transcription_language_codes", value)
+
+
+class TestCaseScenarioKnownInputArgsDict(TypedDict):
+    """
+    A named input that the synthetic customer provides when asked.
+    """
+    input_name: pulumi.Input[_builtins.str]
+    """
+    The name of the input, for example ReservationId.
+    """
+    input_value: pulumi.Input[_builtins.str]
+    """
+    The value of the input.
+    """
+
+@pulumi.input_type
+class TestCaseScenarioKnownInputArgs:
+    def __init__(__self__, *,
+                 input_name: pulumi.Input[_builtins.str],
+                 input_value: pulumi.Input[_builtins.str]):
+        """
+        A named input that the synthetic customer provides when asked.
+
+        :param pulumi.Input[_builtins.str] input_name: The name of the input, for example ReservationId.
+        :param pulumi.Input[_builtins.str] input_value: The value of the input.
+        """
+        pulumi.set(__self__, "input_name", input_name)
+        pulumi.set(__self__, "input_value", input_value)
+
+    @_builtins.property
+    @pulumi.getter(name="inputName")
+    def input_name(self) -> pulumi.Input[_builtins.str]:
+        """
+        The name of the input, for example ReservationId.
+        """
+        return pulumi.get(self, "input_name")
+
+    @input_name.setter
+    def input_name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "input_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="inputValue")
+    def input_value(self) -> pulumi.Input[_builtins.str]:
+        """
+        The value of the input.
+        """
+        return pulumi.get(self, "input_value")
+
+    @input_value.setter
+    def input_value(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "input_value", value)
+
+
+class TestCaseScenarioStopConditionsArgsDict(TypedDict):
+    """
+    Limits that end the simulation if the expected outcome has not been reached.
+    """
+    max_turns: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The maximum number of customer and agent exchanges.
+    """
+
+@pulumi.input_type
+class TestCaseScenarioStopConditionsArgs:
+    def __init__(__self__, *,
+                 max_turns: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        Limits that end the simulation if the expected outcome has not been reached.
+
+        :param pulumi.Input[_builtins.int] max_turns: The maximum number of customer and agent exchanges.
+        """
+        if max_turns is not None:
+            pulumi.set(__self__, "max_turns", max_turns)
+
+    @_builtins.property
+    @pulumi.getter(name="maxTurns")
+    def max_turns(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The maximum number of customer and agent exchanges.
+        """
+        return pulumi.get(self, "max_turns")
+
+    @max_turns.setter
+    def max_turns(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "max_turns", value)
+
+
+class TestCaseSyntheticCustomerConfigurationArgsDict(TypedDict):
+    """
+    The configuration for an AI-driven synthetic customer that simulates the customer side of the test case.
+    """
+    enabled: pulumi.Input[_builtins.bool]
+    """
+    Whether the test case runs as an AI-driven synthetic customer simulation. When true, a published test case requires a Persona with a Name and a Scenario with a Name, Goal and ExpectedOutcome. When false, the test case runs from its observations.
+    """
+    persona: NotRequired[pulumi.Input[Optional['TestCaseSyntheticCustomerPersonaArgsDict']]]
+    scenario: NotRequired[pulumi.Input[Optional['TestCaseSyntheticCustomerScenarioArgsDict']]]
+
+@pulumi.input_type
+class TestCaseSyntheticCustomerConfigurationArgs:
+    def __init__(__self__, *,
+                 enabled: pulumi.Input[_builtins.bool],
+                 persona: pulumi.Input[Optional['TestCaseSyntheticCustomerPersonaArgs']] = None,
+                 scenario: pulumi.Input[Optional['TestCaseSyntheticCustomerScenarioArgs']] = None):
+        """
+        The configuration for an AI-driven synthetic customer that simulates the customer side of the test case.
+
+        :param pulumi.Input[_builtins.bool] enabled: Whether the test case runs as an AI-driven synthetic customer simulation. When true, a published test case requires a Persona with a Name and a Scenario with a Name, Goal and ExpectedOutcome. When false, the test case runs from its observations.
+        """
+        pulumi.set(__self__, "enabled", enabled)
+        if persona is not None:
+            pulumi.set(__self__, "persona", persona)
+        if scenario is not None:
+            pulumi.set(__self__, "scenario", scenario)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> pulumi.Input[_builtins.bool]:
+        """
+        Whether the test case runs as an AI-driven synthetic customer simulation. When true, a published test case requires a Persona with a Name and a Scenario with a Name, Goal and ExpectedOutcome. When false, the test case runs from its observations.
+        """
+        return pulumi.get(self, "enabled")
+
+    @enabled.setter
+    def enabled(self, value: pulumi.Input[_builtins.bool]):
+        pulumi.set(self, "enabled", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def persona(self) -> pulumi.Input[Optional['TestCaseSyntheticCustomerPersonaArgs']]:
+        return pulumi.get(self, "persona")
+
+    @persona.setter
+    def persona(self, value: pulumi.Input[Optional['TestCaseSyntheticCustomerPersonaArgs']]):
+        pulumi.set(self, "persona", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def scenario(self) -> pulumi.Input[Optional['TestCaseSyntheticCustomerScenarioArgs']]:
+        return pulumi.get(self, "scenario")
+
+    @scenario.setter
+    def scenario(self, value: pulumi.Input[Optional['TestCaseSyntheticCustomerScenarioArgs']]):
+        pulumi.set(self, "scenario", value)
+
+
+class TestCaseSyntheticCustomerPersonaArgsDict(TypedDict):
+    """
+    Defines who the synthetic customer is.
+    """
+    communication_style: NotRequired[pulumi.Input[Optional['TestCaseSyntheticCustomerPersonaCommunicationStyle']]]
+    """
+    How the synthetic customer speaks.
+    """
+    cooperativeness: NotRequired[pulumi.Input[Optional['TestCaseSyntheticCustomerPersonaCooperativeness']]]
+    """
+    How cooperative the synthetic customer is.
+    """
+    domain_knowledge: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The background knowledge the synthetic customer brings to the conversation.
+    """
+    emotional_state: NotRequired[pulumi.Input[Optional['TestCaseSyntheticCustomerPersonaEmotionalState']]]
+    """
+    How the synthetic customer feels.
+    """
+    language: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The language the synthetic customer uses, for example en-US.
+    """
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The name of the persona.
+    """
+    voice: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The Amazon Polly voice used for the synthetic customer, for example Joanna.
+    """
+    voice_engine: NotRequired[pulumi.Input[Optional['TestCaseSyntheticCustomerPersonaVoiceEngine']]]
+    """
+    The Amazon Polly engine used to synthesize the synthetic customer's speech. It must be an engine that the selected Voice supports.
+    """
+
+@pulumi.input_type
+class TestCaseSyntheticCustomerPersonaArgs:
+    def __init__(__self__, *,
+                 communication_style: pulumi.Input[Optional['TestCaseSyntheticCustomerPersonaCommunicationStyle']] = None,
+                 cooperativeness: pulumi.Input[Optional['TestCaseSyntheticCustomerPersonaCooperativeness']] = None,
+                 domain_knowledge: pulumi.Input[Optional[_builtins.str]] = None,
+                 emotional_state: pulumi.Input[Optional['TestCaseSyntheticCustomerPersonaEmotionalState']] = None,
+                 language: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 voice: pulumi.Input[Optional[_builtins.str]] = None,
+                 voice_engine: pulumi.Input[Optional['TestCaseSyntheticCustomerPersonaVoiceEngine']] = None):
+        """
+        Defines who the synthetic customer is.
+
+        :param pulumi.Input['TestCaseSyntheticCustomerPersonaCommunicationStyle'] communication_style: How the synthetic customer speaks.
+        :param pulumi.Input['TestCaseSyntheticCustomerPersonaCooperativeness'] cooperativeness: How cooperative the synthetic customer is.
+        :param pulumi.Input[_builtins.str] domain_knowledge: The background knowledge the synthetic customer brings to the conversation.
+        :param pulumi.Input['TestCaseSyntheticCustomerPersonaEmotionalState'] emotional_state: How the synthetic customer feels.
+        :param pulumi.Input[_builtins.str] language: The language the synthetic customer uses, for example en-US.
+        :param pulumi.Input[_builtins.str] name: The name of the persona.
+        :param pulumi.Input[_builtins.str] voice: The Amazon Polly voice used for the synthetic customer, for example Joanna.
+        :param pulumi.Input['TestCaseSyntheticCustomerPersonaVoiceEngine'] voice_engine: The Amazon Polly engine used to synthesize the synthetic customer's speech. It must be an engine that the selected Voice supports.
+        """
+        if communication_style is not None:
+            pulumi.set(__self__, "communication_style", communication_style)
+        if cooperativeness is not None:
+            pulumi.set(__self__, "cooperativeness", cooperativeness)
+        if domain_knowledge is not None:
+            pulumi.set(__self__, "domain_knowledge", domain_knowledge)
+        if emotional_state is not None:
+            pulumi.set(__self__, "emotional_state", emotional_state)
+        if language is not None:
+            pulumi.set(__self__, "language", language)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if voice is not None:
+            pulumi.set(__self__, "voice", voice)
+        if voice_engine is not None:
+            pulumi.set(__self__, "voice_engine", voice_engine)
+
+    @_builtins.property
+    @pulumi.getter(name="communicationStyle")
+    def communication_style(self) -> pulumi.Input[Optional['TestCaseSyntheticCustomerPersonaCommunicationStyle']]:
+        """
+        How the synthetic customer speaks.
+        """
+        return pulumi.get(self, "communication_style")
+
+    @communication_style.setter
+    def communication_style(self, value: pulumi.Input[Optional['TestCaseSyntheticCustomerPersonaCommunicationStyle']]):
+        pulumi.set(self, "communication_style", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def cooperativeness(self) -> pulumi.Input[Optional['TestCaseSyntheticCustomerPersonaCooperativeness']]:
+        """
+        How cooperative the synthetic customer is.
+        """
+        return pulumi.get(self, "cooperativeness")
+
+    @cooperativeness.setter
+    def cooperativeness(self, value: pulumi.Input[Optional['TestCaseSyntheticCustomerPersonaCooperativeness']]):
+        pulumi.set(self, "cooperativeness", value)
+
+    @_builtins.property
+    @pulumi.getter(name="domainKnowledge")
+    def domain_knowledge(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The background knowledge the synthetic customer brings to the conversation.
+        """
+        return pulumi.get(self, "domain_knowledge")
+
+    @domain_knowledge.setter
+    def domain_knowledge(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "domain_knowledge", value)
+
+    @_builtins.property
+    @pulumi.getter(name="emotionalState")
+    def emotional_state(self) -> pulumi.Input[Optional['TestCaseSyntheticCustomerPersonaEmotionalState']]:
+        """
+        How the synthetic customer feels.
+        """
+        return pulumi.get(self, "emotional_state")
+
+    @emotional_state.setter
+    def emotional_state(self, value: pulumi.Input[Optional['TestCaseSyntheticCustomerPersonaEmotionalState']]):
+        pulumi.set(self, "emotional_state", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def language(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The language the synthetic customer uses, for example en-US.
+        """
+        return pulumi.get(self, "language")
+
+    @language.setter
+    def language(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "language", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The name of the persona.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def voice(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The Amazon Polly voice used for the synthetic customer, for example Joanna.
+        """
+        return pulumi.get(self, "voice")
+
+    @voice.setter
+    def voice(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "voice", value)
+
+    @_builtins.property
+    @pulumi.getter(name="voiceEngine")
+    def voice_engine(self) -> pulumi.Input[Optional['TestCaseSyntheticCustomerPersonaVoiceEngine']]:
+        """
+        The Amazon Polly engine used to synthesize the synthetic customer's speech. It must be an engine that the selected Voice supports.
+        """
+        return pulumi.get(self, "voice_engine")
+
+    @voice_engine.setter
+    def voice_engine(self, value: pulumi.Input[Optional['TestCaseSyntheticCustomerPersonaVoiceEngine']]):
+        pulumi.set(self, "voice_engine", value)
+
+
+class TestCaseSyntheticCustomerScenarioArgsDict(TypedDict):
+    """
+    Defines the situation and goal of the synthetic customer.
+    """
+    expected_outcome: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The result that counts as success for the scenario.
+    """
+    goal: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    What the synthetic customer is trying to accomplish.
+    """
+    initial_query: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The synthetic customer's opening message.
+    """
+    known_inputs: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['TestCaseScenarioKnownInputArgsDict']]]]]
+    """
+    The inputs the synthetic customer knows and provides when asked.
+    """
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The name of the scenario.
+    """
+    stop_conditions: NotRequired[pulumi.Input[Optional['TestCaseScenarioStopConditionsArgsDict']]]
+
+@pulumi.input_type
+class TestCaseSyntheticCustomerScenarioArgs:
+    def __init__(__self__, *,
+                 expected_outcome: pulumi.Input[Optional[_builtins.str]] = None,
+                 goal: pulumi.Input[Optional[_builtins.str]] = None,
+                 initial_query: pulumi.Input[Optional[_builtins.str]] = None,
+                 known_inputs: pulumi.Input[Optional[Sequence[pulumi.Input['TestCaseScenarioKnownInputArgs']]]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 stop_conditions: pulumi.Input[Optional['TestCaseScenarioStopConditionsArgs']] = None):
+        """
+        Defines the situation and goal of the synthetic customer.
+
+        :param pulumi.Input[_builtins.str] expected_outcome: The result that counts as success for the scenario.
+        :param pulumi.Input[_builtins.str] goal: What the synthetic customer is trying to accomplish.
+        :param pulumi.Input[_builtins.str] initial_query: The synthetic customer's opening message.
+        :param pulumi.Input[Sequence[pulumi.Input['TestCaseScenarioKnownInputArgs']]] known_inputs: The inputs the synthetic customer knows and provides when asked.
+        :param pulumi.Input[_builtins.str] name: The name of the scenario.
+        """
+        if expected_outcome is not None:
+            pulumi.set(__self__, "expected_outcome", expected_outcome)
+        if goal is not None:
+            pulumi.set(__self__, "goal", goal)
+        if initial_query is not None:
+            pulumi.set(__self__, "initial_query", initial_query)
+        if known_inputs is not None:
+            pulumi.set(__self__, "known_inputs", known_inputs)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if stop_conditions is not None:
+            pulumi.set(__self__, "stop_conditions", stop_conditions)
+
+    @_builtins.property
+    @pulumi.getter(name="expectedOutcome")
+    def expected_outcome(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The result that counts as success for the scenario.
+        """
+        return pulumi.get(self, "expected_outcome")
+
+    @expected_outcome.setter
+    def expected_outcome(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "expected_outcome", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def goal(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        What the synthetic customer is trying to accomplish.
+        """
+        return pulumi.get(self, "goal")
+
+    @goal.setter
+    def goal(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "goal", value)
+
+    @_builtins.property
+    @pulumi.getter(name="initialQuery")
+    def initial_query(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The synthetic customer's opening message.
+        """
+        return pulumi.get(self, "initial_query")
+
+    @initial_query.setter
+    def initial_query(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "initial_query", value)
+
+    @_builtins.property
+    @pulumi.getter(name="knownInputs")
+    def known_inputs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['TestCaseScenarioKnownInputArgs']]]]:
+        """
+        The inputs the synthetic customer knows and provides when asked.
+        """
+        return pulumi.get(self, "known_inputs")
+
+    @known_inputs.setter
+    def known_inputs(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['TestCaseScenarioKnownInputArgs']]]]):
+        pulumi.set(self, "known_inputs", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The name of the scenario.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="stopConditions")
+    def stop_conditions(self) -> pulumi.Input[Optional['TestCaseScenarioStopConditionsArgs']]:
+        return pulumi.get(self, "stop_conditions")
+
+    @stop_conditions.setter
+    def stop_conditions(self, value: pulumi.Input[Optional['TestCaseScenarioStopConditionsArgs']]):
+        pulumi.set(self, "stop_conditions", value)
 
 
 class UserAfterContactWorkConfigArgsDict(TypedDict):

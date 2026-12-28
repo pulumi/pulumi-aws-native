@@ -18,11 +18,20 @@ namespace Pulumi.AwsNative.SageMaker.Inputs
         [Input("deploymentConfig")]
         public Input<Inputs.ClusterDeploymentConfigArgs>? DeploymentConfig { get; set; }
 
+        [Input("drainPolicy")]
+        public Input<Inputs.ClusterDrainPolicyArgs>? DrainPolicy { get; set; }
+
+        /// <summary>
+        /// The maximum time, in seconds, that automatic patching waits for instances to become idle after a scheduled patch starts. Applies only to the WhenIdle and WhenAllIdle strategies. The default is 86400 (24 hours).
+        /// </summary>
+        [Input("idleWaitWindowInSeconds")]
+        public Input<int>? IdleWaitWindowInSeconds { get; set; }
+
         [Input("patchSchedule")]
         public Input<Inputs.ClusterPatchScheduleArgs>? PatchSchedule { get; set; }
 
         /// <summary>
-        /// The patching strategy that determines when and how instances are patched. WhenIdle patches instances as they become idle. WhenAllIdle patches all instances when they are all idle.
+        /// The patching strategy that determines when and how instances are patched. WhenIdle patches instances as they become idle. WhenAllIdle patches all instances when they are all idle. DrainFirst evicts the running pods and then patches instances in batches; it requires MaximumBatchSize in DeploymentConfig and is available only for clusters that use Amazon EKS as the orchestrator.
         /// </summary>
         [Input("patchingStrategy", required: true)]
         public Input<Pulumi.AwsNative.SageMaker.ClusterAutoPatchConfigPatchingStrategy> PatchingStrategy { get; set; } = null!;

@@ -21,6 +21,15 @@ __all__ = [
     'PolicyDataRecoveryTargets',
     'PolicyMultiAzTargets',
     'PolicyMultiRegionTargets',
+    'ScoringConfigurationFailureModeAssessment',
+    'ScoringConfigurationFailureModeAssessmentRecency',
+    'ScoringConfigurationFailureModeFindingResolutionRate',
+    'ScoringConfigurationFailureModeFindingSeverity',
+    'ScoringConfigurationPolicyAchievability',
+    'ScoringConfigurationResilienceTesting',
+    'ScoringConfigurationSignals',
+    'ScoringConfigurationTestRunSuccessRate',
+    'ScoringConfigurationThresholds',
     'ServiceAssertionDefinition',
     'ServiceAssociatedSystem',
     'ServiceCrossAccountRoleConfiguration',
@@ -39,6 +48,7 @@ __all__ = [
     'ServiceS3ReportOutputConfiguration',
     'ServiceSloSource',
     'ServiceTargetSource',
+    'TestTemplateAction',
 ]
 
 @pulumi.output_type
@@ -222,6 +232,416 @@ class PolicyMultiRegionTargets(dict):
         Recovery Time Objective in minutes.
         """
         return pulumi.get(self, "rto_in_minutes")
+
+
+@pulumi.output_type
+class ScoringConfigurationFailureModeAssessment(dict):
+    """
+    The signals from failure mode assessments.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "failureModeAssessmentRecency":
+            suggest = "failure_mode_assessment_recency"
+        elif key == "failureModeFindingResolutionRate":
+            suggest = "failure_mode_finding_resolution_rate"
+        elif key == "failureModeFindingSeverity":
+            suggest = "failure_mode_finding_severity"
+        elif key == "policyAchievability":
+            suggest = "policy_achievability"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ScoringConfigurationFailureModeAssessment. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ScoringConfigurationFailureModeAssessment.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ScoringConfigurationFailureModeAssessment.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 failure_mode_assessment_recency: Optional['outputs.ScoringConfigurationFailureModeAssessmentRecency'] = None,
+                 failure_mode_finding_resolution_rate: Optional['outputs.ScoringConfigurationFailureModeFindingResolutionRate'] = None,
+                 failure_mode_finding_severity: Optional['outputs.ScoringConfigurationFailureModeFindingSeverity'] = None,
+                 policy_achievability: Optional['outputs.ScoringConfigurationPolicyAchievability'] = None):
+        """
+        The signals from failure mode assessments.
+
+        :param 'ScoringConfigurationFailureModeAssessmentRecency' failure_mode_assessment_recency: How recent the latest failure mode assessment is.
+        :param 'ScoringConfigurationFailureModeFindingResolutionRate' failure_mode_finding_resolution_rate: How many findings are resolved within the target time.
+        :param 'ScoringConfigurationFailureModeFindingSeverity' failure_mode_finding_severity: How severe the open failure mode findings are.
+        :param 'ScoringConfigurationPolicyAchievability' policy_achievability: How achievable the policy is.
+        """
+        if failure_mode_assessment_recency is not None:
+            pulumi.set(__self__, "failure_mode_assessment_recency", failure_mode_assessment_recency)
+        if failure_mode_finding_resolution_rate is not None:
+            pulumi.set(__self__, "failure_mode_finding_resolution_rate", failure_mode_finding_resolution_rate)
+        if failure_mode_finding_severity is not None:
+            pulumi.set(__self__, "failure_mode_finding_severity", failure_mode_finding_severity)
+        if policy_achievability is not None:
+            pulumi.set(__self__, "policy_achievability", policy_achievability)
+
+    @_builtins.property
+    @pulumi.getter(name="failureModeAssessmentRecency")
+    def failure_mode_assessment_recency(self) -> Optional['outputs.ScoringConfigurationFailureModeAssessmentRecency']:
+        """
+        How recent the latest failure mode assessment is.
+        """
+        return pulumi.get(self, "failure_mode_assessment_recency")
+
+    @_builtins.property
+    @pulumi.getter(name="failureModeFindingResolutionRate")
+    def failure_mode_finding_resolution_rate(self) -> Optional['outputs.ScoringConfigurationFailureModeFindingResolutionRate']:
+        """
+        How many findings are resolved within the target time.
+        """
+        return pulumi.get(self, "failure_mode_finding_resolution_rate")
+
+    @_builtins.property
+    @pulumi.getter(name="failureModeFindingSeverity")
+    def failure_mode_finding_severity(self) -> Optional['outputs.ScoringConfigurationFailureModeFindingSeverity']:
+        """
+        How severe the open failure mode findings are.
+        """
+        return pulumi.get(self, "failure_mode_finding_severity")
+
+    @_builtins.property
+    @pulumi.getter(name="policyAchievability")
+    def policy_achievability(self) -> Optional['outputs.ScoringConfigurationPolicyAchievability']:
+        """
+        How achievable the policy is.
+        """
+        return pulumi.get(self, "policy_achievability")
+
+
+@pulumi.output_type
+class ScoringConfigurationFailureModeAssessmentRecency(dict):
+    """
+    How recent the latest failure mode assessment is.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "stalenessThresholdDays":
+            suggest = "staleness_threshold_days"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ScoringConfigurationFailureModeAssessmentRecency. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ScoringConfigurationFailureModeAssessmentRecency.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ScoringConfigurationFailureModeAssessmentRecency.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 staleness_threshold_days: Optional[_builtins.int] = None,
+                 status: Optional['ScoringConfigurationSignalStatus'] = None,
+                 weight: Optional[_builtins.int] = None):
+        """
+        How recent the latest failure mode assessment is.
+
+        :param _builtins.int staleness_threshold_days: The number of days after which an assessment counts as stale.
+        """
+        if staleness_threshold_days is not None:
+            pulumi.set(__self__, "staleness_threshold_days", staleness_threshold_days)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+        if weight is not None:
+            pulumi.set(__self__, "weight", weight)
+
+    @_builtins.property
+    @pulumi.getter(name="stalenessThresholdDays")
+    def staleness_threshold_days(self) -> Optional[_builtins.int]:
+        """
+        The number of days after which an assessment counts as stale.
+        """
+        return pulumi.get(self, "staleness_threshold_days")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> Optional['ScoringConfigurationSignalStatus']:
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter
+    def weight(self) -> Optional[_builtins.int]:
+        return pulumi.get(self, "weight")
+
+
+@pulumi.output_type
+class ScoringConfigurationFailureModeFindingResolutionRate(dict):
+    """
+    How many findings are resolved within the target time.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "resolutionTargetDays":
+            suggest = "resolution_target_days"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ScoringConfigurationFailureModeFindingResolutionRate. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ScoringConfigurationFailureModeFindingResolutionRate.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ScoringConfigurationFailureModeFindingResolutionRate.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 resolution_target_days: Optional[_builtins.int] = None,
+                 status: Optional['ScoringConfigurationSignalStatus'] = None,
+                 weight: Optional[_builtins.int] = None):
+        """
+        How many findings are resolved within the target time.
+
+        :param _builtins.int resolution_target_days: The number of days within which a finding should be resolved.
+        """
+        if resolution_target_days is not None:
+            pulumi.set(__self__, "resolution_target_days", resolution_target_days)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+        if weight is not None:
+            pulumi.set(__self__, "weight", weight)
+
+    @_builtins.property
+    @pulumi.getter(name="resolutionTargetDays")
+    def resolution_target_days(self) -> Optional[_builtins.int]:
+        """
+        The number of days within which a finding should be resolved.
+        """
+        return pulumi.get(self, "resolution_target_days")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> Optional['ScoringConfigurationSignalStatus']:
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter
+    def weight(self) -> Optional[_builtins.int]:
+        return pulumi.get(self, "weight")
+
+
+@pulumi.output_type
+class ScoringConfigurationFailureModeFindingSeverity(dict):
+    """
+    How severe the open failure mode findings are.
+    """
+    def __init__(__self__, *,
+                 status: Optional['ScoringConfigurationSignalStatus'] = None,
+                 weight: Optional[_builtins.int] = None):
+        """
+        How severe the open failure mode findings are.
+        """
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+        if weight is not None:
+            pulumi.set(__self__, "weight", weight)
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> Optional['ScoringConfigurationSignalStatus']:
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter
+    def weight(self) -> Optional[_builtins.int]:
+        return pulumi.get(self, "weight")
+
+
+@pulumi.output_type
+class ScoringConfigurationPolicyAchievability(dict):
+    """
+    How achievable the policy is.
+    """
+    def __init__(__self__, *,
+                 status: Optional['ScoringConfigurationSignalStatus'] = None,
+                 weight: Optional[_builtins.int] = None):
+        """
+        How achievable the policy is.
+        """
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+        if weight is not None:
+            pulumi.set(__self__, "weight", weight)
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> Optional['ScoringConfigurationSignalStatus']:
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter
+    def weight(self) -> Optional[_builtins.int]:
+        return pulumi.get(self, "weight")
+
+
+@pulumi.output_type
+class ScoringConfigurationResilienceTesting(dict):
+    """
+    The signals from resilience tests.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "testRunSuccessRate":
+            suggest = "test_run_success_rate"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ScoringConfigurationResilienceTesting. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ScoringConfigurationResilienceTesting.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ScoringConfigurationResilienceTesting.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 test_run_success_rate: Optional['outputs.ScoringConfigurationTestRunSuccessRate'] = None):
+        """
+        The signals from resilience tests.
+
+        :param 'ScoringConfigurationTestRunSuccessRate' test_run_success_rate: The success rate of test runs.
+        """
+        if test_run_success_rate is not None:
+            pulumi.set(__self__, "test_run_success_rate", test_run_success_rate)
+
+    @_builtins.property
+    @pulumi.getter(name="testRunSuccessRate")
+    def test_run_success_rate(self) -> Optional['outputs.ScoringConfigurationTestRunSuccessRate']:
+        """
+        The success rate of test runs.
+        """
+        return pulumi.get(self, "test_run_success_rate")
+
+
+@pulumi.output_type
+class ScoringConfigurationSignals(dict):
+    """
+    The signals that make up the score.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "failureModeAssessment":
+            suggest = "failure_mode_assessment"
+        elif key == "resilienceTesting":
+            suggest = "resilience_testing"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ScoringConfigurationSignals. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ScoringConfigurationSignals.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ScoringConfigurationSignals.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 failure_mode_assessment: Optional['outputs.ScoringConfigurationFailureModeAssessment'] = None,
+                 resilience_testing: Optional['outputs.ScoringConfigurationResilienceTesting'] = None):
+        """
+        The signals that make up the score.
+
+        :param 'ScoringConfigurationFailureModeAssessment' failure_mode_assessment: The signals from failure mode assessments.
+        :param 'ScoringConfigurationResilienceTesting' resilience_testing: The signals from resilience tests.
+        """
+        if failure_mode_assessment is not None:
+            pulumi.set(__self__, "failure_mode_assessment", failure_mode_assessment)
+        if resilience_testing is not None:
+            pulumi.set(__self__, "resilience_testing", resilience_testing)
+
+    @_builtins.property
+    @pulumi.getter(name="failureModeAssessment")
+    def failure_mode_assessment(self) -> Optional['outputs.ScoringConfigurationFailureModeAssessment']:
+        """
+        The signals from failure mode assessments.
+        """
+        return pulumi.get(self, "failure_mode_assessment")
+
+    @_builtins.property
+    @pulumi.getter(name="resilienceTesting")
+    def resilience_testing(self) -> Optional['outputs.ScoringConfigurationResilienceTesting']:
+        """
+        The signals from resilience tests.
+        """
+        return pulumi.get(self, "resilience_testing")
+
+
+@pulumi.output_type
+class ScoringConfigurationTestRunSuccessRate(dict):
+    """
+    The success rate of test runs.
+    """
+    def __init__(__self__, *,
+                 status: Optional['ScoringConfigurationSignalStatus'] = None,
+                 weight: Optional[_builtins.int] = None):
+        """
+        The success rate of test runs.
+        """
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+        if weight is not None:
+            pulumi.set(__self__, "weight", weight)
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> Optional['ScoringConfigurationSignalStatus']:
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter
+    def weight(self) -> Optional[_builtins.int]:
+        return pulumi.get(self, "weight")
+
+
+@pulumi.output_type
+class ScoringConfigurationThresholds(dict):
+    """
+    The minimum scores of the GOOD and FAIR bands. Good must be greater than Fair.
+    """
+    def __init__(__self__, *,
+                 fair: Optional[_builtins.int] = None,
+                 good: Optional[_builtins.int] = None):
+        """
+        The minimum scores of the GOOD and FAIR bands. Good must be greater than Fair.
+
+        :param _builtins.int fair: The minimum score of the FAIR band.
+        :param _builtins.int good: The minimum score of the GOOD band.
+        """
+        if fair is not None:
+            pulumi.set(__self__, "fair", fair)
+        if good is not None:
+            pulumi.set(__self__, "good", good)
+
+    @_builtins.property
+    @pulumi.getter
+    def fair(self) -> Optional[_builtins.int]:
+        """
+        The minimum score of the FAIR band.
+        """
+        return pulumi.get(self, "fair")
+
+    @_builtins.property
+    @pulumi.getter
+    def good(self) -> Optional[_builtins.int]:
+        """
+        The minimum score of the GOOD band.
+        """
+        return pulumi.get(self, "good")
 
 
 @pulumi.output_type
@@ -1066,5 +1486,79 @@ class ServiceTargetSource(dict):
     @pulumi.getter
     def value(self) -> Optional[_builtins.int]:
         return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class TestTemplateAction(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "actionId":
+            suggest = "action_id"
+        elif key == "actionName":
+            suggest = "action_name"
+        elif key == "startAfter":
+            suggest = "start_after"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in TestTemplateAction. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        TestTemplateAction.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        TestTemplateAction.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 action_id: _builtins.str,
+                 action_name: _builtins.str,
+                 parameters: Optional[Mapping[str, _builtins.str]] = None,
+                 start_after: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param _builtins.str action_id: The AWS FIS action ID, for example aws:ec2:stop-instances.
+        :param _builtins.str action_name: A name for the action, unique within the template.
+        :param Mapping[str, _builtins.str] parameters: The AWS FIS action parameters.
+        :param Sequence[_builtins.str] start_after: The names of the actions that must finish before this action starts.
+        """
+        pulumi.set(__self__, "action_id", action_id)
+        pulumi.set(__self__, "action_name", action_name)
+        if parameters is not None:
+            pulumi.set(__self__, "parameters", parameters)
+        if start_after is not None:
+            pulumi.set(__self__, "start_after", start_after)
+
+    @_builtins.property
+    @pulumi.getter(name="actionId")
+    def action_id(self) -> _builtins.str:
+        """
+        The AWS FIS action ID, for example aws:ec2:stop-instances.
+        """
+        return pulumi.get(self, "action_id")
+
+    @_builtins.property
+    @pulumi.getter(name="actionName")
+    def action_name(self) -> _builtins.str:
+        """
+        A name for the action, unique within the template.
+        """
+        return pulumi.get(self, "action_name")
+
+    @_builtins.property
+    @pulumi.getter
+    def parameters(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        The AWS FIS action parameters.
+        """
+        return pulumi.get(self, "parameters")
+
+    @_builtins.property
+    @pulumi.getter(name="startAfter")
+    def start_after(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        The names of the actions that must finish before this action starts.
+        """
+        return pulumi.get(self, "start_after")
 
 

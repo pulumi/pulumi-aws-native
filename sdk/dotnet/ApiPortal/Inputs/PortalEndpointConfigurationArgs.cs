@@ -11,15 +11,18 @@ namespace Pulumi.AwsNative.ApiPortal.Inputs
 {
 
     /// <summary>
-    /// Represents an endpoint configuration for a portal.
+    /// The domains a portal is served on.
     /// </summary>
     public sealed class PortalEndpointConfigurationArgs : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// Serve the portal on your own domain, using a certificate from AWS Certificate Manager.
+        /// </summary>
         [Input("acmManaged")]
         public Input<Inputs.PortalAcmManagedArgs>? AcmManaged { get; set; }
 
         /// <summary>
-        /// The ARN of the ACM certificate.
+        /// The ARN of the ACM certificate for the custom domain. Absent if the portal has no custom domain.
         /// </summary>
         [Input("certificateArn")]
         public Input<string>? CertificateArn { get; set; }
@@ -30,17 +33,20 @@ namespace Pulumi.AwsNative.ApiPortal.Inputs
         [Input("domainName")]
         public Input<string>? DomainName { get; set; }
 
+        /// <summary>
+        /// Serve the portal only on its default domain.
+        /// </summary>
         [Input("none")]
         public Input<Inputs.PortalNoneArgs>? None { get; set; }
 
         /// <summary>
-        /// The portal default domain name. Generated and managed by API Portal.
+        /// The default domain name assigned to the portal.
         /// </summary>
         [Input("portalDefaultDomainName")]
         public Input<string>? PortalDefaultDomainName { get; set; }
 
         /// <summary>
-        /// The portal domain hosted zone identifier.
+        /// The ID of the hosted zone for the portal's distribution. Use it to create an alias record for a custom domain.
         /// </summary>
         [Input("portalDomainHostedZoneId")]
         public Input<string>? PortalDomainHostedZoneId { get; set; }

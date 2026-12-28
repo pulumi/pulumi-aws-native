@@ -13,11 +13,11 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
-// A key-value filter pair used in container association monitoring configurations to narrow which containers are tracked.
+// A key-value filter pair used in container association monitoring configurations to narrow which containers are tracked. The key must match exactly, except that the Amazon EKS key namespace isn't case sensitive. The value can be an exact value or a wildcard pattern.
 type ContainerAssociationContainerAttribute struct {
-	// The attribute key to filter on.
+	// The attribute key to filter on. For Amazon EKS, specify namespace to filter by namespace, or specify a Kubernetes label key. The key namespace isn't case sensitive, and label keys are case sensitive. For Amazon ECS, specify a container instance attribute name. Keys don't support wildcards. The key can be 1-256 characters. Valid characters are letters (A-Z, a-z), numbers, hyphens (-), underscores (_), periods (.), and forward slashes (/).
 	Key string `pulumi:"key"`
-	// The attribute value to match.
+	// The attribute value to match. You can specify an exact value, such as payments-api, or a wildcard pattern, such as payments-*. The value can be 1-256 characters. Valid characters are letters (A-Z, a-z), numbers, hyphens (-), underscores (_), periods (.), forward slashes (/), colons (:), asterisks (*), and backslashes (\). An asterisk matches zero or more characters, and the pattern must match the entire value. Matching is case sensitive. To match a literal asterisk, use \*. To match a literal backslash, use \\. A value can contain at most 10 unescaped asterisks and can't end with a single unescaped backslash.
 	Value string `pulumi:"value"`
 }
 
@@ -32,11 +32,11 @@ type ContainerAssociationContainerAttributeInput interface {
 	ToContainerAssociationContainerAttributeOutputWithContext(context.Context) ContainerAssociationContainerAttributeOutput
 }
 
-// A key-value filter pair used in container association monitoring configurations to narrow which containers are tracked.
+// A key-value filter pair used in container association monitoring configurations to narrow which containers are tracked. The key must match exactly, except that the Amazon EKS key namespace isn't case sensitive. The value can be an exact value or a wildcard pattern.
 type ContainerAssociationContainerAttributeArgs struct {
-	// The attribute key to filter on.
+	// The attribute key to filter on. For Amazon EKS, specify namespace to filter by namespace, or specify a Kubernetes label key. The key namespace isn't case sensitive, and label keys are case sensitive. For Amazon ECS, specify a container instance attribute name. Keys don't support wildcards. The key can be 1-256 characters. Valid characters are letters (A-Z, a-z), numbers, hyphens (-), underscores (_), periods (.), and forward slashes (/).
 	Key pulumi.StringInput `pulumi:"key"`
-	// The attribute value to match.
+	// The attribute value to match. You can specify an exact value, such as payments-api, or a wildcard pattern, such as payments-*. The value can be 1-256 characters. Valid characters are letters (A-Z, a-z), numbers, hyphens (-), underscores (_), periods (.), forward slashes (/), colons (:), asterisks (*), and backslashes (\). An asterisk matches zero or more characters, and the pattern must match the entire value. Matching is case sensitive. To match a literal asterisk, use \*. To match a literal backslash, use \\. A value can contain at most 10 unescaped asterisks and can't end with a single unescaped backslash.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -77,7 +77,7 @@ func (i ContainerAssociationContainerAttributeArray) ToContainerAssociationConta
 	return pulumi.ToOutputWithContext(ctx, i).(ContainerAssociationContainerAttributeArrayOutput)
 }
 
-// A key-value filter pair used in container association monitoring configurations to narrow which containers are tracked.
+// A key-value filter pair used in container association monitoring configurations to narrow which containers are tracked. The key must match exactly, except that the Amazon EKS key namespace isn't case sensitive. The value can be an exact value or a wildcard pattern.
 type ContainerAssociationContainerAttributeOutput struct{ *pulumi.OutputState }
 
 func (ContainerAssociationContainerAttributeOutput) ElementType() reflect.Type {
@@ -92,12 +92,12 @@ func (o ContainerAssociationContainerAttributeOutput) ToContainerAssociationCont
 	return o
 }
 
-// The attribute key to filter on.
+// The attribute key to filter on. For Amazon EKS, specify namespace to filter by namespace, or specify a Kubernetes label key. The key namespace isn't case sensitive, and label keys are case sensitive. For Amazon ECS, specify a container instance attribute name. Keys don't support wildcards. The key can be 1-256 characters. Valid characters are letters (A-Z, a-z), numbers, hyphens (-), underscores (_), periods (.), and forward slashes (/).
 func (o ContainerAssociationContainerAttributeOutput) Key() pulumi.StringOutput {
 	return o.ApplyT(func(v ContainerAssociationContainerAttribute) string { return v.Key }).(pulumi.StringOutput)
 }
 
-// The attribute value to match.
+// The attribute value to match. You can specify an exact value, such as payments-api, or a wildcard pattern, such as payments-*. The value can be 1-256 characters. Valid characters are letters (A-Z, a-z), numbers, hyphens (-), underscores (_), periods (.), forward slashes (/), colons (:), asterisks (*), and backslashes (\). An asterisk matches zero or more characters, and the pattern must match the entire value. Matching is case sensitive. To match a literal asterisk, use \*. To match a literal backslash, use \\. A value can contain at most 10 unescaped asterisks and can't end with a single unescaped backslash.
 func (o ContainerAssociationContainerAttributeOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v ContainerAssociationContainerAttribute) string { return v.Value }).(pulumi.StringOutput)
 }
@@ -122,9 +122,231 @@ func (o ContainerAssociationContainerAttributeArrayOutput) Index(i pulumi.IntInp
 	}).(ContainerAssociationContainerAttributeOutput)
 }
 
-// Contains the monitoring configuration for a single cluster in a container association. Specifies the cluster ARN and optional attribute filters to narrow which containers are tracked.
+// A group of key-value filters used to narrow which containers are tracked. A container matches the group only if it matches every filter in the group.
+type ContainerAssociationContainerAttributeFilterGroup struct {
+	// The filters in this group. A container matches the group only if it matches every filter in the list. You can specify 1 to 10 filters.
+	AttributeFilters []ContainerAssociationContainerAttributePredicate `pulumi:"attributeFilters"`
+}
+
+// ContainerAssociationContainerAttributeFilterGroupInput is an input type that accepts ContainerAssociationContainerAttributeFilterGroupArgs and ContainerAssociationContainerAttributeFilterGroupOutput values.
+// You can construct a concrete instance of `ContainerAssociationContainerAttributeFilterGroupInput` via:
+//
+//	ContainerAssociationContainerAttributeFilterGroupArgs{...}
+type ContainerAssociationContainerAttributeFilterGroupInput interface {
+	pulumi.Input
+
+	ToContainerAssociationContainerAttributeFilterGroupOutput() ContainerAssociationContainerAttributeFilterGroupOutput
+	ToContainerAssociationContainerAttributeFilterGroupOutputWithContext(context.Context) ContainerAssociationContainerAttributeFilterGroupOutput
+}
+
+// A group of key-value filters used to narrow which containers are tracked. A container matches the group only if it matches every filter in the group.
+type ContainerAssociationContainerAttributeFilterGroupArgs struct {
+	// The filters in this group. A container matches the group only if it matches every filter in the list. You can specify 1 to 10 filters.
+	AttributeFilters ContainerAssociationContainerAttributePredicateArrayInput `pulumi:"attributeFilters"`
+}
+
+func (ContainerAssociationContainerAttributeFilterGroupArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ContainerAssociationContainerAttributeFilterGroup)(nil)).Elem()
+}
+
+func (i ContainerAssociationContainerAttributeFilterGroupArgs) ToContainerAssociationContainerAttributeFilterGroupOutput() ContainerAssociationContainerAttributeFilterGroupOutput {
+	return i.ToContainerAssociationContainerAttributeFilterGroupOutputWithContext(context.Background())
+}
+
+func (i ContainerAssociationContainerAttributeFilterGroupArgs) ToContainerAssociationContainerAttributeFilterGroupOutputWithContext(ctx context.Context) ContainerAssociationContainerAttributeFilterGroupOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ContainerAssociationContainerAttributeFilterGroupOutput)
+}
+
+// ContainerAssociationContainerAttributeFilterGroupArrayInput is an input type that accepts ContainerAssociationContainerAttributeFilterGroupArray and ContainerAssociationContainerAttributeFilterGroupArrayOutput values.
+// You can construct a concrete instance of `ContainerAssociationContainerAttributeFilterGroupArrayInput` via:
+//
+//	ContainerAssociationContainerAttributeFilterGroupArray{ ContainerAssociationContainerAttributeFilterGroupArgs{...} }
+type ContainerAssociationContainerAttributeFilterGroupArrayInput interface {
+	pulumi.Input
+
+	ToContainerAssociationContainerAttributeFilterGroupArrayOutput() ContainerAssociationContainerAttributeFilterGroupArrayOutput
+	ToContainerAssociationContainerAttributeFilterGroupArrayOutputWithContext(context.Context) ContainerAssociationContainerAttributeFilterGroupArrayOutput
+}
+
+type ContainerAssociationContainerAttributeFilterGroupArray []ContainerAssociationContainerAttributeFilterGroupInput
+
+func (ContainerAssociationContainerAttributeFilterGroupArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ContainerAssociationContainerAttributeFilterGroup)(nil)).Elem()
+}
+
+func (i ContainerAssociationContainerAttributeFilterGroupArray) ToContainerAssociationContainerAttributeFilterGroupArrayOutput() ContainerAssociationContainerAttributeFilterGroupArrayOutput {
+	return i.ToContainerAssociationContainerAttributeFilterGroupArrayOutputWithContext(context.Background())
+}
+
+func (i ContainerAssociationContainerAttributeFilterGroupArray) ToContainerAssociationContainerAttributeFilterGroupArrayOutputWithContext(ctx context.Context) ContainerAssociationContainerAttributeFilterGroupArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ContainerAssociationContainerAttributeFilterGroupArrayOutput)
+}
+
+// A group of key-value filters used to narrow which containers are tracked. A container matches the group only if it matches every filter in the group.
+type ContainerAssociationContainerAttributeFilterGroupOutput struct{ *pulumi.OutputState }
+
+func (ContainerAssociationContainerAttributeFilterGroupOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ContainerAssociationContainerAttributeFilterGroup)(nil)).Elem()
+}
+
+func (o ContainerAssociationContainerAttributeFilterGroupOutput) ToContainerAssociationContainerAttributeFilterGroupOutput() ContainerAssociationContainerAttributeFilterGroupOutput {
+	return o
+}
+
+func (o ContainerAssociationContainerAttributeFilterGroupOutput) ToContainerAssociationContainerAttributeFilterGroupOutputWithContext(ctx context.Context) ContainerAssociationContainerAttributeFilterGroupOutput {
+	return o
+}
+
+// The filters in this group. A container matches the group only if it matches every filter in the list. You can specify 1 to 10 filters.
+func (o ContainerAssociationContainerAttributeFilterGroupOutput) AttributeFilters() ContainerAssociationContainerAttributePredicateArrayOutput {
+	return o.ApplyT(func(v ContainerAssociationContainerAttributeFilterGroup) []ContainerAssociationContainerAttributePredicate {
+		return v.AttributeFilters
+	}).(ContainerAssociationContainerAttributePredicateArrayOutput)
+}
+
+type ContainerAssociationContainerAttributeFilterGroupArrayOutput struct{ *pulumi.OutputState }
+
+func (ContainerAssociationContainerAttributeFilterGroupArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ContainerAssociationContainerAttributeFilterGroup)(nil)).Elem()
+}
+
+func (o ContainerAssociationContainerAttributeFilterGroupArrayOutput) ToContainerAssociationContainerAttributeFilterGroupArrayOutput() ContainerAssociationContainerAttributeFilterGroupArrayOutput {
+	return o
+}
+
+func (o ContainerAssociationContainerAttributeFilterGroupArrayOutput) ToContainerAssociationContainerAttributeFilterGroupArrayOutputWithContext(ctx context.Context) ContainerAssociationContainerAttributeFilterGroupArrayOutput {
+	return o
+}
+
+func (o ContainerAssociationContainerAttributeFilterGroupArrayOutput) Index(i pulumi.IntInput) ContainerAssociationContainerAttributeFilterGroupOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ContainerAssociationContainerAttributeFilterGroup {
+		return vs[0].([]ContainerAssociationContainerAttributeFilterGroup)[vs[1].(int)]
+	}).(ContainerAssociationContainerAttributeFilterGroupOutput)
+}
+
+// A key-value filter pair used in attribute filter groups to narrow which containers are tracked. The key must match exactly, except that the Amazon EKS key namespace isn't case sensitive. The value can be an exact value or a wildcard pattern. To exclude containers that match the value, set Negated to true.
+type ContainerAssociationContainerAttributePredicate struct {
+	// The attribute key to filter on. For Amazon EKS, specify namespace to filter by namespace, or specify a Kubernetes label key. The key namespace isn't case sensitive, and label keys are case sensitive. For Amazon ECS, specify a container instance attribute name. Keys don't support wildcards. The key can be 1-256 characters. Valid characters are letters (A-Z, a-z), numbers, hyphens (-), underscores (_), periods (.), and forward slashes (/).
+	Key string `pulumi:"key"`
+	// Specifies whether to exclude containers that match the filter. If true, a container matches when it has the attribute key and its value doesn't match Value. The default is false. A container that doesn't have the attribute key never matches the filter, whether or not it is negated.
+	Negated *bool `pulumi:"negated"`
+	// The attribute value to match. You can specify an exact value, such as payments-api, or a wildcard pattern, such as payments-*. The value can be 1-256 characters. Valid characters are letters (A-Z, a-z), numbers, hyphens (-), underscores (_), periods (.), forward slashes (/), colons (:), asterisks (*), and backslashes (\). An asterisk matches zero or more characters, and the pattern must match the entire value. Matching is case sensitive. To match a literal asterisk, use \*. To match a literal backslash, use \\. A value can contain at most 10 unescaped asterisks and can't end with a single unescaped backslash.
+	Value string `pulumi:"value"`
+}
+
+// ContainerAssociationContainerAttributePredicateInput is an input type that accepts ContainerAssociationContainerAttributePredicateArgs and ContainerAssociationContainerAttributePredicateOutput values.
+// You can construct a concrete instance of `ContainerAssociationContainerAttributePredicateInput` via:
+//
+//	ContainerAssociationContainerAttributePredicateArgs{...}
+type ContainerAssociationContainerAttributePredicateInput interface {
+	pulumi.Input
+
+	ToContainerAssociationContainerAttributePredicateOutput() ContainerAssociationContainerAttributePredicateOutput
+	ToContainerAssociationContainerAttributePredicateOutputWithContext(context.Context) ContainerAssociationContainerAttributePredicateOutput
+}
+
+// A key-value filter pair used in attribute filter groups to narrow which containers are tracked. The key must match exactly, except that the Amazon EKS key namespace isn't case sensitive. The value can be an exact value or a wildcard pattern. To exclude containers that match the value, set Negated to true.
+type ContainerAssociationContainerAttributePredicateArgs struct {
+	// The attribute key to filter on. For Amazon EKS, specify namespace to filter by namespace, or specify a Kubernetes label key. The key namespace isn't case sensitive, and label keys are case sensitive. For Amazon ECS, specify a container instance attribute name. Keys don't support wildcards. The key can be 1-256 characters. Valid characters are letters (A-Z, a-z), numbers, hyphens (-), underscores (_), periods (.), and forward slashes (/).
+	Key pulumi.StringInput `pulumi:"key"`
+	// Specifies whether to exclude containers that match the filter. If true, a container matches when it has the attribute key and its value doesn't match Value. The default is false. A container that doesn't have the attribute key never matches the filter, whether or not it is negated.
+	Negated pulumi.BoolPtrInput `pulumi:"negated"`
+	// The attribute value to match. You can specify an exact value, such as payments-api, or a wildcard pattern, such as payments-*. The value can be 1-256 characters. Valid characters are letters (A-Z, a-z), numbers, hyphens (-), underscores (_), periods (.), forward slashes (/), colons (:), asterisks (*), and backslashes (\). An asterisk matches zero or more characters, and the pattern must match the entire value. Matching is case sensitive. To match a literal asterisk, use \*. To match a literal backslash, use \\. A value can contain at most 10 unescaped asterisks and can't end with a single unescaped backslash.
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (ContainerAssociationContainerAttributePredicateArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ContainerAssociationContainerAttributePredicate)(nil)).Elem()
+}
+
+func (i ContainerAssociationContainerAttributePredicateArgs) ToContainerAssociationContainerAttributePredicateOutput() ContainerAssociationContainerAttributePredicateOutput {
+	return i.ToContainerAssociationContainerAttributePredicateOutputWithContext(context.Background())
+}
+
+func (i ContainerAssociationContainerAttributePredicateArgs) ToContainerAssociationContainerAttributePredicateOutputWithContext(ctx context.Context) ContainerAssociationContainerAttributePredicateOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ContainerAssociationContainerAttributePredicateOutput)
+}
+
+// ContainerAssociationContainerAttributePredicateArrayInput is an input type that accepts ContainerAssociationContainerAttributePredicateArray and ContainerAssociationContainerAttributePredicateArrayOutput values.
+// You can construct a concrete instance of `ContainerAssociationContainerAttributePredicateArrayInput` via:
+//
+//	ContainerAssociationContainerAttributePredicateArray{ ContainerAssociationContainerAttributePredicateArgs{...} }
+type ContainerAssociationContainerAttributePredicateArrayInput interface {
+	pulumi.Input
+
+	ToContainerAssociationContainerAttributePredicateArrayOutput() ContainerAssociationContainerAttributePredicateArrayOutput
+	ToContainerAssociationContainerAttributePredicateArrayOutputWithContext(context.Context) ContainerAssociationContainerAttributePredicateArrayOutput
+}
+
+type ContainerAssociationContainerAttributePredicateArray []ContainerAssociationContainerAttributePredicateInput
+
+func (ContainerAssociationContainerAttributePredicateArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ContainerAssociationContainerAttributePredicate)(nil)).Elem()
+}
+
+func (i ContainerAssociationContainerAttributePredicateArray) ToContainerAssociationContainerAttributePredicateArrayOutput() ContainerAssociationContainerAttributePredicateArrayOutput {
+	return i.ToContainerAssociationContainerAttributePredicateArrayOutputWithContext(context.Background())
+}
+
+func (i ContainerAssociationContainerAttributePredicateArray) ToContainerAssociationContainerAttributePredicateArrayOutputWithContext(ctx context.Context) ContainerAssociationContainerAttributePredicateArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ContainerAssociationContainerAttributePredicateArrayOutput)
+}
+
+// A key-value filter pair used in attribute filter groups to narrow which containers are tracked. The key must match exactly, except that the Amazon EKS key namespace isn't case sensitive. The value can be an exact value or a wildcard pattern. To exclude containers that match the value, set Negated to true.
+type ContainerAssociationContainerAttributePredicateOutput struct{ *pulumi.OutputState }
+
+func (ContainerAssociationContainerAttributePredicateOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ContainerAssociationContainerAttributePredicate)(nil)).Elem()
+}
+
+func (o ContainerAssociationContainerAttributePredicateOutput) ToContainerAssociationContainerAttributePredicateOutput() ContainerAssociationContainerAttributePredicateOutput {
+	return o
+}
+
+func (o ContainerAssociationContainerAttributePredicateOutput) ToContainerAssociationContainerAttributePredicateOutputWithContext(ctx context.Context) ContainerAssociationContainerAttributePredicateOutput {
+	return o
+}
+
+// The attribute key to filter on. For Amazon EKS, specify namespace to filter by namespace, or specify a Kubernetes label key. The key namespace isn't case sensitive, and label keys are case sensitive. For Amazon ECS, specify a container instance attribute name. Keys don't support wildcards. The key can be 1-256 characters. Valid characters are letters (A-Z, a-z), numbers, hyphens (-), underscores (_), periods (.), and forward slashes (/).
+func (o ContainerAssociationContainerAttributePredicateOutput) Key() pulumi.StringOutput {
+	return o.ApplyT(func(v ContainerAssociationContainerAttributePredicate) string { return v.Key }).(pulumi.StringOutput)
+}
+
+// Specifies whether to exclude containers that match the filter. If true, a container matches when it has the attribute key and its value doesn't match Value. The default is false. A container that doesn't have the attribute key never matches the filter, whether or not it is negated.
+func (o ContainerAssociationContainerAttributePredicateOutput) Negated() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v ContainerAssociationContainerAttributePredicate) *bool { return v.Negated }).(pulumi.BoolPtrOutput)
+}
+
+// The attribute value to match. You can specify an exact value, such as payments-api, or a wildcard pattern, such as payments-*. The value can be 1-256 characters. Valid characters are letters (A-Z, a-z), numbers, hyphens (-), underscores (_), periods (.), forward slashes (/), colons (:), asterisks (*), and backslashes (\). An asterisk matches zero or more characters, and the pattern must match the entire value. Matching is case sensitive. To match a literal asterisk, use \*. To match a literal backslash, use \\. A value can contain at most 10 unescaped asterisks and can't end with a single unescaped backslash.
+func (o ContainerAssociationContainerAttributePredicateOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v ContainerAssociationContainerAttributePredicate) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type ContainerAssociationContainerAttributePredicateArrayOutput struct{ *pulumi.OutputState }
+
+func (ContainerAssociationContainerAttributePredicateArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ContainerAssociationContainerAttributePredicate)(nil)).Elem()
+}
+
+func (o ContainerAssociationContainerAttributePredicateArrayOutput) ToContainerAssociationContainerAttributePredicateArrayOutput() ContainerAssociationContainerAttributePredicateArrayOutput {
+	return o
+}
+
+func (o ContainerAssociationContainerAttributePredicateArrayOutput) ToContainerAssociationContainerAttributePredicateArrayOutputWithContext(ctx context.Context) ContainerAssociationContainerAttributePredicateArrayOutput {
+	return o
+}
+
+func (o ContainerAssociationContainerAttributePredicateArrayOutput) Index(i pulumi.IntInput) ContainerAssociationContainerAttributePredicateOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ContainerAssociationContainerAttributePredicate {
+		return vs[0].([]ContainerAssociationContainerAttributePredicate)[vs[1].(int)]
+	}).(ContainerAssociationContainerAttributePredicateOutput)
+}
+
+// Contains the monitoring configuration for a single cluster in a container association. Specifies the cluster ARN and either optional attribute filters or optional attribute filter groups to narrow which containers are tracked.
 type ContainerAssociationContainerMonitoringConfiguration struct {
-	// Key-value pairs that filter which containers are tracked. For Amazon EKS, you can filter by namespace and Kubernetes labels. For Amazon ECS, you can filter by container instance attributes (EC2 launch type only).
+	// Groups of key-value filters that select which containers are tracked. A container is tracked if it matches every filter in at least one group. You can specify up to 10 groups. You can specify either AttributeFilters or AttributeFilterGroups, but not both. For Amazon EKS, you can filter by namespace and Kubernetes labels. For Amazon ECS, you can filter by container instance attributes (EC2 launch type only).
+	AttributeFilterGroups []ContainerAssociationContainerAttributeFilterGroup `pulumi:"attributeFilterGroups"`
+	// Key-value pairs that filter which containers are tracked. A container is tracked only if it matches every filter in the list. You can specify either AttributeFilters or AttributeFilterGroups, but not both. For Amazon EKS, you can filter by namespace and Kubernetes labels. For Amazon ECS, you can filter by container instance attributes (EC2 launch type only).
 	AttributeFilters []ContainerAssociationContainerAttribute `pulumi:"attributeFilters"`
 	// The ARN of the Amazon ECS or Amazon EKS cluster to monitor. The cluster must be in the same Region and account as the container association.
 	ClusterArn string `pulumi:"clusterArn"`
@@ -141,9 +363,11 @@ type ContainerAssociationContainerMonitoringConfigurationInput interface {
 	ToContainerAssociationContainerMonitoringConfigurationOutputWithContext(context.Context) ContainerAssociationContainerMonitoringConfigurationOutput
 }
 
-// Contains the monitoring configuration for a single cluster in a container association. Specifies the cluster ARN and optional attribute filters to narrow which containers are tracked.
+// Contains the monitoring configuration for a single cluster in a container association. Specifies the cluster ARN and either optional attribute filters or optional attribute filter groups to narrow which containers are tracked.
 type ContainerAssociationContainerMonitoringConfigurationArgs struct {
-	// Key-value pairs that filter which containers are tracked. For Amazon EKS, you can filter by namespace and Kubernetes labels. For Amazon ECS, you can filter by container instance attributes (EC2 launch type only).
+	// Groups of key-value filters that select which containers are tracked. A container is tracked if it matches every filter in at least one group. You can specify up to 10 groups. You can specify either AttributeFilters or AttributeFilterGroups, but not both. For Amazon EKS, you can filter by namespace and Kubernetes labels. For Amazon ECS, you can filter by container instance attributes (EC2 launch type only).
+	AttributeFilterGroups ContainerAssociationContainerAttributeFilterGroupArrayInput `pulumi:"attributeFilterGroups"`
+	// Key-value pairs that filter which containers are tracked. A container is tracked only if it matches every filter in the list. You can specify either AttributeFilters or AttributeFilterGroups, but not both. For Amazon EKS, you can filter by namespace and Kubernetes labels. For Amazon ECS, you can filter by container instance attributes (EC2 launch type only).
 	AttributeFilters ContainerAssociationContainerAttributeArrayInput `pulumi:"attributeFilters"`
 	// The ARN of the Amazon ECS or Amazon EKS cluster to monitor. The cluster must be in the same Region and account as the container association.
 	ClusterArn pulumi.StringInput `pulumi:"clusterArn"`
@@ -186,7 +410,7 @@ func (i ContainerAssociationContainerMonitoringConfigurationArray) ToContainerAs
 	return pulumi.ToOutputWithContext(ctx, i).(ContainerAssociationContainerMonitoringConfigurationArrayOutput)
 }
 
-// Contains the monitoring configuration for a single cluster in a container association. Specifies the cluster ARN and optional attribute filters to narrow which containers are tracked.
+// Contains the monitoring configuration for a single cluster in a container association. Specifies the cluster ARN and either optional attribute filters or optional attribute filter groups to narrow which containers are tracked.
 type ContainerAssociationContainerMonitoringConfigurationOutput struct{ *pulumi.OutputState }
 
 func (ContainerAssociationContainerMonitoringConfigurationOutput) ElementType() reflect.Type {
@@ -201,7 +425,14 @@ func (o ContainerAssociationContainerMonitoringConfigurationOutput) ToContainerA
 	return o
 }
 
-// Key-value pairs that filter which containers are tracked. For Amazon EKS, you can filter by namespace and Kubernetes labels. For Amazon ECS, you can filter by container instance attributes (EC2 launch type only).
+// Groups of key-value filters that select which containers are tracked. A container is tracked if it matches every filter in at least one group. You can specify up to 10 groups. You can specify either AttributeFilters or AttributeFilterGroups, but not both. For Amazon EKS, you can filter by namespace and Kubernetes labels. For Amazon ECS, you can filter by container instance attributes (EC2 launch type only).
+func (o ContainerAssociationContainerMonitoringConfigurationOutput) AttributeFilterGroups() ContainerAssociationContainerAttributeFilterGroupArrayOutput {
+	return o.ApplyT(func(v ContainerAssociationContainerMonitoringConfiguration) []ContainerAssociationContainerAttributeFilterGroup {
+		return v.AttributeFilterGroups
+	}).(ContainerAssociationContainerAttributeFilterGroupArrayOutput)
+}
+
+// Key-value pairs that filter which containers are tracked. A container is tracked only if it matches every filter in the list. You can specify either AttributeFilters or AttributeFilterGroups, but not both. For Amazon EKS, you can filter by namespace and Kubernetes labels. For Amazon ECS, you can filter by container instance attributes (EC2 launch type only).
 func (o ContainerAssociationContainerMonitoringConfigurationOutput) AttributeFilters() ContainerAssociationContainerAttributeArrayOutput {
 	return o.ApplyT(func(v ContainerAssociationContainerMonitoringConfiguration) []ContainerAssociationContainerAttribute {
 		return v.AttributeFilters
@@ -7493,6 +7724,10 @@ type VpcEndpointAssociationTag struct {
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ContainerAssociationContainerAttributeInput)(nil)).Elem(), ContainerAssociationContainerAttributeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ContainerAssociationContainerAttributeArrayInput)(nil)).Elem(), ContainerAssociationContainerAttributeArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ContainerAssociationContainerAttributeFilterGroupInput)(nil)).Elem(), ContainerAssociationContainerAttributeFilterGroupArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ContainerAssociationContainerAttributeFilterGroupArrayInput)(nil)).Elem(), ContainerAssociationContainerAttributeFilterGroupArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ContainerAssociationContainerAttributePredicateInput)(nil)).Elem(), ContainerAssociationContainerAttributePredicateArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ContainerAssociationContainerAttributePredicateArrayInput)(nil)).Elem(), ContainerAssociationContainerAttributePredicateArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ContainerAssociationContainerMonitoringConfigurationInput)(nil)).Elem(), ContainerAssociationContainerMonitoringConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ContainerAssociationContainerMonitoringConfigurationArrayInput)(nil)).Elem(), ContainerAssociationContainerMonitoringConfigurationArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FirewallAvailabilityZoneMappingInput)(nil)).Elem(), FirewallAvailabilityZoneMappingArgs{})
@@ -7600,6 +7835,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*VpcEndpointAssociationSubnetMappingInput)(nil)).Elem(), VpcEndpointAssociationSubnetMappingArgs{})
 	pulumi.RegisterOutputType(ContainerAssociationContainerAttributeOutput{})
 	pulumi.RegisterOutputType(ContainerAssociationContainerAttributeArrayOutput{})
+	pulumi.RegisterOutputType(ContainerAssociationContainerAttributeFilterGroupOutput{})
+	pulumi.RegisterOutputType(ContainerAssociationContainerAttributeFilterGroupArrayOutput{})
+	pulumi.RegisterOutputType(ContainerAssociationContainerAttributePredicateOutput{})
+	pulumi.RegisterOutputType(ContainerAssociationContainerAttributePredicateArrayOutput{})
 	pulumi.RegisterOutputType(ContainerAssociationContainerMonitoringConfigurationOutput{})
 	pulumi.RegisterOutputType(ContainerAssociationContainerMonitoringConfigurationArrayOutput{})
 	pulumi.RegisterOutputType(FirewallAvailabilityZoneMappingOutput{})

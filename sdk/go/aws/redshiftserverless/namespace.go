@@ -50,6 +50,7 @@ type Namespace struct {
 	RedshiftIdcApplicationArn pulumi.StringPtrOutput `pulumi:"redshiftIdcApplicationArn"`
 	// The snapshot copy configurations for the namespace.
 	SnapshotCopyConfigurations NamespaceSnapshotCopyConfigurationArrayOutput `pulumi:"snapshotCopyConfigurations"`
+	SystemTableIntegration     NamespaceSystemTableIntegrationPtrOutput      `pulumi:"systemTableIntegration"`
 	// The list of tags for the namespace.
 	Tags aws.TagArrayOutput `pulumi:"tags"`
 }
@@ -136,6 +137,7 @@ type namespaceArgs struct {
 	RedshiftIdcApplicationArn *string `pulumi:"redshiftIdcApplicationArn"`
 	// The snapshot copy configurations for the namespace.
 	SnapshotCopyConfigurations []NamespaceSnapshotCopyConfiguration `pulumi:"snapshotCopyConfigurations"`
+	SystemTableIntegration     *NamespaceSystemTableIntegration     `pulumi:"systemTableIntegration"`
 	// The list of tags for the namespace.
 	Tags []aws.Tag `pulumi:"tags"`
 }
@@ -174,6 +176,7 @@ type NamespaceArgs struct {
 	RedshiftIdcApplicationArn pulumi.StringPtrInput
 	// The snapshot copy configurations for the namespace.
 	SnapshotCopyConfigurations NamespaceSnapshotCopyConfigurationArrayInput
+	SystemTableIntegration     NamespaceSystemTableIntegrationPtrInput
 	// The list of tags for the namespace.
 	Tags aws.TagArrayInput
 }
@@ -295,6 +298,10 @@ func (o NamespaceOutput) RedshiftIdcApplicationArn() pulumi.StringPtrOutput {
 // The snapshot copy configurations for the namespace.
 func (o NamespaceOutput) SnapshotCopyConfigurations() NamespaceSnapshotCopyConfigurationArrayOutput {
 	return o.ApplyT(func(v *Namespace) NamespaceSnapshotCopyConfigurationArrayOutput { return v.SnapshotCopyConfigurations }).(NamespaceSnapshotCopyConfigurationArrayOutput)
+}
+
+func (o NamespaceOutput) SystemTableIntegration() NamespaceSystemTableIntegrationPtrOutput {
+	return o.ApplyT(func(v *Namespace) NamespaceSystemTableIntegrationPtrOutput { return v.SystemTableIntegration }).(NamespaceSystemTableIntegrationPtrOutput)
 }
 
 // The list of tags for the namespace.

@@ -53,6 +53,19 @@
             "SourcePhoneNumber" : {
               "description" : "The source phonenumber of the EntryPoint",
               "type" : "string"
+            },
+            "TranscriptionLanguageCodes" : {
+              "description" : "Amazon Transcribe streaming language codes (for example en-US, zh-CN) used for transcription in the voice simulation. Multiple codes enable automatic language identification.",
+              "type" : "array",
+              "maxItems" : 5,
+              "uniqueItems" : true,
+              "insertionOrder" : true,
+              "items" : {
+                "type" : "string",
+                "pattern" : "^[a-z]{2,3}-[A-Z]{2}$",
+                "minLength" : 1,
+                "maxLength" : 20
+              }
             }
           }
         },
@@ -70,6 +83,147 @@
           }
         }
       }
+    },
+    "SyntheticCustomerConfiguration" : {
+      "description" : "The configuration for an AI-driven synthetic customer that simulates the customer side of the test case.",
+      "type" : "object",
+      "additionalProperties" : false,
+      "properties" : {
+        "Enabled" : {
+          "description" : "Whether the test case runs as an AI-driven synthetic customer simulation. When true, a published test case requires a Persona with a Name and a Scenario with a Name, Goal and ExpectedOutcome. When false, the test case runs from its observations.",
+          "type" : "boolean"
+        },
+        "Persona" : {
+          "$ref" : "#/definitions/SyntheticCustomerPersona"
+        },
+        "Scenario" : {
+          "$ref" : "#/definitions/SyntheticCustomerScenario"
+        }
+      },
+      "required" : [ "Enabled" ]
+    },
+    "SyntheticCustomerPersona" : {
+      "description" : "Defines who the synthetic customer is.",
+      "type" : "object",
+      "additionalProperties" : false,
+      "properties" : {
+        "Name" : {
+          "description" : "The name of the persona.",
+          "type" : "string",
+          "minLength" : 1,
+          "maxLength" : 64
+        },
+        "CommunicationStyle" : {
+          "description" : "How the synthetic customer speaks.",
+          "type" : "string",
+          "enum" : [ "STANDARD", "VERBOSE", "CONCISE", "TERSE" ]
+        },
+        "Language" : {
+          "description" : "The language the synthetic customer uses, for example en-US.",
+          "type" : "string",
+          "maxLength" : 256
+        },
+        "Voice" : {
+          "description" : "The Amazon Polly voice used for the synthetic customer, for example Joanna.",
+          "type" : "string",
+          "maxLength" : 256
+        },
+        "VoiceEngine" : {
+          "description" : "The Amazon Polly engine used to synthesize the synthetic customer's speech. It must be an engine that the selected Voice supports.",
+          "type" : "string",
+          "enum" : [ "STANDARD", "NEURAL", "GENERATIVE" ]
+        },
+        "DomainKnowledge" : {
+          "description" : "The background knowledge the synthetic customer brings to the conversation.",
+          "type" : "string",
+          "maxLength" : 1024
+        },
+        "EmotionalState" : {
+          "description" : "How the synthetic customer feels.",
+          "type" : "string",
+          "enum" : [ "NEUTRAL", "FRUSTRATED", "ANGRY", "ANXIOUS", "HAPPY", "CONFUSED" ]
+        },
+        "Cooperativeness" : {
+          "description" : "How cooperative the synthetic customer is.",
+          "type" : "string",
+          "enum" : [ "NEUTRAL", "COOPERATIVE", "UNCOOPERATIVE", "EVASIVE" ]
+        }
+      }
+    },
+    "SyntheticCustomerScenario" : {
+      "description" : "Defines the situation and goal of the synthetic customer.",
+      "type" : "object",
+      "additionalProperties" : false,
+      "properties" : {
+        "Name" : {
+          "description" : "The name of the scenario.",
+          "type" : "string",
+          "minLength" : 1,
+          "maxLength" : 256
+        },
+        "Goal" : {
+          "description" : "What the synthetic customer is trying to accomplish.",
+          "type" : "string",
+          "minLength" : 1,
+          "maxLength" : 512
+        },
+        "ExpectedOutcome" : {
+          "description" : "The result that counts as success for the scenario.",
+          "type" : "string",
+          "minLength" : 1,
+          "maxLength" : 512
+        },
+        "InitialQuery" : {
+          "description" : "The synthetic customer's opening message.",
+          "type" : "string",
+          "maxLength" : 512
+        },
+        "StopConditions" : {
+          "$ref" : "#/definitions/ScenarioStopConditions"
+        },
+        "KnownInputs" : {
+          "description" : "The inputs the synthetic customer knows and provides when asked.",
+          "type" : "array",
+          "maxItems" : 20,
+          "insertionOrder" : true,
+          "items" : {
+            "$ref" : "#/definitions/ScenarioKnownInput"
+          }
+        }
+      }
+    },
+    "ScenarioStopConditions" : {
+      "description" : "Limits that end the simulation if the expected outcome has not been reached.",
+      "type" : "object",
+      "additionalProperties" : false,
+      "properties" : {
+        "MaxTurns" : {
+          "description" : "The maximum number of customer and agent exchanges.",
+          "type" : "integer",
+          "minimum" : 1,
+          "maximum" : 50
+        }
+      }
+    },
+    "ScenarioKnownInput" : {
+      "description" : "A named input that the synthetic customer provides when asked.",
+      "type" : "object",
+      "additionalProperties" : false,
+      "properties" : {
+        "InputName" : {
+          "description" : "The name of the input, for example ReservationId.",
+          "type" : "string",
+          "minLength" : 1,
+          "maxLength" : 32
+        },
+        "InputValue" : {
+          "description" : "The value of the input.",
+          "type" : "string",
+          "minLength" : 1,
+          "maxLength" : 256
+        }
+      },
+      "required" : [ "InputName", "InputValue" ]
     }
   },
   "properties" : {
@@ -139,6 +293,10 @@
     "EntryPoint" : {
       "description" : "Entry point for Testcase.",
       "$ref" : "#/definitions/EntryPoint"
+    },
+    "SyntheticCustomerConfiguration" : {
+      "description" : "The configuration for an AI-driven synthetic customer simulation.",
+      "$ref" : "#/definitions/SyntheticCustomerConfiguration"
     }
   },
   "required" : [ "InstanceArn", "Name", "Content" ],

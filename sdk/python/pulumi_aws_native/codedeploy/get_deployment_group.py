@@ -15,6 +15,7 @@ else:
 from .. import _utilities
 from . import outputs
 from .. import outputs as _root_outputs
+from ._enums import *
 
 __all__ = [
     'GetDeploymentGroupResult',
@@ -25,7 +26,7 @@ __all__ = [
 
 @pulumi.output_type
 class GetDeploymentGroupResult:
-    def __init__(__self__, alarm_configuration=None, auto_rollback_configuration=None, auto_scaling_groups=None, blue_green_deployment_configuration=None, deployment=None, deployment_config_name=None, deployment_style=None, ec2_deployment_options=None, ec2_tag_filters=None, ec2_tag_set=None, ecs_services=None, load_balancer_info=None, on_premises_instance_tag_filters=None, on_premises_tag_set=None, outdated_instances_strategy=None, service_role_arn=None, tags=None, termination_hook_enabled=None, trigger_configurations=None):
+    def __init__(__self__, alarm_configuration=None, auto_rollback_configuration=None, auto_scaling_groups=None, blue_green_deployment_configuration=None, deployment=None, deployment_config_name=None, deployment_queue=None, deployment_style=None, ec2_deployment_options=None, ec2_tag_filters=None, ec2_tag_set=None, ecs_services=None, load_balancer_info=None, on_premises_instance_tag_filters=None, on_premises_tag_set=None, outdated_instances_strategy=None, service_role_arn=None, tags=None, termination_hook_enabled=None, trigger_configurations=None):
         if alarm_configuration and not isinstance(alarm_configuration, dict):
             raise TypeError("Expected argument 'alarm_configuration' to be a dict")
         pulumi.set(__self__, "alarm_configuration", alarm_configuration)
@@ -44,6 +45,9 @@ class GetDeploymentGroupResult:
         if deployment_config_name and not isinstance(deployment_config_name, str):
             raise TypeError("Expected argument 'deployment_config_name' to be a str")
         pulumi.set(__self__, "deployment_config_name", deployment_config_name)
+        if deployment_queue and not isinstance(deployment_queue, dict):
+            raise TypeError("Expected argument 'deployment_queue' to be a dict")
+        pulumi.set(__self__, "deployment_queue", deployment_queue)
         if deployment_style and not isinstance(deployment_style, dict):
             raise TypeError("Expected argument 'deployment_style' to be a dict")
         pulumi.set(__self__, "deployment_style", deployment_style)
@@ -131,6 +135,14 @@ class GetDeploymentGroupResult:
         A deployment configuration name or a predefined configuration name. With predefined configurations, you can deploy application revisions to one instance at a time (CodeDeployDefault.OneAtATime), half of the instances at a time (CodeDeployDefault.HalfAtATime), or all the instances at once (CodeDeployDefault.AllAtOnce).
         """
         return pulumi.get(self, "deployment_config_name")
+
+    @_builtins.property
+    @pulumi.getter(name="deploymentQueue")
+    def deployment_queue(self) -> Optional['outputs.DeploymentGroupDeploymentQueue']:
+        """
+        Information about deployment queuing for the deployment group.
+        """
+        return pulumi.get(self, "deployment_queue")
 
     @_builtins.property
     @pulumi.getter(name="deploymentStyle")
@@ -249,6 +261,7 @@ class AwaitableGetDeploymentGroupResult(GetDeploymentGroupResult):
             blue_green_deployment_configuration=self.blue_green_deployment_configuration,
             deployment=self.deployment,
             deployment_config_name=self.deployment_config_name,
+            deployment_queue=self.deployment_queue,
             deployment_style=self.deployment_style,
             ec2_deployment_options=self.ec2_deployment_options,
             ec2_tag_filters=self.ec2_tag_filters,
@@ -286,6 +299,7 @@ def get_deployment_group(application_name: Optional[_builtins.str] = None,
         blue_green_deployment_configuration=pulumi.get(__ret__, 'blue_green_deployment_configuration'),
         deployment=pulumi.get(__ret__, 'deployment'),
         deployment_config_name=pulumi.get(__ret__, 'deployment_config_name'),
+        deployment_queue=pulumi.get(__ret__, 'deployment_queue'),
         deployment_style=pulumi.get(__ret__, 'deployment_style'),
         ec2_deployment_options=pulumi.get(__ret__, 'ec2_deployment_options'),
         ec2_tag_filters=pulumi.get(__ret__, 'ec2_tag_filters'),
@@ -320,6 +334,7 @@ def get_deployment_group_output(application_name: pulumi.Input[Optional[_builtin
         blue_green_deployment_configuration=pulumi.get(__response__, 'blue_green_deployment_configuration'),
         deployment=pulumi.get(__response__, 'deployment'),
         deployment_config_name=pulumi.get(__response__, 'deployment_config_name'),
+        deployment_queue=pulumi.get(__response__, 'deployment_queue'),
         deployment_style=pulumi.get(__response__, 'deployment_style'),
         ec2_deployment_options=pulumi.get(__response__, 'ec2_deployment_options'),
         ec2_tag_filters=pulumi.get(__response__, 'ec2_tag_filters'),

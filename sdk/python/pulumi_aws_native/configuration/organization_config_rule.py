@@ -14,6 +14,8 @@ else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from .. import _utilities
 from . import outputs
+from .. import _inputs as _root_inputs
+from .. import outputs as _root_outputs
 from ._inputs import *
 
 __all__ = ['OrganizationConfigRuleArgs', 'OrganizationConfigRule']
@@ -25,7 +27,8 @@ class OrganizationConfigRuleArgs:
                  organization_config_rule_name: pulumi.Input[Optional[_builtins.str]] = None,
                  organization_custom_policy_rule_metadata: pulumi.Input[Optional['OrganizationConfigRuleOrganizationCustomPolicyRuleMetadataArgs']] = None,
                  organization_custom_rule_metadata: pulumi.Input[Optional['OrganizationConfigRuleOrganizationCustomRuleMetadataArgs']] = None,
-                 organization_managed_rule_metadata: pulumi.Input[Optional['OrganizationConfigRuleOrganizationManagedRuleMetadataArgs']] = None):
+                 organization_managed_rule_metadata: pulumi.Input[Optional['OrganizationConfigRuleOrganizationManagedRuleMetadataArgs']] = None,
+                 tags: pulumi.Input[Optional[Sequence[pulumi.Input['_root_inputs.TagArgs']]]] = None):
         """
         The set of arguments for constructing a OrganizationConfigRule resource.
 
@@ -34,6 +37,7 @@ class OrganizationConfigRuleArgs:
         :param pulumi.Input['OrganizationConfigRuleOrganizationCustomPolicyRuleMetadataArgs'] organization_custom_policy_rule_metadata: This object specifies metadata for your organization's AWS Config Custom Policy rule.
         :param pulumi.Input['OrganizationConfigRuleOrganizationCustomRuleMetadataArgs'] organization_custom_rule_metadata: This object specifies organization custom rule metadata such as resource type, resource ID of AWS resource, Lambda function ARN, and organization trigger types that trigger AWS Config to evaluate your AWS resources against a rule.
         :param pulumi.Input['OrganizationConfigRuleOrganizationManagedRuleMetadataArgs'] organization_managed_rule_metadata: This object specifies organization managed rule metadata such as resource type and ID of AWS resource along with the rule identifier.
+        :param pulumi.Input[Sequence[pulumi.Input['_root_inputs.TagArgs']]] tags: The tags for the organization config rule.
         """
         if excluded_accounts is not None:
             pulumi.set(__self__, "excluded_accounts", excluded_accounts)
@@ -45,6 +49,8 @@ class OrganizationConfigRuleArgs:
             pulumi.set(__self__, "organization_custom_rule_metadata", organization_custom_rule_metadata)
         if organization_managed_rule_metadata is not None:
             pulumi.set(__self__, "organization_managed_rule_metadata", organization_managed_rule_metadata)
+        if tags is not None:
+            pulumi.set(__self__, "tags", tags)
 
     @_builtins.property
     @pulumi.getter(name="excludedAccounts")
@@ -106,6 +112,18 @@ class OrganizationConfigRuleArgs:
     def organization_managed_rule_metadata(self, value: pulumi.Input[Optional['OrganizationConfigRuleOrganizationManagedRuleMetadataArgs']]):
         pulumi.set(self, "organization_managed_rule_metadata", value)
 
+    @_builtins.property
+    @pulumi.getter
+    def tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['_root_inputs.TagArgs']]]]:
+        """
+        The tags for the organization config rule.
+        """
+        return pulumi.get(self, "tags")
+
+    @tags.setter
+    def tags(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['_root_inputs.TagArgs']]]]):
+        pulumi.set(self, "tags", value)
+
 
 @pulumi.type_token("aws-native:configuration:OrganizationConfigRule")
 class OrganizationConfigRule(pulumi.CustomResource):
@@ -118,6 +136,7 @@ class OrganizationConfigRule(pulumi.CustomResource):
                  organization_custom_policy_rule_metadata: pulumi.Input[Optional[Union['OrganizationConfigRuleOrganizationCustomPolicyRuleMetadataArgs', 'OrganizationConfigRuleOrganizationCustomPolicyRuleMetadataArgsDict', 'outputs.OrganizationConfigRuleOrganizationCustomPolicyRuleMetadata']]] = None,
                  organization_custom_rule_metadata: pulumi.Input[Optional[Union['OrganizationConfigRuleOrganizationCustomRuleMetadataArgs', 'OrganizationConfigRuleOrganizationCustomRuleMetadataArgsDict', 'outputs.OrganizationConfigRuleOrganizationCustomRuleMetadata']]] = None,
                  organization_managed_rule_metadata: pulumi.Input[Optional[Union['OrganizationConfigRuleOrganizationManagedRuleMetadataArgs', 'OrganizationConfigRuleOrganizationManagedRuleMetadataArgsDict', 'outputs.OrganizationConfigRuleOrganizationManagedRuleMetadata']]] = None,
+                 tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]]] = None,
                  __props__=None):
         """
         Resource Type definition for AWS::Config::OrganizationConfigRule
@@ -129,6 +148,7 @@ class OrganizationConfigRule(pulumi.CustomResource):
         :param pulumi.Input[Union['OrganizationConfigRuleOrganizationCustomPolicyRuleMetadataArgs', 'OrganizationConfigRuleOrganizationCustomPolicyRuleMetadataArgsDict', 'outputs.OrganizationConfigRuleOrganizationCustomPolicyRuleMetadata']] organization_custom_policy_rule_metadata: This object specifies metadata for your organization's AWS Config Custom Policy rule.
         :param pulumi.Input[Union['OrganizationConfigRuleOrganizationCustomRuleMetadataArgs', 'OrganizationConfigRuleOrganizationCustomRuleMetadataArgsDict', 'outputs.OrganizationConfigRuleOrganizationCustomRuleMetadata']] organization_custom_rule_metadata: This object specifies organization custom rule metadata such as resource type, resource ID of AWS resource, Lambda function ARN, and organization trigger types that trigger AWS Config to evaluate your AWS resources against a rule.
         :param pulumi.Input[Union['OrganizationConfigRuleOrganizationManagedRuleMetadataArgs', 'OrganizationConfigRuleOrganizationManagedRuleMetadataArgsDict', 'outputs.OrganizationConfigRuleOrganizationManagedRuleMetadata']] organization_managed_rule_metadata: This object specifies organization managed rule metadata such as resource type and ID of AWS resource along with the rule identifier.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]] tags: The tags for the organization config rule.
         """
         ...
     @overload
@@ -159,6 +179,7 @@ class OrganizationConfigRule(pulumi.CustomResource):
                  organization_custom_policy_rule_metadata: pulumi.Input[Optional[Union['OrganizationConfigRuleOrganizationCustomPolicyRuleMetadataArgs', 'OrganizationConfigRuleOrganizationCustomPolicyRuleMetadataArgsDict', 'outputs.OrganizationConfigRuleOrganizationCustomPolicyRuleMetadata']]] = None,
                  organization_custom_rule_metadata: pulumi.Input[Optional[Union['OrganizationConfigRuleOrganizationCustomRuleMetadataArgs', 'OrganizationConfigRuleOrganizationCustomRuleMetadataArgsDict', 'outputs.OrganizationConfigRuleOrganizationCustomRuleMetadata']]] = None,
                  organization_managed_rule_metadata: pulumi.Input[Optional[Union['OrganizationConfigRuleOrganizationManagedRuleMetadataArgs', 'OrganizationConfigRuleOrganizationManagedRuleMetadataArgsDict', 'outputs.OrganizationConfigRuleOrganizationManagedRuleMetadata']]] = None,
+                 tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -173,6 +194,7 @@ class OrganizationConfigRule(pulumi.CustomResource):
             __props__.__dict__["organization_custom_policy_rule_metadata"] = organization_custom_policy_rule_metadata
             __props__.__dict__["organization_custom_rule_metadata"] = organization_custom_rule_metadata
             __props__.__dict__["organization_managed_rule_metadata"] = organization_managed_rule_metadata
+            __props__.__dict__["tags"] = tags
             __props__.__dict__["organization_config_rule_arn"] = None
         replace_on_changes = pulumi.ResourceOptions(replace_on_changes=["organizationConfigRuleName"])
         opts = pulumi.ResourceOptions.merge(opts, replace_on_changes)
@@ -204,6 +226,7 @@ class OrganizationConfigRule(pulumi.CustomResource):
         __props__.__dict__["organization_custom_policy_rule_metadata"] = None
         __props__.__dict__["organization_custom_rule_metadata"] = None
         __props__.__dict__["organization_managed_rule_metadata"] = None
+        __props__.__dict__["tags"] = None
         return OrganizationConfigRule(resource_name, opts=opts, __props__=__props__)
 
     @staticmethod
@@ -259,4 +282,12 @@ class OrganizationConfigRule(pulumi.CustomResource):
         This object specifies organization managed rule metadata such as resource type and ID of AWS resource along with the rule identifier.
         """
         return pulumi.get(self, "organization_managed_rule_metadata")
+
+    @_builtins.property
+    @pulumi.getter
+    def tags(self) -> pulumi.Output[Optional[Sequence['_root_outputs.Tag']]]:
+        """
+        The tags for the organization config rule.
+        """
+        return pulumi.get(self, "tags")
 

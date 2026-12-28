@@ -25,19 +25,19 @@ namespace Pulumi.AwsNative.Mwaa.Outputs
         /// <summary>
         /// Indicates whether to enable the Apache Airflow log type (e.g. `DagProcessingLogs` ) in CloudWatch Logs.
         /// </summary>
-        public readonly bool? Enabled;
+        public readonly bool Enabled;
         /// <summary>
         /// Defines the Apache Airflow logs to send for the log type (e.g. `DagProcessingLogs` ) to CloudWatch Logs.
         /// </summary>
-        public readonly Pulumi.AwsNative.Mwaa.EnvironmentLoggingLevel? LogLevel;
+        public readonly Pulumi.AwsNative.Mwaa.EnvironmentLoggingLevel LogLevel;
 
         [OutputConstructor]
         private EnvironmentModuleLoggingConfiguration(
             string? cloudWatchLogGroupArn,
 
-            bool? enabled,
+            bool enabled,
 
-            Pulumi.AwsNative.Mwaa.EnvironmentLoggingLevel? logLevel)
+            Pulumi.AwsNative.Mwaa.EnvironmentLoggingLevel logLevel)
         {
             CloudWatchLogGroupArn = cloudWatchLogGroupArn;
             Enabled = enabled;

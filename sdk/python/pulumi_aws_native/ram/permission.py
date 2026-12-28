@@ -13,8 +13,11 @@ if sys.version_info >= (3, 11):
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from .. import _utilities
+from . import outputs
 from .. import _inputs as _root_inputs
 from .. import outputs as _root_outputs
+from ._enums import *
+from ._inputs import *
 
 __all__ = ['PermissionArgs', 'Permission']
 
@@ -24,6 +27,8 @@ class PermissionArgs:
                  policy_template: Any,
                  resource_type: pulumi.Input[_builtins.str],
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 permission_template_parameters: pulumi.Input[Optional[Sequence[pulumi.Input['PermissionTemplateParameterDeclarationArgs']]]] = None,
+                 status: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input['_root_inputs.TagArgs']]]] = None):
         """
         The set of arguments for constructing a Permission resource.
@@ -33,12 +38,18 @@ class PermissionArgs:
                Search the [CloudFormation User Guide](https://docs.aws.amazon.com/cloudformation/) for `AWS::RAM::Permission` for more information about the expected schema for this property.
         :param pulumi.Input[_builtins.str] resource_type: The resource type this permission can be used with.
         :param pulumi.Input[_builtins.str] name: The name of the permission.
+        :param pulumi.Input[Sequence[pulumi.Input['PermissionTemplateParameterDeclarationArgs']]] permission_template_parameters: The template parameters declared by the permission's policy template, each with a name, type, and description.
+        :param pulumi.Input[_builtins.str] status: The status of the permission. Set DEPRECATED to stop the permission from being attached to new resource shares or receiving new versions; set ATTACHABLE to restore it. A permission is created ATTACHABLE, so Status can only be changed by a subsequent update.
         :param pulumi.Input[Sequence[pulumi.Input['_root_inputs.TagArgs']]] tags: Specifies a list of one or more tag key and value pairs to attach to the permission.
         """
         pulumi.set(__self__, "policy_template", policy_template)
         pulumi.set(__self__, "resource_type", resource_type)
         if name is not None:
             pulumi.set(__self__, "name", name)
+        if permission_template_parameters is not None:
+            pulumi.set(__self__, "permission_template_parameters", permission_template_parameters)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
         if tags is not None:
             pulumi.set(__self__, "tags", tags)
 
@@ -81,6 +92,30 @@ class PermissionArgs:
         pulumi.set(self, "name", value)
 
     @_builtins.property
+    @pulumi.getter(name="permissionTemplateParameters")
+    def permission_template_parameters(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['PermissionTemplateParameterDeclarationArgs']]]]:
+        """
+        The template parameters declared by the permission's policy template, each with a name, type, and description.
+        """
+        return pulumi.get(self, "permission_template_parameters")
+
+    @permission_template_parameters.setter
+    def permission_template_parameters(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['PermissionTemplateParameterDeclarationArgs']]]]):
+        pulumi.set(self, "permission_template_parameters", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The status of the permission. Set DEPRECATED to stop the permission from being attached to new resource shares or receiving new versions; set ATTACHABLE to restore it. A permission is created ATTACHABLE, so Status can only be changed by a subsequent update.
+        """
+        return pulumi.get(self, "status")
+
+    @status.setter
+    def status(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "status", value)
+
+    @_builtins.property
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['_root_inputs.TagArgs']]]]:
         """
@@ -100,8 +135,10 @@ class Permission(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 permission_template_parameters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['PermissionTemplateParameterDeclarationArgs', 'PermissionTemplateParameterDeclarationArgsDict', 'outputs.PermissionTemplateParameterDeclaration']]]]] = None,
                  policy_template: Optional[Any] = None,
                  resource_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 status: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]]] = None,
                  __props__=None):
         """
@@ -110,10 +147,12 @@ class Permission(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] name: The name of the permission.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['PermissionTemplateParameterDeclarationArgs', 'PermissionTemplateParameterDeclarationArgsDict', 'outputs.PermissionTemplateParameterDeclaration']]]] permission_template_parameters: The template parameters declared by the permission's policy template, each with a name, type, and description.
         :param Any policy_template: Policy template for the permission.
                
                Search the [CloudFormation User Guide](https://docs.aws.amazon.com/cloudformation/) for `AWS::RAM::Permission` for more information about the expected schema for this property.
         :param pulumi.Input[_builtins.str] resource_type: The resource type this permission can be used with.
+        :param pulumi.Input[_builtins.str] status: The status of the permission. Set DEPRECATED to stop the permission from being attached to new resource shares or receiving new versions; set ATTACHABLE to restore it. A permission is created ATTACHABLE, so Status can only be changed by a subsequent update.
         :param pulumi.Input[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]] tags: Specifies a list of one or more tag key and value pairs to attach to the permission.
         """
         ...
@@ -141,8 +180,10 @@ class Permission(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 permission_template_parameters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['PermissionTemplateParameterDeclarationArgs', 'PermissionTemplateParameterDeclarationArgsDict', 'outputs.PermissionTemplateParameterDeclaration']]]]] = None,
                  policy_template: Optional[Any] = None,
                  resource_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 status: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
@@ -154,18 +195,20 @@ class Permission(pulumi.CustomResource):
             __props__ = PermissionArgs.__new__(PermissionArgs)
 
             __props__.__dict__["name"] = name
+            __props__.__dict__["permission_template_parameters"] = permission_template_parameters
             if policy_template is None and not opts.urn:
                 raise TypeError("Missing required property 'policy_template'")
             __props__.__dict__["policy_template"] = policy_template
             if resource_type is None and not opts.urn:
                 raise TypeError("Missing required property 'resource_type'")
             __props__.__dict__["resource_type"] = resource_type
+            __props__.__dict__["status"] = status
             __props__.__dict__["tags"] = tags
             __props__.__dict__["arn"] = None
             __props__.__dict__["is_resource_type_default"] = None
             __props__.__dict__["permission_type"] = None
             __props__.__dict__["version"] = None
-        replace_on_changes = pulumi.ResourceOptions(replace_on_changes=["name", "policyTemplate", "resourceType"])
+        replace_on_changes = pulumi.ResourceOptions(replace_on_changes=["name", "permissionTemplateParameters[*]", "policyTemplate", "resourceType"])
         opts = pulumi.ResourceOptions.merge(opts, replace_on_changes)
         super(Permission, __self__).__init__(
             'aws-native:ram:Permission',
@@ -192,9 +235,11 @@ class Permission(pulumi.CustomResource):
         __props__.__dict__["arn"] = None
         __props__.__dict__["is_resource_type_default"] = None
         __props__.__dict__["name"] = None
+        __props__.__dict__["permission_template_parameters"] = None
         __props__.__dict__["permission_type"] = None
         __props__.__dict__["policy_template"] = None
         __props__.__dict__["resource_type"] = None
+        __props__.__dict__["status"] = None
         __props__.__dict__["tags"] = None
         __props__.__dict__["version"] = None
         return Permission(resource_name, opts=opts, __props__=__props__)
@@ -230,6 +275,14 @@ class Permission(pulumi.CustomResource):
         return pulumi.get(self, "name")
 
     @_builtins.property
+    @pulumi.getter(name="permissionTemplateParameters")
+    def permission_template_parameters(self) -> pulumi.Output[Optional[Sequence['outputs.PermissionTemplateParameterDeclaration']]]:
+        """
+        The template parameters declared by the permission's policy template, each with a name, type, and description.
+        """
+        return pulumi.get(self, "permission_template_parameters")
+
+    @_builtins.property
     @pulumi.getter(name="permissionType")
     def permission_type(self) -> pulumi.Output[_builtins.str]:
         """
@@ -257,6 +310,14 @@ class Permission(pulumi.CustomResource):
         The resource type this permission can be used with.
         """
         return pulumi.get(self, "resource_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        The status of the permission. Set DEPRECATED to stop the permission from being attached to new resource shares or receiving new versions; set ATTACHABLE to restore it. A permission is created ATTACHABLE, so Status can only be changed by a subsequent update.
+        """
+        return pulumi.get(self, "status")
 
     @_builtins.property
     @pulumi.getter

@@ -100,6 +100,10 @@ namespace Pulumi.AwsNative.CodeDeploy
         /// </summary>
         public readonly string? DeploymentConfigName;
         /// <summary>
+        /// Information about deployment queuing for the deployment group.
+        /// </summary>
+        public readonly Outputs.DeploymentGroupDeploymentQueue? DeploymentQueue;
+        /// <summary>
         /// Attributes that determine the type of deployment to run and whether to route deployment traffic behind a load balancer. If you specify this property with a blue/green deployment type, don't specify the AutoScalingGroups, LoadBalancerInfo, or Deployment properties.
         /// </summary>
         public readonly Outputs.DeploymentGroupDeploymentStyle? DeploymentStyle;
@@ -166,6 +170,8 @@ namespace Pulumi.AwsNative.CodeDeploy
 
             string? deploymentConfigName,
 
+            Outputs.DeploymentGroupDeploymentQueue? deploymentQueue,
+
             Outputs.DeploymentGroupDeploymentStyle? deploymentStyle,
 
             Outputs.DeploymentGroupEc2DeploymentOptions? ec2DeploymentOptions,
@@ -198,6 +204,7 @@ namespace Pulumi.AwsNative.CodeDeploy
             BlueGreenDeploymentConfiguration = blueGreenDeploymentConfiguration;
             Deployment = deployment;
             DeploymentConfigName = deploymentConfigName;
+            DeploymentQueue = deploymentQueue;
             DeploymentStyle = deploymentStyle;
             Ec2DeploymentOptions = ec2DeploymentOptions;
             Ec2TagFilters = ec2TagFilters;

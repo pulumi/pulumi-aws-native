@@ -233,7 +233,7 @@ namespace Pulumi.AwsNative.ApiPortal
     }
 
     /// <summary>
-    /// Whether fine-grained access control is enforced for the portal. No default: the template states the posture explicitly.
+    /// Whether access to individual products in the portal is controlled per reader.
     /// </summary>
     [EnumType]
     public readonly struct PortalAuthorizationFineGrainedAccessControl : IEquatable<PortalAuthorizationFineGrainedAccessControl>
@@ -264,7 +264,7 @@ namespace Pulumi.AwsNative.ApiPortal
     }
 
     /// <summary>
-    /// The current publishing status of the portal.
+    /// The publish status of the portal. Absent if the portal has never been published.
     /// </summary>
     [EnumType]
     public readonly struct PortalPublishStatus : IEquatable<PortalPublishStatus>
@@ -332,7 +332,7 @@ namespace Pulumi.AwsNative.ApiPortal
     }
 
     /// <summary>
-    /// Provisioning status of the API documentation.
+    /// The status of the page content: IN_PROGRESS while it is generated, then AVAILABLE or FAILED.
     /// </summary>
     [EnumType]
     public readonly struct ProductApiPageStatus : IEquatable<ProductApiPageStatus>
@@ -364,7 +364,7 @@ namespace Pulumi.AwsNative.ApiPortal
     }
 
     /// <summary>
-    /// Whether the interactive TryIt UI is enabled for this API.
+    /// Whether Try-It is enabled on the page.
     /// </summary>
     [EnumType]
     public readonly struct ProductApiPageTryItState : IEquatable<ProductApiPageTryItState>
@@ -453,6 +453,38 @@ namespace Pulumi.AwsNative.ApiPortal
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override bool Equals(object? obj) => obj is ProductRuleFilterKey other && Equals(other);
         public bool Equals(ProductRuleFilterKey other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// Whether the product's member APIs match its ApiSelectionConfiguration.
+    /// </summary>
+    [EnumType]
+    public readonly struct ProductStatus : IEquatable<ProductStatus>
+    {
+        private readonly string _value;
+
+        private ProductStatus(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static ProductStatus Active { get; } = new ProductStatus("ACTIVE");
+        public static ProductStatus InProgress { get; } = new ProductStatus("IN_PROGRESS");
+        public static ProductStatus Failed { get; } = new ProductStatus("FAILED");
+
+        public static bool operator ==(ProductStatus left, ProductStatus right) => left.Equals(right);
+        public static bool operator !=(ProductStatus left, ProductStatus right) => !left.Equals(right);
+
+        public static explicit operator string(ProductStatus value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is ProductStatus other && Equals(other);
+        public bool Equals(ProductStatus other) => string.Equals(_value, other._value, StringComparison.Ordinal);
 
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override int GetHashCode() => _value?.GetHashCode() ?? 0;

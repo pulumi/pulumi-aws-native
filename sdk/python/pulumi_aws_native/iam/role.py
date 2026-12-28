@@ -27,6 +27,7 @@ class RoleArgs:
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  managed_policy_arns: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  max_session_duration: pulumi.Input[Optional[_builtins.int]] = None,
+                 max_signin_session_duration: pulumi.Input[Optional[_builtins.int]] = None,
                  path: pulumi.Input[Optional[_builtins.str]] = None,
                  permissions_boundary: pulumi.Input[Optional[_builtins.str]] = None,
                  policies: pulumi.Input[Optional[Sequence[pulumi.Input['RolePolicyArgs']]]] = None,
@@ -75,6 +76,8 @@ class RoleArgs:
             pulumi.set(__self__, "managed_policy_arns", managed_policy_arns)
         if max_session_duration is not None:
             pulumi.set(__self__, "max_session_duration", max_session_duration)
+        if max_signin_session_duration is not None:
+            pulumi.set(__self__, "max_signin_session_duration", max_signin_session_duration)
         if path is not None:
             pulumi.set(__self__, "path", path)
         if permissions_boundary is not None:
@@ -137,6 +140,15 @@ class RoleArgs:
     @max_session_duration.setter
     def max_session_duration(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "max_session_duration", value)
+
+    @_builtins.property
+    @pulumi.getter(name="maxSigninSessionDuration")
+    def max_signin_session_duration(self) -> pulumi.Input[Optional[_builtins.int]]:
+        return pulumi.get(self, "max_signin_session_duration")
+
+    @max_signin_session_duration.setter
+    def max_signin_session_duration(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "max_signin_session_duration", value)
 
     @_builtins.property
     @pulumi.getter
@@ -228,6 +240,7 @@ class Role(pulumi.CustomResource):
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  managed_policy_arns: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  max_session_duration: pulumi.Input[Optional[_builtins.int]] = None,
+                 max_signin_session_duration: pulumi.Input[Optional[_builtins.int]] = None,
                  path: pulumi.Input[Optional[_builtins.str]] = None,
                  permissions_boundary: pulumi.Input[Optional[_builtins.str]] = None,
                  policies: pulumi.Input[Optional[Sequence[pulumi.Input[Union['RolePolicyArgs', 'RolePolicyArgsDict', 'outputs.RolePolicy']]]]] = None,
@@ -1318,6 +1331,7 @@ class Role(pulumi.CustomResource):
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  managed_policy_arns: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  max_session_duration: pulumi.Input[Optional[_builtins.int]] = None,
+                 max_signin_session_duration: pulumi.Input[Optional[_builtins.int]] = None,
                  path: pulumi.Input[Optional[_builtins.str]] = None,
                  permissions_boundary: pulumi.Input[Optional[_builtins.str]] = None,
                  policies: pulumi.Input[Optional[Sequence[pulumi.Input[Union['RolePolicyArgs', 'RolePolicyArgsDict', 'outputs.RolePolicy']]]]] = None,
@@ -1338,6 +1352,7 @@ class Role(pulumi.CustomResource):
             __props__.__dict__["description"] = description
             __props__.__dict__["managed_policy_arns"] = managed_policy_arns
             __props__.__dict__["max_session_duration"] = max_session_duration
+            __props__.__dict__["max_signin_session_duration"] = max_signin_session_duration
             __props__.__dict__["path"] = path
             __props__.__dict__["permissions_boundary"] = permissions_boundary
             __props__.__dict__["policies"] = policies
@@ -1374,6 +1389,7 @@ class Role(pulumi.CustomResource):
         __props__.__dict__["description"] = None
         __props__.__dict__["managed_policy_arns"] = None
         __props__.__dict__["max_session_duration"] = None
+        __props__.__dict__["max_signin_session_duration"] = None
         __props__.__dict__["path"] = None
         __props__.__dict__["permissions_boundary"] = None
         __props__.__dict__["policies"] = None
@@ -1435,6 +1451,11 @@ class Role(pulumi.CustomResource):
          Anyone who assumes the role from the CLI or API can use the ``DurationSeconds`` API parameter or the ``duration-seconds``CLI parameter to request a longer session. The ``MaxSessionDuration`` setting determines the maximum duration that can be requested using the ``DurationSeconds`` parameter. If users don't specify a value for the ``DurationSeconds`` parameter, their security credentials are valid for one hour by default. This applies when you use the ``AssumeRole*`` API operations or the ``assume-role*``CLI operations but does not apply when you use those operations to create a console URL. For more information, see [Using IAM roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use.html) in the *IAM User Guide*.
         """
         return pulumi.get(self, "max_session_duration")
+
+    @_builtins.property
+    @pulumi.getter(name="maxSigninSessionDuration")
+    def max_signin_session_duration(self) -> pulumi.Output[Optional[_builtins.int]]:
+        return pulumi.get(self, "max_signin_session_duration")
 
     @_builtins.property
     @pulumi.getter

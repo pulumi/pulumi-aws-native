@@ -160,8 +160,12 @@ __all__ = [
     'IntermediateTableDifferentialPrivacyColumnArgsDict',
     'IntermediateTableOutputColumnThresholdArgs',
     'IntermediateTableOutputColumnThresholdArgsDict',
-    'IntermediateTablePopulationAnalysisConfigurationArgs',
-    'IntermediateTablePopulationAnalysisConfigurationArgsDict',
+    'IntermediateTablePopulationAnalysisConfiguration0PropertiesArgs',
+    'IntermediateTablePopulationAnalysisConfiguration0PropertiesArgsDict',
+    'IntermediateTablePopulationAnalysisConfiguration1PropertiesArgs',
+    'IntermediateTablePopulationAnalysisConfiguration1PropertiesArgsDict',
+    'IntermediateTablePopulationAnalysisJobParametersArgs',
+    'IntermediateTablePopulationAnalysisJobParametersArgsDict',
     'IntermediateTablePopulationAnalysisSqlParametersArgs',
     'IntermediateTablePopulationAnalysisSqlParametersArgsDict',
     'MembershipJobComputePaymentConfigArgs',
@@ -2997,24 +3001,61 @@ class IntermediateTableOutputColumnThresholdArgs:
         pulumi.set(self, "output_column_name", value)
 
 
-class IntermediateTablePopulationAnalysisConfigurationArgsDict(TypedDict):
-    sql_parameters: NotRequired[pulumi.Input[Optional['IntermediateTablePopulationAnalysisSqlParametersArgsDict']]]
+class IntermediateTablePopulationAnalysisConfiguration0PropertiesArgsDict(TypedDict):
+    sql_parameters: pulumi.Input['IntermediateTablePopulationAnalysisSqlParametersArgsDict']
 
 @pulumi.input_type
-class IntermediateTablePopulationAnalysisConfigurationArgs:
+class IntermediateTablePopulationAnalysisConfiguration0PropertiesArgs:
     def __init__(__self__, *,
-                 sql_parameters: pulumi.Input[Optional['IntermediateTablePopulationAnalysisSqlParametersArgs']] = None):
-        if sql_parameters is not None:
-            pulumi.set(__self__, "sql_parameters", sql_parameters)
+                 sql_parameters: pulumi.Input['IntermediateTablePopulationAnalysisSqlParametersArgs']):
+        pulumi.set(__self__, "sql_parameters", sql_parameters)
 
     @_builtins.property
     @pulumi.getter(name="sqlParameters")
-    def sql_parameters(self) -> pulumi.Input[Optional['IntermediateTablePopulationAnalysisSqlParametersArgs']]:
+    def sql_parameters(self) -> pulumi.Input['IntermediateTablePopulationAnalysisSqlParametersArgs']:
         return pulumi.get(self, "sql_parameters")
 
     @sql_parameters.setter
-    def sql_parameters(self, value: pulumi.Input[Optional['IntermediateTablePopulationAnalysisSqlParametersArgs']]):
+    def sql_parameters(self, value: pulumi.Input['IntermediateTablePopulationAnalysisSqlParametersArgs']):
         pulumi.set(self, "sql_parameters", value)
+
+
+class IntermediateTablePopulationAnalysisConfiguration1PropertiesArgsDict(TypedDict):
+    job_parameters: pulumi.Input['IntermediateTablePopulationAnalysisJobParametersArgsDict']
+
+@pulumi.input_type
+class IntermediateTablePopulationAnalysisConfiguration1PropertiesArgs:
+    def __init__(__self__, *,
+                 job_parameters: pulumi.Input['IntermediateTablePopulationAnalysisJobParametersArgs']):
+        pulumi.set(__self__, "job_parameters", job_parameters)
+
+    @_builtins.property
+    @pulumi.getter(name="jobParameters")
+    def job_parameters(self) -> pulumi.Input['IntermediateTablePopulationAnalysisJobParametersArgs']:
+        return pulumi.get(self, "job_parameters")
+
+    @job_parameters.setter
+    def job_parameters(self, value: pulumi.Input['IntermediateTablePopulationAnalysisJobParametersArgs']):
+        pulumi.set(self, "job_parameters", value)
+
+
+class IntermediateTablePopulationAnalysisJobParametersArgsDict(TypedDict):
+    analysis_template_arn: pulumi.Input[_builtins.str]
+
+@pulumi.input_type
+class IntermediateTablePopulationAnalysisJobParametersArgs:
+    def __init__(__self__, *,
+                 analysis_template_arn: pulumi.Input[_builtins.str]):
+        pulumi.set(__self__, "analysis_template_arn", analysis_template_arn)
+
+    @_builtins.property
+    @pulumi.getter(name="analysisTemplateArn")
+    def analysis_template_arn(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "analysis_template_arn")
+
+    @analysis_template_arn.setter
+    def analysis_template_arn(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "analysis_template_arn", value)
 
 
 class IntermediateTablePopulationAnalysisSqlParametersArgsDict(TypedDict):

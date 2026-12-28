@@ -70,6 +70,16 @@ export const getVirtualMfaDevice: typeof import("./getVirtualMfaDevice").getVirt
 export const getVirtualMfaDeviceOutput: typeof import("./getVirtualMfaDevice").getVirtualMfaDeviceOutput = null as any;
 utilities.lazyLoad(exports, ["getVirtualMfaDevice","getVirtualMfaDeviceOutput"], () => require("./getVirtualMfaDevice"));
 
+export { GetWorkloadIdentityProviderArgs, GetWorkloadIdentityProviderResult, GetWorkloadIdentityProviderOutputArgs } from "./getWorkloadIdentityProvider";
+export const getWorkloadIdentityProvider: typeof import("./getWorkloadIdentityProvider").getWorkloadIdentityProvider = null as any;
+export const getWorkloadIdentityProviderOutput: typeof import("./getWorkloadIdentityProvider").getWorkloadIdentityProviderOutput = null as any;
+utilities.lazyLoad(exports, ["getWorkloadIdentityProvider","getWorkloadIdentityProviderOutput"], () => require("./getWorkloadIdentityProvider"));
+
+export { GetWorkloadIdentityTemplateArgs, GetWorkloadIdentityTemplateResult, GetWorkloadIdentityTemplateOutputArgs } from "./getWorkloadIdentityTemplate";
+export const getWorkloadIdentityTemplate: typeof import("./getWorkloadIdentityTemplate").getWorkloadIdentityTemplate = null as any;
+export const getWorkloadIdentityTemplateOutput: typeof import("./getWorkloadIdentityTemplate").getWorkloadIdentityTemplateOutput = null as any;
+utilities.lazyLoad(exports, ["getWorkloadIdentityTemplate","getWorkloadIdentityTemplateOutput"], () => require("./getWorkloadIdentityTemplate"));
+
 export { GroupArgs } from "./group";
 export type Group = import("./group").Group;
 export const Group: typeof import("./group").Group = null as any;
@@ -135,6 +145,16 @@ export type VirtualMfaDevice = import("./virtualMfaDevice").VirtualMfaDevice;
 export const VirtualMfaDevice: typeof import("./virtualMfaDevice").VirtualMfaDevice = null as any;
 utilities.lazyLoad(exports, ["VirtualMfaDevice"], () => require("./virtualMfaDevice"));
 
+export { WorkloadIdentityProviderArgs } from "./workloadIdentityProvider";
+export type WorkloadIdentityProvider = import("./workloadIdentityProvider").WorkloadIdentityProvider;
+export const WorkloadIdentityProvider: typeof import("./workloadIdentityProvider").WorkloadIdentityProvider = null as any;
+utilities.lazyLoad(exports, ["WorkloadIdentityProvider"], () => require("./workloadIdentityProvider"));
+
+export { WorkloadIdentityTemplateArgs } from "./workloadIdentityTemplate";
+export type WorkloadIdentityTemplate = import("./workloadIdentityTemplate").WorkloadIdentityTemplate;
+export const WorkloadIdentityTemplate: typeof import("./workloadIdentityTemplate").WorkloadIdentityTemplate = null as any;
+utilities.lazyLoad(exports, ["WorkloadIdentityTemplate"], () => require("./workloadIdentityTemplate"));
+
 
 // Export enums:
 export * from "../types/enums/iam";
@@ -169,6 +189,10 @@ const _module = {
                 return new UserPolicy(name, <any>undefined, { urn })
             case "aws-native:iam:VirtualMfaDevice":
                 return new VirtualMfaDevice(name, <any>undefined, { urn })
+            case "aws-native:iam:WorkloadIdentityProvider":
+                return new WorkloadIdentityProvider(name, <any>undefined, { urn })
+            case "aws-native:iam:WorkloadIdentityTemplate":
+                return new WorkloadIdentityTemplate(name, <any>undefined, { urn })
             default:
                 throw new Error(`unknown resource type ${type}`);
         }

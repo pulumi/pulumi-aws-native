@@ -38,25 +38,19 @@ class GetProductDisplayOrderResult:
     @_builtins.property
     @pulumi.getter
     def contents(self) -> Optional[Sequence['outputs.ProductDisplayOrderSection']]:
-        """
-        Sectioned arrangement of ProductApiPage ARNs.
-        """
         return pulumi.get(self, "contents")
 
     @_builtins.property
     @pulumi.getter(name="overviewPageArn")
     def overview_page_arn(self) -> Optional[_builtins.str]:
         """
-        ARN of the ProductPage rendered as the overview/landing page.
+        The ARN of the product page shown as the product overview.
         """
         return pulumi.get(self, "overview_page_arn")
 
     @_builtins.property
     @pulumi.getter(name="productPageArns")
     def product_page_arns(self) -> Optional[Sequence[_builtins.str]]:
-        """
-        Top-level ProductPage ARNs in display order.
-        """
         return pulumi.get(self, "product_page_arns")
 
 
@@ -74,9 +68,9 @@ class AwaitableGetProductDisplayOrderResult(GetProductDisplayOrderResult):
 def get_product_display_order(product_id: Optional[_builtins.str] = None,
                               opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetProductDisplayOrderResult:
     """
-    Resource Type definition for AWS::APIPortal::ProductDisplayOrder. Singleton sub-property of an AWS::APIPortal::Product capturing its display layout (overview page, top-level ProductPage ordering, and sectioned ProductApiPage arrangement).
+    Resource Type definition for AWS::APIPortal::ProductDisplayOrder
 
-    :param _builtins.str product_id: The identifier of the parent Product. Singleton key for this CFN type.
+    :param _builtins.str product_id: The identifier of the product.
     """
     __args__ = dict()
     __args__['productId'] = product_id
@@ -90,9 +84,9 @@ def get_product_display_order(product_id: Optional[_builtins.str] = None,
 def get_product_display_order_output(product_id: pulumi.Input[Optional[_builtins.str]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetProductDisplayOrderResult]:
     """
-    Resource Type definition for AWS::APIPortal::ProductDisplayOrder. Singleton sub-property of an AWS::APIPortal::Product capturing its display layout (overview page, top-level ProductPage ordering, and sectioned ProductApiPage arrangement).
+    Resource Type definition for AWS::APIPortal::ProductDisplayOrder
 
-    :param _builtins.str product_id: The identifier of the parent Product. Singleton key for this CFN type.
+    :param _builtins.str product_id: The identifier of the product.
     """
     __args__ = dict()
     __args__['productId'] = product_id

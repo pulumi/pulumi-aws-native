@@ -39,6 +39,9 @@ namespace Pulumi.AwsNative.ObservabilityAdmin.Inputs
         [Input("sourceMetricsConfiguration")]
         public Input<Inputs.OrganizationCentralizationRuleSourceMetricsConfigurationArgs>? SourceMetricsConfiguration { get; set; }
 
+        [Input("sourceProfilesConfiguration")]
+        public Input<Inputs.OrganizationCentralizationRuleSourceProfilesConfigurationArgs>? SourceProfilesConfiguration { get; set; }
+
         public OrganizationCentralizationRuleCentralizationRuleSourceArgs()
         {
         }

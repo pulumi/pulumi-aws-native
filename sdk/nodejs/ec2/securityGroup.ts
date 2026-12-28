@@ -64,6 +64,10 @@ export class SecurityGroup extends pulumi.CustomResource {
      */
     declare public readonly groupName: pulumi.Output<string | undefined>;
     /**
+     * Overrides the account-level quota for the maximum number of inbound or outbound rules in this security group.
+     */
+    declare public readonly maxRules: pulumi.Output<number | undefined>;
+    /**
      * [VPC only] The outbound rules associated with the security group. There is a short interruption during which you cannot connect to the security group.
      */
     declare public readonly securityGroupEgress: pulumi.Output<outputs.ec2.SecurityGroupEgress[] | undefined>;
@@ -96,6 +100,7 @@ export class SecurityGroup extends pulumi.CustomResource {
             }
             resourceInputs["groupDescription"] = args?.groupDescription;
             resourceInputs["groupName"] = args?.groupName;
+            resourceInputs["maxRules"] = args?.maxRules;
             resourceInputs["securityGroupEgress"] = args?.securityGroupEgress;
             resourceInputs["securityGroupIngress"] = args?.securityGroupIngress;
             resourceInputs["tags"] = args?.tags;
@@ -107,6 +112,7 @@ export class SecurityGroup extends pulumi.CustomResource {
             resourceInputs["groupDescription"] = undefined /*out*/;
             resourceInputs["groupId"] = undefined /*out*/;
             resourceInputs["groupName"] = undefined /*out*/;
+            resourceInputs["maxRules"] = undefined /*out*/;
             resourceInputs["securityGroupEgress"] = undefined /*out*/;
             resourceInputs["securityGroupIngress"] = undefined /*out*/;
             resourceInputs["tags"] = undefined /*out*/;
@@ -131,6 +137,10 @@ export interface SecurityGroupArgs {
      * The name of the security group.
      */
     groupName?: pulumi.Input<string | undefined>;
+    /**
+     * Overrides the account-level quota for the maximum number of inbound or outbound rules in this security group.
+     */
+    maxRules?: pulumi.Input<number | undefined>;
     /**
      * [VPC only] The outbound rules associated with the security group. There is a short interruption during which you cannot connect to the security group.
      */

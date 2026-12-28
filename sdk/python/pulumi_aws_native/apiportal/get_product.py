@@ -26,7 +26,7 @@ __all__ = [
 
 @pulumi.output_type
 class GetProductResult:
-    def __init__(__self__, api_selection_configuration=None, description=None, display_name=None, product_arn=None, product_id=None, tags=None, updated_at=None):
+    def __init__(__self__, api_selection_configuration=None, description=None, display_name=None, product_arn=None, product_id=None, status=None, tags=None, updated_at=None):
         if api_selection_configuration and not isinstance(api_selection_configuration, dict):
             raise TypeError("Expected argument 'api_selection_configuration' to be a dict")
         pulumi.set(__self__, "api_selection_configuration", api_selection_configuration)
@@ -42,6 +42,9 @@ class GetProductResult:
         if product_id and not isinstance(product_id, str):
             raise TypeError("Expected argument 'product_id' to be a str")
         pulumi.set(__self__, "product_id", product_id)
+        if status and not isinstance(status, str):
+            raise TypeError("Expected argument 'status' to be a str")
+        pulumi.set(__self__, "status", status)
         if tags and not isinstance(tags, list):
             raise TypeError("Expected argument 'tags' to be a list")
         pulumi.set(__self__, "tags", tags)
@@ -53,7 +56,7 @@ class GetProductResult:
     @pulumi.getter(name="apiSelectionConfiguration")
     def api_selection_configuration(self) -> Optional['outputs.ProductApiSelectionConfiguration']:
         """
-        Configuration controlling how APIs are selected for the product.
+        How Managed APIs are selected for a product. With CUSTOM, you associate APIs yourself. With RULE_BASED, the APIs that match RuleFilters are selected.
         """
         return pulumi.get(self, "api_selection_configuration")
 
@@ -61,7 +64,7 @@ class GetProductResult:
     @pulumi.getter
     def description(self) -> Optional[_builtins.str]:
         """
-        A description of the product.
+        A description of the product, up to 1024 characters.
         """
         return pulumi.get(self, "description")
 
@@ -69,7 +72,7 @@ class GetProductResult:
     @pulumi.getter(name="displayName")
     def display_name(self) -> Optional[_builtins.str]:
         """
-        The display name of the product.
+        The name of the product, from 1 to 255 characters.
         """
         return pulumi.get(self, "display_name")
 
@@ -85,9 +88,17 @@ class GetProductResult:
     @pulumi.getter(name="productId")
     def product_id(self) -> Optional[_builtins.str]:
         """
-        The product identifier.
+        The identifier of the product.
         """
         return pulumi.get(self, "product_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> Optional['ProductStatus']:
+        """
+        Whether the product's member APIs match its ApiSelectionConfiguration.
+        """
+        return pulumi.get(self, "status")
 
     @_builtins.property
     @pulumi.getter
@@ -101,7 +112,7 @@ class GetProductResult:
     @pulumi.getter(name="updatedAt")
     def updated_at(self) -> Optional[_builtins.str]:
         """
-        The timestamp when the product was last modified.
+        When the resource was last updated.
         """
         return pulumi.get(self, "updated_at")
 
@@ -117,6 +128,7 @@ class AwaitableGetProductResult(GetProductResult):
             display_name=self.display_name,
             product_arn=self.product_arn,
             product_id=self.product_id,
+            status=self.status,
             tags=self.tags,
             updated_at=self.updated_at)
 
@@ -139,6 +151,7 @@ def get_product(product_arn: Optional[_builtins.str] = None,
         display_name=pulumi.get(__ret__, 'display_name'),
         product_arn=pulumi.get(__ret__, 'product_arn'),
         product_id=pulumi.get(__ret__, 'product_id'),
+        status=pulumi.get(__ret__, 'status'),
         tags=pulumi.get(__ret__, 'tags'),
         updated_at=pulumi.get(__ret__, 'updated_at'))
 def get_product_output(product_arn: pulumi.Input[Optional[_builtins.str]] = None,
@@ -158,5 +171,6 @@ def get_product_output(product_arn: pulumi.Input[Optional[_builtins.str]] = None
         display_name=pulumi.get(__response__, 'display_name'),
         product_arn=pulumi.get(__response__, 'product_arn'),
         product_id=pulumi.get(__response__, 'product_id'),
+        status=pulumi.get(__response__, 'status'),
         tags=pulumi.get(__response__, 'tags'),
         updated_at=pulumi.get(__response__, 'updated_at')))

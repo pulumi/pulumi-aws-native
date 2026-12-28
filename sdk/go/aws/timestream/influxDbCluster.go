@@ -30,6 +30,8 @@ type InfluxDbCluster struct {
 	DbParameterGroupIdentifier pulumi.StringPtrOutput `pulumi:"dbParameterGroupIdentifier"`
 	// The storage type of the InfluxDB cluster.
 	DbStorageType InfluxDbClusterDbStorageTypePtrOutput `pulumi:"dbStorageType"`
+	// The node-group topology for an InfluxDB V3 Enterprise cluster.
+	DeploymentConfiguration InfluxDbClusterDeploymentConfigurationPtrOutput `pulumi:"deploymentConfiguration"`
 	// Deployment type of the InfluxDB cluster.
 	DeploymentType InfluxDbClusterDeploymentTypePtrOutput `pulumi:"deploymentType"`
 	// The parameter group actually applied to the InfluxDB cluster. When the service applies optimized defaults it creates a system-managed parameter group and this field reflects that effective parameter group, while DbParameterGroupIdentifier continues to reflect the customer-provided parameter group. When no service-managed parameter group is applied, this equals DbParameterGroupIdentifier.
@@ -152,6 +154,8 @@ type influxDbClusterArgs struct {
 	DbParameterGroupIdentifier *string `pulumi:"dbParameterGroupIdentifier"`
 	// The storage type of the InfluxDB cluster.
 	DbStorageType *InfluxDbClusterDbStorageType `pulumi:"dbStorageType"`
+	// The node-group topology for an InfluxDB V3 Enterprise cluster.
+	DeploymentConfiguration *InfluxDbClusterDeploymentConfiguration `pulumi:"deploymentConfiguration"`
 	// Deployment type of the InfluxDB cluster.
 	DeploymentType *InfluxDbClusterDeploymentType `pulumi:"deploymentType"`
 	// Failover mode of the InfluxDB cluster.
@@ -196,6 +200,8 @@ type InfluxDbClusterArgs struct {
 	DbParameterGroupIdentifier pulumi.StringPtrInput
 	// The storage type of the InfluxDB cluster.
 	DbStorageType InfluxDbClusterDbStorageTypePtrInput
+	// The node-group topology for an InfluxDB V3 Enterprise cluster.
+	DeploymentConfiguration InfluxDbClusterDeploymentConfigurationPtrInput
 	// Deployment type of the InfluxDB cluster.
 	DeploymentType InfluxDbClusterDeploymentTypePtrInput
 	// Failover mode of the InfluxDB cluster.
@@ -298,6 +304,13 @@ func (o InfluxDbClusterOutput) DbParameterGroupIdentifier() pulumi.StringPtrOutp
 // The storage type of the InfluxDB cluster.
 func (o InfluxDbClusterOutput) DbStorageType() InfluxDbClusterDbStorageTypePtrOutput {
 	return o.ApplyT(func(v *InfluxDbCluster) InfluxDbClusterDbStorageTypePtrOutput { return v.DbStorageType }).(InfluxDbClusterDbStorageTypePtrOutput)
+}
+
+// The node-group topology for an InfluxDB V3 Enterprise cluster.
+func (o InfluxDbClusterOutput) DeploymentConfiguration() InfluxDbClusterDeploymentConfigurationPtrOutput {
+	return o.ApplyT(func(v *InfluxDbCluster) InfluxDbClusterDeploymentConfigurationPtrOutput {
+		return v.DeploymentConfiguration
+	}).(InfluxDbClusterDeploymentConfigurationPtrOutput)
 }
 
 // Deployment type of the InfluxDB cluster.

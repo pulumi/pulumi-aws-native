@@ -26,14 +26,14 @@ namespace Pulumi.AwsNative.Mwaa.Inputs
         /// <summary>
         /// Indicates whether to enable the Apache Airflow log type (e.g. `DagProcessingLogs` ) in CloudWatch Logs.
         /// </summary>
-        [Input("enabled")]
-        public Input<bool>? Enabled { get; set; }
+        [Input("enabled", required: true)]
+        public Input<bool> Enabled { get; set; } = null!;
 
         /// <summary>
         /// Defines the Apache Airflow logs to send for the log type (e.g. `DagProcessingLogs` ) to CloudWatch Logs.
         /// </summary>
-        [Input("logLevel")]
-        public Input<Pulumi.AwsNative.Mwaa.EnvironmentLoggingLevel>? LogLevel { get; set; }
+        [Input("logLevel", required: true)]
+        public Input<Pulumi.AwsNative.Mwaa.EnvironmentLoggingLevel> LogLevel { get; set; } = null!;
 
         public EnvironmentModuleLoggingConfigurationArgs()
         {

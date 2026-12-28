@@ -45,6 +45,10 @@ export interface GetOrganizationConfigRuleResult {
      * This object specifies organization managed rule metadata such as resource type and ID of AWS resource along with the rule identifier.
      */
     readonly organizationManagedRuleMetadata?: outputs.configuration.OrganizationConfigRuleOrganizationManagedRuleMetadata;
+    /**
+     * The tags for the organization config rule.
+     */
+    readonly tags?: outputs.Tag[];
 }
 /**
  * Resource Type definition for AWS::Config::OrganizationConfigRule

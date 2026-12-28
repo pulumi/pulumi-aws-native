@@ -113,6 +113,9 @@ namespace Pulumi.AwsNative.RedshiftServerless
         [Output("snapshotCopyConfigurations")]
         public Output<ImmutableArray<Outputs.NamespaceSnapshotCopyConfiguration>> SnapshotCopyConfigurations { get; private set; } = null!;
 
+        [Output("systemTableIntegration")]
+        public Output<Outputs.NamespaceSystemTableIntegration?> SystemTableIntegration { get; private set; } = null!;
+
         /// <summary>
         /// The list of tags for the namespace.
         /// </summary>
@@ -277,6 +280,9 @@ namespace Pulumi.AwsNative.RedshiftServerless
             get => _snapshotCopyConfigurations ?? (_snapshotCopyConfigurations = new InputList<Inputs.NamespaceSnapshotCopyConfigurationArgs>());
             set => _snapshotCopyConfigurations = value;
         }
+
+        [Input("systemTableIntegration")]
+        public Input<Inputs.NamespaceSystemTableIntegrationArgs>? SystemTableIntegration { get; set; }
 
         [Input("tags")]
         private InputList<Pulumi.AwsNative.Inputs.TagArgs>? _tags;

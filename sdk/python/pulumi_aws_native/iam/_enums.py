@@ -8,6 +8,9 @@ from enum import Enum
 
 __all__ = [
     'SamlProviderAssertionEncryptionMode',
+    'WorkloadIdentityProviderResourceScope',
+    'WorkloadIdentityProviderScheme',
+    'WorkloadIdentityTemplateResourceScope',
 ]
 
 
@@ -18,3 +21,30 @@ class SamlProviderAssertionEncryptionMode(_builtins.str, Enum):
     """
     ALLOWED = "Allowed"
     REQUIRED = "Required"
+
+
+@pulumi.type_token("aws-native:iam:WorkloadIdentityProviderResourceScope")
+class WorkloadIdentityProviderResourceScope(_builtins.str, Enum):
+    """
+    The scope the provider is created at, which is fixed at creation. ACCOUNT is your account and ORGANIZATION is your organization. IAM defaults an omitted value to ACCOUNT.
+    """
+    ACCOUNT = "ACCOUNT"
+    ORGANIZATION = "ORGANIZATION"
+
+
+@pulumi.type_token("aws-native:iam:WorkloadIdentityProviderScheme")
+class WorkloadIdentityProviderScheme(_builtins.str, Enum):
+    """
+    The naming scheme of the identifiers minted under the provider. SPIFFE renders the identifier in the form defined by SPIFFE (Secure Production Identity Framework For Everyone), an open standard for workload identity, rooted at the provider's WorkloadIdentityDomain. NONE renders the path alone, with neither the spiffe:// prefix nor the domain. SPIFFE input requires WorkloadIdentityDomain; NONE input forbids it.
+    """
+    NONE = "NONE"
+    SPIFFE = "SPIFFE"
+
+
+@pulumi.type_token("aws-native:iam:WorkloadIdentityTemplateResourceScope")
+class WorkloadIdentityTemplateResourceScope(_builtins.str, Enum):
+    """
+    The scope the workload identity template is created at. ACCOUNT is your account and ORGANIZATION is your organization. IAM defaults an omitted value to ACCOUNT. Not accepted with TemplateDefinition.
+    """
+    ACCOUNT = "ACCOUNT"
+    ORGANIZATION = "ORGANIZATION"

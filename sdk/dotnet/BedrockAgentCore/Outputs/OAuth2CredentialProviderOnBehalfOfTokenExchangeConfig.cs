@@ -20,15 +20,19 @@ namespace Pulumi.AwsNative.BedrockAgentCore.Outputs
         /// The grant type for on-behalf-of token exchange
         /// </summary>
         public readonly Pulumi.AwsNative.BedrockAgentCore.OAuth2CredentialProviderOnBehalfOfTokenExchangeConfigGrantType GrantType;
+        public readonly Outputs.OAuth2CredentialProviderOnBehalfOfAuthenticationConfig? OnBehalfOfAuthenticationConfig;
         public readonly Outputs.OAuth2CredentialProviderTokenExchangeGrantTypeConfig? TokenExchangeGrantTypeConfig;
 
         [OutputConstructor]
         private OAuth2CredentialProviderOnBehalfOfTokenExchangeConfig(
             Pulumi.AwsNative.BedrockAgentCore.OAuth2CredentialProviderOnBehalfOfTokenExchangeConfigGrantType grantType,
 
+            Outputs.OAuth2CredentialProviderOnBehalfOfAuthenticationConfig? onBehalfOfAuthenticationConfig,
+
             Outputs.OAuth2CredentialProviderTokenExchangeGrantTypeConfig? tokenExchangeGrantTypeConfig)
         {
             GrantType = grantType;
+            OnBehalfOfAuthenticationConfig = onBehalfOfAuthenticationConfig;
             TokenExchangeGrantTypeConfig = tokenExchangeGrantTypeConfig;
         }
     }

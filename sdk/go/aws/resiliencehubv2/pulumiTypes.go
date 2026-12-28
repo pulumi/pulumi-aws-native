@@ -648,6 +648,1370 @@ type PolicyTag struct {
 	Value string `pulumi:"value"`
 }
 
+// The signals from failure mode assessments.
+type ScoringConfigurationFailureModeAssessment struct {
+	// How recent the latest failure mode assessment is.
+	FailureModeAssessmentRecency *ScoringConfigurationFailureModeAssessmentRecency `pulumi:"failureModeAssessmentRecency"`
+	// How many findings are resolved within the target time.
+	FailureModeFindingResolutionRate *ScoringConfigurationFailureModeFindingResolutionRate `pulumi:"failureModeFindingResolutionRate"`
+	// How severe the open failure mode findings are.
+	FailureModeFindingSeverity *ScoringConfigurationFailureModeFindingSeverity `pulumi:"failureModeFindingSeverity"`
+	// How achievable the policy is.
+	PolicyAchievability *ScoringConfigurationPolicyAchievability `pulumi:"policyAchievability"`
+}
+
+// ScoringConfigurationFailureModeAssessmentInput is an input type that accepts ScoringConfigurationFailureModeAssessmentArgs and ScoringConfigurationFailureModeAssessmentOutput values.
+// You can construct a concrete instance of `ScoringConfigurationFailureModeAssessmentInput` via:
+//
+//	ScoringConfigurationFailureModeAssessmentArgs{...}
+type ScoringConfigurationFailureModeAssessmentInput interface {
+	pulumi.Input
+
+	ToScoringConfigurationFailureModeAssessmentOutput() ScoringConfigurationFailureModeAssessmentOutput
+	ToScoringConfigurationFailureModeAssessmentOutputWithContext(context.Context) ScoringConfigurationFailureModeAssessmentOutput
+}
+
+// The signals from failure mode assessments.
+type ScoringConfigurationFailureModeAssessmentArgs struct {
+	// How recent the latest failure mode assessment is.
+	FailureModeAssessmentRecency ScoringConfigurationFailureModeAssessmentRecencyPtrInput `pulumi:"failureModeAssessmentRecency"`
+	// How many findings are resolved within the target time.
+	FailureModeFindingResolutionRate ScoringConfigurationFailureModeFindingResolutionRatePtrInput `pulumi:"failureModeFindingResolutionRate"`
+	// How severe the open failure mode findings are.
+	FailureModeFindingSeverity ScoringConfigurationFailureModeFindingSeverityPtrInput `pulumi:"failureModeFindingSeverity"`
+	// How achievable the policy is.
+	PolicyAchievability ScoringConfigurationPolicyAchievabilityPtrInput `pulumi:"policyAchievability"`
+}
+
+func (ScoringConfigurationFailureModeAssessmentArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ScoringConfigurationFailureModeAssessment)(nil)).Elem()
+}
+
+func (i ScoringConfigurationFailureModeAssessmentArgs) ToScoringConfigurationFailureModeAssessmentOutput() ScoringConfigurationFailureModeAssessmentOutput {
+	return i.ToScoringConfigurationFailureModeAssessmentOutputWithContext(context.Background())
+}
+
+func (i ScoringConfigurationFailureModeAssessmentArgs) ToScoringConfigurationFailureModeAssessmentOutputWithContext(ctx context.Context) ScoringConfigurationFailureModeAssessmentOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ScoringConfigurationFailureModeAssessmentOutput)
+}
+
+func (i ScoringConfigurationFailureModeAssessmentArgs) ToScoringConfigurationFailureModeAssessmentPtrOutput() ScoringConfigurationFailureModeAssessmentPtrOutput {
+	return i.ToScoringConfigurationFailureModeAssessmentPtrOutputWithContext(context.Background())
+}
+
+func (i ScoringConfigurationFailureModeAssessmentArgs) ToScoringConfigurationFailureModeAssessmentPtrOutputWithContext(ctx context.Context) ScoringConfigurationFailureModeAssessmentPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ScoringConfigurationFailureModeAssessmentOutput).ToScoringConfigurationFailureModeAssessmentPtrOutputWithContext(ctx)
+}
+
+// ScoringConfigurationFailureModeAssessmentPtrInput is an input type that accepts ScoringConfigurationFailureModeAssessmentArgs, ScoringConfigurationFailureModeAssessmentPtr and ScoringConfigurationFailureModeAssessmentPtrOutput values.
+// You can construct a concrete instance of `ScoringConfigurationFailureModeAssessmentPtrInput` via:
+//
+//	        ScoringConfigurationFailureModeAssessmentArgs{...}
+//
+//	or:
+//
+//	        nil
+type ScoringConfigurationFailureModeAssessmentPtrInput interface {
+	pulumi.Input
+
+	ToScoringConfigurationFailureModeAssessmentPtrOutput() ScoringConfigurationFailureModeAssessmentPtrOutput
+	ToScoringConfigurationFailureModeAssessmentPtrOutputWithContext(context.Context) ScoringConfigurationFailureModeAssessmentPtrOutput
+}
+
+type scoringConfigurationFailureModeAssessmentPtrType ScoringConfigurationFailureModeAssessmentArgs
+
+func ScoringConfigurationFailureModeAssessmentPtr(v *ScoringConfigurationFailureModeAssessmentArgs) ScoringConfigurationFailureModeAssessmentPtrInput {
+	return (*scoringConfigurationFailureModeAssessmentPtrType)(v)
+}
+
+func (*scoringConfigurationFailureModeAssessmentPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ScoringConfigurationFailureModeAssessment)(nil)).Elem()
+}
+
+func (i *scoringConfigurationFailureModeAssessmentPtrType) ToScoringConfigurationFailureModeAssessmentPtrOutput() ScoringConfigurationFailureModeAssessmentPtrOutput {
+	return i.ToScoringConfigurationFailureModeAssessmentPtrOutputWithContext(context.Background())
+}
+
+func (i *scoringConfigurationFailureModeAssessmentPtrType) ToScoringConfigurationFailureModeAssessmentPtrOutputWithContext(ctx context.Context) ScoringConfigurationFailureModeAssessmentPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ScoringConfigurationFailureModeAssessmentPtrOutput)
+}
+
+// The signals from failure mode assessments.
+type ScoringConfigurationFailureModeAssessmentOutput struct{ *pulumi.OutputState }
+
+func (ScoringConfigurationFailureModeAssessmentOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ScoringConfigurationFailureModeAssessment)(nil)).Elem()
+}
+
+func (o ScoringConfigurationFailureModeAssessmentOutput) ToScoringConfigurationFailureModeAssessmentOutput() ScoringConfigurationFailureModeAssessmentOutput {
+	return o
+}
+
+func (o ScoringConfigurationFailureModeAssessmentOutput) ToScoringConfigurationFailureModeAssessmentOutputWithContext(ctx context.Context) ScoringConfigurationFailureModeAssessmentOutput {
+	return o
+}
+
+func (o ScoringConfigurationFailureModeAssessmentOutput) ToScoringConfigurationFailureModeAssessmentPtrOutput() ScoringConfigurationFailureModeAssessmentPtrOutput {
+	return o.ToScoringConfigurationFailureModeAssessmentPtrOutputWithContext(context.Background())
+}
+
+func (o ScoringConfigurationFailureModeAssessmentOutput) ToScoringConfigurationFailureModeAssessmentPtrOutputWithContext(ctx context.Context) ScoringConfigurationFailureModeAssessmentPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ScoringConfigurationFailureModeAssessment) *ScoringConfigurationFailureModeAssessment {
+		return &v
+	}).(ScoringConfigurationFailureModeAssessmentPtrOutput)
+}
+
+// How recent the latest failure mode assessment is.
+func (o ScoringConfigurationFailureModeAssessmentOutput) FailureModeAssessmentRecency() ScoringConfigurationFailureModeAssessmentRecencyPtrOutput {
+	return o.ApplyT(func(v ScoringConfigurationFailureModeAssessment) *ScoringConfigurationFailureModeAssessmentRecency {
+		return v.FailureModeAssessmentRecency
+	}).(ScoringConfigurationFailureModeAssessmentRecencyPtrOutput)
+}
+
+// How many findings are resolved within the target time.
+func (o ScoringConfigurationFailureModeAssessmentOutput) FailureModeFindingResolutionRate() ScoringConfigurationFailureModeFindingResolutionRatePtrOutput {
+	return o.ApplyT(func(v ScoringConfigurationFailureModeAssessment) *ScoringConfigurationFailureModeFindingResolutionRate {
+		return v.FailureModeFindingResolutionRate
+	}).(ScoringConfigurationFailureModeFindingResolutionRatePtrOutput)
+}
+
+// How severe the open failure mode findings are.
+func (o ScoringConfigurationFailureModeAssessmentOutput) FailureModeFindingSeverity() ScoringConfigurationFailureModeFindingSeverityPtrOutput {
+	return o.ApplyT(func(v ScoringConfigurationFailureModeAssessment) *ScoringConfigurationFailureModeFindingSeverity {
+		return v.FailureModeFindingSeverity
+	}).(ScoringConfigurationFailureModeFindingSeverityPtrOutput)
+}
+
+// How achievable the policy is.
+func (o ScoringConfigurationFailureModeAssessmentOutput) PolicyAchievability() ScoringConfigurationPolicyAchievabilityPtrOutput {
+	return o.ApplyT(func(v ScoringConfigurationFailureModeAssessment) *ScoringConfigurationPolicyAchievability {
+		return v.PolicyAchievability
+	}).(ScoringConfigurationPolicyAchievabilityPtrOutput)
+}
+
+type ScoringConfigurationFailureModeAssessmentPtrOutput struct{ *pulumi.OutputState }
+
+func (ScoringConfigurationFailureModeAssessmentPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ScoringConfigurationFailureModeAssessment)(nil)).Elem()
+}
+
+func (o ScoringConfigurationFailureModeAssessmentPtrOutput) ToScoringConfigurationFailureModeAssessmentPtrOutput() ScoringConfigurationFailureModeAssessmentPtrOutput {
+	return o
+}
+
+func (o ScoringConfigurationFailureModeAssessmentPtrOutput) ToScoringConfigurationFailureModeAssessmentPtrOutputWithContext(ctx context.Context) ScoringConfigurationFailureModeAssessmentPtrOutput {
+	return o
+}
+
+func (o ScoringConfigurationFailureModeAssessmentPtrOutput) Elem() ScoringConfigurationFailureModeAssessmentOutput {
+	return o.ApplyT(func(v *ScoringConfigurationFailureModeAssessment) ScoringConfigurationFailureModeAssessment {
+		if v != nil {
+			return *v
+		}
+		var ret ScoringConfigurationFailureModeAssessment
+		return ret
+	}).(ScoringConfigurationFailureModeAssessmentOutput)
+}
+
+// How recent the latest failure mode assessment is.
+func (o ScoringConfigurationFailureModeAssessmentPtrOutput) FailureModeAssessmentRecency() ScoringConfigurationFailureModeAssessmentRecencyPtrOutput {
+	return o.ApplyT(func(v *ScoringConfigurationFailureModeAssessment) *ScoringConfigurationFailureModeAssessmentRecency {
+		if v == nil {
+			return nil
+		}
+		return v.FailureModeAssessmentRecency
+	}).(ScoringConfigurationFailureModeAssessmentRecencyPtrOutput)
+}
+
+// How many findings are resolved within the target time.
+func (o ScoringConfigurationFailureModeAssessmentPtrOutput) FailureModeFindingResolutionRate() ScoringConfigurationFailureModeFindingResolutionRatePtrOutput {
+	return o.ApplyT(func(v *ScoringConfigurationFailureModeAssessment) *ScoringConfigurationFailureModeFindingResolutionRate {
+		if v == nil {
+			return nil
+		}
+		return v.FailureModeFindingResolutionRate
+	}).(ScoringConfigurationFailureModeFindingResolutionRatePtrOutput)
+}
+
+// How severe the open failure mode findings are.
+func (o ScoringConfigurationFailureModeAssessmentPtrOutput) FailureModeFindingSeverity() ScoringConfigurationFailureModeFindingSeverityPtrOutput {
+	return o.ApplyT(func(v *ScoringConfigurationFailureModeAssessment) *ScoringConfigurationFailureModeFindingSeverity {
+		if v == nil {
+			return nil
+		}
+		return v.FailureModeFindingSeverity
+	}).(ScoringConfigurationFailureModeFindingSeverityPtrOutput)
+}
+
+// How achievable the policy is.
+func (o ScoringConfigurationFailureModeAssessmentPtrOutput) PolicyAchievability() ScoringConfigurationPolicyAchievabilityPtrOutput {
+	return o.ApplyT(func(v *ScoringConfigurationFailureModeAssessment) *ScoringConfigurationPolicyAchievability {
+		if v == nil {
+			return nil
+		}
+		return v.PolicyAchievability
+	}).(ScoringConfigurationPolicyAchievabilityPtrOutput)
+}
+
+// How recent the latest failure mode assessment is.
+type ScoringConfigurationFailureModeAssessmentRecency struct {
+	// The number of days after which an assessment counts as stale.
+	StalenessThresholdDays *int                              `pulumi:"stalenessThresholdDays"`
+	Status                 *ScoringConfigurationSignalStatus `pulumi:"status"`
+	Weight                 *int                              `pulumi:"weight"`
+}
+
+// ScoringConfigurationFailureModeAssessmentRecencyInput is an input type that accepts ScoringConfigurationFailureModeAssessmentRecencyArgs and ScoringConfigurationFailureModeAssessmentRecencyOutput values.
+// You can construct a concrete instance of `ScoringConfigurationFailureModeAssessmentRecencyInput` via:
+//
+//	ScoringConfigurationFailureModeAssessmentRecencyArgs{...}
+type ScoringConfigurationFailureModeAssessmentRecencyInput interface {
+	pulumi.Input
+
+	ToScoringConfigurationFailureModeAssessmentRecencyOutput() ScoringConfigurationFailureModeAssessmentRecencyOutput
+	ToScoringConfigurationFailureModeAssessmentRecencyOutputWithContext(context.Context) ScoringConfigurationFailureModeAssessmentRecencyOutput
+}
+
+// How recent the latest failure mode assessment is.
+type ScoringConfigurationFailureModeAssessmentRecencyArgs struct {
+	// The number of days after which an assessment counts as stale.
+	StalenessThresholdDays pulumi.IntPtrInput                       `pulumi:"stalenessThresholdDays"`
+	Status                 ScoringConfigurationSignalStatusPtrInput `pulumi:"status"`
+	Weight                 pulumi.IntPtrInput                       `pulumi:"weight"`
+}
+
+func (ScoringConfigurationFailureModeAssessmentRecencyArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ScoringConfigurationFailureModeAssessmentRecency)(nil)).Elem()
+}
+
+func (i ScoringConfigurationFailureModeAssessmentRecencyArgs) ToScoringConfigurationFailureModeAssessmentRecencyOutput() ScoringConfigurationFailureModeAssessmentRecencyOutput {
+	return i.ToScoringConfigurationFailureModeAssessmentRecencyOutputWithContext(context.Background())
+}
+
+func (i ScoringConfigurationFailureModeAssessmentRecencyArgs) ToScoringConfigurationFailureModeAssessmentRecencyOutputWithContext(ctx context.Context) ScoringConfigurationFailureModeAssessmentRecencyOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ScoringConfigurationFailureModeAssessmentRecencyOutput)
+}
+
+func (i ScoringConfigurationFailureModeAssessmentRecencyArgs) ToScoringConfigurationFailureModeAssessmentRecencyPtrOutput() ScoringConfigurationFailureModeAssessmentRecencyPtrOutput {
+	return i.ToScoringConfigurationFailureModeAssessmentRecencyPtrOutputWithContext(context.Background())
+}
+
+func (i ScoringConfigurationFailureModeAssessmentRecencyArgs) ToScoringConfigurationFailureModeAssessmentRecencyPtrOutputWithContext(ctx context.Context) ScoringConfigurationFailureModeAssessmentRecencyPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ScoringConfigurationFailureModeAssessmentRecencyOutput).ToScoringConfigurationFailureModeAssessmentRecencyPtrOutputWithContext(ctx)
+}
+
+// ScoringConfigurationFailureModeAssessmentRecencyPtrInput is an input type that accepts ScoringConfigurationFailureModeAssessmentRecencyArgs, ScoringConfigurationFailureModeAssessmentRecencyPtr and ScoringConfigurationFailureModeAssessmentRecencyPtrOutput values.
+// You can construct a concrete instance of `ScoringConfigurationFailureModeAssessmentRecencyPtrInput` via:
+//
+//	        ScoringConfigurationFailureModeAssessmentRecencyArgs{...}
+//
+//	or:
+//
+//	        nil
+type ScoringConfigurationFailureModeAssessmentRecencyPtrInput interface {
+	pulumi.Input
+
+	ToScoringConfigurationFailureModeAssessmentRecencyPtrOutput() ScoringConfigurationFailureModeAssessmentRecencyPtrOutput
+	ToScoringConfigurationFailureModeAssessmentRecencyPtrOutputWithContext(context.Context) ScoringConfigurationFailureModeAssessmentRecencyPtrOutput
+}
+
+type scoringConfigurationFailureModeAssessmentRecencyPtrType ScoringConfigurationFailureModeAssessmentRecencyArgs
+
+func ScoringConfigurationFailureModeAssessmentRecencyPtr(v *ScoringConfigurationFailureModeAssessmentRecencyArgs) ScoringConfigurationFailureModeAssessmentRecencyPtrInput {
+	return (*scoringConfigurationFailureModeAssessmentRecencyPtrType)(v)
+}
+
+func (*scoringConfigurationFailureModeAssessmentRecencyPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ScoringConfigurationFailureModeAssessmentRecency)(nil)).Elem()
+}
+
+func (i *scoringConfigurationFailureModeAssessmentRecencyPtrType) ToScoringConfigurationFailureModeAssessmentRecencyPtrOutput() ScoringConfigurationFailureModeAssessmentRecencyPtrOutput {
+	return i.ToScoringConfigurationFailureModeAssessmentRecencyPtrOutputWithContext(context.Background())
+}
+
+func (i *scoringConfigurationFailureModeAssessmentRecencyPtrType) ToScoringConfigurationFailureModeAssessmentRecencyPtrOutputWithContext(ctx context.Context) ScoringConfigurationFailureModeAssessmentRecencyPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ScoringConfigurationFailureModeAssessmentRecencyPtrOutput)
+}
+
+// How recent the latest failure mode assessment is.
+type ScoringConfigurationFailureModeAssessmentRecencyOutput struct{ *pulumi.OutputState }
+
+func (ScoringConfigurationFailureModeAssessmentRecencyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ScoringConfigurationFailureModeAssessmentRecency)(nil)).Elem()
+}
+
+func (o ScoringConfigurationFailureModeAssessmentRecencyOutput) ToScoringConfigurationFailureModeAssessmentRecencyOutput() ScoringConfigurationFailureModeAssessmentRecencyOutput {
+	return o
+}
+
+func (o ScoringConfigurationFailureModeAssessmentRecencyOutput) ToScoringConfigurationFailureModeAssessmentRecencyOutputWithContext(ctx context.Context) ScoringConfigurationFailureModeAssessmentRecencyOutput {
+	return o
+}
+
+func (o ScoringConfigurationFailureModeAssessmentRecencyOutput) ToScoringConfigurationFailureModeAssessmentRecencyPtrOutput() ScoringConfigurationFailureModeAssessmentRecencyPtrOutput {
+	return o.ToScoringConfigurationFailureModeAssessmentRecencyPtrOutputWithContext(context.Background())
+}
+
+func (o ScoringConfigurationFailureModeAssessmentRecencyOutput) ToScoringConfigurationFailureModeAssessmentRecencyPtrOutputWithContext(ctx context.Context) ScoringConfigurationFailureModeAssessmentRecencyPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ScoringConfigurationFailureModeAssessmentRecency) *ScoringConfigurationFailureModeAssessmentRecency {
+		return &v
+	}).(ScoringConfigurationFailureModeAssessmentRecencyPtrOutput)
+}
+
+// The number of days after which an assessment counts as stale.
+func (o ScoringConfigurationFailureModeAssessmentRecencyOutput) StalenessThresholdDays() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ScoringConfigurationFailureModeAssessmentRecency) *int { return v.StalenessThresholdDays }).(pulumi.IntPtrOutput)
+}
+
+func (o ScoringConfigurationFailureModeAssessmentRecencyOutput) Status() ScoringConfigurationSignalStatusPtrOutput {
+	return o.ApplyT(func(v ScoringConfigurationFailureModeAssessmentRecency) *ScoringConfigurationSignalStatus {
+		return v.Status
+	}).(ScoringConfigurationSignalStatusPtrOutput)
+}
+
+func (o ScoringConfigurationFailureModeAssessmentRecencyOutput) Weight() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ScoringConfigurationFailureModeAssessmentRecency) *int { return v.Weight }).(pulumi.IntPtrOutput)
+}
+
+type ScoringConfigurationFailureModeAssessmentRecencyPtrOutput struct{ *pulumi.OutputState }
+
+func (ScoringConfigurationFailureModeAssessmentRecencyPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ScoringConfigurationFailureModeAssessmentRecency)(nil)).Elem()
+}
+
+func (o ScoringConfigurationFailureModeAssessmentRecencyPtrOutput) ToScoringConfigurationFailureModeAssessmentRecencyPtrOutput() ScoringConfigurationFailureModeAssessmentRecencyPtrOutput {
+	return o
+}
+
+func (o ScoringConfigurationFailureModeAssessmentRecencyPtrOutput) ToScoringConfigurationFailureModeAssessmentRecencyPtrOutputWithContext(ctx context.Context) ScoringConfigurationFailureModeAssessmentRecencyPtrOutput {
+	return o
+}
+
+func (o ScoringConfigurationFailureModeAssessmentRecencyPtrOutput) Elem() ScoringConfigurationFailureModeAssessmentRecencyOutput {
+	return o.ApplyT(func(v *ScoringConfigurationFailureModeAssessmentRecency) ScoringConfigurationFailureModeAssessmentRecency {
+		if v != nil {
+			return *v
+		}
+		var ret ScoringConfigurationFailureModeAssessmentRecency
+		return ret
+	}).(ScoringConfigurationFailureModeAssessmentRecencyOutput)
+}
+
+// The number of days after which an assessment counts as stale.
+func (o ScoringConfigurationFailureModeAssessmentRecencyPtrOutput) StalenessThresholdDays() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ScoringConfigurationFailureModeAssessmentRecency) *int {
+		if v == nil {
+			return nil
+		}
+		return v.StalenessThresholdDays
+	}).(pulumi.IntPtrOutput)
+}
+
+func (o ScoringConfigurationFailureModeAssessmentRecencyPtrOutput) Status() ScoringConfigurationSignalStatusPtrOutput {
+	return o.ApplyT(func(v *ScoringConfigurationFailureModeAssessmentRecency) *ScoringConfigurationSignalStatus {
+		if v == nil {
+			return nil
+		}
+		return v.Status
+	}).(ScoringConfigurationSignalStatusPtrOutput)
+}
+
+func (o ScoringConfigurationFailureModeAssessmentRecencyPtrOutput) Weight() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ScoringConfigurationFailureModeAssessmentRecency) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Weight
+	}).(pulumi.IntPtrOutput)
+}
+
+// How many findings are resolved within the target time.
+type ScoringConfigurationFailureModeFindingResolutionRate struct {
+	// The number of days within which a finding should be resolved.
+	ResolutionTargetDays *int                              `pulumi:"resolutionTargetDays"`
+	Status               *ScoringConfigurationSignalStatus `pulumi:"status"`
+	Weight               *int                              `pulumi:"weight"`
+}
+
+// ScoringConfigurationFailureModeFindingResolutionRateInput is an input type that accepts ScoringConfigurationFailureModeFindingResolutionRateArgs and ScoringConfigurationFailureModeFindingResolutionRateOutput values.
+// You can construct a concrete instance of `ScoringConfigurationFailureModeFindingResolutionRateInput` via:
+//
+//	ScoringConfigurationFailureModeFindingResolutionRateArgs{...}
+type ScoringConfigurationFailureModeFindingResolutionRateInput interface {
+	pulumi.Input
+
+	ToScoringConfigurationFailureModeFindingResolutionRateOutput() ScoringConfigurationFailureModeFindingResolutionRateOutput
+	ToScoringConfigurationFailureModeFindingResolutionRateOutputWithContext(context.Context) ScoringConfigurationFailureModeFindingResolutionRateOutput
+}
+
+// How many findings are resolved within the target time.
+type ScoringConfigurationFailureModeFindingResolutionRateArgs struct {
+	// The number of days within which a finding should be resolved.
+	ResolutionTargetDays pulumi.IntPtrInput                       `pulumi:"resolutionTargetDays"`
+	Status               ScoringConfigurationSignalStatusPtrInput `pulumi:"status"`
+	Weight               pulumi.IntPtrInput                       `pulumi:"weight"`
+}
+
+func (ScoringConfigurationFailureModeFindingResolutionRateArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ScoringConfigurationFailureModeFindingResolutionRate)(nil)).Elem()
+}
+
+func (i ScoringConfigurationFailureModeFindingResolutionRateArgs) ToScoringConfigurationFailureModeFindingResolutionRateOutput() ScoringConfigurationFailureModeFindingResolutionRateOutput {
+	return i.ToScoringConfigurationFailureModeFindingResolutionRateOutputWithContext(context.Background())
+}
+
+func (i ScoringConfigurationFailureModeFindingResolutionRateArgs) ToScoringConfigurationFailureModeFindingResolutionRateOutputWithContext(ctx context.Context) ScoringConfigurationFailureModeFindingResolutionRateOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ScoringConfigurationFailureModeFindingResolutionRateOutput)
+}
+
+func (i ScoringConfigurationFailureModeFindingResolutionRateArgs) ToScoringConfigurationFailureModeFindingResolutionRatePtrOutput() ScoringConfigurationFailureModeFindingResolutionRatePtrOutput {
+	return i.ToScoringConfigurationFailureModeFindingResolutionRatePtrOutputWithContext(context.Background())
+}
+
+func (i ScoringConfigurationFailureModeFindingResolutionRateArgs) ToScoringConfigurationFailureModeFindingResolutionRatePtrOutputWithContext(ctx context.Context) ScoringConfigurationFailureModeFindingResolutionRatePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ScoringConfigurationFailureModeFindingResolutionRateOutput).ToScoringConfigurationFailureModeFindingResolutionRatePtrOutputWithContext(ctx)
+}
+
+// ScoringConfigurationFailureModeFindingResolutionRatePtrInput is an input type that accepts ScoringConfigurationFailureModeFindingResolutionRateArgs, ScoringConfigurationFailureModeFindingResolutionRatePtr and ScoringConfigurationFailureModeFindingResolutionRatePtrOutput values.
+// You can construct a concrete instance of `ScoringConfigurationFailureModeFindingResolutionRatePtrInput` via:
+//
+//	        ScoringConfigurationFailureModeFindingResolutionRateArgs{...}
+//
+//	or:
+//
+//	        nil
+type ScoringConfigurationFailureModeFindingResolutionRatePtrInput interface {
+	pulumi.Input
+
+	ToScoringConfigurationFailureModeFindingResolutionRatePtrOutput() ScoringConfigurationFailureModeFindingResolutionRatePtrOutput
+	ToScoringConfigurationFailureModeFindingResolutionRatePtrOutputWithContext(context.Context) ScoringConfigurationFailureModeFindingResolutionRatePtrOutput
+}
+
+type scoringConfigurationFailureModeFindingResolutionRatePtrType ScoringConfigurationFailureModeFindingResolutionRateArgs
+
+func ScoringConfigurationFailureModeFindingResolutionRatePtr(v *ScoringConfigurationFailureModeFindingResolutionRateArgs) ScoringConfigurationFailureModeFindingResolutionRatePtrInput {
+	return (*scoringConfigurationFailureModeFindingResolutionRatePtrType)(v)
+}
+
+func (*scoringConfigurationFailureModeFindingResolutionRatePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ScoringConfigurationFailureModeFindingResolutionRate)(nil)).Elem()
+}
+
+func (i *scoringConfigurationFailureModeFindingResolutionRatePtrType) ToScoringConfigurationFailureModeFindingResolutionRatePtrOutput() ScoringConfigurationFailureModeFindingResolutionRatePtrOutput {
+	return i.ToScoringConfigurationFailureModeFindingResolutionRatePtrOutputWithContext(context.Background())
+}
+
+func (i *scoringConfigurationFailureModeFindingResolutionRatePtrType) ToScoringConfigurationFailureModeFindingResolutionRatePtrOutputWithContext(ctx context.Context) ScoringConfigurationFailureModeFindingResolutionRatePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ScoringConfigurationFailureModeFindingResolutionRatePtrOutput)
+}
+
+// How many findings are resolved within the target time.
+type ScoringConfigurationFailureModeFindingResolutionRateOutput struct{ *pulumi.OutputState }
+
+func (ScoringConfigurationFailureModeFindingResolutionRateOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ScoringConfigurationFailureModeFindingResolutionRate)(nil)).Elem()
+}
+
+func (o ScoringConfigurationFailureModeFindingResolutionRateOutput) ToScoringConfigurationFailureModeFindingResolutionRateOutput() ScoringConfigurationFailureModeFindingResolutionRateOutput {
+	return o
+}
+
+func (o ScoringConfigurationFailureModeFindingResolutionRateOutput) ToScoringConfigurationFailureModeFindingResolutionRateOutputWithContext(ctx context.Context) ScoringConfigurationFailureModeFindingResolutionRateOutput {
+	return o
+}
+
+func (o ScoringConfigurationFailureModeFindingResolutionRateOutput) ToScoringConfigurationFailureModeFindingResolutionRatePtrOutput() ScoringConfigurationFailureModeFindingResolutionRatePtrOutput {
+	return o.ToScoringConfigurationFailureModeFindingResolutionRatePtrOutputWithContext(context.Background())
+}
+
+func (o ScoringConfigurationFailureModeFindingResolutionRateOutput) ToScoringConfigurationFailureModeFindingResolutionRatePtrOutputWithContext(ctx context.Context) ScoringConfigurationFailureModeFindingResolutionRatePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ScoringConfigurationFailureModeFindingResolutionRate) *ScoringConfigurationFailureModeFindingResolutionRate {
+		return &v
+	}).(ScoringConfigurationFailureModeFindingResolutionRatePtrOutput)
+}
+
+// The number of days within which a finding should be resolved.
+func (o ScoringConfigurationFailureModeFindingResolutionRateOutput) ResolutionTargetDays() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ScoringConfigurationFailureModeFindingResolutionRate) *int { return v.ResolutionTargetDays }).(pulumi.IntPtrOutput)
+}
+
+func (o ScoringConfigurationFailureModeFindingResolutionRateOutput) Status() ScoringConfigurationSignalStatusPtrOutput {
+	return o.ApplyT(func(v ScoringConfigurationFailureModeFindingResolutionRate) *ScoringConfigurationSignalStatus {
+		return v.Status
+	}).(ScoringConfigurationSignalStatusPtrOutput)
+}
+
+func (o ScoringConfigurationFailureModeFindingResolutionRateOutput) Weight() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ScoringConfigurationFailureModeFindingResolutionRate) *int { return v.Weight }).(pulumi.IntPtrOutput)
+}
+
+type ScoringConfigurationFailureModeFindingResolutionRatePtrOutput struct{ *pulumi.OutputState }
+
+func (ScoringConfigurationFailureModeFindingResolutionRatePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ScoringConfigurationFailureModeFindingResolutionRate)(nil)).Elem()
+}
+
+func (o ScoringConfigurationFailureModeFindingResolutionRatePtrOutput) ToScoringConfigurationFailureModeFindingResolutionRatePtrOutput() ScoringConfigurationFailureModeFindingResolutionRatePtrOutput {
+	return o
+}
+
+func (o ScoringConfigurationFailureModeFindingResolutionRatePtrOutput) ToScoringConfigurationFailureModeFindingResolutionRatePtrOutputWithContext(ctx context.Context) ScoringConfigurationFailureModeFindingResolutionRatePtrOutput {
+	return o
+}
+
+func (o ScoringConfigurationFailureModeFindingResolutionRatePtrOutput) Elem() ScoringConfigurationFailureModeFindingResolutionRateOutput {
+	return o.ApplyT(func(v *ScoringConfigurationFailureModeFindingResolutionRate) ScoringConfigurationFailureModeFindingResolutionRate {
+		if v != nil {
+			return *v
+		}
+		var ret ScoringConfigurationFailureModeFindingResolutionRate
+		return ret
+	}).(ScoringConfigurationFailureModeFindingResolutionRateOutput)
+}
+
+// The number of days within which a finding should be resolved.
+func (o ScoringConfigurationFailureModeFindingResolutionRatePtrOutput) ResolutionTargetDays() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ScoringConfigurationFailureModeFindingResolutionRate) *int {
+		if v == nil {
+			return nil
+		}
+		return v.ResolutionTargetDays
+	}).(pulumi.IntPtrOutput)
+}
+
+func (o ScoringConfigurationFailureModeFindingResolutionRatePtrOutput) Status() ScoringConfigurationSignalStatusPtrOutput {
+	return o.ApplyT(func(v *ScoringConfigurationFailureModeFindingResolutionRate) *ScoringConfigurationSignalStatus {
+		if v == nil {
+			return nil
+		}
+		return v.Status
+	}).(ScoringConfigurationSignalStatusPtrOutput)
+}
+
+func (o ScoringConfigurationFailureModeFindingResolutionRatePtrOutput) Weight() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ScoringConfigurationFailureModeFindingResolutionRate) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Weight
+	}).(pulumi.IntPtrOutput)
+}
+
+// How severe the open failure mode findings are.
+type ScoringConfigurationFailureModeFindingSeverity struct {
+	Status *ScoringConfigurationSignalStatus `pulumi:"status"`
+	Weight *int                              `pulumi:"weight"`
+}
+
+// ScoringConfigurationFailureModeFindingSeverityInput is an input type that accepts ScoringConfigurationFailureModeFindingSeverityArgs and ScoringConfigurationFailureModeFindingSeverityOutput values.
+// You can construct a concrete instance of `ScoringConfigurationFailureModeFindingSeverityInput` via:
+//
+//	ScoringConfigurationFailureModeFindingSeverityArgs{...}
+type ScoringConfigurationFailureModeFindingSeverityInput interface {
+	pulumi.Input
+
+	ToScoringConfigurationFailureModeFindingSeverityOutput() ScoringConfigurationFailureModeFindingSeverityOutput
+	ToScoringConfigurationFailureModeFindingSeverityOutputWithContext(context.Context) ScoringConfigurationFailureModeFindingSeverityOutput
+}
+
+// How severe the open failure mode findings are.
+type ScoringConfigurationFailureModeFindingSeverityArgs struct {
+	Status ScoringConfigurationSignalStatusPtrInput `pulumi:"status"`
+	Weight pulumi.IntPtrInput                       `pulumi:"weight"`
+}
+
+func (ScoringConfigurationFailureModeFindingSeverityArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ScoringConfigurationFailureModeFindingSeverity)(nil)).Elem()
+}
+
+func (i ScoringConfigurationFailureModeFindingSeverityArgs) ToScoringConfigurationFailureModeFindingSeverityOutput() ScoringConfigurationFailureModeFindingSeverityOutput {
+	return i.ToScoringConfigurationFailureModeFindingSeverityOutputWithContext(context.Background())
+}
+
+func (i ScoringConfigurationFailureModeFindingSeverityArgs) ToScoringConfigurationFailureModeFindingSeverityOutputWithContext(ctx context.Context) ScoringConfigurationFailureModeFindingSeverityOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ScoringConfigurationFailureModeFindingSeverityOutput)
+}
+
+func (i ScoringConfigurationFailureModeFindingSeverityArgs) ToScoringConfigurationFailureModeFindingSeverityPtrOutput() ScoringConfigurationFailureModeFindingSeverityPtrOutput {
+	return i.ToScoringConfigurationFailureModeFindingSeverityPtrOutputWithContext(context.Background())
+}
+
+func (i ScoringConfigurationFailureModeFindingSeverityArgs) ToScoringConfigurationFailureModeFindingSeverityPtrOutputWithContext(ctx context.Context) ScoringConfigurationFailureModeFindingSeverityPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ScoringConfigurationFailureModeFindingSeverityOutput).ToScoringConfigurationFailureModeFindingSeverityPtrOutputWithContext(ctx)
+}
+
+// ScoringConfigurationFailureModeFindingSeverityPtrInput is an input type that accepts ScoringConfigurationFailureModeFindingSeverityArgs, ScoringConfigurationFailureModeFindingSeverityPtr and ScoringConfigurationFailureModeFindingSeverityPtrOutput values.
+// You can construct a concrete instance of `ScoringConfigurationFailureModeFindingSeverityPtrInput` via:
+//
+//	        ScoringConfigurationFailureModeFindingSeverityArgs{...}
+//
+//	or:
+//
+//	        nil
+type ScoringConfigurationFailureModeFindingSeverityPtrInput interface {
+	pulumi.Input
+
+	ToScoringConfigurationFailureModeFindingSeverityPtrOutput() ScoringConfigurationFailureModeFindingSeverityPtrOutput
+	ToScoringConfigurationFailureModeFindingSeverityPtrOutputWithContext(context.Context) ScoringConfigurationFailureModeFindingSeverityPtrOutput
+}
+
+type scoringConfigurationFailureModeFindingSeverityPtrType ScoringConfigurationFailureModeFindingSeverityArgs
+
+func ScoringConfigurationFailureModeFindingSeverityPtr(v *ScoringConfigurationFailureModeFindingSeverityArgs) ScoringConfigurationFailureModeFindingSeverityPtrInput {
+	return (*scoringConfigurationFailureModeFindingSeverityPtrType)(v)
+}
+
+func (*scoringConfigurationFailureModeFindingSeverityPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ScoringConfigurationFailureModeFindingSeverity)(nil)).Elem()
+}
+
+func (i *scoringConfigurationFailureModeFindingSeverityPtrType) ToScoringConfigurationFailureModeFindingSeverityPtrOutput() ScoringConfigurationFailureModeFindingSeverityPtrOutput {
+	return i.ToScoringConfigurationFailureModeFindingSeverityPtrOutputWithContext(context.Background())
+}
+
+func (i *scoringConfigurationFailureModeFindingSeverityPtrType) ToScoringConfigurationFailureModeFindingSeverityPtrOutputWithContext(ctx context.Context) ScoringConfigurationFailureModeFindingSeverityPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ScoringConfigurationFailureModeFindingSeverityPtrOutput)
+}
+
+// How severe the open failure mode findings are.
+type ScoringConfigurationFailureModeFindingSeverityOutput struct{ *pulumi.OutputState }
+
+func (ScoringConfigurationFailureModeFindingSeverityOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ScoringConfigurationFailureModeFindingSeverity)(nil)).Elem()
+}
+
+func (o ScoringConfigurationFailureModeFindingSeverityOutput) ToScoringConfigurationFailureModeFindingSeverityOutput() ScoringConfigurationFailureModeFindingSeverityOutput {
+	return o
+}
+
+func (o ScoringConfigurationFailureModeFindingSeverityOutput) ToScoringConfigurationFailureModeFindingSeverityOutputWithContext(ctx context.Context) ScoringConfigurationFailureModeFindingSeverityOutput {
+	return o
+}
+
+func (o ScoringConfigurationFailureModeFindingSeverityOutput) ToScoringConfigurationFailureModeFindingSeverityPtrOutput() ScoringConfigurationFailureModeFindingSeverityPtrOutput {
+	return o.ToScoringConfigurationFailureModeFindingSeverityPtrOutputWithContext(context.Background())
+}
+
+func (o ScoringConfigurationFailureModeFindingSeverityOutput) ToScoringConfigurationFailureModeFindingSeverityPtrOutputWithContext(ctx context.Context) ScoringConfigurationFailureModeFindingSeverityPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ScoringConfigurationFailureModeFindingSeverity) *ScoringConfigurationFailureModeFindingSeverity {
+		return &v
+	}).(ScoringConfigurationFailureModeFindingSeverityPtrOutput)
+}
+
+func (o ScoringConfigurationFailureModeFindingSeverityOutput) Status() ScoringConfigurationSignalStatusPtrOutput {
+	return o.ApplyT(func(v ScoringConfigurationFailureModeFindingSeverity) *ScoringConfigurationSignalStatus {
+		return v.Status
+	}).(ScoringConfigurationSignalStatusPtrOutput)
+}
+
+func (o ScoringConfigurationFailureModeFindingSeverityOutput) Weight() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ScoringConfigurationFailureModeFindingSeverity) *int { return v.Weight }).(pulumi.IntPtrOutput)
+}
+
+type ScoringConfigurationFailureModeFindingSeverityPtrOutput struct{ *pulumi.OutputState }
+
+func (ScoringConfigurationFailureModeFindingSeverityPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ScoringConfigurationFailureModeFindingSeverity)(nil)).Elem()
+}
+
+func (o ScoringConfigurationFailureModeFindingSeverityPtrOutput) ToScoringConfigurationFailureModeFindingSeverityPtrOutput() ScoringConfigurationFailureModeFindingSeverityPtrOutput {
+	return o
+}
+
+func (o ScoringConfigurationFailureModeFindingSeverityPtrOutput) ToScoringConfigurationFailureModeFindingSeverityPtrOutputWithContext(ctx context.Context) ScoringConfigurationFailureModeFindingSeverityPtrOutput {
+	return o
+}
+
+func (o ScoringConfigurationFailureModeFindingSeverityPtrOutput) Elem() ScoringConfigurationFailureModeFindingSeverityOutput {
+	return o.ApplyT(func(v *ScoringConfigurationFailureModeFindingSeverity) ScoringConfigurationFailureModeFindingSeverity {
+		if v != nil {
+			return *v
+		}
+		var ret ScoringConfigurationFailureModeFindingSeverity
+		return ret
+	}).(ScoringConfigurationFailureModeFindingSeverityOutput)
+}
+
+func (o ScoringConfigurationFailureModeFindingSeverityPtrOutput) Status() ScoringConfigurationSignalStatusPtrOutput {
+	return o.ApplyT(func(v *ScoringConfigurationFailureModeFindingSeverity) *ScoringConfigurationSignalStatus {
+		if v == nil {
+			return nil
+		}
+		return v.Status
+	}).(ScoringConfigurationSignalStatusPtrOutput)
+}
+
+func (o ScoringConfigurationFailureModeFindingSeverityPtrOutput) Weight() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ScoringConfigurationFailureModeFindingSeverity) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Weight
+	}).(pulumi.IntPtrOutput)
+}
+
+// How achievable the policy is.
+type ScoringConfigurationPolicyAchievability struct {
+	Status *ScoringConfigurationSignalStatus `pulumi:"status"`
+	Weight *int                              `pulumi:"weight"`
+}
+
+// ScoringConfigurationPolicyAchievabilityInput is an input type that accepts ScoringConfigurationPolicyAchievabilityArgs and ScoringConfigurationPolicyAchievabilityOutput values.
+// You can construct a concrete instance of `ScoringConfigurationPolicyAchievabilityInput` via:
+//
+//	ScoringConfigurationPolicyAchievabilityArgs{...}
+type ScoringConfigurationPolicyAchievabilityInput interface {
+	pulumi.Input
+
+	ToScoringConfigurationPolicyAchievabilityOutput() ScoringConfigurationPolicyAchievabilityOutput
+	ToScoringConfigurationPolicyAchievabilityOutputWithContext(context.Context) ScoringConfigurationPolicyAchievabilityOutput
+}
+
+// How achievable the policy is.
+type ScoringConfigurationPolicyAchievabilityArgs struct {
+	Status ScoringConfigurationSignalStatusPtrInput `pulumi:"status"`
+	Weight pulumi.IntPtrInput                       `pulumi:"weight"`
+}
+
+func (ScoringConfigurationPolicyAchievabilityArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ScoringConfigurationPolicyAchievability)(nil)).Elem()
+}
+
+func (i ScoringConfigurationPolicyAchievabilityArgs) ToScoringConfigurationPolicyAchievabilityOutput() ScoringConfigurationPolicyAchievabilityOutput {
+	return i.ToScoringConfigurationPolicyAchievabilityOutputWithContext(context.Background())
+}
+
+func (i ScoringConfigurationPolicyAchievabilityArgs) ToScoringConfigurationPolicyAchievabilityOutputWithContext(ctx context.Context) ScoringConfigurationPolicyAchievabilityOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ScoringConfigurationPolicyAchievabilityOutput)
+}
+
+func (i ScoringConfigurationPolicyAchievabilityArgs) ToScoringConfigurationPolicyAchievabilityPtrOutput() ScoringConfigurationPolicyAchievabilityPtrOutput {
+	return i.ToScoringConfigurationPolicyAchievabilityPtrOutputWithContext(context.Background())
+}
+
+func (i ScoringConfigurationPolicyAchievabilityArgs) ToScoringConfigurationPolicyAchievabilityPtrOutputWithContext(ctx context.Context) ScoringConfigurationPolicyAchievabilityPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ScoringConfigurationPolicyAchievabilityOutput).ToScoringConfigurationPolicyAchievabilityPtrOutputWithContext(ctx)
+}
+
+// ScoringConfigurationPolicyAchievabilityPtrInput is an input type that accepts ScoringConfigurationPolicyAchievabilityArgs, ScoringConfigurationPolicyAchievabilityPtr and ScoringConfigurationPolicyAchievabilityPtrOutput values.
+// You can construct a concrete instance of `ScoringConfigurationPolicyAchievabilityPtrInput` via:
+//
+//	        ScoringConfigurationPolicyAchievabilityArgs{...}
+//
+//	or:
+//
+//	        nil
+type ScoringConfigurationPolicyAchievabilityPtrInput interface {
+	pulumi.Input
+
+	ToScoringConfigurationPolicyAchievabilityPtrOutput() ScoringConfigurationPolicyAchievabilityPtrOutput
+	ToScoringConfigurationPolicyAchievabilityPtrOutputWithContext(context.Context) ScoringConfigurationPolicyAchievabilityPtrOutput
+}
+
+type scoringConfigurationPolicyAchievabilityPtrType ScoringConfigurationPolicyAchievabilityArgs
+
+func ScoringConfigurationPolicyAchievabilityPtr(v *ScoringConfigurationPolicyAchievabilityArgs) ScoringConfigurationPolicyAchievabilityPtrInput {
+	return (*scoringConfigurationPolicyAchievabilityPtrType)(v)
+}
+
+func (*scoringConfigurationPolicyAchievabilityPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ScoringConfigurationPolicyAchievability)(nil)).Elem()
+}
+
+func (i *scoringConfigurationPolicyAchievabilityPtrType) ToScoringConfigurationPolicyAchievabilityPtrOutput() ScoringConfigurationPolicyAchievabilityPtrOutput {
+	return i.ToScoringConfigurationPolicyAchievabilityPtrOutputWithContext(context.Background())
+}
+
+func (i *scoringConfigurationPolicyAchievabilityPtrType) ToScoringConfigurationPolicyAchievabilityPtrOutputWithContext(ctx context.Context) ScoringConfigurationPolicyAchievabilityPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ScoringConfigurationPolicyAchievabilityPtrOutput)
+}
+
+// How achievable the policy is.
+type ScoringConfigurationPolicyAchievabilityOutput struct{ *pulumi.OutputState }
+
+func (ScoringConfigurationPolicyAchievabilityOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ScoringConfigurationPolicyAchievability)(nil)).Elem()
+}
+
+func (o ScoringConfigurationPolicyAchievabilityOutput) ToScoringConfigurationPolicyAchievabilityOutput() ScoringConfigurationPolicyAchievabilityOutput {
+	return o
+}
+
+func (o ScoringConfigurationPolicyAchievabilityOutput) ToScoringConfigurationPolicyAchievabilityOutputWithContext(ctx context.Context) ScoringConfigurationPolicyAchievabilityOutput {
+	return o
+}
+
+func (o ScoringConfigurationPolicyAchievabilityOutput) ToScoringConfigurationPolicyAchievabilityPtrOutput() ScoringConfigurationPolicyAchievabilityPtrOutput {
+	return o.ToScoringConfigurationPolicyAchievabilityPtrOutputWithContext(context.Background())
+}
+
+func (o ScoringConfigurationPolicyAchievabilityOutput) ToScoringConfigurationPolicyAchievabilityPtrOutputWithContext(ctx context.Context) ScoringConfigurationPolicyAchievabilityPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ScoringConfigurationPolicyAchievability) *ScoringConfigurationPolicyAchievability {
+		return &v
+	}).(ScoringConfigurationPolicyAchievabilityPtrOutput)
+}
+
+func (o ScoringConfigurationPolicyAchievabilityOutput) Status() ScoringConfigurationSignalStatusPtrOutput {
+	return o.ApplyT(func(v ScoringConfigurationPolicyAchievability) *ScoringConfigurationSignalStatus { return v.Status }).(ScoringConfigurationSignalStatusPtrOutput)
+}
+
+func (o ScoringConfigurationPolicyAchievabilityOutput) Weight() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ScoringConfigurationPolicyAchievability) *int { return v.Weight }).(pulumi.IntPtrOutput)
+}
+
+type ScoringConfigurationPolicyAchievabilityPtrOutput struct{ *pulumi.OutputState }
+
+func (ScoringConfigurationPolicyAchievabilityPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ScoringConfigurationPolicyAchievability)(nil)).Elem()
+}
+
+func (o ScoringConfigurationPolicyAchievabilityPtrOutput) ToScoringConfigurationPolicyAchievabilityPtrOutput() ScoringConfigurationPolicyAchievabilityPtrOutput {
+	return o
+}
+
+func (o ScoringConfigurationPolicyAchievabilityPtrOutput) ToScoringConfigurationPolicyAchievabilityPtrOutputWithContext(ctx context.Context) ScoringConfigurationPolicyAchievabilityPtrOutput {
+	return o
+}
+
+func (o ScoringConfigurationPolicyAchievabilityPtrOutput) Elem() ScoringConfigurationPolicyAchievabilityOutput {
+	return o.ApplyT(func(v *ScoringConfigurationPolicyAchievability) ScoringConfigurationPolicyAchievability {
+		if v != nil {
+			return *v
+		}
+		var ret ScoringConfigurationPolicyAchievability
+		return ret
+	}).(ScoringConfigurationPolicyAchievabilityOutput)
+}
+
+func (o ScoringConfigurationPolicyAchievabilityPtrOutput) Status() ScoringConfigurationSignalStatusPtrOutput {
+	return o.ApplyT(func(v *ScoringConfigurationPolicyAchievability) *ScoringConfigurationSignalStatus {
+		if v == nil {
+			return nil
+		}
+		return v.Status
+	}).(ScoringConfigurationSignalStatusPtrOutput)
+}
+
+func (o ScoringConfigurationPolicyAchievabilityPtrOutput) Weight() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ScoringConfigurationPolicyAchievability) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Weight
+	}).(pulumi.IntPtrOutput)
+}
+
+// The signals from resilience tests.
+type ScoringConfigurationResilienceTesting struct {
+	// The success rate of test runs.
+	TestRunSuccessRate *ScoringConfigurationTestRunSuccessRate `pulumi:"testRunSuccessRate"`
+}
+
+// ScoringConfigurationResilienceTestingInput is an input type that accepts ScoringConfigurationResilienceTestingArgs and ScoringConfigurationResilienceTestingOutput values.
+// You can construct a concrete instance of `ScoringConfigurationResilienceTestingInput` via:
+//
+//	ScoringConfigurationResilienceTestingArgs{...}
+type ScoringConfigurationResilienceTestingInput interface {
+	pulumi.Input
+
+	ToScoringConfigurationResilienceTestingOutput() ScoringConfigurationResilienceTestingOutput
+	ToScoringConfigurationResilienceTestingOutputWithContext(context.Context) ScoringConfigurationResilienceTestingOutput
+}
+
+// The signals from resilience tests.
+type ScoringConfigurationResilienceTestingArgs struct {
+	// The success rate of test runs.
+	TestRunSuccessRate ScoringConfigurationTestRunSuccessRatePtrInput `pulumi:"testRunSuccessRate"`
+}
+
+func (ScoringConfigurationResilienceTestingArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ScoringConfigurationResilienceTesting)(nil)).Elem()
+}
+
+func (i ScoringConfigurationResilienceTestingArgs) ToScoringConfigurationResilienceTestingOutput() ScoringConfigurationResilienceTestingOutput {
+	return i.ToScoringConfigurationResilienceTestingOutputWithContext(context.Background())
+}
+
+func (i ScoringConfigurationResilienceTestingArgs) ToScoringConfigurationResilienceTestingOutputWithContext(ctx context.Context) ScoringConfigurationResilienceTestingOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ScoringConfigurationResilienceTestingOutput)
+}
+
+func (i ScoringConfigurationResilienceTestingArgs) ToScoringConfigurationResilienceTestingPtrOutput() ScoringConfigurationResilienceTestingPtrOutput {
+	return i.ToScoringConfigurationResilienceTestingPtrOutputWithContext(context.Background())
+}
+
+func (i ScoringConfigurationResilienceTestingArgs) ToScoringConfigurationResilienceTestingPtrOutputWithContext(ctx context.Context) ScoringConfigurationResilienceTestingPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ScoringConfigurationResilienceTestingOutput).ToScoringConfigurationResilienceTestingPtrOutputWithContext(ctx)
+}
+
+// ScoringConfigurationResilienceTestingPtrInput is an input type that accepts ScoringConfigurationResilienceTestingArgs, ScoringConfigurationResilienceTestingPtr and ScoringConfigurationResilienceTestingPtrOutput values.
+// You can construct a concrete instance of `ScoringConfigurationResilienceTestingPtrInput` via:
+//
+//	        ScoringConfigurationResilienceTestingArgs{...}
+//
+//	or:
+//
+//	        nil
+type ScoringConfigurationResilienceTestingPtrInput interface {
+	pulumi.Input
+
+	ToScoringConfigurationResilienceTestingPtrOutput() ScoringConfigurationResilienceTestingPtrOutput
+	ToScoringConfigurationResilienceTestingPtrOutputWithContext(context.Context) ScoringConfigurationResilienceTestingPtrOutput
+}
+
+type scoringConfigurationResilienceTestingPtrType ScoringConfigurationResilienceTestingArgs
+
+func ScoringConfigurationResilienceTestingPtr(v *ScoringConfigurationResilienceTestingArgs) ScoringConfigurationResilienceTestingPtrInput {
+	return (*scoringConfigurationResilienceTestingPtrType)(v)
+}
+
+func (*scoringConfigurationResilienceTestingPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ScoringConfigurationResilienceTesting)(nil)).Elem()
+}
+
+func (i *scoringConfigurationResilienceTestingPtrType) ToScoringConfigurationResilienceTestingPtrOutput() ScoringConfigurationResilienceTestingPtrOutput {
+	return i.ToScoringConfigurationResilienceTestingPtrOutputWithContext(context.Background())
+}
+
+func (i *scoringConfigurationResilienceTestingPtrType) ToScoringConfigurationResilienceTestingPtrOutputWithContext(ctx context.Context) ScoringConfigurationResilienceTestingPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ScoringConfigurationResilienceTestingPtrOutput)
+}
+
+// The signals from resilience tests.
+type ScoringConfigurationResilienceTestingOutput struct{ *pulumi.OutputState }
+
+func (ScoringConfigurationResilienceTestingOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ScoringConfigurationResilienceTesting)(nil)).Elem()
+}
+
+func (o ScoringConfigurationResilienceTestingOutput) ToScoringConfigurationResilienceTestingOutput() ScoringConfigurationResilienceTestingOutput {
+	return o
+}
+
+func (o ScoringConfigurationResilienceTestingOutput) ToScoringConfigurationResilienceTestingOutputWithContext(ctx context.Context) ScoringConfigurationResilienceTestingOutput {
+	return o
+}
+
+func (o ScoringConfigurationResilienceTestingOutput) ToScoringConfigurationResilienceTestingPtrOutput() ScoringConfigurationResilienceTestingPtrOutput {
+	return o.ToScoringConfigurationResilienceTestingPtrOutputWithContext(context.Background())
+}
+
+func (o ScoringConfigurationResilienceTestingOutput) ToScoringConfigurationResilienceTestingPtrOutputWithContext(ctx context.Context) ScoringConfigurationResilienceTestingPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ScoringConfigurationResilienceTesting) *ScoringConfigurationResilienceTesting {
+		return &v
+	}).(ScoringConfigurationResilienceTestingPtrOutput)
+}
+
+// The success rate of test runs.
+func (o ScoringConfigurationResilienceTestingOutput) TestRunSuccessRate() ScoringConfigurationTestRunSuccessRatePtrOutput {
+	return o.ApplyT(func(v ScoringConfigurationResilienceTesting) *ScoringConfigurationTestRunSuccessRate {
+		return v.TestRunSuccessRate
+	}).(ScoringConfigurationTestRunSuccessRatePtrOutput)
+}
+
+type ScoringConfigurationResilienceTestingPtrOutput struct{ *pulumi.OutputState }
+
+func (ScoringConfigurationResilienceTestingPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ScoringConfigurationResilienceTesting)(nil)).Elem()
+}
+
+func (o ScoringConfigurationResilienceTestingPtrOutput) ToScoringConfigurationResilienceTestingPtrOutput() ScoringConfigurationResilienceTestingPtrOutput {
+	return o
+}
+
+func (o ScoringConfigurationResilienceTestingPtrOutput) ToScoringConfigurationResilienceTestingPtrOutputWithContext(ctx context.Context) ScoringConfigurationResilienceTestingPtrOutput {
+	return o
+}
+
+func (o ScoringConfigurationResilienceTestingPtrOutput) Elem() ScoringConfigurationResilienceTestingOutput {
+	return o.ApplyT(func(v *ScoringConfigurationResilienceTesting) ScoringConfigurationResilienceTesting {
+		if v != nil {
+			return *v
+		}
+		var ret ScoringConfigurationResilienceTesting
+		return ret
+	}).(ScoringConfigurationResilienceTestingOutput)
+}
+
+// The success rate of test runs.
+func (o ScoringConfigurationResilienceTestingPtrOutput) TestRunSuccessRate() ScoringConfigurationTestRunSuccessRatePtrOutput {
+	return o.ApplyT(func(v *ScoringConfigurationResilienceTesting) *ScoringConfigurationTestRunSuccessRate {
+		if v == nil {
+			return nil
+		}
+		return v.TestRunSuccessRate
+	}).(ScoringConfigurationTestRunSuccessRatePtrOutput)
+}
+
+// The signals that make up the score.
+type ScoringConfigurationSignals struct {
+	// The signals from failure mode assessments.
+	FailureModeAssessment *ScoringConfigurationFailureModeAssessment `pulumi:"failureModeAssessment"`
+	// The signals from resilience tests.
+	ResilienceTesting *ScoringConfigurationResilienceTesting `pulumi:"resilienceTesting"`
+}
+
+// ScoringConfigurationSignalsInput is an input type that accepts ScoringConfigurationSignalsArgs and ScoringConfigurationSignalsOutput values.
+// You can construct a concrete instance of `ScoringConfigurationSignalsInput` via:
+//
+//	ScoringConfigurationSignalsArgs{...}
+type ScoringConfigurationSignalsInput interface {
+	pulumi.Input
+
+	ToScoringConfigurationSignalsOutput() ScoringConfigurationSignalsOutput
+	ToScoringConfigurationSignalsOutputWithContext(context.Context) ScoringConfigurationSignalsOutput
+}
+
+// The signals that make up the score.
+type ScoringConfigurationSignalsArgs struct {
+	// The signals from failure mode assessments.
+	FailureModeAssessment ScoringConfigurationFailureModeAssessmentPtrInput `pulumi:"failureModeAssessment"`
+	// The signals from resilience tests.
+	ResilienceTesting ScoringConfigurationResilienceTestingPtrInput `pulumi:"resilienceTesting"`
+}
+
+func (ScoringConfigurationSignalsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ScoringConfigurationSignals)(nil)).Elem()
+}
+
+func (i ScoringConfigurationSignalsArgs) ToScoringConfigurationSignalsOutput() ScoringConfigurationSignalsOutput {
+	return i.ToScoringConfigurationSignalsOutputWithContext(context.Background())
+}
+
+func (i ScoringConfigurationSignalsArgs) ToScoringConfigurationSignalsOutputWithContext(ctx context.Context) ScoringConfigurationSignalsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ScoringConfigurationSignalsOutput)
+}
+
+// The signals that make up the score.
+type ScoringConfigurationSignalsOutput struct{ *pulumi.OutputState }
+
+func (ScoringConfigurationSignalsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ScoringConfigurationSignals)(nil)).Elem()
+}
+
+func (o ScoringConfigurationSignalsOutput) ToScoringConfigurationSignalsOutput() ScoringConfigurationSignalsOutput {
+	return o
+}
+
+func (o ScoringConfigurationSignalsOutput) ToScoringConfigurationSignalsOutputWithContext(ctx context.Context) ScoringConfigurationSignalsOutput {
+	return o
+}
+
+// The signals from failure mode assessments.
+func (o ScoringConfigurationSignalsOutput) FailureModeAssessment() ScoringConfigurationFailureModeAssessmentPtrOutput {
+	return o.ApplyT(func(v ScoringConfigurationSignals) *ScoringConfigurationFailureModeAssessment {
+		return v.FailureModeAssessment
+	}).(ScoringConfigurationFailureModeAssessmentPtrOutput)
+}
+
+// The signals from resilience tests.
+func (o ScoringConfigurationSignalsOutput) ResilienceTesting() ScoringConfigurationResilienceTestingPtrOutput {
+	return o.ApplyT(func(v ScoringConfigurationSignals) *ScoringConfigurationResilienceTesting { return v.ResilienceTesting }).(ScoringConfigurationResilienceTestingPtrOutput)
+}
+
+type ScoringConfigurationSignalsPtrOutput struct{ *pulumi.OutputState }
+
+func (ScoringConfigurationSignalsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ScoringConfigurationSignals)(nil)).Elem()
+}
+
+func (o ScoringConfigurationSignalsPtrOutput) ToScoringConfigurationSignalsPtrOutput() ScoringConfigurationSignalsPtrOutput {
+	return o
+}
+
+func (o ScoringConfigurationSignalsPtrOutput) ToScoringConfigurationSignalsPtrOutputWithContext(ctx context.Context) ScoringConfigurationSignalsPtrOutput {
+	return o
+}
+
+func (o ScoringConfigurationSignalsPtrOutput) Elem() ScoringConfigurationSignalsOutput {
+	return o.ApplyT(func(v *ScoringConfigurationSignals) ScoringConfigurationSignals {
+		if v != nil {
+			return *v
+		}
+		var ret ScoringConfigurationSignals
+		return ret
+	}).(ScoringConfigurationSignalsOutput)
+}
+
+// The signals from failure mode assessments.
+func (o ScoringConfigurationSignalsPtrOutput) FailureModeAssessment() ScoringConfigurationFailureModeAssessmentPtrOutput {
+	return o.ApplyT(func(v *ScoringConfigurationSignals) *ScoringConfigurationFailureModeAssessment {
+		if v == nil {
+			return nil
+		}
+		return v.FailureModeAssessment
+	}).(ScoringConfigurationFailureModeAssessmentPtrOutput)
+}
+
+// The signals from resilience tests.
+func (o ScoringConfigurationSignalsPtrOutput) ResilienceTesting() ScoringConfigurationResilienceTestingPtrOutput {
+	return o.ApplyT(func(v *ScoringConfigurationSignals) *ScoringConfigurationResilienceTesting {
+		if v == nil {
+			return nil
+		}
+		return v.ResilienceTesting
+	}).(ScoringConfigurationResilienceTestingPtrOutput)
+}
+
+// The success rate of test runs.
+type ScoringConfigurationTestRunSuccessRate struct {
+	Status *ScoringConfigurationSignalStatus `pulumi:"status"`
+	Weight *int                              `pulumi:"weight"`
+}
+
+// ScoringConfigurationTestRunSuccessRateInput is an input type that accepts ScoringConfigurationTestRunSuccessRateArgs and ScoringConfigurationTestRunSuccessRateOutput values.
+// You can construct a concrete instance of `ScoringConfigurationTestRunSuccessRateInput` via:
+//
+//	ScoringConfigurationTestRunSuccessRateArgs{...}
+type ScoringConfigurationTestRunSuccessRateInput interface {
+	pulumi.Input
+
+	ToScoringConfigurationTestRunSuccessRateOutput() ScoringConfigurationTestRunSuccessRateOutput
+	ToScoringConfigurationTestRunSuccessRateOutputWithContext(context.Context) ScoringConfigurationTestRunSuccessRateOutput
+}
+
+// The success rate of test runs.
+type ScoringConfigurationTestRunSuccessRateArgs struct {
+	Status ScoringConfigurationSignalStatusPtrInput `pulumi:"status"`
+	Weight pulumi.IntPtrInput                       `pulumi:"weight"`
+}
+
+func (ScoringConfigurationTestRunSuccessRateArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ScoringConfigurationTestRunSuccessRate)(nil)).Elem()
+}
+
+func (i ScoringConfigurationTestRunSuccessRateArgs) ToScoringConfigurationTestRunSuccessRateOutput() ScoringConfigurationTestRunSuccessRateOutput {
+	return i.ToScoringConfigurationTestRunSuccessRateOutputWithContext(context.Background())
+}
+
+func (i ScoringConfigurationTestRunSuccessRateArgs) ToScoringConfigurationTestRunSuccessRateOutputWithContext(ctx context.Context) ScoringConfigurationTestRunSuccessRateOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ScoringConfigurationTestRunSuccessRateOutput)
+}
+
+func (i ScoringConfigurationTestRunSuccessRateArgs) ToScoringConfigurationTestRunSuccessRatePtrOutput() ScoringConfigurationTestRunSuccessRatePtrOutput {
+	return i.ToScoringConfigurationTestRunSuccessRatePtrOutputWithContext(context.Background())
+}
+
+func (i ScoringConfigurationTestRunSuccessRateArgs) ToScoringConfigurationTestRunSuccessRatePtrOutputWithContext(ctx context.Context) ScoringConfigurationTestRunSuccessRatePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ScoringConfigurationTestRunSuccessRateOutput).ToScoringConfigurationTestRunSuccessRatePtrOutputWithContext(ctx)
+}
+
+// ScoringConfigurationTestRunSuccessRatePtrInput is an input type that accepts ScoringConfigurationTestRunSuccessRateArgs, ScoringConfigurationTestRunSuccessRatePtr and ScoringConfigurationTestRunSuccessRatePtrOutput values.
+// You can construct a concrete instance of `ScoringConfigurationTestRunSuccessRatePtrInput` via:
+//
+//	        ScoringConfigurationTestRunSuccessRateArgs{...}
+//
+//	or:
+//
+//	        nil
+type ScoringConfigurationTestRunSuccessRatePtrInput interface {
+	pulumi.Input
+
+	ToScoringConfigurationTestRunSuccessRatePtrOutput() ScoringConfigurationTestRunSuccessRatePtrOutput
+	ToScoringConfigurationTestRunSuccessRatePtrOutputWithContext(context.Context) ScoringConfigurationTestRunSuccessRatePtrOutput
+}
+
+type scoringConfigurationTestRunSuccessRatePtrType ScoringConfigurationTestRunSuccessRateArgs
+
+func ScoringConfigurationTestRunSuccessRatePtr(v *ScoringConfigurationTestRunSuccessRateArgs) ScoringConfigurationTestRunSuccessRatePtrInput {
+	return (*scoringConfigurationTestRunSuccessRatePtrType)(v)
+}
+
+func (*scoringConfigurationTestRunSuccessRatePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ScoringConfigurationTestRunSuccessRate)(nil)).Elem()
+}
+
+func (i *scoringConfigurationTestRunSuccessRatePtrType) ToScoringConfigurationTestRunSuccessRatePtrOutput() ScoringConfigurationTestRunSuccessRatePtrOutput {
+	return i.ToScoringConfigurationTestRunSuccessRatePtrOutputWithContext(context.Background())
+}
+
+func (i *scoringConfigurationTestRunSuccessRatePtrType) ToScoringConfigurationTestRunSuccessRatePtrOutputWithContext(ctx context.Context) ScoringConfigurationTestRunSuccessRatePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ScoringConfigurationTestRunSuccessRatePtrOutput)
+}
+
+// The success rate of test runs.
+type ScoringConfigurationTestRunSuccessRateOutput struct{ *pulumi.OutputState }
+
+func (ScoringConfigurationTestRunSuccessRateOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ScoringConfigurationTestRunSuccessRate)(nil)).Elem()
+}
+
+func (o ScoringConfigurationTestRunSuccessRateOutput) ToScoringConfigurationTestRunSuccessRateOutput() ScoringConfigurationTestRunSuccessRateOutput {
+	return o
+}
+
+func (o ScoringConfigurationTestRunSuccessRateOutput) ToScoringConfigurationTestRunSuccessRateOutputWithContext(ctx context.Context) ScoringConfigurationTestRunSuccessRateOutput {
+	return o
+}
+
+func (o ScoringConfigurationTestRunSuccessRateOutput) ToScoringConfigurationTestRunSuccessRatePtrOutput() ScoringConfigurationTestRunSuccessRatePtrOutput {
+	return o.ToScoringConfigurationTestRunSuccessRatePtrOutputWithContext(context.Background())
+}
+
+func (o ScoringConfigurationTestRunSuccessRateOutput) ToScoringConfigurationTestRunSuccessRatePtrOutputWithContext(ctx context.Context) ScoringConfigurationTestRunSuccessRatePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ScoringConfigurationTestRunSuccessRate) *ScoringConfigurationTestRunSuccessRate {
+		return &v
+	}).(ScoringConfigurationTestRunSuccessRatePtrOutput)
+}
+
+func (o ScoringConfigurationTestRunSuccessRateOutput) Status() ScoringConfigurationSignalStatusPtrOutput {
+	return o.ApplyT(func(v ScoringConfigurationTestRunSuccessRate) *ScoringConfigurationSignalStatus { return v.Status }).(ScoringConfigurationSignalStatusPtrOutput)
+}
+
+func (o ScoringConfigurationTestRunSuccessRateOutput) Weight() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ScoringConfigurationTestRunSuccessRate) *int { return v.Weight }).(pulumi.IntPtrOutput)
+}
+
+type ScoringConfigurationTestRunSuccessRatePtrOutput struct{ *pulumi.OutputState }
+
+func (ScoringConfigurationTestRunSuccessRatePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ScoringConfigurationTestRunSuccessRate)(nil)).Elem()
+}
+
+func (o ScoringConfigurationTestRunSuccessRatePtrOutput) ToScoringConfigurationTestRunSuccessRatePtrOutput() ScoringConfigurationTestRunSuccessRatePtrOutput {
+	return o
+}
+
+func (o ScoringConfigurationTestRunSuccessRatePtrOutput) ToScoringConfigurationTestRunSuccessRatePtrOutputWithContext(ctx context.Context) ScoringConfigurationTestRunSuccessRatePtrOutput {
+	return o
+}
+
+func (o ScoringConfigurationTestRunSuccessRatePtrOutput) Elem() ScoringConfigurationTestRunSuccessRateOutput {
+	return o.ApplyT(func(v *ScoringConfigurationTestRunSuccessRate) ScoringConfigurationTestRunSuccessRate {
+		if v != nil {
+			return *v
+		}
+		var ret ScoringConfigurationTestRunSuccessRate
+		return ret
+	}).(ScoringConfigurationTestRunSuccessRateOutput)
+}
+
+func (o ScoringConfigurationTestRunSuccessRatePtrOutput) Status() ScoringConfigurationSignalStatusPtrOutput {
+	return o.ApplyT(func(v *ScoringConfigurationTestRunSuccessRate) *ScoringConfigurationSignalStatus {
+		if v == nil {
+			return nil
+		}
+		return v.Status
+	}).(ScoringConfigurationSignalStatusPtrOutput)
+}
+
+func (o ScoringConfigurationTestRunSuccessRatePtrOutput) Weight() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ScoringConfigurationTestRunSuccessRate) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Weight
+	}).(pulumi.IntPtrOutput)
+}
+
+// The minimum scores of the GOOD and FAIR bands. Good must be greater than Fair.
+type ScoringConfigurationThresholds struct {
+	// The minimum score of the FAIR band.
+	Fair *int `pulumi:"fair"`
+	// The minimum score of the GOOD band.
+	Good *int `pulumi:"good"`
+}
+
+// ScoringConfigurationThresholdsInput is an input type that accepts ScoringConfigurationThresholdsArgs and ScoringConfigurationThresholdsOutput values.
+// You can construct a concrete instance of `ScoringConfigurationThresholdsInput` via:
+//
+//	ScoringConfigurationThresholdsArgs{...}
+type ScoringConfigurationThresholdsInput interface {
+	pulumi.Input
+
+	ToScoringConfigurationThresholdsOutput() ScoringConfigurationThresholdsOutput
+	ToScoringConfigurationThresholdsOutputWithContext(context.Context) ScoringConfigurationThresholdsOutput
+}
+
+// The minimum scores of the GOOD and FAIR bands. Good must be greater than Fair.
+type ScoringConfigurationThresholdsArgs struct {
+	// The minimum score of the FAIR band.
+	Fair pulumi.IntPtrInput `pulumi:"fair"`
+	// The minimum score of the GOOD band.
+	Good pulumi.IntPtrInput `pulumi:"good"`
+}
+
+func (ScoringConfigurationThresholdsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ScoringConfigurationThresholds)(nil)).Elem()
+}
+
+func (i ScoringConfigurationThresholdsArgs) ToScoringConfigurationThresholdsOutput() ScoringConfigurationThresholdsOutput {
+	return i.ToScoringConfigurationThresholdsOutputWithContext(context.Background())
+}
+
+func (i ScoringConfigurationThresholdsArgs) ToScoringConfigurationThresholdsOutputWithContext(ctx context.Context) ScoringConfigurationThresholdsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ScoringConfigurationThresholdsOutput)
+}
+
+// The minimum scores of the GOOD and FAIR bands. Good must be greater than Fair.
+type ScoringConfigurationThresholdsOutput struct{ *pulumi.OutputState }
+
+func (ScoringConfigurationThresholdsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ScoringConfigurationThresholds)(nil)).Elem()
+}
+
+func (o ScoringConfigurationThresholdsOutput) ToScoringConfigurationThresholdsOutput() ScoringConfigurationThresholdsOutput {
+	return o
+}
+
+func (o ScoringConfigurationThresholdsOutput) ToScoringConfigurationThresholdsOutputWithContext(ctx context.Context) ScoringConfigurationThresholdsOutput {
+	return o
+}
+
+// The minimum score of the FAIR band.
+func (o ScoringConfigurationThresholdsOutput) Fair() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ScoringConfigurationThresholds) *int { return v.Fair }).(pulumi.IntPtrOutput)
+}
+
+// The minimum score of the GOOD band.
+func (o ScoringConfigurationThresholdsOutput) Good() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ScoringConfigurationThresholds) *int { return v.Good }).(pulumi.IntPtrOutput)
+}
+
+type ScoringConfigurationThresholdsPtrOutput struct{ *pulumi.OutputState }
+
+func (ScoringConfigurationThresholdsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ScoringConfigurationThresholds)(nil)).Elem()
+}
+
+func (o ScoringConfigurationThresholdsPtrOutput) ToScoringConfigurationThresholdsPtrOutput() ScoringConfigurationThresholdsPtrOutput {
+	return o
+}
+
+func (o ScoringConfigurationThresholdsPtrOutput) ToScoringConfigurationThresholdsPtrOutputWithContext(ctx context.Context) ScoringConfigurationThresholdsPtrOutput {
+	return o
+}
+
+func (o ScoringConfigurationThresholdsPtrOutput) Elem() ScoringConfigurationThresholdsOutput {
+	return o.ApplyT(func(v *ScoringConfigurationThresholds) ScoringConfigurationThresholds {
+		if v != nil {
+			return *v
+		}
+		var ret ScoringConfigurationThresholds
+		return ret
+	}).(ScoringConfigurationThresholdsOutput)
+}
+
+// The minimum score of the FAIR band.
+func (o ScoringConfigurationThresholdsPtrOutput) Fair() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ScoringConfigurationThresholds) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Fair
+	}).(pulumi.IntPtrOutput)
+}
+
+// The minimum score of the GOOD band.
+func (o ScoringConfigurationThresholdsPtrOutput) Good() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ScoringConfigurationThresholds) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Good
+	}).(pulumi.IntPtrOutput)
+}
+
 // An assertion about the service's resilience posture.
 type ServiceAssertionDefinition struct {
 	// The text of the assertion.
@@ -2755,6 +4119,137 @@ type SystemTag struct {
 	Value string `pulumi:"value"`
 }
 
+type TestTemplateAction struct {
+	// The AWS FIS action ID, for example aws:ec2:stop-instances.
+	ActionId string `pulumi:"actionId"`
+	// A name for the action, unique within the template.
+	ActionName string `pulumi:"actionName"`
+	// The AWS FIS action parameters.
+	Parameters map[string]string `pulumi:"parameters"`
+	// The names of the actions that must finish before this action starts.
+	StartAfter []string `pulumi:"startAfter"`
+}
+
+// TestTemplateActionInput is an input type that accepts TestTemplateActionArgs and TestTemplateActionOutput values.
+// You can construct a concrete instance of `TestTemplateActionInput` via:
+//
+//	TestTemplateActionArgs{...}
+type TestTemplateActionInput interface {
+	pulumi.Input
+
+	ToTestTemplateActionOutput() TestTemplateActionOutput
+	ToTestTemplateActionOutputWithContext(context.Context) TestTemplateActionOutput
+}
+
+type TestTemplateActionArgs struct {
+	// The AWS FIS action ID, for example aws:ec2:stop-instances.
+	ActionId pulumi.StringInput `pulumi:"actionId"`
+	// A name for the action, unique within the template.
+	ActionName pulumi.StringInput `pulumi:"actionName"`
+	// The AWS FIS action parameters.
+	Parameters pulumi.StringMapInput `pulumi:"parameters"`
+	// The names of the actions that must finish before this action starts.
+	StartAfter pulumi.StringArrayInput `pulumi:"startAfter"`
+}
+
+func (TestTemplateActionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TestTemplateAction)(nil)).Elem()
+}
+
+func (i TestTemplateActionArgs) ToTestTemplateActionOutput() TestTemplateActionOutput {
+	return i.ToTestTemplateActionOutputWithContext(context.Background())
+}
+
+func (i TestTemplateActionArgs) ToTestTemplateActionOutputWithContext(ctx context.Context) TestTemplateActionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TestTemplateActionOutput)
+}
+
+// TestTemplateActionArrayInput is an input type that accepts TestTemplateActionArray and TestTemplateActionArrayOutput values.
+// You can construct a concrete instance of `TestTemplateActionArrayInput` via:
+//
+//	TestTemplateActionArray{ TestTemplateActionArgs{...} }
+type TestTemplateActionArrayInput interface {
+	pulumi.Input
+
+	ToTestTemplateActionArrayOutput() TestTemplateActionArrayOutput
+	ToTestTemplateActionArrayOutputWithContext(context.Context) TestTemplateActionArrayOutput
+}
+
+type TestTemplateActionArray []TestTemplateActionInput
+
+func (TestTemplateActionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]TestTemplateAction)(nil)).Elem()
+}
+
+func (i TestTemplateActionArray) ToTestTemplateActionArrayOutput() TestTemplateActionArrayOutput {
+	return i.ToTestTemplateActionArrayOutputWithContext(context.Background())
+}
+
+func (i TestTemplateActionArray) ToTestTemplateActionArrayOutputWithContext(ctx context.Context) TestTemplateActionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TestTemplateActionArrayOutput)
+}
+
+type TestTemplateActionOutput struct{ *pulumi.OutputState }
+
+func (TestTemplateActionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TestTemplateAction)(nil)).Elem()
+}
+
+func (o TestTemplateActionOutput) ToTestTemplateActionOutput() TestTemplateActionOutput {
+	return o
+}
+
+func (o TestTemplateActionOutput) ToTestTemplateActionOutputWithContext(ctx context.Context) TestTemplateActionOutput {
+	return o
+}
+
+// The AWS FIS action ID, for example aws:ec2:stop-instances.
+func (o TestTemplateActionOutput) ActionId() pulumi.StringOutput {
+	return o.ApplyT(func(v TestTemplateAction) string { return v.ActionId }).(pulumi.StringOutput)
+}
+
+// A name for the action, unique within the template.
+func (o TestTemplateActionOutput) ActionName() pulumi.StringOutput {
+	return o.ApplyT(func(v TestTemplateAction) string { return v.ActionName }).(pulumi.StringOutput)
+}
+
+// The AWS FIS action parameters.
+func (o TestTemplateActionOutput) Parameters() pulumi.StringMapOutput {
+	return o.ApplyT(func(v TestTemplateAction) map[string]string { return v.Parameters }).(pulumi.StringMapOutput)
+}
+
+// The names of the actions that must finish before this action starts.
+func (o TestTemplateActionOutput) StartAfter() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v TestTemplateAction) []string { return v.StartAfter }).(pulumi.StringArrayOutput)
+}
+
+type TestTemplateActionArrayOutput struct{ *pulumi.OutputState }
+
+func (TestTemplateActionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]TestTemplateAction)(nil)).Elem()
+}
+
+func (o TestTemplateActionArrayOutput) ToTestTemplateActionArrayOutput() TestTemplateActionArrayOutput {
+	return o
+}
+
+func (o TestTemplateActionArrayOutput) ToTestTemplateActionArrayOutputWithContext(ctx context.Context) TestTemplateActionArrayOutput {
+	return o
+}
+
+func (o TestTemplateActionArrayOutput) Index(i pulumi.IntInput) TestTemplateActionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) TestTemplateAction {
+		return vs[0].([]TestTemplateAction)[vs[1].(int)]
+	}).(TestTemplateActionOutput)
+}
+
+type TestTemplateTag struct {
+	// The tag key.
+	Key string `pulumi:"key"`
+	// The tag value.
+	Value string `pulumi:"value"`
+}
+
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*PolicyAvailabilitySloInput)(nil)).Elem(), PolicyAvailabilitySloArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PolicyAvailabilitySloPtrInput)(nil)).Elem(), PolicyAvailabilitySloArgs{})
@@ -2764,6 +4259,22 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*PolicyMultiAzTargetsPtrInput)(nil)).Elem(), PolicyMultiAzTargetsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PolicyMultiRegionTargetsInput)(nil)).Elem(), PolicyMultiRegionTargetsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PolicyMultiRegionTargetsPtrInput)(nil)).Elem(), PolicyMultiRegionTargetsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ScoringConfigurationFailureModeAssessmentInput)(nil)).Elem(), ScoringConfigurationFailureModeAssessmentArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ScoringConfigurationFailureModeAssessmentPtrInput)(nil)).Elem(), ScoringConfigurationFailureModeAssessmentArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ScoringConfigurationFailureModeAssessmentRecencyInput)(nil)).Elem(), ScoringConfigurationFailureModeAssessmentRecencyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ScoringConfigurationFailureModeAssessmentRecencyPtrInput)(nil)).Elem(), ScoringConfigurationFailureModeAssessmentRecencyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ScoringConfigurationFailureModeFindingResolutionRateInput)(nil)).Elem(), ScoringConfigurationFailureModeFindingResolutionRateArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ScoringConfigurationFailureModeFindingResolutionRatePtrInput)(nil)).Elem(), ScoringConfigurationFailureModeFindingResolutionRateArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ScoringConfigurationFailureModeFindingSeverityInput)(nil)).Elem(), ScoringConfigurationFailureModeFindingSeverityArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ScoringConfigurationFailureModeFindingSeverityPtrInput)(nil)).Elem(), ScoringConfigurationFailureModeFindingSeverityArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ScoringConfigurationPolicyAchievabilityInput)(nil)).Elem(), ScoringConfigurationPolicyAchievabilityArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ScoringConfigurationPolicyAchievabilityPtrInput)(nil)).Elem(), ScoringConfigurationPolicyAchievabilityArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ScoringConfigurationResilienceTestingInput)(nil)).Elem(), ScoringConfigurationResilienceTestingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ScoringConfigurationResilienceTestingPtrInput)(nil)).Elem(), ScoringConfigurationResilienceTestingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ScoringConfigurationSignalsInput)(nil)).Elem(), ScoringConfigurationSignalsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ScoringConfigurationTestRunSuccessRateInput)(nil)).Elem(), ScoringConfigurationTestRunSuccessRateArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ScoringConfigurationTestRunSuccessRatePtrInput)(nil)).Elem(), ScoringConfigurationTestRunSuccessRateArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ScoringConfigurationThresholdsInput)(nil)).Elem(), ScoringConfigurationThresholdsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ServiceAssertionDefinitionInput)(nil)).Elem(), ServiceAssertionDefinitionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ServiceAssertionDefinitionArrayInput)(nil)).Elem(), ServiceAssertionDefinitionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ServiceAssociatedSystemInput)(nil)).Elem(), ServiceAssociatedSystemArgs{})
@@ -2791,6 +4302,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ServiceResourceTagArrayInput)(nil)).Elem(), ServiceResourceTagArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ServiceS3ReportOutputConfigurationInput)(nil)).Elem(), ServiceS3ReportOutputConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ServiceS3ReportOutputConfigurationPtrInput)(nil)).Elem(), ServiceS3ReportOutputConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TestTemplateActionInput)(nil)).Elem(), TestTemplateActionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TestTemplateActionArrayInput)(nil)).Elem(), TestTemplateActionArray{})
 	pulumi.RegisterOutputType(PolicyAvailabilitySloOutput{})
 	pulumi.RegisterOutputType(PolicyAvailabilitySloPtrOutput{})
 	pulumi.RegisterOutputType(PolicyDataRecoveryTargetsOutput{})
@@ -2799,6 +4312,24 @@ func init() {
 	pulumi.RegisterOutputType(PolicyMultiAzTargetsPtrOutput{})
 	pulumi.RegisterOutputType(PolicyMultiRegionTargetsOutput{})
 	pulumi.RegisterOutputType(PolicyMultiRegionTargetsPtrOutput{})
+	pulumi.RegisterOutputType(ScoringConfigurationFailureModeAssessmentOutput{})
+	pulumi.RegisterOutputType(ScoringConfigurationFailureModeAssessmentPtrOutput{})
+	pulumi.RegisterOutputType(ScoringConfigurationFailureModeAssessmentRecencyOutput{})
+	pulumi.RegisterOutputType(ScoringConfigurationFailureModeAssessmentRecencyPtrOutput{})
+	pulumi.RegisterOutputType(ScoringConfigurationFailureModeFindingResolutionRateOutput{})
+	pulumi.RegisterOutputType(ScoringConfigurationFailureModeFindingResolutionRatePtrOutput{})
+	pulumi.RegisterOutputType(ScoringConfigurationFailureModeFindingSeverityOutput{})
+	pulumi.RegisterOutputType(ScoringConfigurationFailureModeFindingSeverityPtrOutput{})
+	pulumi.RegisterOutputType(ScoringConfigurationPolicyAchievabilityOutput{})
+	pulumi.RegisterOutputType(ScoringConfigurationPolicyAchievabilityPtrOutput{})
+	pulumi.RegisterOutputType(ScoringConfigurationResilienceTestingOutput{})
+	pulumi.RegisterOutputType(ScoringConfigurationResilienceTestingPtrOutput{})
+	pulumi.RegisterOutputType(ScoringConfigurationSignalsOutput{})
+	pulumi.RegisterOutputType(ScoringConfigurationSignalsPtrOutput{})
+	pulumi.RegisterOutputType(ScoringConfigurationTestRunSuccessRateOutput{})
+	pulumi.RegisterOutputType(ScoringConfigurationTestRunSuccessRatePtrOutput{})
+	pulumi.RegisterOutputType(ScoringConfigurationThresholdsOutput{})
+	pulumi.RegisterOutputType(ScoringConfigurationThresholdsPtrOutput{})
 	pulumi.RegisterOutputType(ServiceAssertionDefinitionOutput{})
 	pulumi.RegisterOutputType(ServiceAssertionDefinitionArrayOutput{})
 	pulumi.RegisterOutputType(ServiceAssociatedSystemOutput{})
@@ -2834,4 +4365,6 @@ func init() {
 	pulumi.RegisterOutputType(ServiceSloSourcePtrOutput{})
 	pulumi.RegisterOutputType(ServiceTargetSourceOutput{})
 	pulumi.RegisterOutputType(ServiceTargetSourcePtrOutput{})
+	pulumi.RegisterOutputType(TestTemplateActionOutput{})
+	pulumi.RegisterOutputType(TestTemplateActionArrayOutput{})
 }

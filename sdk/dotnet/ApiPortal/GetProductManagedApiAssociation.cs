@@ -12,19 +12,19 @@ namespace Pulumi.AwsNative.ApiPortal
     public static class GetProductManagedApiAssociation
     {
         /// <summary>
-        /// Resource Type definition for AWS::APIPortal::ProductManagedApiAssociation. Associates a set of AWS::APIPortal::ManagedApi resources with an AWS::APIPortal::Product. The resource owns all of the product's Managed API associations.
+        /// Resource Type definition for AWS::APIPortal::ProductManagedApiAssociation
         /// </summary>
         public static Task<GetProductManagedApiAssociationResult> InvokeAsync(GetProductManagedApiAssociationArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetProductManagedApiAssociationResult>("aws-native:apiportal:getProductManagedApiAssociation", args ?? new GetProductManagedApiAssociationArgs(), options.WithDefaults());
 
         /// <summary>
-        /// Resource Type definition for AWS::APIPortal::ProductManagedApiAssociation. Associates a set of AWS::APIPortal::ManagedApi resources with an AWS::APIPortal::Product. The resource owns all of the product's Managed API associations.
+        /// Resource Type definition for AWS::APIPortal::ProductManagedApiAssociation
         /// </summary>
         public static Output<GetProductManagedApiAssociationResult> Invoke(GetProductManagedApiAssociationInvokeArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetProductManagedApiAssociationResult>("aws-native:apiportal:getProductManagedApiAssociation", args ?? new GetProductManagedApiAssociationInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// Resource Type definition for AWS::APIPortal::ProductManagedApiAssociation. Associates a set of AWS::APIPortal::ManagedApi resources with an AWS::APIPortal::Product. The resource owns all of the product's Managed API associations.
+        /// Resource Type definition for AWS::APIPortal::ProductManagedApiAssociation
         /// </summary>
         public static Output<GetProductManagedApiAssociationResult> Invoke(GetProductManagedApiAssociationInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetProductManagedApiAssociationResult>("aws-native:apiportal:getProductManagedApiAssociation", args ?? new GetProductManagedApiAssociationInvokeArgs(), options.WithDefaults());
@@ -34,7 +34,7 @@ namespace Pulumi.AwsNative.ApiPortal
     public sealed class GetProductManagedApiAssociationArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// The identifier of the product. The product must use CUSTOM API selection.
+        /// The identifier of the product to associate the Managed APIs with.
         /// </summary>
         [Input("productId", required: true)]
         public string ProductId { get; set; } = null!;
@@ -48,7 +48,7 @@ namespace Pulumi.AwsNative.ApiPortal
     public sealed class GetProductManagedApiAssociationInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// The identifier of the product. The product must use CUSTOM API selection.
+        /// The identifier of the product to associate the Managed APIs with.
         /// </summary>
         [Input("productId", required: true)]
         public Input<string> ProductId { get; set; } = null!;

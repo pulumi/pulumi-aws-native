@@ -10,19 +10,19 @@ using Pulumi.Serialization;
 namespace Pulumi.AwsNative.ApiPortal
 {
     /// <summary>
-    /// Resource Type definition for AWS::APIPortal::ProductSharingPolicy. Singleton sub-property of an AWS::APIPortal::Product capturing the resource-based sharing policy attached via RAM.
+    /// Resource Type definition for AWS::APIPortal::ProductSharingPolicy
     /// </summary>
     [AwsNativeResourceType("aws-native:apiportal:ProductSharingPolicy")]
     public partial class ProductSharingPolicy : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// JSON IAM-style resource-based policy document. Size limit raised to 409,600 chars per RAM's recommended public-policy onboarding guidance.
+        /// The sharing policy as a JSON resource policy document.
         /// </summary>
         [Output("policyDocument")]
         public Output<string> PolicyDocument { get; private set; } = null!;
 
         /// <summary>
-        /// The identifier of the parent Product. Singleton key for this CFN type.
+        /// The identifier of the product.
         /// </summary>
         [Output("productId")]
         public Output<string> ProductId { get; private set; } = null!;
@@ -83,13 +83,13 @@ namespace Pulumi.AwsNative.ApiPortal
     public sealed class ProductSharingPolicyArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// JSON IAM-style resource-based policy document. Size limit raised to 409,600 chars per RAM's recommended public-policy onboarding guidance.
+        /// The sharing policy as a JSON resource policy document.
         /// </summary>
         [Input("policyDocument", required: true)]
         public Input<string> PolicyDocument { get; set; } = null!;
 
         /// <summary>
-        /// The identifier of the parent Product. Singleton key for this CFN type.
+        /// The identifier of the product.
         /// </summary>
         [Input("productId", required: true)]
         public Input<string> ProductId { get; set; } = null!;

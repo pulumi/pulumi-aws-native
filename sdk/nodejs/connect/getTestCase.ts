@@ -62,6 +62,10 @@ export interface GetTestCaseResult {
      */
     readonly status?: enums.connect.TestCaseStatus;
     /**
+     * The configuration for an AI-driven synthetic customer simulation.
+     */
+    readonly syntheticCustomerConfiguration?: outputs.connect.TestCaseSyntheticCustomerConfiguration;
+    /**
      * One or more tags.
      */
     readonly tags?: outputs.Tag[];

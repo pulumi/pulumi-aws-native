@@ -29,6 +29,9 @@ namespace Pulumi.AwsNative.S3Vectors
         [Output("encryptionConfiguration")]
         public Output<Outputs.VectorBucketEncryptionConfiguration?> EncryptionConfiguration { get; private set; } = null!;
 
+        [Output("loggingConfiguration")]
+        public Output<Outputs.VectorBucketLoggingConfiguration?> LoggingConfiguration { get; private set; } = null!;
+
         /// <summary>
         /// User tags (key-value pairs) to associate with the vector bucket.
         /// </summary>
@@ -108,6 +111,9 @@ namespace Pulumi.AwsNative.S3Vectors
         /// </summary>
         [Input("encryptionConfiguration")]
         public Input<Inputs.VectorBucketEncryptionConfigurationArgs>? EncryptionConfiguration { get; set; }
+
+        [Input("loggingConfiguration")]
+        public Input<Inputs.VectorBucketLoggingConfigurationArgs>? LoggingConfiguration { get; set; }
 
         [Input("tags")]
         private InputList<Pulumi.AwsNative.Inputs.TagArgs>? _tags;

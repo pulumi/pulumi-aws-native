@@ -11,17 +11,17 @@ namespace Pulumi.AwsNative.NetworkFirewall.Outputs
 {
 
     /// <summary>
-    /// A key-value filter pair used in container association monitoring configurations to narrow which containers are tracked.
+    /// A key-value filter pair used in container association monitoring configurations to narrow which containers are tracked. The key must match exactly, except that the Amazon EKS key namespace isn't case sensitive. The value can be an exact value or a wildcard pattern.
     /// </summary>
     [OutputType]
     public sealed class ContainerAssociationContainerAttribute
     {
         /// <summary>
-        /// The attribute key to filter on.
+        /// The attribute key to filter on. For Amazon EKS, specify namespace to filter by namespace, or specify a Kubernetes label key. The key namespace isn't case sensitive, and label keys are case sensitive. For Amazon ECS, specify a container instance attribute name. Keys don't support wildcards. The key can be 1-256 characters. Valid characters are letters (A-Z, a-z), numbers, hyphens (-), underscores (_), periods (.), and forward slashes (/).
         /// </summary>
         public readonly string Key;
         /// <summary>
-        /// The attribute value to match.
+        /// The attribute value to match. You can specify an exact value, such as payments-api, or a wildcard pattern, such as payments-*. The value can be 1-256 characters. Valid characters are letters (A-Z, a-z), numbers, hyphens (-), underscores (_), periods (.), forward slashes (/), colons (:), asterisks (*), and backslashes (\). An asterisk matches zero or more characters, and the pattern must match the entire value. Matching is case sensitive. To match a literal asterisk, use \*. To match a literal backslash, use \\. A value can contain at most 10 unescaped asterisks and can't end with a single unescaped backslash.
         /// </summary>
         public readonly string Value;
 

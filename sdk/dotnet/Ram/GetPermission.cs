@@ -79,6 +79,10 @@ namespace Pulumi.AwsNative.Ram
         /// </summary>
         public readonly string? PermissionType;
         /// <summary>
+        /// The status of the permission. Set DEPRECATED to stop the permission from being attached to new resource shares or receiving new versions; set ATTACHABLE to restore it. A permission is created ATTACHABLE, so Status can only be changed by a subsequent update.
+        /// </summary>
+        public readonly string? Status;
+        /// <summary>
         /// Specifies a list of one or more tag key and value pairs to attach to the permission.
         /// </summary>
         public readonly ImmutableArray<Pulumi.AwsNative.Outputs.Tag> Tags;
@@ -95,6 +99,8 @@ namespace Pulumi.AwsNative.Ram
 
             string? permissionType,
 
+            string? status,
+
             ImmutableArray<Pulumi.AwsNative.Outputs.Tag> tags,
 
             string? version)
@@ -102,6 +108,7 @@ namespace Pulumi.AwsNative.Ram
             Arn = arn;
             IsResourceTypeDefault = isResourceTypeDefault;
             PermissionType = permissionType;
+            Status = status;
             Tags = tags;
             Version = version;
         }

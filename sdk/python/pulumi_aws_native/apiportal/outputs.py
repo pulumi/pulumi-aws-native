@@ -46,7 +46,7 @@ __all__ = [
 @pulumi.output_type
 class ManagedApiApiSignature(dict):
     """
-    Identifies a discovered API by its source resource, method, hostname, port, and path.
+    The attributes that identify an API.
     """
     @staticmethod
     def __key_warning(key: str):
@@ -72,13 +72,13 @@ class ManagedApiApiSignature(dict):
                  port: _builtins.int,
                  resource_arn: _builtins.str):
         """
-        Identifies a discovered API by its source resource, method, hostname, port, and path.
+        The attributes that identify an API.
 
-        :param _builtins.str hostname: The front-door hostname of the API.
+        :param _builtins.str hostname: The host name the API is served on.
         :param 'ManagedApiApiSignatureMethod' method: The HTTP method of the API.
-        :param _builtins.str path: The route path of the API.
-        :param _builtins.int port: The port the API is served on.
-        :param _builtins.str resource_arn: ARN of the source-service resource (API Gateway stage, load balancer, or CloudFront distribution).
+        :param _builtins.str path: The request path of the API.
+        :param _builtins.int port: The port the API listens on, from 0 to 65535.
+        :param _builtins.str resource_arn: The ARN of the resource that serves the API.
         """
         pulumi.set(__self__, "hostname", hostname)
         pulumi.set(__self__, "method", method)
@@ -90,7 +90,7 @@ class ManagedApiApiSignature(dict):
     @pulumi.getter
     def hostname(self) -> _builtins.str:
         """
-        The front-door hostname of the API.
+        The host name the API is served on.
         """
         return pulumi.get(self, "hostname")
 
@@ -106,7 +106,7 @@ class ManagedApiApiSignature(dict):
     @pulumi.getter
     def path(self) -> _builtins.str:
         """
-        The route path of the API.
+        The request path of the API.
         """
         return pulumi.get(self, "path")
 
@@ -114,7 +114,7 @@ class ManagedApiApiSignature(dict):
     @pulumi.getter
     def port(self) -> _builtins.int:
         """
-        The port the API is served on.
+        The port the API listens on, from 0 to 65535.
         """
         return pulumi.get(self, "port")
 
@@ -122,7 +122,7 @@ class ManagedApiApiSignature(dict):
     @pulumi.getter(name="resourceArn")
     def resource_arn(self) -> _builtins.str:
         """
-        ARN of the source-service resource (API Gateway stage, load balancer, or CloudFront distribution).
+        The ARN of the resource that serves the API.
         """
         return pulumi.get(self, "resource_arn")
 
@@ -130,7 +130,7 @@ class ManagedApiApiSignature(dict):
 @pulumi.output_type
 class OrganizationDiscoveryConfigurationDiscoveryFilters(dict):
     """
-    Scopes organization-wide discovery. Exactly one of ExclusionFilters or InclusionFilters is set.
+    Limits organization-scoped discovery. Set exactly one member: InclusionFilters to discover only the matching targets, or ExclusionFilters to discover everything except them.
     """
     @staticmethod
     def __key_warning(key: str):
@@ -155,7 +155,7 @@ class OrganizationDiscoveryConfigurationDiscoveryFilters(dict):
                  exclusion_filters: Optional['outputs.OrganizationDiscoveryConfigurationExclusionFilters'] = None,
                  inclusion_filters: Optional['outputs.OrganizationDiscoveryConfigurationInclusionFilters'] = None):
         """
-        Scopes organization-wide discovery. Exactly one of ExclusionFilters or InclusionFilters is set.
+        Limits organization-scoped discovery. Set exactly one member: InclusionFilters to discover only the matching targets, or ExclusionFilters to discover everything except them.
         """
         if exclusion_filters is not None:
             pulumi.set(__self__, "exclusion_filters", exclusion_filters)
@@ -300,7 +300,7 @@ class OrganizationDiscoveryConfigurationInclusionFilters(dict):
 @pulumi.output_type
 class PortalAcmManaged(dict):
     """
-    Represents a domain name and certificate for a portal.
+    A custom domain for the portal and the ACM certificate that covers it.
     """
     @staticmethod
     def __key_warning(key: str):
@@ -325,9 +325,9 @@ class PortalAcmManaged(dict):
                  certificate_arn: _builtins.str,
                  domain_name: _builtins.str):
         """
-        Represents a domain name and certificate for a portal.
+        A custom domain for the portal and the ACM certificate that covers it.
 
-        :param _builtins.str certificate_arn: The certificate ARN.
+        :param _builtins.str certificate_arn: The ARN of the ACM certificate for the domain. The certificate must be in us-east-1, issued, not private, and must cover the domain name.
         :param _builtins.str domain_name: The domain name.
         """
         pulumi.set(__self__, "certificate_arn", certificate_arn)
@@ -337,7 +337,7 @@ class PortalAcmManaged(dict):
     @pulumi.getter(name="certificateArn")
     def certificate_arn(self) -> _builtins.str:
         """
-        The certificate ARN.
+        The ARN of the ACM certificate for the domain. The certificate must be in us-east-1, issued, not private, and must cover the domain name.
         """
         return pulumi.get(self, "certificate_arn")
 
@@ -353,7 +353,7 @@ class PortalAcmManaged(dict):
 @pulumi.output_type
 class PortalAuthorization(dict):
     """
-    Represents an authorization configuration for a portal.
+    How readers sign in to a portal.
     """
     @staticmethod
     def __key_warning(key: str):
@@ -378,9 +378,9 @@ class PortalAuthorization(dict):
                  authorization_config: 'outputs.PortalAuthorizationConfig',
                  fine_grained_access_control: 'PortalAuthorizationFineGrainedAccessControl'):
         """
-        Represents an authorization configuration for a portal.
+        How readers sign in to a portal.
 
-        :param 'PortalAuthorizationFineGrainedAccessControl' fine_grained_access_control: Whether fine-grained access control is enforced for the portal. No default: the template states the posture explicitly.
+        :param 'PortalAuthorizationFineGrainedAccessControl' fine_grained_access_control: Whether access to individual products in the portal is controlled per reader.
         """
         pulumi.set(__self__, "authorization_config", authorization_config)
         pulumi.set(__self__, "fine_grained_access_control", fine_grained_access_control)
@@ -394,7 +394,7 @@ class PortalAuthorization(dict):
     @pulumi.getter(name="fineGrainedAccessControl")
     def fine_grained_access_control(self) -> 'PortalAuthorizationFineGrainedAccessControl':
         """
-        Whether fine-grained access control is enforced for the portal. No default: the template states the posture explicitly.
+        Whether access to individual products in the portal is controlled per reader.
         """
         return pulumi.get(self, "fine_grained_access_control")
 
@@ -426,6 +426,9 @@ class PortalAuthorizationConfig(dict):
                  none: Optional['outputs.PortalNone'] = None):
         """
         Exactly one of the members is set: None for no authorization, or CognitoConfig for Amazon Cognito.
+
+        :param 'PortalCognitoConfig' cognito_config: Readers sign in through an Amazon Cognito user pool.
+        :param 'PortalNone' none: The portal is public and readers do not sign in.
         """
         if cognito_config is not None:
             pulumi.set(__self__, "cognito_config", cognito_config)
@@ -435,18 +438,24 @@ class PortalAuthorizationConfig(dict):
     @_builtins.property
     @pulumi.getter(name="cognitoConfig")
     def cognito_config(self) -> Optional['outputs.PortalCognitoConfig']:
+        """
+        Readers sign in through an Amazon Cognito user pool.
+        """
         return pulumi.get(self, "cognito_config")
 
     @_builtins.property
     @pulumi.getter
     def none(self) -> Optional['outputs.PortalNone']:
+        """
+        The portal is public and readers do not sign in.
+        """
         return pulumi.get(self, "none")
 
 
 @pulumi.output_type
 class PortalCognitoConfig(dict):
     """
-    The configuration for using Amazon Cognito user pools to control access to your portal.
+    The Amazon Cognito resources readers use to sign in to a portal.
     """
     @staticmethod
     def __key_warning(key: str):
@@ -457,6 +466,8 @@ class PortalCognitoConfig(dict):
             suggest = "user_pool_arn"
         elif key == "userPoolDomain":
             suggest = "user_pool_domain"
+        elif key == "identityPoolId":
+            suggest = "identity_pool_id"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in PortalCognitoConfig. Access the value via the '{suggest}' property getter instead.")
@@ -472,23 +483,27 @@ class PortalCognitoConfig(dict):
     def __init__(__self__, *,
                  app_client_id: _builtins.str,
                  user_pool_arn: _builtins.str,
-                 user_pool_domain: _builtins.str):
+                 user_pool_domain: _builtins.str,
+                 identity_pool_id: Optional[_builtins.str] = None):
         """
-        The configuration for using Amazon Cognito user pools to control access to your portal.
+        The Amazon Cognito resources readers use to sign in to a portal.
 
-        :param _builtins.str app_client_id: The app client ID.
-        :param _builtins.str user_pool_arn: The user pool ARN.
-        :param _builtins.str user_pool_domain: The user pool domain.
+        :param _builtins.str app_client_id: The ID of the user pool app client the portal uses.
+        :param _builtins.str user_pool_arn: The ARN of the Cognito user pool.
+        :param _builtins.str user_pool_domain: The domain of the user pool's hosted sign-in pages.
+        :param _builtins.str identity_pool_id: The ID of the Cognito identity pool. Required only for fine-grained access control.
         """
         pulumi.set(__self__, "app_client_id", app_client_id)
         pulumi.set(__self__, "user_pool_arn", user_pool_arn)
         pulumi.set(__self__, "user_pool_domain", user_pool_domain)
+        if identity_pool_id is not None:
+            pulumi.set(__self__, "identity_pool_id", identity_pool_id)
 
     @_builtins.property
     @pulumi.getter(name="appClientId")
     def app_client_id(self) -> _builtins.str:
         """
-        The app client ID.
+        The ID of the user pool app client the portal uses.
         """
         return pulumi.get(self, "app_client_id")
 
@@ -496,7 +511,7 @@ class PortalCognitoConfig(dict):
     @pulumi.getter(name="userPoolArn")
     def user_pool_arn(self) -> _builtins.str:
         """
-        The user pool ARN.
+        The ARN of the Cognito user pool.
         """
         return pulumi.get(self, "user_pool_arn")
 
@@ -504,15 +519,23 @@ class PortalCognitoConfig(dict):
     @pulumi.getter(name="userPoolDomain")
     def user_pool_domain(self) -> _builtins.str:
         """
-        The user pool domain.
+        The domain of the user pool's hosted sign-in pages.
         """
         return pulumi.get(self, "user_pool_domain")
+
+    @_builtins.property
+    @pulumi.getter(name="identityPoolId")
+    def identity_pool_id(self) -> Optional[_builtins.str]:
+        """
+        The ID of the Cognito identity pool. Required only for fine-grained access control.
+        """
+        return pulumi.get(self, "identity_pool_id")
 
 
 @pulumi.output_type
 class PortalContent(dict):
     """
-    Contains the content that is visible to portal consumers including the themes, display names, and description.
+    The display settings of a portal.
     """
     @staticmethod
     def __key_warning(key: str):
@@ -536,10 +559,11 @@ class PortalContent(dict):
                  theme: 'outputs.PortalTheme',
                  description: Optional[_builtins.str] = None):
         """
-        Contains the content that is visible to portal consumers including the themes, display names, and description.
+        The display settings of a portal.
 
-        :param _builtins.str display_name: The display name for the portal.
-        :param _builtins.str description: A description of the portal.
+        :param _builtins.str display_name: The name shown in the portal, from 3 to 255 characters.
+        :param 'PortalTheme' theme: The colors and logo of the portal.
+        :param _builtins.str description: A description of the portal, up to 1024 characters.
         """
         pulumi.set(__self__, "display_name", display_name)
         pulumi.set(__self__, "theme", theme)
@@ -550,20 +574,23 @@ class PortalContent(dict):
     @pulumi.getter(name="displayName")
     def display_name(self) -> _builtins.str:
         """
-        The display name for the portal.
+        The name shown in the portal, from 3 to 255 characters.
         """
         return pulumi.get(self, "display_name")
 
     @_builtins.property
     @pulumi.getter
     def theme(self) -> 'outputs.PortalTheme':
+        """
+        The colors and logo of the portal.
+        """
         return pulumi.get(self, "theme")
 
     @_builtins.property
     @pulumi.getter
     def description(self) -> Optional[_builtins.str]:
         """
-        A description of the portal.
+        A description of the portal, up to 1024 characters.
         """
         return pulumi.get(self, "description")
 
@@ -571,7 +598,7 @@ class PortalContent(dict):
 @pulumi.output_type
 class PortalCustomColors(dict):
     """
-    Represents custom colors for a published portal.
+    The colors of a portal. Each value is a color string of up to 16 characters.
     """
     @staticmethod
     def __key_warning(key: str):
@@ -608,7 +635,14 @@ class PortalCustomColors(dict):
                  navigation_color: _builtins.str,
                  text_color: _builtins.str):
         """
-        Represents custom colors for a published portal.
+        The colors of a portal. Each value is a color string of up to 16 characters.
+
+        :param _builtins.str accent_color: The color of links, buttons, and other highlighted elements.
+        :param _builtins.str background_color: The page background color.
+        :param _builtins.str error_validation_color: The color of error and validation messages.
+        :param _builtins.str header_color: The header color.
+        :param _builtins.str navigation_color: The navigation pane color.
+        :param _builtins.str text_color: The text color.
         """
         pulumi.set(__self__, "accent_color", accent_color)
         pulumi.set(__self__, "background_color", background_color)
@@ -620,38 +654,56 @@ class PortalCustomColors(dict):
     @_builtins.property
     @pulumi.getter(name="accentColor")
     def accent_color(self) -> _builtins.str:
+        """
+        The color of links, buttons, and other highlighted elements.
+        """
         return pulumi.get(self, "accent_color")
 
     @_builtins.property
     @pulumi.getter(name="backgroundColor")
     def background_color(self) -> _builtins.str:
+        """
+        The page background color.
+        """
         return pulumi.get(self, "background_color")
 
     @_builtins.property
     @pulumi.getter(name="errorValidationColor")
     def error_validation_color(self) -> _builtins.str:
+        """
+        The color of error and validation messages.
+        """
         return pulumi.get(self, "error_validation_color")
 
     @_builtins.property
     @pulumi.getter(name="headerColor")
     def header_color(self) -> _builtins.str:
+        """
+        The header color.
+        """
         return pulumi.get(self, "header_color")
 
     @_builtins.property
     @pulumi.getter(name="navigationColor")
     def navigation_color(self) -> _builtins.str:
+        """
+        The navigation pane color.
+        """
         return pulumi.get(self, "navigation_color")
 
     @_builtins.property
     @pulumi.getter(name="textColor")
     def text_color(self) -> _builtins.str:
+        """
+        The text color.
+        """
         return pulumi.get(self, "text_color")
 
 
 @pulumi.output_type
 class PortalEndpointConfiguration(dict):
     """
-    Represents an endpoint configuration for a portal.
+    The domains a portal is served on.
     """
     @staticmethod
     def __key_warning(key: str):
@@ -686,12 +738,14 @@ class PortalEndpointConfiguration(dict):
                  portal_default_domain_name: Optional[_builtins.str] = None,
                  portal_domain_hosted_zone_id: Optional[_builtins.str] = None):
         """
-        Represents an endpoint configuration for a portal.
+        The domains a portal is served on.
 
-        :param _builtins.str certificate_arn: The ARN of the ACM certificate.
+        :param 'PortalAcmManaged' acm_managed: Serve the portal on your own domain, using a certificate from AWS Certificate Manager.
+        :param _builtins.str certificate_arn: The ARN of the ACM certificate for the custom domain. Absent if the portal has no custom domain.
         :param _builtins.str domain_name: The domain name.
-        :param _builtins.str portal_default_domain_name: The portal default domain name. Generated and managed by API Portal.
-        :param _builtins.str portal_domain_hosted_zone_id: The portal domain hosted zone identifier.
+        :param 'PortalNone' none: Serve the portal only on its default domain.
+        :param _builtins.str portal_default_domain_name: The default domain name assigned to the portal.
+        :param _builtins.str portal_domain_hosted_zone_id: The ID of the hosted zone for the portal's distribution. Use it to create an alias record for a custom domain.
         """
         if acm_managed is not None:
             pulumi.set(__self__, "acm_managed", acm_managed)
@@ -709,13 +763,16 @@ class PortalEndpointConfiguration(dict):
     @_builtins.property
     @pulumi.getter(name="acmManaged")
     def acm_managed(self) -> Optional['outputs.PortalAcmManaged']:
+        """
+        Serve the portal on your own domain, using a certificate from AWS Certificate Manager.
+        """
         return pulumi.get(self, "acm_managed")
 
     @_builtins.property
     @pulumi.getter(name="certificateArn")
     def certificate_arn(self) -> Optional[_builtins.str]:
         """
-        The ARN of the ACM certificate.
+        The ARN of the ACM certificate for the custom domain. Absent if the portal has no custom domain.
         """
         return pulumi.get(self, "certificate_arn")
 
@@ -730,13 +787,16 @@ class PortalEndpointConfiguration(dict):
     @_builtins.property
     @pulumi.getter
     def none(self) -> Optional['outputs.PortalNone']:
+        """
+        Serve the portal only on its default domain.
+        """
         return pulumi.get(self, "none")
 
     @_builtins.property
     @pulumi.getter(name="portalDefaultDomainName")
     def portal_default_domain_name(self) -> Optional[_builtins.str]:
         """
-        The portal default domain name. Generated and managed by API Portal.
+        The default domain name assigned to the portal.
         """
         return pulumi.get(self, "portal_default_domain_name")
 
@@ -744,7 +804,7 @@ class PortalEndpointConfiguration(dict):
     @pulumi.getter(name="portalDomainHostedZoneId")
     def portal_domain_hosted_zone_id(self) -> Optional[_builtins.str]:
         """
-        The portal domain hosted zone identifier.
+        The ID of the hosted zone for the portal's distribution. Use it to create an alias record for a custom domain.
         """
         return pulumi.get(self, "portal_domain_hosted_zone_id")
 
@@ -752,11 +812,11 @@ class PortalEndpointConfiguration(dict):
 @pulumi.output_type
 class PortalNone(dict):
     """
-    Provide no authorization for your portal. This makes your portal publicly accessible on the web.
+    An empty value, used in a union to choose the option that has no settings.
     """
     def __init__(__self__):
         """
-        Provide no authorization for your portal. This makes your portal publicly accessible on the web.
+        An empty value, used in a union to choose the option that has no settings.
         """
         pass
 
@@ -773,6 +833,7 @@ class PortalStatusException(dict):
         Failure detail for the portal's publish status.
 
         :param 'PortalStatusExceptionException' exception: The reason the portal's last publish or disable failed.
+        :param _builtins.str message: A description of the failure.
         """
         if exception is not None:
             pulumi.set(__self__, "exception", exception)
@@ -790,13 +851,16 @@ class PortalStatusException(dict):
     @_builtins.property
     @pulumi.getter
     def message(self) -> Optional[_builtins.str]:
+        """
+        A description of the failure.
+        """
         return pulumi.get(self, "message")
 
 
 @pulumi.output_type
 class PortalTheme(dict):
     """
-    Defines the theme for a portal.
+    The visual theme of a portal.
     """
     @staticmethod
     def __key_warning(key: str):
@@ -821,9 +885,10 @@ class PortalTheme(dict):
                  custom_colors: 'outputs.PortalCustomColors',
                  logo_uploaded_at: Optional[_builtins.str] = None):
         """
-        Defines the theme for a portal.
+        The visual theme of a portal.
 
-        :param _builtins.str logo_uploaded_at: The timestamp when the logo was last uploaded.
+        :param 'PortalCustomColors' custom_colors: The colors used in the portal.
+        :param _builtins.str logo_uploaded_at: When the portal logo was last uploaded. Absent if the portal has no logo.
         """
         pulumi.set(__self__, "custom_colors", custom_colors)
         if logo_uploaded_at is not None:
@@ -832,13 +897,16 @@ class PortalTheme(dict):
     @_builtins.property
     @pulumi.getter(name="customColors")
     def custom_colors(self) -> 'outputs.PortalCustomColors':
+        """
+        The colors used in the portal.
+        """
         return pulumi.get(self, "custom_colors")
 
     @_builtins.property
     @pulumi.getter(name="logoUploadedAt")
     def logo_uploaded_at(self) -> Optional[_builtins.str]:
         """
-        The timestamp when the logo was last uploaded.
+        When the portal logo was last uploaded. Absent if the portal has no logo.
         """
         return pulumi.get(self, "logo_uploaded_at")
 
@@ -846,7 +914,7 @@ class PortalTheme(dict):
 @pulumi.output_type
 class ProductApiPageApiId(dict):
     """
-    The route (Path + Method) on the source-service resource, resolved from the Managed API's signature. One ResourceArn covers API Gateway, ALB, and CloudFront.
+    Identifies the API an API page documents.
     """
     @staticmethod
     def __key_warning(key: str):
@@ -868,20 +936,25 @@ class ProductApiPageApiId(dict):
     def __init__(__self__, *,
                  identifier_parts: 'outputs.ProductApiPageIdentifierParts'):
         """
-        The route (Path + Method) on the source-service resource, resolved from the Managed API's signature. One ResourceArn covers API Gateway, ALB, and CloudFront.
+        Identifies the API an API page documents.
+
+        :param 'ProductApiPageIdentifierParts' identifier_parts: The resource, method, and path that identify the API.
         """
         pulumi.set(__self__, "identifier_parts", identifier_parts)
 
     @_builtins.property
     @pulumi.getter(name="identifierParts")
     def identifier_parts(self) -> 'outputs.ProductApiPageIdentifierParts':
+        """
+        The resource, method, and path that identify the API.
+        """
         return pulumi.get(self, "identifier_parts")
 
 
 @pulumi.output_type
 class ProductApiPageDisplayContent(dict):
     """
-    Three-mode content: write with either Overrides or None; the service populates ApiUrl, OperationName and Body on Read.
+    The content shown on the page.
     """
     @staticmethod
     def __key_warning(key: str):
@@ -909,11 +982,13 @@ class ProductApiPageDisplayContent(dict):
                  operation_name: Optional[_builtins.str] = None,
                  overrides: Optional['outputs.ProductApiPageDisplayContentOverrides'] = None):
         """
-        Three-mode content: write with either Overrides or None; the service populates ApiUrl, OperationName and Body on Read.
+        The content shown on the page.
 
-        :param _builtins.str api_url: Service-rendered API URL. Read-only.
-        :param _builtins.str body: Service-rendered documentation body. Read-only.
-        :param _builtins.str operation_name: Service-rendered operation name. Read-only.
+        :param _builtins.str api_url: The invoke URL shown on the page and used by Try-It.
+        :param _builtins.str body: The Markdown body of the page. Absent while the page is IN_PROGRESS.
+        :param 'ProductApiPageNone' none: Use the content generated from the Managed API.
+        :param _builtins.str operation_name: The operation name shown as the page title.
+        :param 'ProductApiPageDisplayContentOverrides' overrides: Replace the generated content with your own.
         """
         if api_url is not None:
             pulumi.set(__self__, "api_url", api_url)
@@ -930,7 +1005,7 @@ class ProductApiPageDisplayContent(dict):
     @pulumi.getter(name="apiUrl")
     def api_url(self) -> Optional[_builtins.str]:
         """
-        Service-rendered API URL. Read-only.
+        The invoke URL shown on the page and used by Try-It.
         """
         return pulumi.get(self, "api_url")
 
@@ -938,33 +1013,39 @@ class ProductApiPageDisplayContent(dict):
     @pulumi.getter
     def body(self) -> Optional[_builtins.str]:
         """
-        Service-rendered documentation body. Read-only.
+        The Markdown body of the page. Absent while the page is IN_PROGRESS.
         """
         return pulumi.get(self, "body")
 
     @_builtins.property
     @pulumi.getter
     def none(self) -> Optional['outputs.ProductApiPageNone']:
+        """
+        Use the content generated from the Managed API.
+        """
         return pulumi.get(self, "none")
 
     @_builtins.property
     @pulumi.getter(name="operationName")
     def operation_name(self) -> Optional[_builtins.str]:
         """
-        Service-rendered operation name. Read-only.
+        The operation name shown as the page title.
         """
         return pulumi.get(self, "operation_name")
 
     @_builtins.property
     @pulumi.getter
     def overrides(self) -> Optional['outputs.ProductApiPageDisplayContentOverrides']:
+        """
+        Replace the generated content with your own.
+        """
         return pulumi.get(self, "overrides")
 
 
 @pulumi.output_type
 class ProductApiPageDisplayContentOverrides(dict):
     """
-    Customer-supplied overrides for the service-rendered API documentation.
+    Content that replaces the defaults generated for an API page.
     """
     @staticmethod
     def __key_warning(key: str):
@@ -990,11 +1071,11 @@ class ProductApiPageDisplayContentOverrides(dict):
                  body: Optional[_builtins.str] = None,
                  operation_name: Optional[_builtins.str] = None):
         """
-        Customer-supplied overrides for the service-rendered API documentation.
+        Content that replaces the defaults generated for an API page.
 
-        :param _builtins.str api_url: Override for the API URL.
+        :param _builtins.str api_url: The invoke URL shown on the page and used by Try-It.
         :param _builtins.str body: Override for the documentation body.
-        :param _builtins.str operation_name: Override for the operation name.
+        :param _builtins.str operation_name: The operation name shown as the page title, from 1 to 255 characters.
         """
         if api_url is not None:
             pulumi.set(__self__, "api_url", api_url)
@@ -1007,7 +1088,7 @@ class ProductApiPageDisplayContentOverrides(dict):
     @pulumi.getter(name="apiUrl")
     def api_url(self) -> Optional[_builtins.str]:
         """
-        Override for the API URL.
+        The invoke URL shown on the page and used by Try-It.
         """
         return pulumi.get(self, "api_url")
 
@@ -1023,13 +1104,16 @@ class ProductApiPageDisplayContentOverrides(dict):
     @pulumi.getter(name="operationName")
     def operation_name(self) -> Optional[_builtins.str]:
         """
-        Override for the operation name.
+        The operation name shown as the page title, from 1 to 255 characters.
         """
         return pulumi.get(self, "operation_name")
 
 
 @pulumi.output_type
 class ProductApiPageIdentifierParts(dict):
+    """
+    The parts that together identify an API.
+    """
     @staticmethod
     def __key_warning(key: str):
         suggest = None
@@ -1052,9 +1136,11 @@ class ProductApiPageIdentifierParts(dict):
                  path: _builtins.str,
                  resource_arn: _builtins.str):
         """
-        :param _builtins.str method: The HTTP method of the route.
-        :param _builtins.str path: The route path within the source-service resource.
-        :param _builtins.str resource_arn: ARN of the source-service resource (API Gateway RestApi+Stage, ALB, or CloudFront distribution).
+        The parts that together identify an API.
+
+        :param _builtins.str method: The HTTP method of the API.
+        :param _builtins.str path: The request path of the API.
+        :param _builtins.str resource_arn: The ARN of the resource that serves the API.
         """
         pulumi.set(__self__, "method", method)
         pulumi.set(__self__, "path", path)
@@ -1064,7 +1150,7 @@ class ProductApiPageIdentifierParts(dict):
     @pulumi.getter
     def method(self) -> _builtins.str:
         """
-        The HTTP method of the route.
+        The HTTP method of the API.
         """
         return pulumi.get(self, "method")
 
@@ -1072,7 +1158,7 @@ class ProductApiPageIdentifierParts(dict):
     @pulumi.getter
     def path(self) -> _builtins.str:
         """
-        The route path within the source-service resource.
+        The request path of the API.
         """
         return pulumi.get(self, "path")
 
@@ -1080,7 +1166,7 @@ class ProductApiPageIdentifierParts(dict):
     @pulumi.getter(name="resourceArn")
     def resource_arn(self) -> _builtins.str:
         """
-        ARN of the source-service resource (API Gateway RestApi+Stage, ALB, or CloudFront distribution).
+        The ARN of the resource that serves the API.
         """
         return pulumi.get(self, "resource_arn")
 
@@ -1127,7 +1213,7 @@ class ProductApiPageStatusException(dict):
 @pulumi.output_type
 class ProductApiSelectionConfiguration(dict):
     """
-    Configuration controlling how APIs are selected for the product.
+    How Managed APIs are selected for a product. With CUSTOM, you associate APIs yourself. With RULE_BASED, the APIs that match RuleFilters are selected.
     """
     @staticmethod
     def __key_warning(key: str):
@@ -1152,10 +1238,10 @@ class ProductApiSelectionConfiguration(dict):
                  api_selection_mode: 'ProductApiSelectionConfigurationApiSelectionMode',
                  rule_filters: Optional[Sequence['outputs.ProductRuleFilter']] = None):
         """
-        Configuration controlling how APIs are selected for the product.
+        How Managed APIs are selected for a product. With CUSTOM, you associate APIs yourself. With RULE_BASED, the APIs that match RuleFilters are selected.
 
         :param 'ProductApiSelectionConfigurationApiSelectionMode' api_selection_mode: The mode used to select APIs for the product.
-        :param Sequence['ProductRuleFilter'] rule_filters: The filters that select the product's Managed APIs. Required for RULE_BASED, rejected for CUSTOM. Filters are combined with AND, the values within one filter with OR, and evaluated only over the account's Managed APIs. Replaced as a whole on update, not merged.
+        :param Sequence['ProductRuleFilter'] rule_filters: The filters that select the product's Managed APIs.
         """
         pulumi.set(__self__, "api_selection_mode", api_selection_mode)
         if rule_filters is not None:
@@ -1173,7 +1259,7 @@ class ProductApiSelectionConfiguration(dict):
     @pulumi.getter(name="ruleFilters")
     def rule_filters(self) -> Optional[Sequence['outputs.ProductRuleFilter']]:
         """
-        The filters that select the product's Managed APIs. Required for RULE_BASED, rejected for CUSTOM. Filters are combined with AND, the values within one filter with OR, and evaluated only over the account's Managed APIs. Replaced as a whole on update, not merged.
+        The filters that select the product's Managed APIs.
         """
         return pulumi.get(self, "rule_filters")
 
@@ -1181,7 +1267,7 @@ class ProductApiSelectionConfiguration(dict):
 @pulumi.output_type
 class ProductDisplayOrderSection(dict):
     """
-    A named grouping of ProductApiPage ARNs inside DisplayOrder.Contents. To represent a labeled placeholder section without endpoints, supply an empty ProductApiPageArns list.
+    A named group of API pages in the portal navigation.
     """
     @staticmethod
     def __key_warning(key: str):
@@ -1206,9 +1292,7 @@ class ProductDisplayOrderSection(dict):
                  product_api_page_arns: Sequence[_builtins.str],
                  section_name: _builtins.str):
         """
-        A named grouping of ProductApiPage ARNs inside DisplayOrder.Contents. To represent a labeled placeholder section without endpoints, supply an empty ProductApiPageArns list.
-
-        :param Sequence[_builtins.str] product_api_page_arns: Ordered ProductApiPage ARNs shown under this section. Required; use an empty list for a placeholder section.
+        A named group of API pages in the portal navigation.
         """
         pulumi.set(__self__, "product_api_page_arns", product_api_page_arns)
         pulumi.set(__self__, "section_name", section_name)
@@ -1216,9 +1300,6 @@ class ProductDisplayOrderSection(dict):
     @_builtins.property
     @pulumi.getter(name="productApiPageArns")
     def product_api_page_arns(self) -> Sequence[_builtins.str]:
-        """
-        Ordered ProductApiPage ARNs shown under this section. Required; use an empty list for a placeholder section.
-        """
         return pulumi.get(self, "product_api_page_arns")
 
     @_builtins.property
@@ -1230,16 +1311,16 @@ class ProductDisplayOrderSection(dict):
 @pulumi.output_type
 class ProductPageDisplayContent(dict):
     """
-    The displayed content of the product page.
+    The content of a product page.
     """
     def __init__(__self__, *,
                  body: _builtins.str,
                  title: _builtins.str):
         """
-        The displayed content of the product page.
+        The content of a product page.
 
-        :param _builtins.str body: Markdown-formatted body of the product page.
-        :param _builtins.str title: The title of the product page.
+        :param _builtins.str body: The Markdown body of the page, from 1 to 32,768 characters.
+        :param _builtins.str title: The page title, from 1 to 255 characters.
         """
         pulumi.set(__self__, "body", body)
         pulumi.set(__self__, "title", title)
@@ -1248,7 +1329,7 @@ class ProductPageDisplayContent(dict):
     @pulumi.getter
     def body(self) -> _builtins.str:
         """
-        Markdown-formatted body of the product page.
+        The Markdown body of the page, from 1 to 32,768 characters.
         """
         return pulumi.get(self, "body")
 
@@ -1256,7 +1337,7 @@ class ProductPageDisplayContent(dict):
     @pulumi.getter
     def title(self) -> _builtins.str:
         """
-        The title of the product page.
+        The page title, from 1 to 255 characters.
         """
         return pulumi.get(self, "title")
 
@@ -1264,13 +1345,13 @@ class ProductPageDisplayContent(dict):
 @pulumi.output_type
 class ProductRuleFilter(dict):
     """
-    A filter that selects Managed APIs by one attribute. Values are compared to the attribute as literals: exact and case-sensitive, no wildcards.
+    A filter that selects Managed APIs by one attribute.
     """
     def __init__(__self__, *,
                  key: 'ProductRuleFilterKey',
                  values: Sequence[_builtins.str]):
         """
-        A filter that selects Managed APIs by one attribute. Values are compared to the attribute as literals: exact and case-sensitive, no wildcards.
+        A filter that selects Managed APIs by one attribute.
 
         :param 'ProductRuleFilterKey' key: The Managed API attribute to match on.
         :param Sequence[_builtins.str] values: The values to match. The filter matches when the attribute equals any of them.

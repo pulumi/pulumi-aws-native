@@ -57,6 +57,7 @@ export class VectorBucket extends pulumi.CustomResource {
      * The encryption configuration for the vector bucket.
      */
     declare public readonly encryptionConfiguration: pulumi.Output<outputs.s3vectors.VectorBucketEncryptionConfiguration | undefined>;
+    declare public readonly loggingConfiguration: pulumi.Output<outputs.s3vectors.VectorBucketLoggingConfiguration | undefined>;
     /**
      * User tags (key-value pairs) to associate with the vector bucket.
      */
@@ -88,6 +89,7 @@ export class VectorBucket extends pulumi.CustomResource {
         opts = opts || {};
         if (!opts.id) {
             resourceInputs["encryptionConfiguration"] = args?.encryptionConfiguration;
+            resourceInputs["loggingConfiguration"] = args?.loggingConfiguration;
             resourceInputs["tags"] = args?.tags;
             resourceInputs["vectorBucketName"] = args?.vectorBucketName;
             resourceInputs["creationTime"] = undefined /*out*/;
@@ -95,6 +97,7 @@ export class VectorBucket extends pulumi.CustomResource {
         } else {
             resourceInputs["creationTime"] = undefined /*out*/;
             resourceInputs["encryptionConfiguration"] = undefined /*out*/;
+            resourceInputs["loggingConfiguration"] = undefined /*out*/;
             resourceInputs["tags"] = undefined /*out*/;
             resourceInputs["vectorBucketArn"] = undefined /*out*/;
             resourceInputs["vectorBucketName"] = undefined /*out*/;
@@ -114,6 +117,7 @@ export interface VectorBucketArgs {
      * The encryption configuration for the vector bucket.
      */
     encryptionConfiguration?: pulumi.Input<inputs.s3vectors.VectorBucketEncryptionConfigurationArgs | undefined>;
+    loggingConfiguration?: pulumi.Input<inputs.s3vectors.VectorBucketLoggingConfigurationArgs | undefined>;
     /**
      * User tags (key-value pairs) to associate with the vector bucket.
      */

@@ -23,12 +23,16 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 	switch typ {
 	case "aws-native:resiliencehubv2:Policy":
 		r = &Policy{}
+	case "aws-native:resiliencehubv2:ScoringConfiguration":
+		r = &ScoringConfiguration{}
 	case "aws-native:resiliencehubv2:Service":
 		r = &Service{}
 	case "aws-native:resiliencehubv2:ServiceFunction":
 		r = &ServiceFunction{}
 	case "aws-native:resiliencehubv2:System":
 		r = &System{}
+	case "aws-native:resiliencehubv2:TestTemplate":
+		r = &TestTemplate{}
 	case "aws-native:resiliencehubv2:UserJourney":
 		r = &UserJourney{}
 	default:

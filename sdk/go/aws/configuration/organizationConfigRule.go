@@ -7,6 +7,7 @@ import (
 	"context"
 	"reflect"
 
+	"github.com/pulumi/pulumi-aws-native/sdk/go/aws"
 	"github.com/pulumi/pulumi-aws-native/sdk/go/aws/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
@@ -27,6 +28,8 @@ type OrganizationConfigRule struct {
 	OrganizationCustomRuleMetadata OrganizationConfigRuleOrganizationCustomRuleMetadataPtrOutput `pulumi:"organizationCustomRuleMetadata"`
 	// This object specifies organization managed rule metadata such as resource type and ID of AWS resource along with the rule identifier.
 	OrganizationManagedRuleMetadata OrganizationConfigRuleOrganizationManagedRuleMetadataPtrOutput `pulumi:"organizationManagedRuleMetadata"`
+	// The tags for the organization config rule.
+	Tags aws.TagArrayOutput `pulumi:"tags"`
 }
 
 // NewOrganizationConfigRule registers a new resource with the given unique name, arguments, and options.
@@ -89,6 +92,8 @@ type organizationConfigRuleArgs struct {
 	OrganizationCustomRuleMetadata *OrganizationConfigRuleOrganizationCustomRuleMetadata `pulumi:"organizationCustomRuleMetadata"`
 	// This object specifies organization managed rule metadata such as resource type and ID of AWS resource along with the rule identifier.
 	OrganizationManagedRuleMetadata *OrganizationConfigRuleOrganizationManagedRuleMetadata `pulumi:"organizationManagedRuleMetadata"`
+	// The tags for the organization config rule.
+	Tags []aws.Tag `pulumi:"tags"`
 }
 
 // The set of arguments for constructing a OrganizationConfigRule resource.
@@ -103,6 +108,8 @@ type OrganizationConfigRuleArgs struct {
 	OrganizationCustomRuleMetadata OrganizationConfigRuleOrganizationCustomRuleMetadataPtrInput
 	// This object specifies organization managed rule metadata such as resource type and ID of AWS resource along with the rule identifier.
 	OrganizationManagedRuleMetadata OrganizationConfigRuleOrganizationManagedRuleMetadataPtrInput
+	// The tags for the organization config rule.
+	Tags aws.TagArrayInput
 }
 
 func (OrganizationConfigRuleArgs) ElementType() reflect.Type {
@@ -176,6 +183,11 @@ func (o OrganizationConfigRuleOutput) OrganizationManagedRuleMetadata() Organiza
 	return o.ApplyT(func(v *OrganizationConfigRule) OrganizationConfigRuleOrganizationManagedRuleMetadataPtrOutput {
 		return v.OrganizationManagedRuleMetadata
 	}).(OrganizationConfigRuleOrganizationManagedRuleMetadataPtrOutput)
+}
+
+// The tags for the organization config rule.
+func (o OrganizationConfigRuleOutput) Tags() aws.TagArrayOutput {
+	return o.ApplyT(func(v *OrganizationConfigRule) aws.TagArrayOutput { return v.Tags }).(aws.TagArrayOutput)
 }
 
 func init() {

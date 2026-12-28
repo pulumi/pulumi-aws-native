@@ -134,9 +134,11 @@ type LookupDbClusterResult struct {
 	//  For more information, see [IAM Database Authentication](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/UsingWithRDS.IAMDBAuth.html) in the *Amazon Aurora User Guide.*
 	//  Valid for: Aurora DB clusters only
 	EnableIamDatabaseAuthentication *bool `pulumi:"enableIamDatabaseAuthentication"`
+	EnableInternetAccessGateway     *bool `pulumi:"enableInternetAccessGateway"`
 	// Specifies whether read replicas can forward write operations to the writer DB instance in the DB cluster. By default, write operations aren't allowed on reader DB instances.
 	//  Valid for: Aurora DB clusters only
 	EnableLocalWriteForwarding *bool                  `pulumi:"enableLocalWriteForwarding"`
+	EnableVpcNetworking        *bool                  `pulumi:"enableVpcNetworking"`
 	Endpoint                   *DbClusterEndpointType `pulumi:"endpoint"`
 	// The name of the database engine to be used for this DB cluster.
 	//  Valid Values:
@@ -498,11 +500,19 @@ func (o LookupDbClusterResultOutput) EnableIamDatabaseAuthentication() pulumi.Bo
 	return o.ApplyT(func(v LookupDbClusterResult) *bool { return v.EnableIamDatabaseAuthentication }).(pulumi.BoolPtrOutput)
 }
 
+func (o LookupDbClusterResultOutput) EnableInternetAccessGateway() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v LookupDbClusterResult) *bool { return v.EnableInternetAccessGateway }).(pulumi.BoolPtrOutput)
+}
+
 // Specifies whether read replicas can forward write operations to the writer DB instance in the DB cluster. By default, write operations aren't allowed on reader DB instances.
 //
 //	Valid for: Aurora DB clusters only
 func (o LookupDbClusterResultOutput) EnableLocalWriteForwarding() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v LookupDbClusterResult) *bool { return v.EnableLocalWriteForwarding }).(pulumi.BoolPtrOutput)
+}
+
+func (o LookupDbClusterResultOutput) EnableVpcNetworking() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v LookupDbClusterResult) *bool { return v.EnableVpcNetworking }).(pulumi.BoolPtrOutput)
 }
 
 func (o LookupDbClusterResultOutput) Endpoint() DbClusterEndpointTypePtrOutput {

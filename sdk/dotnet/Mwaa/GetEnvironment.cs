@@ -109,6 +109,7 @@ namespace Pulumi.AwsNative.Mwaa
         /// The Amazon Resource Name (ARN) of the execution role in IAM that allows MWAA to access AWS resources in your environment. For example, `arn:aws:iam::123456789:role/my-execution-role` . To learn more, see [Amazon MWAA Execution role](https://docs.aws.amazon.com/mwaa/latest/userguide/mwaa-create-role.html) .
         /// </summary>
         public readonly string? ExecutionRoleArn;
+        public readonly Outputs.EnvironmentIdentityCenterConfiguration? IdentityCenterConfiguration;
         /// <summary>
         /// The Apache Airflow logs being sent to CloudWatch Logs: `DagProcessingLogs` , `SchedulerLogs` , `TaskLogs` , `WebserverLogs` , `WorkerLogs` .
         /// </summary>
@@ -187,6 +188,10 @@ namespace Pulumi.AwsNative.Mwaa
         /// </summary>
         public readonly object? Tags;
         /// <summary>
+        /// A map of team names to their configuration, for multi-team environments (1 to 20 teams). Team names must be 3 to 50 characters, alphanumeric with hyphens and underscores.
+        /// </summary>
+        public readonly ImmutableDictionary<string, Outputs.EnvironmentTeamConfig>? Teams;
+        /// <summary>
         /// The Apache Airflow *Web server* access mode. To learn more, see [Apache Airflow access modes](https://docs.aws.amazon.com/mwaa/latest/userguide/configuring-networking.html) . Valid values: `PRIVATE_ONLY` or `PUBLIC_ONLY` .
         /// </summary>
         public readonly Pulumi.AwsNative.Mwaa.EnvironmentWebserverAccessMode? WebserverAccessMode;
@@ -223,6 +228,8 @@ namespace Pulumi.AwsNative.Mwaa
 
             string? executionRoleArn,
 
+            Outputs.EnvironmentIdentityCenterConfiguration? identityCenterConfiguration,
+
             Outputs.EnvironmentLoggingConfiguration? loggingConfiguration,
 
             int? maxWebservers,
@@ -253,6 +260,8 @@ namespace Pulumi.AwsNative.Mwaa
 
             object? tags,
 
+            ImmutableDictionary<string, Outputs.EnvironmentTeamConfig>? teams,
+
             Pulumi.AwsNative.Mwaa.EnvironmentWebserverAccessMode? webserverAccessMode,
 
             string? webserverUrl,
@@ -269,6 +278,7 @@ namespace Pulumi.AwsNative.Mwaa
             DatabaseVpcEndpointService = databaseVpcEndpointService;
             EnvironmentClass = environmentClass;
             ExecutionRoleArn = executionRoleArn;
+            IdentityCenterConfiguration = identityCenterConfiguration;
             LoggingConfiguration = loggingConfiguration;
             MaxWebservers = maxWebservers;
             MaxWorkers = maxWorkers;
@@ -284,6 +294,7 @@ namespace Pulumi.AwsNative.Mwaa
             StartupScriptS3ObjectVersion = startupScriptS3ObjectVersion;
             StartupScriptS3Path = startupScriptS3Path;
             Tags = tags;
+            Teams = teams;
             WebserverAccessMode = webserverAccessMode;
             WebserverUrl = webserverUrl;
             WebserverVpcEndpointService = webserverVpcEndpointService;

@@ -29,6 +29,7 @@ class ManagedApiArgs:
         """
         The set of arguments for constructing a ManagedApi resource.
 
+        :param pulumi.Input['ManagedApiApiSignatureArgs'] api_signature: The attributes that identify the API.
         :param pulumi.Input[Sequence[pulumi.Input['_root_inputs.TagArgs']]] tags: The tags associated with the managed API.
         """
         pulumi.set(__self__, "api_signature", api_signature)
@@ -38,6 +39,9 @@ class ManagedApiArgs:
     @_builtins.property
     @pulumi.getter(name="apiSignature")
     def api_signature(self) -> pulumi.Input['ManagedApiApiSignatureArgs']:
+        """
+        The attributes that identify the API.
+        """
         return pulumi.get(self, "api_signature")
 
     @api_signature.setter
@@ -71,6 +75,7 @@ class ManagedApi(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[Union['ManagedApiApiSignatureArgs', 'ManagedApiApiSignatureArgsDict', 'outputs.ManagedApiApiSignature']] api_signature: The attributes that identify the API.
         :param pulumi.Input[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]] tags: The tags associated with the managed API.
         """
         ...
@@ -157,13 +162,16 @@ class ManagedApi(pulumi.CustomResource):
     @_builtins.property
     @pulumi.getter(name="apiSignature")
     def api_signature(self) -> pulumi.Output['outputs.ManagedApiApiSignature']:
+        """
+        The attributes that identify the API.
+        """
         return pulumi.get(self, "api_signature")
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
     def created_at(self) -> pulumi.Output[_builtins.str]:
         """
-        The timestamp when the managed API was created.
+        When the resource was created.
         """
         return pulumi.get(self, "created_at")
 
@@ -171,7 +179,7 @@ class ManagedApi(pulumi.CustomResource):
     @pulumi.getter(name="managedApiArn")
     def managed_api_arn(self) -> pulumi.Output[_builtins.str]:
         """
-        The ARN of the managed API.
+        The ARN of the Managed API.
         """
         return pulumi.get(self, "managed_api_arn")
 
@@ -179,7 +187,7 @@ class ManagedApi(pulumi.CustomResource):
     @pulumi.getter(name="managedApiId")
     def managed_api_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The managed API identifier.
+        The identifier of the Managed API.
         """
         return pulumi.get(self, "managed_api_id")
 
@@ -195,7 +203,7 @@ class ManagedApi(pulumi.CustomResource):
     @pulumi.getter(name="updatedAt")
     def updated_at(self) -> pulumi.Output[_builtins.str]:
         """
-        The timestamp when the managed API was last modified.
+        When the resource was last updated.
         """
         return pulumi.get(self, "updated_at")
 

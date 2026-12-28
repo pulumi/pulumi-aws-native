@@ -80,6 +80,10 @@ export class DeploymentGroup extends pulumi.CustomResource {
      */
     declare public readonly deploymentGroupName: pulumi.Output<string | undefined>;
     /**
+     * Information about deployment queuing for the deployment group.
+     */
+    declare public readonly deploymentQueue: pulumi.Output<outputs.codedeploy.DeploymentGroupDeploymentQueue | undefined>;
+    /**
      * Attributes that determine the type of deployment to run and whether to route deployment traffic behind a load balancer. If you specify this property with a blue/green deployment type, don't specify the AutoScalingGroups, LoadBalancerInfo, or Deployment properties.
      */
     declare public readonly deploymentStyle: pulumi.Output<outputs.codedeploy.DeploymentGroupDeploymentStyle | undefined>;
@@ -157,6 +161,7 @@ export class DeploymentGroup extends pulumi.CustomResource {
             resourceInputs["deployment"] = args?.deployment;
             resourceInputs["deploymentConfigName"] = args?.deploymentConfigName;
             resourceInputs["deploymentGroupName"] = args?.deploymentGroupName;
+            resourceInputs["deploymentQueue"] = args?.deploymentQueue;
             resourceInputs["deploymentStyle"] = args?.deploymentStyle;
             resourceInputs["ec2DeploymentOptions"] = args?.ec2DeploymentOptions;
             resourceInputs["ec2TagFilters"] = args?.ec2TagFilters;
@@ -179,6 +184,7 @@ export class DeploymentGroup extends pulumi.CustomResource {
             resourceInputs["deployment"] = undefined /*out*/;
             resourceInputs["deploymentConfigName"] = undefined /*out*/;
             resourceInputs["deploymentGroupName"] = undefined /*out*/;
+            resourceInputs["deploymentQueue"] = undefined /*out*/;
             resourceInputs["deploymentStyle"] = undefined /*out*/;
             resourceInputs["ec2DeploymentOptions"] = undefined /*out*/;
             resourceInputs["ec2TagFilters"] = undefined /*out*/;
@@ -236,6 +242,10 @@ export interface DeploymentGroupArgs {
      * A name for the deployment group. If you don't specify a name, AWS CloudFormation generates a unique physical ID and uses that ID for the deployment group name.
      */
     deploymentGroupName?: pulumi.Input<string | undefined>;
+    /**
+     * Information about deployment queuing for the deployment group.
+     */
+    deploymentQueue?: pulumi.Input<inputs.codedeploy.DeploymentGroupDeploymentQueueArgs | undefined>;
     /**
      * Attributes that determine the type of deployment to run and whether to route deployment traffic behind a load balancer. If you specify this property with a blue/green deployment type, don't specify the AutoScalingGroups, LoadBalancerInfo, or Deployment properties.
      */

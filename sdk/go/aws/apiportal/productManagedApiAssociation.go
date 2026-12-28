@@ -12,13 +12,13 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Resource Type definition for AWS::APIPortal::ProductManagedApiAssociation. Associates a set of AWS::APIPortal::ManagedApi resources with an AWS::APIPortal::Product. The resource owns all of the product's Managed API associations.
+// Resource Type definition for AWS::APIPortal::ProductManagedApiAssociation
 type ProductManagedApiAssociation struct {
 	pulumi.CustomResourceState
 
 	// The identifiers of the Managed APIs to associate with the product.
 	ManagedApiIds pulumi.StringArrayOutput `pulumi:"managedApiIds"`
-	// The identifier of the product. The product must use CUSTOM API selection.
+	// The identifier of the product to associate the Managed APIs with.
 	ProductId pulumi.StringOutput `pulumi:"productId"`
 }
 
@@ -80,7 +80,7 @@ func ProductManagedApiAssociationExists(ctx *pulumi.Context,
 type productManagedApiAssociationArgs struct {
 	// The identifiers of the Managed APIs to associate with the product.
 	ManagedApiIds []string `pulumi:"managedApiIds"`
-	// The identifier of the product. The product must use CUSTOM API selection.
+	// The identifier of the product to associate the Managed APIs with.
 	ProductId string `pulumi:"productId"`
 }
 
@@ -88,7 +88,7 @@ type productManagedApiAssociationArgs struct {
 type ProductManagedApiAssociationArgs struct {
 	// The identifiers of the Managed APIs to associate with the product.
 	ManagedApiIds pulumi.StringArrayInput
-	// The identifier of the product. The product must use CUSTOM API selection.
+	// The identifier of the product to associate the Managed APIs with.
 	ProductId pulumi.StringInput
 }
 
@@ -134,7 +134,7 @@ func (o ProductManagedApiAssociationOutput) ManagedApiIds() pulumi.StringArrayOu
 	return o.ApplyT(func(v *ProductManagedApiAssociation) pulumi.StringArrayOutput { return v.ManagedApiIds }).(pulumi.StringArrayOutput)
 }
 
-// The identifier of the product. The product must use CUSTOM API selection.
+// The identifier of the product to associate the Managed APIs with.
 func (o ProductManagedApiAssociationOutput) ProductId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ProductManagedApiAssociation) pulumi.StringOutput { return v.ProductId }).(pulumi.StringOutput)
 }

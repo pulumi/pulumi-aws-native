@@ -55,6 +55,10 @@ export interface GetDeploymentGroupResult {
      */
     readonly deploymentConfigName?: string;
     /**
+     * Information about deployment queuing for the deployment group.
+     */
+    readonly deploymentQueue?: outputs.codedeploy.DeploymentGroupDeploymentQueue;
+    /**
      * Attributes that determine the type of deployment to run and whether to route deployment traffic behind a load balancer. If you specify this property with a blue/green deployment type, don't specify the AutoScalingGroups, LoadBalancerInfo, or Deployment properties.
      */
     readonly deploymentStyle?: outputs.codedeploy.DeploymentGroupDeploymentStyle;

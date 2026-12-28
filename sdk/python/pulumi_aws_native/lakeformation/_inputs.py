@@ -24,6 +24,22 @@ __all__ = [
     'DataLakeSettingsDataLakePrincipalArgsDict',
     'DataLakeSettingsPrincipalPermissionsArgs',
     'DataLakeSettingsPrincipalPermissionsArgsDict',
+    'PermissionsColumnWildcardArgs',
+    'PermissionsColumnWildcardArgsDict',
+    'PermissionsDataLakePrincipalArgs',
+    'PermissionsDataLakePrincipalArgsDict',
+    'PermissionsDataLocationResourceArgs',
+    'PermissionsDataLocationResourceArgsDict',
+    'PermissionsDatabaseResourceArgs',
+    'PermissionsDatabaseResourceArgsDict',
+    'PermissionsResourceArgs',
+    'PermissionsResourceArgsDict',
+    'PermissionsTableResourceArgs',
+    'PermissionsTableResourceArgsDict',
+    'PermissionsTableWildcardArgs',
+    'PermissionsTableWildcardArgsDict',
+    'PermissionsTableWithColumnsResourceArgs',
+    'PermissionsTableWithColumnsResourceArgsDict',
     'PrincipalPermissionsCatalogResourceArgs',
     'PrincipalPermissionsCatalogResourceArgsDict',
     'PrincipalPermissionsColumnWildcardArgs',
@@ -227,6 +243,458 @@ class DataLakeSettingsPrincipalPermissionsArgs:
     @principal.setter
     def principal(self, value: pulumi.Input['DataLakeSettingsDataLakePrincipalArgs']):
         pulumi.set(self, "principal", value)
+
+
+class PermissionsColumnWildcardArgsDict(TypedDict):
+    excluded_column_names: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    Excludes column names. Any column with this name will be excluded.
+    """
+
+@pulumi.input_type
+class PermissionsColumnWildcardArgs:
+    def __init__(__self__, *,
+                 excluded_column_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] excluded_column_names: Excludes column names. Any column with this name will be excluded.
+        """
+        if excluded_column_names is not None:
+            pulumi.set(__self__, "excluded_column_names", excluded_column_names)
+
+    @_builtins.property
+    @pulumi.getter(name="excludedColumnNames")
+    def excluded_column_names(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Excludes column names. Any column with this name will be excluded.
+        """
+        return pulumi.get(self, "excluded_column_names")
+
+    @excluded_column_names.setter
+    def excluded_column_names(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "excluded_column_names", value)
+
+
+class PermissionsDataLakePrincipalArgsDict(TypedDict):
+    data_lake_principal_identifier: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    An identifier for the Lake Formation principal.
+    """
+
+@pulumi.input_type
+class PermissionsDataLakePrincipalArgs:
+    def __init__(__self__, *,
+                 data_lake_principal_identifier: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] data_lake_principal_identifier: An identifier for the Lake Formation principal.
+        """
+        if data_lake_principal_identifier is not None:
+            pulumi.set(__self__, "data_lake_principal_identifier", data_lake_principal_identifier)
+
+    @_builtins.property
+    @pulumi.getter(name="dataLakePrincipalIdentifier")
+    def data_lake_principal_identifier(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        An identifier for the Lake Formation principal.
+        """
+        return pulumi.get(self, "data_lake_principal_identifier")
+
+    @data_lake_principal_identifier.setter
+    def data_lake_principal_identifier(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "data_lake_principal_identifier", value)
+
+
+class PermissionsDataLocationResourceArgsDict(TypedDict):
+    catalog_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The identifier for the Data Catalog . By default, it is the account ID of the caller.
+    """
+    s3_resource: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The Amazon Resource Name (ARN) that uniquely identifies the data location resource.
+    """
+
+@pulumi.input_type
+class PermissionsDataLocationResourceArgs:
+    def __init__(__self__, *,
+                 catalog_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 s3_resource: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] catalog_id: The identifier for the Data Catalog . By default, it is the account ID of the caller.
+        :param pulumi.Input[_builtins.str] s3_resource: The Amazon Resource Name (ARN) that uniquely identifies the data location resource.
+        """
+        if catalog_id is not None:
+            pulumi.set(__self__, "catalog_id", catalog_id)
+        if s3_resource is not None:
+            pulumi.set(__self__, "s3_resource", s3_resource)
+
+    @_builtins.property
+    @pulumi.getter(name="catalogId")
+    def catalog_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The identifier for the Data Catalog . By default, it is the account ID of the caller.
+        """
+        return pulumi.get(self, "catalog_id")
+
+    @catalog_id.setter
+    def catalog_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "catalog_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="s3Resource")
+    def s3_resource(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The Amazon Resource Name (ARN) that uniquely identifies the data location resource.
+        """
+        return pulumi.get(self, "s3_resource")
+
+    @s3_resource.setter
+    def s3_resource(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "s3_resource", value)
+
+
+class PermissionsDatabaseResourceArgsDict(TypedDict):
+    catalog_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The identifier for the Data Catalog . By default, it is the account ID of the caller.
+    """
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The name of the database resource. Unique to the Data Catalog.
+    """
+
+@pulumi.input_type
+class PermissionsDatabaseResourceArgs:
+    def __init__(__self__, *,
+                 catalog_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] catalog_id: The identifier for the Data Catalog . By default, it is the account ID of the caller.
+        :param pulumi.Input[_builtins.str] name: The name of the database resource. Unique to the Data Catalog.
+        """
+        if catalog_id is not None:
+            pulumi.set(__self__, "catalog_id", catalog_id)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+
+    @_builtins.property
+    @pulumi.getter(name="catalogId")
+    def catalog_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The identifier for the Data Catalog . By default, it is the account ID of the caller.
+        """
+        return pulumi.get(self, "catalog_id")
+
+    @catalog_id.setter
+    def catalog_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "catalog_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The name of the database resource. Unique to the Data Catalog.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+
+class PermissionsResourceArgsDict(TypedDict):
+    data_location_resource: NotRequired[pulumi.Input[Optional['PermissionsDataLocationResourceArgsDict']]]
+    """
+    A structure for a data location object where permissions are granted or revoked.
+    """
+    database_resource: NotRequired[pulumi.Input[Optional['PermissionsDatabaseResourceArgsDict']]]
+    """
+    A structure for the database object.
+    """
+    table_resource: NotRequired[pulumi.Input[Optional['PermissionsTableResourceArgsDict']]]
+    """
+    A structure for the table object. A table is a metadata definition that represents your data. You can Grant and Revoke table privileges to a principal.
+    """
+    table_with_columns_resource: NotRequired[pulumi.Input[Optional['PermissionsTableWithColumnsResourceArgsDict']]]
+    """
+    A structure for a table with columns object. This object is only used when granting a SELECT permission.
+    """
+
+@pulumi.input_type
+class PermissionsResourceArgs:
+    def __init__(__self__, *,
+                 data_location_resource: pulumi.Input[Optional['PermissionsDataLocationResourceArgs']] = None,
+                 database_resource: pulumi.Input[Optional['PermissionsDatabaseResourceArgs']] = None,
+                 table_resource: pulumi.Input[Optional['PermissionsTableResourceArgs']] = None,
+                 table_with_columns_resource: pulumi.Input[Optional['PermissionsTableWithColumnsResourceArgs']] = None):
+        """
+        :param pulumi.Input['PermissionsDataLocationResourceArgs'] data_location_resource: A structure for a data location object where permissions are granted or revoked.
+        :param pulumi.Input['PermissionsDatabaseResourceArgs'] database_resource: A structure for the database object.
+        :param pulumi.Input['PermissionsTableResourceArgs'] table_resource: A structure for the table object. A table is a metadata definition that represents your data. You can Grant and Revoke table privileges to a principal.
+        :param pulumi.Input['PermissionsTableWithColumnsResourceArgs'] table_with_columns_resource: A structure for a table with columns object. This object is only used when granting a SELECT permission.
+        """
+        if data_location_resource is not None:
+            pulumi.set(__self__, "data_location_resource", data_location_resource)
+        if database_resource is not None:
+            pulumi.set(__self__, "database_resource", database_resource)
+        if table_resource is not None:
+            pulumi.set(__self__, "table_resource", table_resource)
+        if table_with_columns_resource is not None:
+            pulumi.set(__self__, "table_with_columns_resource", table_with_columns_resource)
+
+    @_builtins.property
+    @pulumi.getter(name="dataLocationResource")
+    def data_location_resource(self) -> pulumi.Input[Optional['PermissionsDataLocationResourceArgs']]:
+        """
+        A structure for a data location object where permissions are granted or revoked.
+        """
+        return pulumi.get(self, "data_location_resource")
+
+    @data_location_resource.setter
+    def data_location_resource(self, value: pulumi.Input[Optional['PermissionsDataLocationResourceArgs']]):
+        pulumi.set(self, "data_location_resource", value)
+
+    @_builtins.property
+    @pulumi.getter(name="databaseResource")
+    def database_resource(self) -> pulumi.Input[Optional['PermissionsDatabaseResourceArgs']]:
+        """
+        A structure for the database object.
+        """
+        return pulumi.get(self, "database_resource")
+
+    @database_resource.setter
+    def database_resource(self, value: pulumi.Input[Optional['PermissionsDatabaseResourceArgs']]):
+        pulumi.set(self, "database_resource", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tableResource")
+    def table_resource(self) -> pulumi.Input[Optional['PermissionsTableResourceArgs']]:
+        """
+        A structure for the table object. A table is a metadata definition that represents your data. You can Grant and Revoke table privileges to a principal.
+        """
+        return pulumi.get(self, "table_resource")
+
+    @table_resource.setter
+    def table_resource(self, value: pulumi.Input[Optional['PermissionsTableResourceArgs']]):
+        pulumi.set(self, "table_resource", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tableWithColumnsResource")
+    def table_with_columns_resource(self) -> pulumi.Input[Optional['PermissionsTableWithColumnsResourceArgs']]:
+        """
+        A structure for a table with columns object. This object is only used when granting a SELECT permission.
+        """
+        return pulumi.get(self, "table_with_columns_resource")
+
+    @table_with_columns_resource.setter
+    def table_with_columns_resource(self, value: pulumi.Input[Optional['PermissionsTableWithColumnsResourceArgs']]):
+        pulumi.set(self, "table_with_columns_resource", value)
+
+
+class PermissionsTableResourceArgsDict(TypedDict):
+    catalog_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The identifier for the Data Catalog . By default, it is the account ID of the caller.
+    """
+    database_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The name of the database for the table. Unique to a Data Catalog. A database is a set of associated table definitions organized into a logical group. You can Grant and Revoke database privileges to a principal.
+    """
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The name of the table.
+    """
+    table_wildcard: NotRequired[pulumi.Input[Optional['PermissionsTableWildcardArgsDict']]]
+    """
+    An empty object representing all tables under a database. If this field is specified instead of the `Name` field, all tables under `DatabaseName` will have permission changes applied.
+    """
+
+@pulumi.input_type
+class PermissionsTableResourceArgs:
+    def __init__(__self__, *,
+                 catalog_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 database_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 table_wildcard: pulumi.Input[Optional['PermissionsTableWildcardArgs']] = None):
+        """
+        :param pulumi.Input[_builtins.str] catalog_id: The identifier for the Data Catalog . By default, it is the account ID of the caller.
+        :param pulumi.Input[_builtins.str] database_name: The name of the database for the table. Unique to a Data Catalog. A database is a set of associated table definitions organized into a logical group. You can Grant and Revoke database privileges to a principal.
+        :param pulumi.Input[_builtins.str] name: The name of the table.
+        :param pulumi.Input['PermissionsTableWildcardArgs'] table_wildcard: An empty object representing all tables under a database. If this field is specified instead of the `Name` field, all tables under `DatabaseName` will have permission changes applied.
+        """
+        if catalog_id is not None:
+            pulumi.set(__self__, "catalog_id", catalog_id)
+        if database_name is not None:
+            pulumi.set(__self__, "database_name", database_name)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if table_wildcard is not None:
+            pulumi.set(__self__, "table_wildcard", table_wildcard)
+
+    @_builtins.property
+    @pulumi.getter(name="catalogId")
+    def catalog_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The identifier for the Data Catalog . By default, it is the account ID of the caller.
+        """
+        return pulumi.get(self, "catalog_id")
+
+    @catalog_id.setter
+    def catalog_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "catalog_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="databaseName")
+    def database_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The name of the database for the table. Unique to a Data Catalog. A database is a set of associated table definitions organized into a logical group. You can Grant and Revoke database privileges to a principal.
+        """
+        return pulumi.get(self, "database_name")
+
+    @database_name.setter
+    def database_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "database_name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The name of the table.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tableWildcard")
+    def table_wildcard(self) -> pulumi.Input[Optional['PermissionsTableWildcardArgs']]:
+        """
+        An empty object representing all tables under a database. If this field is specified instead of the `Name` field, all tables under `DatabaseName` will have permission changes applied.
+        """
+        return pulumi.get(self, "table_wildcard")
+
+    @table_wildcard.setter
+    def table_wildcard(self, value: pulumi.Input[Optional['PermissionsTableWildcardArgs']]):
+        pulumi.set(self, "table_wildcard", value)
+
+
+class PermissionsTableWildcardArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class PermissionsTableWildcardArgs:
+    def __init__(__self__):
+        pass
+
+
+class PermissionsTableWithColumnsResourceArgsDict(TypedDict):
+    catalog_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The identifier for the Data Catalog . By default, it is the account ID of the caller.
+    """
+    column_names: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    The list of column names for the table. At least one of `ColumnNames` or `ColumnWildcard` is required.
+    """
+    column_wildcard: NotRequired[pulumi.Input[Optional['PermissionsColumnWildcardArgsDict']]]
+    """
+    A wildcard specified by a `ColumnWildcard` object. At least one of `ColumnNames` or `ColumnWildcard` is required.
+    """
+    database_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The name of the database for the table with columns resource. Unique to the Data Catalog. A database is a set of associated table definitions organized into a logical group. You can Grant and Revoke database privileges to a principal.
+    """
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The name of the table resource. A table is a metadata definition that represents your data. You can Grant and Revoke table privileges to a principal.
+    """
+
+@pulumi.input_type
+class PermissionsTableWithColumnsResourceArgs:
+    def __init__(__self__, *,
+                 catalog_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 column_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 column_wildcard: pulumi.Input[Optional['PermissionsColumnWildcardArgs']] = None,
+                 database_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] catalog_id: The identifier for the Data Catalog . By default, it is the account ID of the caller.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] column_names: The list of column names for the table. At least one of `ColumnNames` or `ColumnWildcard` is required.
+        :param pulumi.Input['PermissionsColumnWildcardArgs'] column_wildcard: A wildcard specified by a `ColumnWildcard` object. At least one of `ColumnNames` or `ColumnWildcard` is required.
+        :param pulumi.Input[_builtins.str] database_name: The name of the database for the table with columns resource. Unique to the Data Catalog. A database is a set of associated table definitions organized into a logical group. You can Grant and Revoke database privileges to a principal.
+        :param pulumi.Input[_builtins.str] name: The name of the table resource. A table is a metadata definition that represents your data. You can Grant and Revoke table privileges to a principal.
+        """
+        if catalog_id is not None:
+            pulumi.set(__self__, "catalog_id", catalog_id)
+        if column_names is not None:
+            pulumi.set(__self__, "column_names", column_names)
+        if column_wildcard is not None:
+            pulumi.set(__self__, "column_wildcard", column_wildcard)
+        if database_name is not None:
+            pulumi.set(__self__, "database_name", database_name)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+
+    @_builtins.property
+    @pulumi.getter(name="catalogId")
+    def catalog_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The identifier for the Data Catalog . By default, it is the account ID of the caller.
+        """
+        return pulumi.get(self, "catalog_id")
+
+    @catalog_id.setter
+    def catalog_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "catalog_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="columnNames")
+    def column_names(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        The list of column names for the table. At least one of `ColumnNames` or `ColumnWildcard` is required.
+        """
+        return pulumi.get(self, "column_names")
+
+    @column_names.setter
+    def column_names(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "column_names", value)
+
+    @_builtins.property
+    @pulumi.getter(name="columnWildcard")
+    def column_wildcard(self) -> pulumi.Input[Optional['PermissionsColumnWildcardArgs']]:
+        """
+        A wildcard specified by a `ColumnWildcard` object. At least one of `ColumnNames` or `ColumnWildcard` is required.
+        """
+        return pulumi.get(self, "column_wildcard")
+
+    @column_wildcard.setter
+    def column_wildcard(self, value: pulumi.Input[Optional['PermissionsColumnWildcardArgs']]):
+        pulumi.set(self, "column_wildcard", value)
+
+    @_builtins.property
+    @pulumi.getter(name="databaseName")
+    def database_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The name of the database for the table with columns resource. Unique to the Data Catalog. A database is a set of associated table definitions organized into a logical group. You can Grant and Revoke database privileges to a principal.
+        """
+        return pulumi.get(self, "database_name")
+
+    @database_name.setter
+    def database_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "database_name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The name of the table resource. A table is a metadata definition that represents your data. You can Grant and Revoke table privileges to a principal.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
 
 
 class PrincipalPermissionsCatalogResourceArgsDict(TypedDict):

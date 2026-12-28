@@ -55,3 +55,13 @@ export const VectorBucketEncryptionConfigurationSseType = {
  * The server-side encryption type to use for the encryption configuration of the vector bucket. By default, if you don't specify, all new vectors in Amazon S3 vector buckets use server-side encryption with Amazon S3 managed keys (SSE-S3), specifically AES256.
  */
 export type VectorBucketEncryptionConfigurationSseType = (typeof VectorBucketEncryptionConfigurationSseType)[keyof typeof VectorBucketEncryptionConfigurationSseType];
+
+export const VectorBucketPartitionedPrefixPartitionDateSource = {
+    EventTime: "EventTime",
+    DeliveryTime: "DeliveryTime",
+} as const;
+
+/**
+ * The date to use for the log object key partitions. Valid values are EventTime, the time that the requests in the log were made, and DeliveryTime, the time that the log was delivered.
+ */
+export type VectorBucketPartitionedPrefixPartitionDateSource = (typeof VectorBucketPartitionedPrefixPartitionDateSource)[keyof typeof VectorBucketPartitionedPrefixPartitionDateSource];

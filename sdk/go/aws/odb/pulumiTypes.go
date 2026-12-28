@@ -3518,7 +3518,7 @@ type CloudAutonomousVmClusterTag struct {
 	// The key name of the tag. You can specify a value that's 1 to 128 Unicode characters in length and can't be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., :, /, =, +, @, -, and ".
 	Key string `pulumi:"key"`
 	// The value for the tag. You can specify a value that's 1 to 256 characters in length. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
-	Value *string `pulumi:"value"`
+	Value string `pulumi:"value"`
 }
 
 // A contact to receive notification from Oracle about maintenance updates for a specific Exadata infrastructure.
@@ -3922,7 +3922,7 @@ type CloudExadataInfrastructureTag struct {
 	// The key name of the tag. You can specify a value that's 1 to 128 Unicode characters in length and can't be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., :, /, =, +, @, -, and ".
 	Key string `pulumi:"key"`
 	// The value for the tag. You can specify a value that's 1 to 256 characters in length. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
-	Value *string `pulumi:"value"`
+	Value string `pulumi:"value"`
 }
 
 // Information about the data collection options enabled for a VM cluster.
@@ -4458,7 +4458,7 @@ type CloudVmClusterTag struct {
 	// The key name of the tag. You can specify a value that's 1 to 128 Unicode characters in length and can't be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., :, /, =, +, @, -, and ".
 	Key string `pulumi:"key"`
 	// The value for the tag. You can specify a value that's 1 to 256 characters in length. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
-	Value *string `pulumi:"value"`
+	Value string `pulumi:"value"`
 }
 
 // CloudVmClusterTagInput is an input type that accepts CloudVmClusterTagArgs and CloudVmClusterTagOutput values.
@@ -4477,7 +4477,7 @@ type CloudVmClusterTagArgs struct {
 	// The key name of the tag. You can specify a value that's 1 to 128 Unicode characters in length and can't be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., :, /, =, +, @, -, and ".
 	Key pulumi.StringInput `pulumi:"key"`
 	// The value for the tag. You can specify a value that's 1 to 256 characters in length. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
-	Value pulumi.StringPtrInput `pulumi:"value"`
+	Value pulumi.StringInput `pulumi:"value"`
 }
 
 func (CloudVmClusterTagArgs) ElementType() reflect.Type {
@@ -4538,8 +4538,8 @@ func (o CloudVmClusterTagOutput) Key() pulumi.StringOutput {
 }
 
 // The value for the tag. You can specify a value that's 1 to 256 characters in length. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
-func (o CloudVmClusterTagOutput) Value() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v CloudVmClusterTag) *string { return v.Value }).(pulumi.StringPtrOutput)
+func (o CloudVmClusterTagOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v CloudVmClusterTag) string { return v.Value }).(pulumi.StringOutput)
 }
 
 type CloudVmClusterTagArrayOutput struct{ *pulumi.OutputState }
@@ -5418,7 +5418,7 @@ type OdbNetworkTag struct {
 	// The key name of the tag. You can specify a value that's 1 to 128 Unicode characters in length and can't be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., :, /, =, +, @, -, and ".
 	Key string `pulumi:"key"`
 	// The value for the tag. You can specify a value that's 1 to 256 characters in length. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
-	Value *string `pulumi:"value"`
+	Value string `pulumi:"value"`
 }
 
 // A key-value pair to associate with a resource.
@@ -5426,7 +5426,7 @@ type OdbPeeringConnectionTag struct {
 	// The key name of the tag. You can specify a value that's 1 to 128 Unicode characters in length and can't be prefixed with aws:. You can use any of the following characters: Unicode letters, digits, whitespace, _, ., :, /, =, +, @, -, and ".
 	Key string `pulumi:"key"`
 	// The value for the tag. You can specify a value that's 1 to 256 characters in length. You can use any of the following characters: Unicode letters, digits, whitespace, _, ., /, =, +, and -.
-	Value *string `pulumi:"value"`
+	Value string `pulumi:"value"`
 }
 
 func init() {

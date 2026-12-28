@@ -57,6 +57,11 @@
       "description" : "Provide a detailed description of the repository. Identify what is included in the repository, any licensing details, or other relevant information.",
       "maxLength" : 10240
     },
+    "LogoImageBlob" : {
+      "type" : "string",
+      "description" : "The base64-encoded repository logo payload, a PNG image. The repository logo is only publicly visible in the Amazon ECR Public Gallery for verified accounts.",
+      "maxLength" : 682668
+    },
     "Tag" : {
       "description" : "The metadata to apply to a resource to help you categorize and organize them. Each tag consists of a key and a value, both of which you define. Tag keys can have a maximum character length of 128 characters, and tag values can have a maximum length of 256 characters.",
       "type" : "object",
@@ -94,6 +99,10 @@
       "type" : "string",
       "description" : ""
     },
+    "RepositoryUri" : {
+      "type" : "string",
+      "description" : ""
+    },
     "RepositoryCatalogData" : {
       "type" : "object",
       "description" : "The details about the repository that are publicly visible in the Amazon ECR Public Gallery. For more information, see [Amazon ECR Public repository catalog data](https://docs.aws.amazon.com/AmazonECR/latest/public/public-repository-catalog-data.html) in the *Amazon ECR Public User Guide*.",
@@ -112,6 +121,9 @@
         },
         "UsageText" : {
           "$ref" : "#/definitions/UsageText"
+        },
+        "LogoImageBlob" : {
+          "$ref" : "#/definitions/LogoImageBlob"
         }
       },
       "additionalProperties" : false
@@ -128,7 +140,8 @@
     }
   },
   "createOnlyProperties" : [ "/properties/RepositoryName" ],
-  "readOnlyProperties" : [ "/properties/Arn" ],
+  "readOnlyProperties" : [ "/properties/Arn", "/properties/RepositoryUri" ],
+  "writeOnlyProperties" : [ "/properties/RepositoryCatalogData/LogoImageBlob" ],
   "primaryIdentifier" : [ "/properties/RepositoryName" ],
   "handlers" : {
     "create" : {

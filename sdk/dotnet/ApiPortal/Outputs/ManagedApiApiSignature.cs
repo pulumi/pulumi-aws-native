@@ -11,13 +11,13 @@ namespace Pulumi.AwsNative.ApiPortal.Outputs
 {
 
     /// <summary>
-    /// Identifies a discovered API by its source resource, method, hostname, port, and path.
+    /// The attributes that identify an API.
     /// </summary>
     [OutputType]
     public sealed class ManagedApiApiSignature
     {
         /// <summary>
-        /// The front-door hostname of the API.
+        /// The host name the API is served on.
         /// </summary>
         public readonly string Hostname;
         /// <summary>
@@ -25,15 +25,15 @@ namespace Pulumi.AwsNative.ApiPortal.Outputs
         /// </summary>
         public readonly Pulumi.AwsNative.ApiPortal.ManagedApiApiSignatureMethod Method;
         /// <summary>
-        /// The route path of the API.
+        /// The request path of the API.
         /// </summary>
         public readonly string Path;
         /// <summary>
-        /// The port the API is served on.
+        /// The port the API listens on, from 0 to 65535.
         /// </summary>
         public readonly int Port;
         /// <summary>
-        /// ARN of the source-service resource (API Gateway stage, load balancer, or CloudFront distribution).
+        /// The ARN of the resource that serves the API.
         /// </summary>
         public readonly string ResourceArn;
 

@@ -5,45 +5,47 @@
   "properties" : {
     "ProductApiPageArn" : {
       "type" : "string",
-      "description" : "The ARN of the product API page.",
+      "description" : "The ARN of the API page.",
       "minLength" : 20,
       "maxLength" : 2048
     },
     "ProductApiPageId" : {
       "type" : "string",
-      "description" : "The product API page identifier.",
+      "description" : "The identifier of the API page.",
       "pattern" : "^[a-z0-9]+$",
       "minLength" : 10,
       "maxLength" : 30
     },
     "ProductId" : {
       "type" : "string",
-      "description" : "The identifier of the parent Product.",
+      "description" : "The identifier of the product.",
       "pattern" : "^[a-z0-9]+$",
       "minLength" : 10,
       "maxLength" : 30
     },
     "ManagedApiId" : {
       "type" : "string",
-      "description" : "Identifier of the Managed API this page documents.",
+      "description" : "The identifier of the Managed API.",
       "minLength" : 10,
       "maxLength" : 30,
       "pattern" : "^[a-z0-9]+$"
     },
     "ApiId" : {
+      "description" : "The API the page documents.",
       "$ref" : "#/definitions/ApiId"
     },
     "DisplayContent" : {
+      "description" : "The content shown on the page.",
       "$ref" : "#/definitions/DisplayContent"
     },
     "TryItState" : {
       "type" : "string",
-      "description" : "Whether the interactive TryIt UI is enabled for this API.",
+      "description" : "Whether Try-It is enabled on the page.",
       "enum" : [ "ENABLED", "DISABLED" ]
     },
     "Status" : {
       "type" : "string",
-      "description" : "Provisioning status of the API documentation.",
+      "description" : "The status of the page content: IN_PROGRESS while it is generated, then AVAILABLE or FAILED.",
       "enum" : [ "AVAILABLE", "IN_PROGRESS", "FAILED" ]
     },
     "StatusException" : {
@@ -51,7 +53,7 @@
     },
     "UpdatedAt" : {
       "type" : "string",
-      "description" : "The timestamp when the product API page was last modified.",
+      "description" : "When the resource was last updated.",
       "format" : "date-time"
     },
     "Tags" : {
@@ -86,9 +88,10 @@
     "ApiId" : {
       "type" : "object",
       "additionalProperties" : false,
-      "description" : "The route (Path + Method) on the source-service resource, resolved from the Managed API's signature. One ResourceArn covers API Gateway, ALB, and CloudFront.",
+      "description" : "Identifies the API an API page documents.",
       "properties" : {
         "IdentifierParts" : {
+          "description" : "The resource, method, and path that identify the API.",
           "$ref" : "#/definitions/IdentifierParts"
         }
       },
@@ -96,23 +99,24 @@
     },
     "IdentifierParts" : {
       "type" : "object",
+      "description" : "The parts that together identify an API.",
       "additionalProperties" : false,
       "properties" : {
         "Path" : {
           "type" : "string",
-          "description" : "The route path within the source-service resource.",
+          "description" : "The request path of the API.",
           "minLength" : 1,
           "maxLength" : 4096
         },
         "Method" : {
           "type" : "string",
-          "description" : "The HTTP method of the route.",
+          "description" : "The HTTP method of the API.",
           "minLength" : 1,
           "maxLength" : 20
         },
         "ResourceArn" : {
           "type" : "string",
-          "description" : "ARN of the source-service resource (API Gateway RestApi+Stage, ALB, or CloudFront distribution).",
+          "description" : "The ARN of the resource that serves the API.",
           "minLength" : 20,
           "maxLength" : 2048
         }
@@ -122,29 +126,31 @@
     "DisplayContent" : {
       "type" : "object",
       "additionalProperties" : false,
-      "description" : "Three-mode content: write with either Overrides or None; the service populates ApiUrl, OperationName and Body on Read.",
+      "description" : "The content shown on the page.",
       "properties" : {
         "Overrides" : {
+          "description" : "Replace the generated content with your own.",
           "$ref" : "#/definitions/DisplayContentOverrides"
         },
         "None" : {
+          "description" : "Use the content generated from the Managed API.",
           "$ref" : "#/definitions/None"
         },
         "ApiUrl" : {
           "type" : "string",
-          "description" : "Service-rendered API URL. Read-only.",
+          "description" : "The invoke URL shown on the page and used by Try-It.",
           "minLength" : 1,
           "maxLength" : 1024
         },
         "OperationName" : {
           "type" : "string",
-          "description" : "Service-rendered operation name. Read-only.",
+          "description" : "The operation name shown as the page title.",
           "minLength" : 1,
           "maxLength" : 255
         },
         "Body" : {
           "type" : "string",
-          "description" : "Service-rendered documentation body. Read-only.",
+          "description" : "The Markdown body of the page. Absent while the page is IN_PROGRESS.",
           "minLength" : 1,
           "maxLength" : 32768
         }
@@ -153,17 +159,17 @@
     "DisplayContentOverrides" : {
       "type" : "object",
       "additionalProperties" : false,
-      "description" : "Customer-supplied overrides for the service-rendered API documentation.",
+      "description" : "Content that replaces the defaults generated for an API page.",
       "properties" : {
         "ApiUrl" : {
           "type" : "string",
-          "description" : "Override for the API URL.",
+          "description" : "The invoke URL shown on the page and used by Try-It.",
           "minLength" : 1,
           "maxLength" : 1024
         },
         "OperationName" : {
           "type" : "string",
-          "description" : "Override for the operation name.",
+          "description" : "The operation name shown as the page title, from 1 to 255 characters.",
           "minLength" : 1,
           "maxLength" : 255
         },

@@ -33,6 +33,8 @@ type DeploymentGroup struct {
 	DeploymentConfigName pulumi.StringPtrOutput `pulumi:"deploymentConfigName"`
 	// A name for the deployment group. If you don't specify a name, AWS CloudFormation generates a unique physical ID and uses that ID for the deployment group name.
 	DeploymentGroupName pulumi.StringPtrOutput `pulumi:"deploymentGroupName"`
+	// Information about deployment queuing for the deployment group.
+	DeploymentQueue DeploymentGroupDeploymentQueuePtrOutput `pulumi:"deploymentQueue"`
 	// Attributes that determine the type of deployment to run and whether to route deployment traffic behind a load balancer. If you specify this property with a blue/green deployment type, don't specify the AutoScalingGroups, LoadBalancerInfo, or Deployment properties.
 	DeploymentStyle DeploymentGroupDeploymentStylePtrOutput `pulumi:"deploymentStyle"`
 	// Options that control how CodeDeploy manages Amazon EC2 Auto Scaling groups during deployments to the deployment group. Applies only to in-place deployment groups on the EC2/On-premises compute platform that include at least one Auto Scaling group.
@@ -134,6 +136,8 @@ type deploymentGroupArgs struct {
 	DeploymentConfigName *string `pulumi:"deploymentConfigName"`
 	// A name for the deployment group. If you don't specify a name, AWS CloudFormation generates a unique physical ID and uses that ID for the deployment group name.
 	DeploymentGroupName *string `pulumi:"deploymentGroupName"`
+	// Information about deployment queuing for the deployment group.
+	DeploymentQueue *DeploymentGroupDeploymentQueue `pulumi:"deploymentQueue"`
 	// Attributes that determine the type of deployment to run and whether to route deployment traffic behind a load balancer. If you specify this property with a blue/green deployment type, don't specify the AutoScalingGroups, LoadBalancerInfo, or Deployment properties.
 	DeploymentStyle *DeploymentGroupDeploymentStyle `pulumi:"deploymentStyle"`
 	// Options that control how CodeDeploy manages Amazon EC2 Auto Scaling groups during deployments to the deployment group. Applies only to in-place deployment groups on the EC2/On-premises compute platform that include at least one Auto Scaling group.
@@ -180,6 +184,8 @@ type DeploymentGroupArgs struct {
 	DeploymentConfigName pulumi.StringPtrInput
 	// A name for the deployment group. If you don't specify a name, AWS CloudFormation generates a unique physical ID and uses that ID for the deployment group name.
 	DeploymentGroupName pulumi.StringPtrInput
+	// Information about deployment queuing for the deployment group.
+	DeploymentQueue DeploymentGroupDeploymentQueuePtrInput
 	// Attributes that determine the type of deployment to run and whether to route deployment traffic behind a load balancer. If you specify this property with a blue/green deployment type, don't specify the AutoScalingGroups, LoadBalancerInfo, or Deployment properties.
 	DeploymentStyle DeploymentGroupDeploymentStylePtrInput
 	// Options that control how CodeDeploy manages Amazon EC2 Auto Scaling groups during deployments to the deployment group. Applies only to in-place deployment groups on the EC2/On-premises compute platform that include at least one Auto Scaling group.
@@ -287,6 +293,11 @@ func (o DeploymentGroupOutput) DeploymentConfigName() pulumi.StringPtrOutput {
 // A name for the deployment group. If you don't specify a name, AWS CloudFormation generates a unique physical ID and uses that ID for the deployment group name.
 func (o DeploymentGroupOutput) DeploymentGroupName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DeploymentGroup) pulumi.StringPtrOutput { return v.DeploymentGroupName }).(pulumi.StringPtrOutput)
+}
+
+// Information about deployment queuing for the deployment group.
+func (o DeploymentGroupOutput) DeploymentQueue() DeploymentGroupDeploymentQueuePtrOutput {
+	return o.ApplyT(func(v *DeploymentGroup) DeploymentGroupDeploymentQueuePtrOutput { return v.DeploymentQueue }).(DeploymentGroupDeploymentQueuePtrOutput)
 }
 
 // Attributes that determine the type of deployment to run and whether to route deployment traffic behind a load balancer. If you specify this property with a blue/green deployment type, don't specify the AutoScalingGroups, LoadBalancerInfo, or Deployment properties.

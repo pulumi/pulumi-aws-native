@@ -36,6 +36,8 @@ type Service struct {
 	IdleTimeoutSeconds pulumi.IntPtrOutput      `pulumi:"idleTimeoutSeconds"`
 	// The date and time that the service was last updated, specified in ISO-8601 format.
 	LastUpdatedAt pulumi.StringOutput `pulumi:"lastUpdatedAt"`
+	// The maximum amount of time, in seconds, that a request to the service can take, including a streamed response, before VPC Lattice ends it. Applies to HTTP and HTTPS listeners. Removing this property doesn't reset the value.
+	MaxRequestDurationSeconds pulumi.IntPtrOutput `pulumi:"maxRequestDurationSeconds"`
 	// The name of the service. The name must be unique within the account. The valid characters are a-z, 0-9, and hyphens (-). You can't use a hyphen as the first or last character, or immediately after another hyphen.
 	//
 	// If you don't specify a name, CloudFormation generates one. However, if you specify a name, and later want to replace the resource, you must specify a new name.
@@ -109,6 +111,8 @@ type serviceArgs struct {
 	// Describes the DNS information of the service. This field is read-only.
 	DnsEntry           *ServiceDnsEntry `pulumi:"dnsEntry"`
 	IdleTimeoutSeconds *int             `pulumi:"idleTimeoutSeconds"`
+	// The maximum amount of time, in seconds, that a request to the service can take, including a streamed response, before VPC Lattice ends it. Applies to HTTP and HTTPS listeners. Removing this property doesn't reset the value.
+	MaxRequestDurationSeconds *int `pulumi:"maxRequestDurationSeconds"`
 	// The name of the service. The name must be unique within the account. The valid characters are a-z, 0-9, and hyphens (-). You can't use a hyphen as the first or last character, or immediately after another hyphen.
 	//
 	// If you don't specify a name, CloudFormation generates one. However, if you specify a name, and later want to replace the resource, you must specify a new name.
@@ -131,6 +135,8 @@ type ServiceArgs struct {
 	// Describes the DNS information of the service. This field is read-only.
 	DnsEntry           ServiceDnsEntryPtrInput
 	IdleTimeoutSeconds pulumi.IntPtrInput
+	// The maximum amount of time, in seconds, that a request to the service can take, including a streamed response, before VPC Lattice ends it. Applies to HTTP and HTTPS listeners. Removing this property doesn't reset the value.
+	MaxRequestDurationSeconds pulumi.IntPtrInput
 	// The name of the service. The name must be unique within the account. The valid characters are a-z, 0-9, and hyphens (-). You can't use a hyphen as the first or last character, or immediately after another hyphen.
 	//
 	// If you don't specify a name, CloudFormation generates one. However, if you specify a name, and later want to replace the resource, you must specify a new name.
@@ -221,6 +227,11 @@ func (o ServiceOutput) IdleTimeoutSeconds() pulumi.IntPtrOutput {
 // The date and time that the service was last updated, specified in ISO-8601 format.
 func (o ServiceOutput) LastUpdatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *Service) pulumi.StringOutput { return v.LastUpdatedAt }).(pulumi.StringOutput)
+}
+
+// The maximum amount of time, in seconds, that a request to the service can take, including a streamed response, before VPC Lattice ends it. Applies to HTTP and HTTPS listeners. Removing this property doesn't reset the value.
+func (o ServiceOutput) MaxRequestDurationSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *Service) pulumi.IntPtrOutput { return v.MaxRequestDurationSeconds }).(pulumi.IntPtrOutput)
 }
 
 // The name of the service. The name must be unique within the account. The valid characters are a-z, 0-9, and hyphens (-). You can't use a hyphen as the first or last character, or immediately after another hyphen.

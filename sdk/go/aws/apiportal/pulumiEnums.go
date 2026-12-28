@@ -1216,7 +1216,7 @@ func (o OrganizationDiscoveryConfigurationDiscoverySourceArrayOutput) Index(i pu
 	}).(OrganizationDiscoveryConfigurationDiscoverySourceOutput)
 }
 
-// Whether fine-grained access control is enforced for the portal. No default: the template states the posture explicitly.
+// Whether access to individual products in the portal is controlled per reader.
 type PortalAuthorizationFineGrainedAccessControl string
 
 const (
@@ -1382,7 +1382,7 @@ func (in *portalAuthorizationFineGrainedAccessControlPtr) ToPortalAuthorizationF
 	return pulumi.ToOutputWithContext(ctx, in).(PortalAuthorizationFineGrainedAccessControlPtrOutput)
 }
 
-// The current publishing status of the portal.
+// The publish status of the portal. Absent if the portal has never been published.
 type PortalPublishStatus string
 
 const (
@@ -1570,7 +1570,7 @@ func (o PortalStatusExceptionExceptionPtrOutput) ToStringPtrOutputWithContext(ct
 	}).(pulumi.StringPtrOutput)
 }
 
-// Provisioning status of the API documentation.
+// The status of the page content: IN_PROGRESS while it is generated, then AVAILABLE or FAILED.
 type ProductApiPageStatus string
 
 const (
@@ -1662,7 +1662,7 @@ func (o ProductApiPageStatusPtrOutput) ToStringPtrOutputWithContext(ctx context.
 	}).(pulumi.StringPtrOutput)
 }
 
-// Whether the interactive TryIt UI is enabled for this API.
+// Whether Try-It is enabled on the page.
 type ProductApiPageTryItState string
 
 const (
@@ -2168,6 +2168,98 @@ func (in *productRuleFilterKeyPtr) ToProductRuleFilterKeyPtrOutputWithContext(ct
 	return pulumi.ToOutputWithContext(ctx, in).(ProductRuleFilterKeyPtrOutput)
 }
 
+// Whether the product's member APIs match its ApiSelectionConfiguration.
+type ProductStatus string
+
+const (
+	ProductStatusActive     = ProductStatus("ACTIVE")
+	ProductStatusInProgress = ProductStatus("IN_PROGRESS")
+	ProductStatusFailed     = ProductStatus("FAILED")
+)
+
+type ProductStatusOutput struct{ *pulumi.OutputState }
+
+func (ProductStatusOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ProductStatus)(nil)).Elem()
+}
+
+func (o ProductStatusOutput) ToProductStatusOutput() ProductStatusOutput {
+	return o
+}
+
+func (o ProductStatusOutput) ToProductStatusOutputWithContext(ctx context.Context) ProductStatusOutput {
+	return o
+}
+
+func (o ProductStatusOutput) ToProductStatusPtrOutput() ProductStatusPtrOutput {
+	return o.ToProductStatusPtrOutputWithContext(context.Background())
+}
+
+func (o ProductStatusOutput) ToProductStatusPtrOutputWithContext(ctx context.Context) ProductStatusPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ProductStatus) *ProductStatus {
+		return &v
+	}).(ProductStatusPtrOutput)
+}
+
+func (o ProductStatusOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o ProductStatusOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ProductStatus) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o ProductStatusOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ProductStatusOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ProductStatus) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type ProductStatusPtrOutput struct{ *pulumi.OutputState }
+
+func (ProductStatusPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ProductStatus)(nil)).Elem()
+}
+
+func (o ProductStatusPtrOutput) ToProductStatusPtrOutput() ProductStatusPtrOutput {
+	return o
+}
+
+func (o ProductStatusPtrOutput) ToProductStatusPtrOutputWithContext(ctx context.Context) ProductStatusPtrOutput {
+	return o
+}
+
+func (o ProductStatusPtrOutput) Elem() ProductStatusOutput {
+	return o.ApplyT(func(v *ProductStatus) ProductStatus {
+		if v != nil {
+			return *v
+		}
+		var ret ProductStatus
+		return ret
+	}).(ProductStatusOutput)
+}
+
+func (o ProductStatusPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ProductStatusPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *ProductStatus) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*DiscoveryConfigurationDiscoveryFeatureInput)(nil)).Elem(), DiscoveryConfigurationDiscoveryFeature("AI_DISCOVERY"))
 	pulumi.RegisterInputType(reflect.TypeOf((*DiscoveryConfigurationDiscoveryFeaturePtrInput)(nil)).Elem(), DiscoveryConfigurationDiscoveryFeature("AI_DISCOVERY"))
@@ -2223,4 +2315,6 @@ func init() {
 	pulumi.RegisterOutputType(ProductApiSelectionConfigurationApiSelectionModePtrOutput{})
 	pulumi.RegisterOutputType(ProductRuleFilterKeyOutput{})
 	pulumi.RegisterOutputType(ProductRuleFilterKeyPtrOutput{})
+	pulumi.RegisterOutputType(ProductStatusOutput{})
+	pulumi.RegisterOutputType(ProductStatusPtrOutput{})
 }

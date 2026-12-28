@@ -4,36 +4,158 @@
   "additionalProperties" : false,
   "properties" : {
     "StorageEncrypted" : {
+      "description" : "Specifies whether the cluster is encrypted.",
       "type" : "boolean"
     },
     "RestoreToTime" : {
+      "description" : "The date and time to restore the cluster to.",
       "type" : "string"
     },
     "SnapshotIdentifier" : {
+      "description" : "The identifier for the snapshot or cluster snapshot to restore from.",
       "type" : "string"
     },
     "Port" : {
+      "description" : "Specifies the port that the database engine is listening on.",
       "type" : "integer"
     },
-    "ServerlessV2PlatformVersion" : {
+    "PortAsString" : {
+      "description" : "The string representation of the Port property.",
       "type" : "string"
     },
     "DBClusterIdentifier" : {
+      "description" : "The cluster identifier. This parameter is stored as a lowercase string.",
+      "type" : "string",
+      "minLength" : 1,
+      "maxLength" : 63,
+      "pattern" : "[a-zA-Z][a-zA-Z0-9]*(-[a-zA-Z0-9]+)*"
+    },
+    "GlobalClusterIdentifier" : {
+      "description" : "The cluster identifier of the new global cluster.",
       "type" : "string"
     },
     "PreferredBackupWindow" : {
+      "description" : "The daily time range during which automated backups are created if automated backups are enabled using the BackupRetentionPeriod parameter.",
       "type" : "string"
     },
     "ClusterResourceId" : {
+      "description" : "The resource id for the cluster.",
+      "type" : "string"
+    },
+    "ServerlessV2PlatformVersion" : {
+      "description" : "The version of the Amazon DocumentDB Serverless platform used by the cluster. Only returned for serverless clusters; omitted otherwise.",
       "type" : "string"
     },
     "Endpoint" : {
+      "description" : "The connection endpoint for the cluster.",
       "type" : "string"
     },
     "RotateMasterUserPassword" : {
+      "description" : "Specifies whether to rotate the secret managed by Amazon Web Services Secrets Manager for the master user password. The value of this property is applied whenever CFN updates the resource, whether this property is changed or another property is changed. Setting this `false` then `true` can be used to trigger a rotation (and `false` if you do not intend other updates to rotate).",
       "type" : "boolean"
     },
     "VpcSecurityGroupIds" : {
+      "description" : "A list of EC2 VPC security groups to associate with this cluster.",
+      "type" : "array",
+      "uniqueItems" : false,
+      "items" : {
+        "type" : "string"
+      }
+    },
+    "CopyTagsToSnapshot" : {
+      "description" : "Set to true to copy all tags from the source cluster snapshot to the target cluster snapshot, and otherwise false. The default is false.",
+      "type" : "boolean"
+    },
+    "RestoreType" : {
+      "description" : "The type of restore to be performed.",
+      "type" : "string"
+    },
+    "Tags" : {
+      "description" : "The tags to be assigned to the cluster.",
+      "type" : "array",
+      "uniqueItems" : false,
+      "items" : {
+        "$ref" : "#/definitions/Tag"
+      }
+    },
+    "EngineVersion" : {
+      "description" : "The version number of the database engine to use.",
+      "type" : "string"
+    },
+    "StorageType" : {
+      "description" : "The storage type to associate with the DB cluster.",
+      "type" : "string"
+    },
+    "KmsKeyId" : {
+      "description" : "The AWS KMS key identifier for an encrypted cluster.",
+      "type" : "string"
+    },
+    "AvailabilityZones" : {
+      "description" : "A list of Amazon EC2 Availability Zones that instances in the cluster can be created in.",
+      "type" : "array",
+      "uniqueItems" : false,
+      "items" : {
+        "type" : "string"
+      }
+    },
+    "ServerlessV2ScalingConfiguration" : {
+      "description" : "Property description not available.",
+      "$ref" : "#/definitions/ServerlessV2ScalingConfiguration"
+    },
+    "PreferredMaintenanceWindow" : {
+      "description" : "The weekly time range during which system maintenance can occur, in Universal Coordinated Time (UTC).",
+      "type" : "string"
+    },
+    "MasterUserSecretKmsKeyId" : {
+      "description" : "The Amazon Web Services KMS key identifier to encrypt a secret that is automatically generated and managed in Amazon Web Services Secrets Manager.",
+      "type" : "string"
+    },
+    "DBSubnetGroupName" : {
+      "description" : "A subnet group to associate with this cluster.",
+      "type" : "string"
+    },
+    "DeletionProtection" : {
+      "description" : "Protects clusters from being accidentally deleted. If enabled, the cluster cannot be deleted unless it is modified and DeletionProtection is disabled.",
+      "type" : "boolean"
+    },
+    "UseLatestRestorableTime" : {
+      "description" : "A value that is set to true to restore the cluster to the latest restorable backup time, and false otherwise.",
+      "type" : "boolean"
+    },
+    "ManageMasterUserPassword" : {
+      "description" : "Specifies whether to manage the master user password with Amazon Web Services Secrets Manager.",
+      "type" : "boolean"
+    },
+    "MasterUserPassword" : {
+      "description" : "The password for the master database user.",
+      "type" : "string",
+      "minLength" : 8,
+      "maxLength" : 99
+    },
+    "SourceDBClusterIdentifier" : {
+      "description" : "The identifier of the source cluster from which to restore.",
+      "type" : "string"
+    },
+    "MasterUsername" : {
+      "description" : "The name of the master user for the cluster.",
+      "type" : "string",
+      "minLength" : 1,
+      "maxLength" : 63
+    },
+    "ReadEndpoint" : {
+      "description" : "The reader endpoint for the cluster.",
+      "type" : "string"
+    },
+    "DBClusterParameterGroupName" : {
+      "description" : "The name of the cluster parameter group to associate with this cluster.",
+      "type" : "string"
+    },
+    "BackupRetentionPeriod" : {
+      "description" : "The number of days for which automated backups are retained. You must specify a minimum value of 1.",
+      "type" : "integer"
+    },
+    "EnableCloudwatchLogsExports" : {
+      "description" : "The list of log types that need to be enabled for exporting to Amazon CloudWatch Logs. You can enable audit logs or profiler logs.",
       "type" : "array",
       "uniqueItems" : false,
       "items" : {
@@ -42,87 +164,6 @@
     },
     "NetworkType" : {
       "type" : "string"
-    },
-    "CopyTagsToSnapshot" : {
-      "type" : "boolean"
-    },
-    "GlobalClusterIdentifier" : {
-      "type" : "string"
-    },
-    "RestoreType" : {
-      "type" : "string"
-    },
-    "Tags" : {
-      "type" : "array",
-      "uniqueItems" : false,
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
-    },
-    "EngineVersion" : {
-      "type" : "string"
-    },
-    "StorageType" : {
-      "type" : "string"
-    },
-    "KmsKeyId" : {
-      "type" : "string"
-    },
-    "AvailabilityZones" : {
-      "type" : "array",
-      "uniqueItems" : false,
-      "items" : {
-        "type" : "string"
-      }
-    },
-    "ServerlessV2ScalingConfiguration" : {
-      "$ref" : "#/definitions/ServerlessV2ScalingConfiguration"
-    },
-    "PreferredMaintenanceWindow" : {
-      "type" : "string"
-    },
-    "MasterUserSecretKmsKeyId" : {
-      "type" : "string"
-    },
-    "DBSubnetGroupName" : {
-      "type" : "string"
-    },
-    "DeletionProtection" : {
-      "type" : "boolean"
-    },
-    "UseLatestRestorableTime" : {
-      "type" : "boolean"
-    },
-    "ManageMasterUserPassword" : {
-      "type" : "boolean"
-    },
-    "MasterUserPassword" : {
-      "type" : "string"
-    },
-    "SourceDBClusterIdentifier" : {
-      "type" : "string"
-    },
-    "MasterUsername" : {
-      "type" : "string"
-    },
-    "ReadEndpoint" : {
-      "type" : "string"
-    },
-    "DBClusterParameterGroupName" : {
-      "type" : "string"
-    },
-    "BackupRetentionPeriod" : {
-      "type" : "integer"
-    },
-    "Id" : {
-      "type" : "string"
-    },
-    "EnableCloudwatchLogsExports" : {
-      "type" : "array",
-      "uniqueItems" : false,
-      "items" : {
-        "type" : "string"
-      }
     }
   },
   "definitions" : {
@@ -153,7 +194,41 @@
       "required" : [ "Value", "Key" ]
     }
   },
-  "createOnlyProperties" : [ "/properties/SnapshotIdentifier", "/properties/KmsKeyId", "/properties/MasterUsername", "/properties/SourceDBClusterIdentifier", "/properties/DBClusterIdentifier", "/properties/AvailabilityZones", "/properties/DBSubnetGroupName", "/properties/StorageEncrypted" ],
-  "primaryIdentifier" : [ "/properties/Id" ],
-  "readOnlyProperties" : [ "/properties/ReadEndpoint", "/properties/Id", "/properties/ServerlessV2PlatformVersion", "/properties/Endpoint", "/properties/ClusterResourceId" ]
+  "primaryIdentifier" : [ "/properties/DBClusterIdentifier" ],
+  "createOnlyProperties" : [ "/properties/DBClusterIdentifier", "/properties/KmsKeyId", "/properties/MasterUsername", "/properties/AvailabilityZones", "/properties/DBSubnetGroupName", "/properties/StorageEncrypted", "/properties/SnapshotIdentifier", "/properties/SourceDBClusterIdentifier" ],
+  "readOnlyProperties" : [ "/properties/ReadEndpoint", "/properties/Endpoint", "/properties/ClusterResourceId", "/properties/ServerlessV2PlatformVersion", "/properties/PortAsString" ],
+  "writeOnlyProperties" : [ "/properties/MasterUserPassword", "/properties/ManageMasterUserPassword", "/properties/RotateMasterUserPassword", "/properties/SnapshotIdentifier", "/properties/SourceDBClusterIdentifier", "/properties/RestoreToTime", "/properties/RestoreType", "/properties/UseLatestRestorableTime" ],
+  "tagging" : {
+    "taggable" : true,
+    "tagOnCreate" : true,
+    "tagUpdatable" : true,
+    "cloudFormationSystemTags" : true,
+    "tagProperty" : "/properties/Tags",
+    "permissions" : [ "rds:AddTagsToResource", "rds:RemoveTagsFromResource" ]
+  },
+  "handlers" : {
+    "create" : {
+      "permissions" : [ "rds:DescribeDBClusters", "rds:DescribeDBClusterSnapshots", "rds:CreateDBCluster", "rds:RestoreDBClusterFromSnapshot", "rds:RestoreDBClusterToPointInTime", "rds:ModifyDBCluster", "rds:AddTagsToResource", "rds:RemoveTagsFromResource", "rds:ListTagsForResource", "secretsmanager:CreateSecret", "secretsmanager:TagResource", "kms:DescribeKey", "kms:CreateGrant", "kms:Decrypt", "kms:GenerateDataKey" ],
+      "timeoutInMinutes" : 315
+    },
+    "read" : {
+      "permissions" : [ "rds:DescribeDBClusters", "rds:ListTagsForResource" ]
+    },
+    "update" : {
+      "permissions" : [ "rds:DescribeDBClusters", "rds:ModifyDBCluster", "rds:RemoveFromGlobalCluster", "rds:ListTagsForResource", "rds:AddTagsToResource", "rds:RemoveTagsFromResource", "secretsmanager:CreateSecret", "secretsmanager:TagResource", "secretsmanager:RotateSecret", "kms:DescribeKey", "kms:CreateGrant", "kms:Decrypt", "kms:GenerateDataKey" ],
+      "timeoutInMinutes" : 140
+    },
+    "delete" : {
+      "permissions" : [ "rds:DescribeDBClusters", "rds:DescribeDBClusterSnapshots", "rds:CreateDBClusterSnapshot", "rds:DeleteDBCluster", "rds:DeleteDBClusterSnapshot", "rds:DeleteDBInstance" ],
+      "timeoutInMinutes" : 130
+    },
+    "list" : {
+      "permissions" : [ "rds:DescribeDBClusters" ]
+    }
+  },
+  "propertyTransform" : {
+    "/properties/DBClusterIdentifier" : "$lowercase(DBClusterIdentifier)",
+    "/properties/PreferredMaintenanceWindow" : "$lowercase(PreferredMaintenanceWindow)",
+    "/properties/DBClusterParameterGroupName" : "$lowercase(DBClusterParameterGroupName)"
+  }
 }

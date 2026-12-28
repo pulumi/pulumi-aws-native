@@ -27,8 +27,8 @@ class ProductSharingPolicyArgs:
         """
         The set of arguments for constructing a ProductSharingPolicy resource.
 
-        :param pulumi.Input[_builtins.str] policy_document: JSON IAM-style resource-based policy document. Size limit raised to 409,600 chars per RAM's recommended public-policy onboarding guidance.
-        :param pulumi.Input[_builtins.str] product_id: The identifier of the parent Product. Singleton key for this CFN type.
+        :param pulumi.Input[_builtins.str] policy_document: The sharing policy as a JSON resource policy document.
+        :param pulumi.Input[_builtins.str] product_id: The identifier of the product.
         :param pulumi.Input[Sequence[pulumi.Input['_root_inputs.TagArgs']]] tags: The tags associated with the product sharing policy.
         """
         pulumi.set(__self__, "policy_document", policy_document)
@@ -40,7 +40,7 @@ class ProductSharingPolicyArgs:
     @pulumi.getter(name="policyDocument")
     def policy_document(self) -> pulumi.Input[_builtins.str]:
         """
-        JSON IAM-style resource-based policy document. Size limit raised to 409,600 chars per RAM's recommended public-policy onboarding guidance.
+        The sharing policy as a JSON resource policy document.
         """
         return pulumi.get(self, "policy_document")
 
@@ -52,7 +52,7 @@ class ProductSharingPolicyArgs:
     @pulumi.getter(name="productId")
     def product_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The identifier of the parent Product. Singleton key for this CFN type.
+        The identifier of the product.
         """
         return pulumi.get(self, "product_id")
 
@@ -84,12 +84,12 @@ class ProductSharingPolicy(pulumi.CustomResource):
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]]] = None,
                  __props__=None):
         """
-        Resource Type definition for AWS::APIPortal::ProductSharingPolicy. Singleton sub-property of an AWS::APIPortal::Product capturing the resource-based sharing policy attached via RAM.
+        Resource Type definition for AWS::APIPortal::ProductSharingPolicy
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] policy_document: JSON IAM-style resource-based policy document. Size limit raised to 409,600 chars per RAM's recommended public-policy onboarding guidance.
-        :param pulumi.Input[_builtins.str] product_id: The identifier of the parent Product. Singleton key for this CFN type.
+        :param pulumi.Input[_builtins.str] policy_document: The sharing policy as a JSON resource policy document.
+        :param pulumi.Input[_builtins.str] product_id: The identifier of the product.
         :param pulumi.Input[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]] tags: The tags associated with the product sharing policy.
         """
         ...
@@ -99,7 +99,7 @@ class ProductSharingPolicy(pulumi.CustomResource):
                  args: ProductSharingPolicyArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Resource Type definition for AWS::APIPortal::ProductSharingPolicy. Singleton sub-property of an AWS::APIPortal::Product capturing the resource-based sharing policy attached via RAM.
+        Resource Type definition for AWS::APIPortal::ProductSharingPolicy
 
         :param str resource_name: The name of the resource.
         :param ProductSharingPolicyArgs args: The arguments to use to populate this resource's properties.
@@ -174,7 +174,7 @@ class ProductSharingPolicy(pulumi.CustomResource):
     @pulumi.getter(name="policyDocument")
     def policy_document(self) -> pulumi.Output[_builtins.str]:
         """
-        JSON IAM-style resource-based policy document. Size limit raised to 409,600 chars per RAM's recommended public-policy onboarding guidance.
+        The sharing policy as a JSON resource policy document.
         """
         return pulumi.get(self, "policy_document")
 
@@ -182,7 +182,7 @@ class ProductSharingPolicy(pulumi.CustomResource):
     @pulumi.getter(name="productId")
     def product_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The identifier of the parent Product. Singleton key for this CFN type.
+        The identifier of the product.
         """
         return pulumi.get(self, "product_id")
 

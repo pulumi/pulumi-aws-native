@@ -1216,6 +1216,172 @@ func (in *tableBucketPartitionedPrefixPartitionDateSourcePtr) ToTableBucketParti
 	return pulumi.ToOutputWithContext(ctx, in).(TableBucketPartitionedPrefixPartitionDateSourcePtrOutput)
 }
 
+// The status of the replication metrics configuration.
+type TableBucketReplicationMetricsStatus string
+
+const (
+	TableBucketReplicationMetricsStatusEnabled  = TableBucketReplicationMetricsStatus("enabled")
+	TableBucketReplicationMetricsStatusDisabled = TableBucketReplicationMetricsStatus("disabled")
+)
+
+func (TableBucketReplicationMetricsStatus) ElementType() reflect.Type {
+	return reflect.TypeOf((*TableBucketReplicationMetricsStatus)(nil)).Elem()
+}
+
+func (e TableBucketReplicationMetricsStatus) ToTableBucketReplicationMetricsStatusOutput() TableBucketReplicationMetricsStatusOutput {
+	return pulumi.ToOutput(e).(TableBucketReplicationMetricsStatusOutput)
+}
+
+func (e TableBucketReplicationMetricsStatus) ToTableBucketReplicationMetricsStatusOutputWithContext(ctx context.Context) TableBucketReplicationMetricsStatusOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(TableBucketReplicationMetricsStatusOutput)
+}
+
+func (e TableBucketReplicationMetricsStatus) ToTableBucketReplicationMetricsStatusPtrOutput() TableBucketReplicationMetricsStatusPtrOutput {
+	return e.ToTableBucketReplicationMetricsStatusPtrOutputWithContext(context.Background())
+}
+
+func (e TableBucketReplicationMetricsStatus) ToTableBucketReplicationMetricsStatusPtrOutputWithContext(ctx context.Context) TableBucketReplicationMetricsStatusPtrOutput {
+	return TableBucketReplicationMetricsStatus(e).ToTableBucketReplicationMetricsStatusOutputWithContext(ctx).ToTableBucketReplicationMetricsStatusPtrOutputWithContext(ctx)
+}
+
+func (e TableBucketReplicationMetricsStatus) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e TableBucketReplicationMetricsStatus) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e TableBucketReplicationMetricsStatus) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e TableBucketReplicationMetricsStatus) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type TableBucketReplicationMetricsStatusOutput struct{ *pulumi.OutputState }
+
+func (TableBucketReplicationMetricsStatusOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TableBucketReplicationMetricsStatus)(nil)).Elem()
+}
+
+func (o TableBucketReplicationMetricsStatusOutput) ToTableBucketReplicationMetricsStatusOutput() TableBucketReplicationMetricsStatusOutput {
+	return o
+}
+
+func (o TableBucketReplicationMetricsStatusOutput) ToTableBucketReplicationMetricsStatusOutputWithContext(ctx context.Context) TableBucketReplicationMetricsStatusOutput {
+	return o
+}
+
+func (o TableBucketReplicationMetricsStatusOutput) ToTableBucketReplicationMetricsStatusPtrOutput() TableBucketReplicationMetricsStatusPtrOutput {
+	return o.ToTableBucketReplicationMetricsStatusPtrOutputWithContext(context.Background())
+}
+
+func (o TableBucketReplicationMetricsStatusOutput) ToTableBucketReplicationMetricsStatusPtrOutputWithContext(ctx context.Context) TableBucketReplicationMetricsStatusPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TableBucketReplicationMetricsStatus) *TableBucketReplicationMetricsStatus {
+		return &v
+	}).(TableBucketReplicationMetricsStatusPtrOutput)
+}
+
+func (o TableBucketReplicationMetricsStatusOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o TableBucketReplicationMetricsStatusOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e TableBucketReplicationMetricsStatus) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o TableBucketReplicationMetricsStatusOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o TableBucketReplicationMetricsStatusOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e TableBucketReplicationMetricsStatus) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type TableBucketReplicationMetricsStatusPtrOutput struct{ *pulumi.OutputState }
+
+func (TableBucketReplicationMetricsStatusPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TableBucketReplicationMetricsStatus)(nil)).Elem()
+}
+
+func (o TableBucketReplicationMetricsStatusPtrOutput) ToTableBucketReplicationMetricsStatusPtrOutput() TableBucketReplicationMetricsStatusPtrOutput {
+	return o
+}
+
+func (o TableBucketReplicationMetricsStatusPtrOutput) ToTableBucketReplicationMetricsStatusPtrOutputWithContext(ctx context.Context) TableBucketReplicationMetricsStatusPtrOutput {
+	return o
+}
+
+func (o TableBucketReplicationMetricsStatusPtrOutput) Elem() TableBucketReplicationMetricsStatusOutput {
+	return o.ApplyT(func(v *TableBucketReplicationMetricsStatus) TableBucketReplicationMetricsStatus {
+		if v != nil {
+			return *v
+		}
+		var ret TableBucketReplicationMetricsStatus
+		return ret
+	}).(TableBucketReplicationMetricsStatusOutput)
+}
+
+func (o TableBucketReplicationMetricsStatusPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o TableBucketReplicationMetricsStatusPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *TableBucketReplicationMetricsStatus) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// TableBucketReplicationMetricsStatusInput is an input type that accepts values of the TableBucketReplicationMetricsStatus enum
+// A concrete instance of `TableBucketReplicationMetricsStatusInput` can be one of the following:
+//
+//	TableBucketReplicationMetricsStatusEnabled
+//	TableBucketReplicationMetricsStatusDisabled
+type TableBucketReplicationMetricsStatusInput interface {
+	pulumi.Input
+
+	ToTableBucketReplicationMetricsStatusOutput() TableBucketReplicationMetricsStatusOutput
+	ToTableBucketReplicationMetricsStatusOutputWithContext(context.Context) TableBucketReplicationMetricsStatusOutput
+}
+
+var tableBucketReplicationMetricsStatusPtrType = reflect.TypeOf((**TableBucketReplicationMetricsStatus)(nil)).Elem()
+
+type TableBucketReplicationMetricsStatusPtrInput interface {
+	pulumi.Input
+
+	ToTableBucketReplicationMetricsStatusPtrOutput() TableBucketReplicationMetricsStatusPtrOutput
+	ToTableBucketReplicationMetricsStatusPtrOutputWithContext(context.Context) TableBucketReplicationMetricsStatusPtrOutput
+}
+
+type tableBucketReplicationMetricsStatusPtr string
+
+func TableBucketReplicationMetricsStatusPtr(v string) TableBucketReplicationMetricsStatusPtrInput {
+	return (*tableBucketReplicationMetricsStatusPtr)(&v)
+}
+
+func (*tableBucketReplicationMetricsStatusPtr) ElementType() reflect.Type {
+	return tableBucketReplicationMetricsStatusPtrType
+}
+
+func (in *tableBucketReplicationMetricsStatusPtr) ToTableBucketReplicationMetricsStatusPtrOutput() TableBucketReplicationMetricsStatusPtrOutput {
+	return pulumi.ToOutput(in).(TableBucketReplicationMetricsStatusPtrOutput)
+}
+
+func (in *tableBucketReplicationMetricsStatusPtr) ToTableBucketReplicationMetricsStatusPtrOutputWithContext(ctx context.Context) TableBucketReplicationMetricsStatusPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(TableBucketReplicationMetricsStatusPtrOutput)
+}
+
 // The storage class for the table bucket
 type TableBucketStorageClassConfigurationStorageClass string
 
@@ -2886,6 +3052,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*TableBucketMetricsConfigurationStatusPtrInput)(nil)).Elem(), TableBucketMetricsConfigurationStatus("Enabled"))
 	pulumi.RegisterInputType(reflect.TypeOf((*TableBucketPartitionedPrefixPartitionDateSourceInput)(nil)).Elem(), TableBucketPartitionedPrefixPartitionDateSource("EventTime"))
 	pulumi.RegisterInputType(reflect.TypeOf((*TableBucketPartitionedPrefixPartitionDateSourcePtrInput)(nil)).Elem(), TableBucketPartitionedPrefixPartitionDateSource("EventTime"))
+	pulumi.RegisterInputType(reflect.TypeOf((*TableBucketReplicationMetricsStatusInput)(nil)).Elem(), TableBucketReplicationMetricsStatus("enabled"))
+	pulumi.RegisterInputType(reflect.TypeOf((*TableBucketReplicationMetricsStatusPtrInput)(nil)).Elem(), TableBucketReplicationMetricsStatus("enabled"))
 	pulumi.RegisterInputType(reflect.TypeOf((*TableBucketStorageClassConfigurationStorageClassInput)(nil)).Elem(), TableBucketStorageClassConfigurationStorageClass("STANDARD"))
 	pulumi.RegisterInputType(reflect.TypeOf((*TableBucketStorageClassConfigurationStorageClassPtrInput)(nil)).Elem(), TableBucketStorageClassConfigurationStorageClass("STANDARD"))
 	pulumi.RegisterInputType(reflect.TypeOf((*TableBucketUnreferencedFileRemovalStatusInput)(nil)).Elem(), TableBucketUnreferencedFileRemovalStatus("Enabled"))
@@ -2921,6 +3089,8 @@ func init() {
 	pulumi.RegisterOutputType(TableBucketMetricsConfigurationStatusPtrOutput{})
 	pulumi.RegisterOutputType(TableBucketPartitionedPrefixPartitionDateSourceOutput{})
 	pulumi.RegisterOutputType(TableBucketPartitionedPrefixPartitionDateSourcePtrOutput{})
+	pulumi.RegisterOutputType(TableBucketReplicationMetricsStatusOutput{})
+	pulumi.RegisterOutputType(TableBucketReplicationMetricsStatusPtrOutput{})
 	pulumi.RegisterOutputType(TableBucketStorageClassConfigurationStorageClassOutput{})
 	pulumi.RegisterOutputType(TableBucketStorageClassConfigurationStorageClassPtrOutput{})
 	pulumi.RegisterOutputType(TableBucketUnreferencedFileRemovalStatusOutput{})

@@ -34,7 +34,8 @@ type LookupLifecyclePolicyResult struct {
 	// **[Default policies only]** Indicates whether the policy should copy tags from the source resource to the snapshot or AMI. If you do not specify a value, the default is false.
 	CopyTags *bool `pulumi:"copyTags"`
 	// **[Default policies only]** Specifies how often the policy should run and create snapshots or AMIs. The creation frequency can range from 1 to 7 days.
-	CreateInterval *int `pulumi:"createInterval"`
+	CreateInterval               *int                                         `pulumi:"createInterval"`
+	CrossRegionCopyConfiguration *LifecyclePolicyCrossRegionCopyConfiguration `pulumi:"crossRegionCopyConfiguration"`
 	// *[Default policies only]* Specifies destination Regions for snapshot or AMI copies. You can specify up to 3 destination Regions. If you do not want to create cross-Region copies, omit this parameter.
 	CrossRegionCopyTargets []LifecyclePolicyCrossRegionCopyTarget `pulumi:"crossRegionCopyTargets"`
 	// **[Default policies only]** Specify the type of default policy to create.
@@ -102,6 +103,12 @@ func (o LookupLifecyclePolicyResultOutput) CopyTags() pulumi.BoolPtrOutput {
 // **[Default policies only]** Specifies how often the policy should run and create snapshots or AMIs. The creation frequency can range from 1 to 7 days.
 func (o LookupLifecyclePolicyResultOutput) CreateInterval() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v LookupLifecyclePolicyResult) *int { return v.CreateInterval }).(pulumi.IntPtrOutput)
+}
+
+func (o LookupLifecyclePolicyResultOutput) CrossRegionCopyConfiguration() LifecyclePolicyCrossRegionCopyConfigurationPtrOutput {
+	return o.ApplyT(func(v LookupLifecyclePolicyResult) *LifecyclePolicyCrossRegionCopyConfiguration {
+		return v.CrossRegionCopyConfiguration
+	}).(LifecyclePolicyCrossRegionCopyConfigurationPtrOutput)
 }
 
 // *[Default policies only]* Specifies destination Regions for snapshot or AMI copies. You can specify up to 3 destination Regions. If you do not want to create cross-Region copies, omit this parameter.

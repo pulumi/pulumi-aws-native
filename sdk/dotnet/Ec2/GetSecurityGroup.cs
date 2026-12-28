@@ -72,6 +72,10 @@ namespace Pulumi.AwsNative.Ec2
         /// </summary>
         public readonly string? Id;
         /// <summary>
+        /// Overrides the account-level quota for the maximum number of inbound or outbound rules in this security group.
+        /// </summary>
+        public readonly int? MaxRules;
+        /// <summary>
         /// [VPC only] The outbound rules associated with the security group. There is a short interruption during which you cannot connect to the security group.
         /// </summary>
         public readonly ImmutableArray<Outputs.SecurityGroupEgress> SecurityGroupEgress;
@@ -90,6 +94,8 @@ namespace Pulumi.AwsNative.Ec2
 
             string? id,
 
+            int? maxRules,
+
             ImmutableArray<Outputs.SecurityGroupEgress> securityGroupEgress,
 
             ImmutableArray<Outputs.SecurityGroupIngress> securityGroupIngress,
@@ -98,6 +104,7 @@ namespace Pulumi.AwsNative.Ec2
         {
             GroupId = groupId;
             Id = id;
+            MaxRules = maxRules;
             SecurityGroupEgress = securityGroupEgress;
             SecurityGroupIngress = securityGroupIngress;
             Tags = tags;

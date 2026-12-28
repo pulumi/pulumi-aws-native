@@ -11,24 +11,30 @@ namespace Pulumi.AwsNative.ApiPortal.Inputs
 {
 
     /// <summary>
-    /// The configuration for using Amazon Cognito user pools to control access to your portal.
+    /// The Amazon Cognito resources readers use to sign in to a portal.
     /// </summary>
     public sealed class PortalCognitoConfigArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The app client ID.
+        /// The ID of the user pool app client the portal uses.
         /// </summary>
         [Input("appClientId", required: true)]
         public Input<string> AppClientId { get; set; } = null!;
 
         /// <summary>
-        /// The user pool ARN.
+        /// The ID of the Cognito identity pool. Required only for fine-grained access control.
+        /// </summary>
+        [Input("identityPoolId")]
+        public Input<string>? IdentityPoolId { get; set; }
+
+        /// <summary>
+        /// The ARN of the Cognito user pool.
         /// </summary>
         [Input("userPoolArn", required: true)]
         public Input<string> UserPoolArn { get; set; } = null!;
 
         /// <summary>
-        /// The user pool domain.
+        /// The domain of the user pool's hosted sign-in pages.
         /// </summary>
         [Input("userPoolDomain", required: true)]
         public Input<string> UserPoolDomain { get; set; } = null!;

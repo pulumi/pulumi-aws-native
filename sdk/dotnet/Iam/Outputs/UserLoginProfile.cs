@@ -16,6 +16,7 @@ namespace Pulumi.AwsNative.Iam.Outputs
     [OutputType]
     public sealed class UserLoginProfile
     {
+        public readonly int? MaxSigninSessionDuration;
         /// <summary>
         /// The user's password.
         /// </summary>
@@ -27,10 +28,13 @@ namespace Pulumi.AwsNative.Iam.Outputs
 
         [OutputConstructor]
         private UserLoginProfile(
+            int? maxSigninSessionDuration,
+
             string password,
 
             bool? passwordResetRequired)
         {
+            MaxSigninSessionDuration = maxSigninSessionDuration;
             Password = password;
             PasswordResetRequired = passwordResetRequired;
         }

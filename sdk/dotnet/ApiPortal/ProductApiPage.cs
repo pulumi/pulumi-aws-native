@@ -15,38 +15,44 @@ namespace Pulumi.AwsNative.ApiPortal
     [AwsNativeResourceType("aws-native:apiportal:ProductApiPage")]
     public partial class ProductApiPage : global::Pulumi.CustomResource
     {
+        /// <summary>
+        /// The API the page documents.
+        /// </summary>
         [Output("apiId")]
         public Output<Outputs.ProductApiPageApiId> ApiId { get; private set; } = null!;
 
+        /// <summary>
+        /// The content shown on the page.
+        /// </summary>
         [Output("displayContent")]
         public Output<Outputs.ProductApiPageDisplayContent?> DisplayContent { get; private set; } = null!;
 
         /// <summary>
-        /// Identifier of the Managed API this page documents.
+        /// The identifier of the Managed API.
         /// </summary>
         [Output("managedApiId")]
         public Output<string?> ManagedApiId { get; private set; } = null!;
 
         /// <summary>
-        /// The ARN of the product API page.
+        /// The ARN of the API page.
         /// </summary>
         [Output("productApiPageArn")]
         public Output<string> ProductApiPageArn { get; private set; } = null!;
 
         /// <summary>
-        /// The product API page identifier.
+        /// The identifier of the API page.
         /// </summary>
         [Output("productApiPageId")]
         public Output<string> ProductApiPageId { get; private set; } = null!;
 
         /// <summary>
-        /// The identifier of the parent Product.
+        /// The identifier of the product.
         /// </summary>
         [Output("productId")]
         public Output<string> ProductId { get; private set; } = null!;
 
         /// <summary>
-        /// Provisioning status of the API documentation.
+        /// The status of the page content: IN_PROGRESS while it is generated, then AVAILABLE or FAILED.
         /// </summary>
         [Output("status")]
         public Output<Pulumi.AwsNative.ApiPortal.ProductApiPageStatus> Status { get; private set; } = null!;
@@ -61,13 +67,13 @@ namespace Pulumi.AwsNative.ApiPortal
         public Output<ImmutableArray<Pulumi.AwsNative.Outputs.Tag>> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// Whether the interactive TryIt UI is enabled for this API.
+        /// Whether Try-It is enabled on the page.
         /// </summary>
         [Output("tryItState")]
         public Output<Pulumi.AwsNative.ApiPortal.ProductApiPageTryItState?> TryItState { get; private set; } = null!;
 
         /// <summary>
-        /// The timestamp when the product API page was last modified.
+        /// When the resource was last updated.
         /// </summary>
         [Output("updatedAt")]
         public Output<string> UpdatedAt { get; private set; } = null!;
@@ -122,17 +128,20 @@ namespace Pulumi.AwsNative.ApiPortal
 
     public sealed class ProductApiPageArgs : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// The content shown on the page.
+        /// </summary>
         [Input("displayContent")]
         public Input<Inputs.ProductApiPageDisplayContentArgs>? DisplayContent { get; set; }
 
         /// <summary>
-        /// Identifier of the Managed API this page documents.
+        /// The identifier of the Managed API.
         /// </summary>
         [Input("managedApiId")]
         public Input<string>? ManagedApiId { get; set; }
 
         /// <summary>
-        /// The identifier of the parent Product.
+        /// The identifier of the product.
         /// </summary>
         [Input("productId", required: true)]
         public Input<string> ProductId { get; set; } = null!;
@@ -150,7 +159,7 @@ namespace Pulumi.AwsNative.ApiPortal
         }
 
         /// <summary>
-        /// Whether the interactive TryIt UI is enabled for this API.
+        /// Whether Try-It is enabled on the page.
         /// </summary>
         [Input("tryItState")]
         public Input<Pulumi.AwsNative.ApiPortal.ProductApiPageTryItState>? TryItState { get; set; }

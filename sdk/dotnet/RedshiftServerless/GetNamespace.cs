@@ -105,6 +105,7 @@ namespace Pulumi.AwsNative.RedshiftServerless
         /// The snapshot copy configurations for the namespace.
         /// </summary>
         public readonly ImmutableArray<Outputs.NamespaceSnapshotCopyConfiguration> SnapshotCopyConfigurations;
+        public readonly Outputs.NamespaceSystemTableIntegration? SystemTableIntegration;
         /// <summary>
         /// The list of tags for the namespace.
         /// </summary>
@@ -132,6 +133,8 @@ namespace Pulumi.AwsNative.RedshiftServerless
 
             ImmutableArray<Outputs.NamespaceSnapshotCopyConfiguration> snapshotCopyConfigurations,
 
+            Outputs.NamespaceSystemTableIntegration? systemTableIntegration,
+
             ImmutableArray<Pulumi.AwsNative.Outputs.Tag> tags)
         {
             AdminPasswordSecretKmsKeyId = adminPasswordSecretKmsKeyId;
@@ -144,6 +147,7 @@ namespace Pulumi.AwsNative.RedshiftServerless
             NamespaceValue = @namespace;
             NamespaceResourcePolicy = namespaceResourcePolicy;
             SnapshotCopyConfigurations = snapshotCopyConfigurations;
+            SystemTableIntegration = systemTableIntegration;
             Tags = tags;
         }
     }

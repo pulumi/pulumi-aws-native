@@ -9,10 +9,16 @@ from enum import Enum
 __all__ = [
     'PolicyMultiAzTargetsDisasterRecoveryApproach',
     'PolicyMultiRegionTargetsDisasterRecoveryApproach',
+    'ScoringConfigurationScope',
+    'ScoringConfigurationSignalStatus',
+    'ScoringConfigurationSource',
+    'ScoringConfigurationStatus',
     'ServiceDependencyDiscovery',
     'ServiceEksLabelSelectorRequirementOperator',
     'ServiceFunctionCriticality',
     'ServiceFunctionSource',
+    'TestTemplateEvaluationCriteria',
+    'TestTemplateTestBoundary',
 ]
 
 
@@ -38,6 +44,41 @@ class PolicyMultiRegionTargetsDisasterRecoveryApproach(_builtins.str, Enum):
     WARM_STANDBY = "WARM_STANDBY"
     PILOT_LIGHT = "PILOT_LIGHT"
     BACKUP_AND_RESTORE = "BACKUP_AND_RESTORE"
+
+
+@pulumi.type_token("aws-native:resiliencehubv2:ScoringConfigurationScope")
+class ScoringConfigurationScope(_builtins.str, Enum):
+    """
+    ACCOUNT applies to this account. ORG_STANDARD applies to every account of the Organization and can be set only by the management account or the delegated administrator. If you don't specify a scope, ACCOUNT is used.
+    """
+    ACCOUNT = "ACCOUNT"
+    ORG_STANDARD = "ORG_STANDARD"
+
+
+@pulumi.type_token("aws-native:resiliencehubv2:ScoringConfigurationSignalStatus")
+class ScoringConfigurationSignalStatus(_builtins.str, Enum):
+    """
+    Whether the signal counts in the score.
+    """
+    ENABLED = "ENABLED"
+    DISABLED = "DISABLED"
+
+
+@pulumi.type_token("aws-native:resiliencehubv2:ScoringConfigurationSource")
+class ScoringConfigurationSource(_builtins.str, Enum):
+    """
+    SELF if the account set the configuration, ORG if it is the standard another account of the Organization requires. An ORG configuration can't be created, updated or deleted from this account.
+    """
+    SELF = "SELF"
+    ORG = "ORG"
+
+
+@pulumi.type_token("aws-native:resiliencehubv2:ScoringConfigurationStatus")
+class ScoringConfigurationStatus(_builtins.str, Enum):
+    """
+    Whether scoring is on. Always ENABLED while the resource exists: to turn scoring off, delete the resource.
+    """
+    ENABLED = "ENABLED"
 
 
 @pulumi.type_token("aws-native:resiliencehubv2:ServiceDependencyDiscovery")
@@ -77,3 +118,22 @@ class ServiceFunctionSource(_builtins.str, Enum):
     """
     AI_GENERATED = "AI_GENERATED"
     USER = "USER"
+
+
+@pulumi.type_token("aws-native:resiliencehubv2:TestTemplateEvaluationCriteria")
+class TestTemplateEvaluationCriteria(_builtins.str, Enum):
+    """
+    How a test run created from the template is evaluated.
+    """
+    RTO = "RTO"
+    SUSTAINED_HEALTH = "SUSTAINED_HEALTH"
+
+
+@pulumi.type_token("aws-native:resiliencehubv2:TestTemplateTestBoundary")
+class TestTemplateTestBoundary(_builtins.str, Enum):
+    """
+    The boundary of the tests created from the template.
+    """
+    AVAILABILITY_ZONE = "AVAILABILITY_ZONE"
+    REGION = "REGION"
+    MULTI_REGION = "MULTI_REGION"

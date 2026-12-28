@@ -95,6 +95,10 @@
     "StorageConnectorAuthentication" : {
       "type" : "string",
       "description" : "Controls whether stored OneDrive and Google Drive authentication is retained between streaming sessions. Valid values: FORCE_REAUTHENTICATION | REUSE_CREDENTIALS."
+    },
+    "WebAuthnRedirection" : {
+      "$ref" : "#/definitions/WebAuthnRedirection",
+      "description" : "The WebAuthn redirection settings for the stack. With WebAuthn redirection, your users can complete passkey and security-key authentication from a streaming session by using an authenticator attached to their local device."
     }
   },
   "definitions" : {
@@ -134,6 +138,25 @@
         "HostToClient" : {
           "$ref" : "#/definitions/UrlRedirectionConfig",
           "description" : "The URL redirection configuration from the streaming session host to the client."
+        }
+      }
+    },
+    "WebAuthnRedirection" : {
+      "type" : "object",
+      "additionalProperties" : false,
+      "description" : "The WebAuthn redirection settings for the stack.",
+      "properties" : {
+        "Enabled" : {
+          "type" : "boolean",
+          "description" : "Specifies whether WebAuthn redirection is enabled for the stack."
+        },
+        "ProcessCompatibilityList" : {
+          "type" : "array",
+          "uniqueItems" : false,
+          "items" : {
+            "type" : "string"
+          },
+          "description" : "The list of process executable names for which you enable WebAuthn redirection. For example, chrome.exe."
         }
       }
     },

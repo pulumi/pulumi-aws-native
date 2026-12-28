@@ -11,7 +11,7 @@ namespace Pulumi.AwsNative.ApiPortal.Inputs
 {
 
     /// <summary>
-    /// Configuration controlling how APIs are selected for the product.
+    /// How Managed APIs are selected for a product. With CUSTOM, you associate APIs yourself. With RULE_BASED, the APIs that match RuleFilters are selected.
     /// </summary>
     public sealed class ProductApiSelectionConfigurationArgs : global::Pulumi.ResourceArgs
     {
@@ -25,7 +25,7 @@ namespace Pulumi.AwsNative.ApiPortal.Inputs
         private InputList<Inputs.ProductRuleFilterArgs>? _ruleFilters;
 
         /// <summary>
-        /// The filters that select the product's Managed APIs. Required for RULE_BASED, rejected for CUSTOM. Filters are combined with AND, the values within one filter with OR, and evaluated only over the account's Managed APIs. Replaced as a whole on update, not merged.
+        /// The filters that select the product's Managed APIs.
         /// </summary>
         public InputList<Inputs.ProductRuleFilterArgs> RuleFilters
         {

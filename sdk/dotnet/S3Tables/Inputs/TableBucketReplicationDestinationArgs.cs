@@ -21,6 +21,12 @@ namespace Pulumi.AwsNative.S3Tables.Inputs
         [Input("destinationTableBucketArn", required: true)]
         public Input<string> DestinationTableBucketArn { get; set; } = null!;
 
+        /// <summary>
+        /// The replication metrics configuration for the destination. If you don't specify Metrics, Amazon S3 Tables doesn't publish replication metrics for the destination.
+        /// </summary>
+        [Input("metrics")]
+        public Input<Inputs.TableBucketReplicationMetricsArgs>? Metrics { get; set; }
+
         public TableBucketReplicationDestinationArgs()
         {
         }

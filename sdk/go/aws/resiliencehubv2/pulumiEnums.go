@@ -354,6 +354,519 @@ func (in *policyMultiRegionTargetsDisasterRecoveryApproachPtr) ToPolicyMultiRegi
 	return pulumi.ToOutputWithContext(ctx, in).(PolicyMultiRegionTargetsDisasterRecoveryApproachPtrOutput)
 }
 
+// ACCOUNT applies to this account. ORG_STANDARD applies to every account of the Organization and can be set only by the management account or the delegated administrator. If you don't specify a scope, ACCOUNT is used.
+type ScoringConfigurationScope string
+
+const (
+	ScoringConfigurationScopeAccount     = ScoringConfigurationScope("ACCOUNT")
+	ScoringConfigurationScopeOrgStandard = ScoringConfigurationScope("ORG_STANDARD")
+)
+
+func (ScoringConfigurationScope) ElementType() reflect.Type {
+	return reflect.TypeOf((*ScoringConfigurationScope)(nil)).Elem()
+}
+
+func (e ScoringConfigurationScope) ToScoringConfigurationScopeOutput() ScoringConfigurationScopeOutput {
+	return pulumi.ToOutput(e).(ScoringConfigurationScopeOutput)
+}
+
+func (e ScoringConfigurationScope) ToScoringConfigurationScopeOutputWithContext(ctx context.Context) ScoringConfigurationScopeOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(ScoringConfigurationScopeOutput)
+}
+
+func (e ScoringConfigurationScope) ToScoringConfigurationScopePtrOutput() ScoringConfigurationScopePtrOutput {
+	return e.ToScoringConfigurationScopePtrOutputWithContext(context.Background())
+}
+
+func (e ScoringConfigurationScope) ToScoringConfigurationScopePtrOutputWithContext(ctx context.Context) ScoringConfigurationScopePtrOutput {
+	return ScoringConfigurationScope(e).ToScoringConfigurationScopeOutputWithContext(ctx).ToScoringConfigurationScopePtrOutputWithContext(ctx)
+}
+
+func (e ScoringConfigurationScope) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e ScoringConfigurationScope) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e ScoringConfigurationScope) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e ScoringConfigurationScope) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type ScoringConfigurationScopeOutput struct{ *pulumi.OutputState }
+
+func (ScoringConfigurationScopeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ScoringConfigurationScope)(nil)).Elem()
+}
+
+func (o ScoringConfigurationScopeOutput) ToScoringConfigurationScopeOutput() ScoringConfigurationScopeOutput {
+	return o
+}
+
+func (o ScoringConfigurationScopeOutput) ToScoringConfigurationScopeOutputWithContext(ctx context.Context) ScoringConfigurationScopeOutput {
+	return o
+}
+
+func (o ScoringConfigurationScopeOutput) ToScoringConfigurationScopePtrOutput() ScoringConfigurationScopePtrOutput {
+	return o.ToScoringConfigurationScopePtrOutputWithContext(context.Background())
+}
+
+func (o ScoringConfigurationScopeOutput) ToScoringConfigurationScopePtrOutputWithContext(ctx context.Context) ScoringConfigurationScopePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ScoringConfigurationScope) *ScoringConfigurationScope {
+		return &v
+	}).(ScoringConfigurationScopePtrOutput)
+}
+
+func (o ScoringConfigurationScopeOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o ScoringConfigurationScopeOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ScoringConfigurationScope) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o ScoringConfigurationScopeOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ScoringConfigurationScopeOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ScoringConfigurationScope) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type ScoringConfigurationScopePtrOutput struct{ *pulumi.OutputState }
+
+func (ScoringConfigurationScopePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ScoringConfigurationScope)(nil)).Elem()
+}
+
+func (o ScoringConfigurationScopePtrOutput) ToScoringConfigurationScopePtrOutput() ScoringConfigurationScopePtrOutput {
+	return o
+}
+
+func (o ScoringConfigurationScopePtrOutput) ToScoringConfigurationScopePtrOutputWithContext(ctx context.Context) ScoringConfigurationScopePtrOutput {
+	return o
+}
+
+func (o ScoringConfigurationScopePtrOutput) Elem() ScoringConfigurationScopeOutput {
+	return o.ApplyT(func(v *ScoringConfigurationScope) ScoringConfigurationScope {
+		if v != nil {
+			return *v
+		}
+		var ret ScoringConfigurationScope
+		return ret
+	}).(ScoringConfigurationScopeOutput)
+}
+
+func (o ScoringConfigurationScopePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ScoringConfigurationScopePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *ScoringConfigurationScope) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// ScoringConfigurationScopeInput is an input type that accepts values of the ScoringConfigurationScope enum
+// A concrete instance of `ScoringConfigurationScopeInput` can be one of the following:
+//
+//	ScoringConfigurationScopeAccount
+//	ScoringConfigurationScopeOrgStandard
+type ScoringConfigurationScopeInput interface {
+	pulumi.Input
+
+	ToScoringConfigurationScopeOutput() ScoringConfigurationScopeOutput
+	ToScoringConfigurationScopeOutputWithContext(context.Context) ScoringConfigurationScopeOutput
+}
+
+var scoringConfigurationScopePtrType = reflect.TypeOf((**ScoringConfigurationScope)(nil)).Elem()
+
+type ScoringConfigurationScopePtrInput interface {
+	pulumi.Input
+
+	ToScoringConfigurationScopePtrOutput() ScoringConfigurationScopePtrOutput
+	ToScoringConfigurationScopePtrOutputWithContext(context.Context) ScoringConfigurationScopePtrOutput
+}
+
+type scoringConfigurationScopePtr string
+
+func ScoringConfigurationScopePtr(v string) ScoringConfigurationScopePtrInput {
+	return (*scoringConfigurationScopePtr)(&v)
+}
+
+func (*scoringConfigurationScopePtr) ElementType() reflect.Type {
+	return scoringConfigurationScopePtrType
+}
+
+func (in *scoringConfigurationScopePtr) ToScoringConfigurationScopePtrOutput() ScoringConfigurationScopePtrOutput {
+	return pulumi.ToOutput(in).(ScoringConfigurationScopePtrOutput)
+}
+
+func (in *scoringConfigurationScopePtr) ToScoringConfigurationScopePtrOutputWithContext(ctx context.Context) ScoringConfigurationScopePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(ScoringConfigurationScopePtrOutput)
+}
+
+// Whether the signal counts in the score.
+type ScoringConfigurationSignalStatus string
+
+const (
+	ScoringConfigurationSignalStatusEnabled  = ScoringConfigurationSignalStatus("ENABLED")
+	ScoringConfigurationSignalStatusDisabled = ScoringConfigurationSignalStatus("DISABLED")
+)
+
+func (ScoringConfigurationSignalStatus) ElementType() reflect.Type {
+	return reflect.TypeOf((*ScoringConfigurationSignalStatus)(nil)).Elem()
+}
+
+func (e ScoringConfigurationSignalStatus) ToScoringConfigurationSignalStatusOutput() ScoringConfigurationSignalStatusOutput {
+	return pulumi.ToOutput(e).(ScoringConfigurationSignalStatusOutput)
+}
+
+func (e ScoringConfigurationSignalStatus) ToScoringConfigurationSignalStatusOutputWithContext(ctx context.Context) ScoringConfigurationSignalStatusOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(ScoringConfigurationSignalStatusOutput)
+}
+
+func (e ScoringConfigurationSignalStatus) ToScoringConfigurationSignalStatusPtrOutput() ScoringConfigurationSignalStatusPtrOutput {
+	return e.ToScoringConfigurationSignalStatusPtrOutputWithContext(context.Background())
+}
+
+func (e ScoringConfigurationSignalStatus) ToScoringConfigurationSignalStatusPtrOutputWithContext(ctx context.Context) ScoringConfigurationSignalStatusPtrOutput {
+	return ScoringConfigurationSignalStatus(e).ToScoringConfigurationSignalStatusOutputWithContext(ctx).ToScoringConfigurationSignalStatusPtrOutputWithContext(ctx)
+}
+
+func (e ScoringConfigurationSignalStatus) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e ScoringConfigurationSignalStatus) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e ScoringConfigurationSignalStatus) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e ScoringConfigurationSignalStatus) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type ScoringConfigurationSignalStatusOutput struct{ *pulumi.OutputState }
+
+func (ScoringConfigurationSignalStatusOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ScoringConfigurationSignalStatus)(nil)).Elem()
+}
+
+func (o ScoringConfigurationSignalStatusOutput) ToScoringConfigurationSignalStatusOutput() ScoringConfigurationSignalStatusOutput {
+	return o
+}
+
+func (o ScoringConfigurationSignalStatusOutput) ToScoringConfigurationSignalStatusOutputWithContext(ctx context.Context) ScoringConfigurationSignalStatusOutput {
+	return o
+}
+
+func (o ScoringConfigurationSignalStatusOutput) ToScoringConfigurationSignalStatusPtrOutput() ScoringConfigurationSignalStatusPtrOutput {
+	return o.ToScoringConfigurationSignalStatusPtrOutputWithContext(context.Background())
+}
+
+func (o ScoringConfigurationSignalStatusOutput) ToScoringConfigurationSignalStatusPtrOutputWithContext(ctx context.Context) ScoringConfigurationSignalStatusPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ScoringConfigurationSignalStatus) *ScoringConfigurationSignalStatus {
+		return &v
+	}).(ScoringConfigurationSignalStatusPtrOutput)
+}
+
+func (o ScoringConfigurationSignalStatusOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o ScoringConfigurationSignalStatusOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ScoringConfigurationSignalStatus) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o ScoringConfigurationSignalStatusOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ScoringConfigurationSignalStatusOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ScoringConfigurationSignalStatus) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type ScoringConfigurationSignalStatusPtrOutput struct{ *pulumi.OutputState }
+
+func (ScoringConfigurationSignalStatusPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ScoringConfigurationSignalStatus)(nil)).Elem()
+}
+
+func (o ScoringConfigurationSignalStatusPtrOutput) ToScoringConfigurationSignalStatusPtrOutput() ScoringConfigurationSignalStatusPtrOutput {
+	return o
+}
+
+func (o ScoringConfigurationSignalStatusPtrOutput) ToScoringConfigurationSignalStatusPtrOutputWithContext(ctx context.Context) ScoringConfigurationSignalStatusPtrOutput {
+	return o
+}
+
+func (o ScoringConfigurationSignalStatusPtrOutput) Elem() ScoringConfigurationSignalStatusOutput {
+	return o.ApplyT(func(v *ScoringConfigurationSignalStatus) ScoringConfigurationSignalStatus {
+		if v != nil {
+			return *v
+		}
+		var ret ScoringConfigurationSignalStatus
+		return ret
+	}).(ScoringConfigurationSignalStatusOutput)
+}
+
+func (o ScoringConfigurationSignalStatusPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ScoringConfigurationSignalStatusPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *ScoringConfigurationSignalStatus) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// ScoringConfigurationSignalStatusInput is an input type that accepts values of the ScoringConfigurationSignalStatus enum
+// A concrete instance of `ScoringConfigurationSignalStatusInput` can be one of the following:
+//
+//	ScoringConfigurationSignalStatusEnabled
+//	ScoringConfigurationSignalStatusDisabled
+type ScoringConfigurationSignalStatusInput interface {
+	pulumi.Input
+
+	ToScoringConfigurationSignalStatusOutput() ScoringConfigurationSignalStatusOutput
+	ToScoringConfigurationSignalStatusOutputWithContext(context.Context) ScoringConfigurationSignalStatusOutput
+}
+
+var scoringConfigurationSignalStatusPtrType = reflect.TypeOf((**ScoringConfigurationSignalStatus)(nil)).Elem()
+
+type ScoringConfigurationSignalStatusPtrInput interface {
+	pulumi.Input
+
+	ToScoringConfigurationSignalStatusPtrOutput() ScoringConfigurationSignalStatusPtrOutput
+	ToScoringConfigurationSignalStatusPtrOutputWithContext(context.Context) ScoringConfigurationSignalStatusPtrOutput
+}
+
+type scoringConfigurationSignalStatusPtr string
+
+func ScoringConfigurationSignalStatusPtr(v string) ScoringConfigurationSignalStatusPtrInput {
+	return (*scoringConfigurationSignalStatusPtr)(&v)
+}
+
+func (*scoringConfigurationSignalStatusPtr) ElementType() reflect.Type {
+	return scoringConfigurationSignalStatusPtrType
+}
+
+func (in *scoringConfigurationSignalStatusPtr) ToScoringConfigurationSignalStatusPtrOutput() ScoringConfigurationSignalStatusPtrOutput {
+	return pulumi.ToOutput(in).(ScoringConfigurationSignalStatusPtrOutput)
+}
+
+func (in *scoringConfigurationSignalStatusPtr) ToScoringConfigurationSignalStatusPtrOutputWithContext(ctx context.Context) ScoringConfigurationSignalStatusPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(ScoringConfigurationSignalStatusPtrOutput)
+}
+
+// SELF if the account set the configuration, ORG if it is the standard another account of the Organization requires. An ORG configuration can't be created, updated or deleted from this account.
+type ScoringConfigurationSource string
+
+const (
+	ScoringConfigurationSourceSelf = ScoringConfigurationSource("SELF")
+	ScoringConfigurationSourceOrg  = ScoringConfigurationSource("ORG")
+)
+
+type ScoringConfigurationSourceOutput struct{ *pulumi.OutputState }
+
+func (ScoringConfigurationSourceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ScoringConfigurationSource)(nil)).Elem()
+}
+
+func (o ScoringConfigurationSourceOutput) ToScoringConfigurationSourceOutput() ScoringConfigurationSourceOutput {
+	return o
+}
+
+func (o ScoringConfigurationSourceOutput) ToScoringConfigurationSourceOutputWithContext(ctx context.Context) ScoringConfigurationSourceOutput {
+	return o
+}
+
+func (o ScoringConfigurationSourceOutput) ToScoringConfigurationSourcePtrOutput() ScoringConfigurationSourcePtrOutput {
+	return o.ToScoringConfigurationSourcePtrOutputWithContext(context.Background())
+}
+
+func (o ScoringConfigurationSourceOutput) ToScoringConfigurationSourcePtrOutputWithContext(ctx context.Context) ScoringConfigurationSourcePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ScoringConfigurationSource) *ScoringConfigurationSource {
+		return &v
+	}).(ScoringConfigurationSourcePtrOutput)
+}
+
+func (o ScoringConfigurationSourceOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o ScoringConfigurationSourceOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ScoringConfigurationSource) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o ScoringConfigurationSourceOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ScoringConfigurationSourceOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ScoringConfigurationSource) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type ScoringConfigurationSourcePtrOutput struct{ *pulumi.OutputState }
+
+func (ScoringConfigurationSourcePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ScoringConfigurationSource)(nil)).Elem()
+}
+
+func (o ScoringConfigurationSourcePtrOutput) ToScoringConfigurationSourcePtrOutput() ScoringConfigurationSourcePtrOutput {
+	return o
+}
+
+func (o ScoringConfigurationSourcePtrOutput) ToScoringConfigurationSourcePtrOutputWithContext(ctx context.Context) ScoringConfigurationSourcePtrOutput {
+	return o
+}
+
+func (o ScoringConfigurationSourcePtrOutput) Elem() ScoringConfigurationSourceOutput {
+	return o.ApplyT(func(v *ScoringConfigurationSource) ScoringConfigurationSource {
+		if v != nil {
+			return *v
+		}
+		var ret ScoringConfigurationSource
+		return ret
+	}).(ScoringConfigurationSourceOutput)
+}
+
+func (o ScoringConfigurationSourcePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ScoringConfigurationSourcePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *ScoringConfigurationSource) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// Whether scoring is on. Always ENABLED while the resource exists: to turn scoring off, delete the resource.
+type ScoringConfigurationStatus string
+
+const (
+	ScoringConfigurationStatusEnabled = ScoringConfigurationStatus("ENABLED")
+)
+
+type ScoringConfigurationStatusOutput struct{ *pulumi.OutputState }
+
+func (ScoringConfigurationStatusOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ScoringConfigurationStatus)(nil)).Elem()
+}
+
+func (o ScoringConfigurationStatusOutput) ToScoringConfigurationStatusOutput() ScoringConfigurationStatusOutput {
+	return o
+}
+
+func (o ScoringConfigurationStatusOutput) ToScoringConfigurationStatusOutputWithContext(ctx context.Context) ScoringConfigurationStatusOutput {
+	return o
+}
+
+func (o ScoringConfigurationStatusOutput) ToScoringConfigurationStatusPtrOutput() ScoringConfigurationStatusPtrOutput {
+	return o.ToScoringConfigurationStatusPtrOutputWithContext(context.Background())
+}
+
+func (o ScoringConfigurationStatusOutput) ToScoringConfigurationStatusPtrOutputWithContext(ctx context.Context) ScoringConfigurationStatusPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ScoringConfigurationStatus) *ScoringConfigurationStatus {
+		return &v
+	}).(ScoringConfigurationStatusPtrOutput)
+}
+
+func (o ScoringConfigurationStatusOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o ScoringConfigurationStatusOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ScoringConfigurationStatus) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o ScoringConfigurationStatusOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ScoringConfigurationStatusOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ScoringConfigurationStatus) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type ScoringConfigurationStatusPtrOutput struct{ *pulumi.OutputState }
+
+func (ScoringConfigurationStatusPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ScoringConfigurationStatus)(nil)).Elem()
+}
+
+func (o ScoringConfigurationStatusPtrOutput) ToScoringConfigurationStatusPtrOutput() ScoringConfigurationStatusPtrOutput {
+	return o
+}
+
+func (o ScoringConfigurationStatusPtrOutput) ToScoringConfigurationStatusPtrOutputWithContext(ctx context.Context) ScoringConfigurationStatusPtrOutput {
+	return o
+}
+
+func (o ScoringConfigurationStatusPtrOutput) Elem() ScoringConfigurationStatusOutput {
+	return o.ApplyT(func(v *ScoringConfigurationStatus) ScoringConfigurationStatus {
+		if v != nil {
+			return *v
+		}
+		var ret ScoringConfigurationStatus
+		return ret
+	}).(ScoringConfigurationStatusOutput)
+}
+
+func (o ScoringConfigurationStatusPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ScoringConfigurationStatusPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *ScoringConfigurationStatus) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
 // Dependency discovery state.
 type ServiceDependencyDiscovery string
 
@@ -949,21 +1462,371 @@ func (o ServiceFunctionSourcePtrOutput) ToStringPtrOutputWithContext(ctx context
 	}).(pulumi.StringPtrOutput)
 }
 
+// How a test run created from the template is evaluated.
+type TestTemplateEvaluationCriteria string
+
+const (
+	TestTemplateEvaluationCriteriaRto             = TestTemplateEvaluationCriteria("RTO")
+	TestTemplateEvaluationCriteriaSustainedHealth = TestTemplateEvaluationCriteria("SUSTAINED_HEALTH")
+)
+
+func (TestTemplateEvaluationCriteria) ElementType() reflect.Type {
+	return reflect.TypeOf((*TestTemplateEvaluationCriteria)(nil)).Elem()
+}
+
+func (e TestTemplateEvaluationCriteria) ToTestTemplateEvaluationCriteriaOutput() TestTemplateEvaluationCriteriaOutput {
+	return pulumi.ToOutput(e).(TestTemplateEvaluationCriteriaOutput)
+}
+
+func (e TestTemplateEvaluationCriteria) ToTestTemplateEvaluationCriteriaOutputWithContext(ctx context.Context) TestTemplateEvaluationCriteriaOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(TestTemplateEvaluationCriteriaOutput)
+}
+
+func (e TestTemplateEvaluationCriteria) ToTestTemplateEvaluationCriteriaPtrOutput() TestTemplateEvaluationCriteriaPtrOutput {
+	return e.ToTestTemplateEvaluationCriteriaPtrOutputWithContext(context.Background())
+}
+
+func (e TestTemplateEvaluationCriteria) ToTestTemplateEvaluationCriteriaPtrOutputWithContext(ctx context.Context) TestTemplateEvaluationCriteriaPtrOutput {
+	return TestTemplateEvaluationCriteria(e).ToTestTemplateEvaluationCriteriaOutputWithContext(ctx).ToTestTemplateEvaluationCriteriaPtrOutputWithContext(ctx)
+}
+
+func (e TestTemplateEvaluationCriteria) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e TestTemplateEvaluationCriteria) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e TestTemplateEvaluationCriteria) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e TestTemplateEvaluationCriteria) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type TestTemplateEvaluationCriteriaOutput struct{ *pulumi.OutputState }
+
+func (TestTemplateEvaluationCriteriaOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TestTemplateEvaluationCriteria)(nil)).Elem()
+}
+
+func (o TestTemplateEvaluationCriteriaOutput) ToTestTemplateEvaluationCriteriaOutput() TestTemplateEvaluationCriteriaOutput {
+	return o
+}
+
+func (o TestTemplateEvaluationCriteriaOutput) ToTestTemplateEvaluationCriteriaOutputWithContext(ctx context.Context) TestTemplateEvaluationCriteriaOutput {
+	return o
+}
+
+func (o TestTemplateEvaluationCriteriaOutput) ToTestTemplateEvaluationCriteriaPtrOutput() TestTemplateEvaluationCriteriaPtrOutput {
+	return o.ToTestTemplateEvaluationCriteriaPtrOutputWithContext(context.Background())
+}
+
+func (o TestTemplateEvaluationCriteriaOutput) ToTestTemplateEvaluationCriteriaPtrOutputWithContext(ctx context.Context) TestTemplateEvaluationCriteriaPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TestTemplateEvaluationCriteria) *TestTemplateEvaluationCriteria {
+		return &v
+	}).(TestTemplateEvaluationCriteriaPtrOutput)
+}
+
+func (o TestTemplateEvaluationCriteriaOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o TestTemplateEvaluationCriteriaOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e TestTemplateEvaluationCriteria) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o TestTemplateEvaluationCriteriaOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o TestTemplateEvaluationCriteriaOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e TestTemplateEvaluationCriteria) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type TestTemplateEvaluationCriteriaPtrOutput struct{ *pulumi.OutputState }
+
+func (TestTemplateEvaluationCriteriaPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TestTemplateEvaluationCriteria)(nil)).Elem()
+}
+
+func (o TestTemplateEvaluationCriteriaPtrOutput) ToTestTemplateEvaluationCriteriaPtrOutput() TestTemplateEvaluationCriteriaPtrOutput {
+	return o
+}
+
+func (o TestTemplateEvaluationCriteriaPtrOutput) ToTestTemplateEvaluationCriteriaPtrOutputWithContext(ctx context.Context) TestTemplateEvaluationCriteriaPtrOutput {
+	return o
+}
+
+func (o TestTemplateEvaluationCriteriaPtrOutput) Elem() TestTemplateEvaluationCriteriaOutput {
+	return o.ApplyT(func(v *TestTemplateEvaluationCriteria) TestTemplateEvaluationCriteria {
+		if v != nil {
+			return *v
+		}
+		var ret TestTemplateEvaluationCriteria
+		return ret
+	}).(TestTemplateEvaluationCriteriaOutput)
+}
+
+func (o TestTemplateEvaluationCriteriaPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o TestTemplateEvaluationCriteriaPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *TestTemplateEvaluationCriteria) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// TestTemplateEvaluationCriteriaInput is an input type that accepts values of the TestTemplateEvaluationCriteria enum
+// A concrete instance of `TestTemplateEvaluationCriteriaInput` can be one of the following:
+//
+//	TestTemplateEvaluationCriteriaRto
+//	TestTemplateEvaluationCriteriaSustainedHealth
+type TestTemplateEvaluationCriteriaInput interface {
+	pulumi.Input
+
+	ToTestTemplateEvaluationCriteriaOutput() TestTemplateEvaluationCriteriaOutput
+	ToTestTemplateEvaluationCriteriaOutputWithContext(context.Context) TestTemplateEvaluationCriteriaOutput
+}
+
+var testTemplateEvaluationCriteriaPtrType = reflect.TypeOf((**TestTemplateEvaluationCriteria)(nil)).Elem()
+
+type TestTemplateEvaluationCriteriaPtrInput interface {
+	pulumi.Input
+
+	ToTestTemplateEvaluationCriteriaPtrOutput() TestTemplateEvaluationCriteriaPtrOutput
+	ToTestTemplateEvaluationCriteriaPtrOutputWithContext(context.Context) TestTemplateEvaluationCriteriaPtrOutput
+}
+
+type testTemplateEvaluationCriteriaPtr string
+
+func TestTemplateEvaluationCriteriaPtr(v string) TestTemplateEvaluationCriteriaPtrInput {
+	return (*testTemplateEvaluationCriteriaPtr)(&v)
+}
+
+func (*testTemplateEvaluationCriteriaPtr) ElementType() reflect.Type {
+	return testTemplateEvaluationCriteriaPtrType
+}
+
+func (in *testTemplateEvaluationCriteriaPtr) ToTestTemplateEvaluationCriteriaPtrOutput() TestTemplateEvaluationCriteriaPtrOutput {
+	return pulumi.ToOutput(in).(TestTemplateEvaluationCriteriaPtrOutput)
+}
+
+func (in *testTemplateEvaluationCriteriaPtr) ToTestTemplateEvaluationCriteriaPtrOutputWithContext(ctx context.Context) TestTemplateEvaluationCriteriaPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(TestTemplateEvaluationCriteriaPtrOutput)
+}
+
+// The boundary of the tests created from the template.
+type TestTemplateTestBoundary string
+
+const (
+	TestTemplateTestBoundaryAvailabilityZone = TestTemplateTestBoundary("AVAILABILITY_ZONE")
+	TestTemplateTestBoundaryRegion           = TestTemplateTestBoundary("REGION")
+	TestTemplateTestBoundaryMultiRegion      = TestTemplateTestBoundary("MULTI_REGION")
+)
+
+func (TestTemplateTestBoundary) ElementType() reflect.Type {
+	return reflect.TypeOf((*TestTemplateTestBoundary)(nil)).Elem()
+}
+
+func (e TestTemplateTestBoundary) ToTestTemplateTestBoundaryOutput() TestTemplateTestBoundaryOutput {
+	return pulumi.ToOutput(e).(TestTemplateTestBoundaryOutput)
+}
+
+func (e TestTemplateTestBoundary) ToTestTemplateTestBoundaryOutputWithContext(ctx context.Context) TestTemplateTestBoundaryOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(TestTemplateTestBoundaryOutput)
+}
+
+func (e TestTemplateTestBoundary) ToTestTemplateTestBoundaryPtrOutput() TestTemplateTestBoundaryPtrOutput {
+	return e.ToTestTemplateTestBoundaryPtrOutputWithContext(context.Background())
+}
+
+func (e TestTemplateTestBoundary) ToTestTemplateTestBoundaryPtrOutputWithContext(ctx context.Context) TestTemplateTestBoundaryPtrOutput {
+	return TestTemplateTestBoundary(e).ToTestTemplateTestBoundaryOutputWithContext(ctx).ToTestTemplateTestBoundaryPtrOutputWithContext(ctx)
+}
+
+func (e TestTemplateTestBoundary) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e TestTemplateTestBoundary) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e TestTemplateTestBoundary) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e TestTemplateTestBoundary) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type TestTemplateTestBoundaryOutput struct{ *pulumi.OutputState }
+
+func (TestTemplateTestBoundaryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TestTemplateTestBoundary)(nil)).Elem()
+}
+
+func (o TestTemplateTestBoundaryOutput) ToTestTemplateTestBoundaryOutput() TestTemplateTestBoundaryOutput {
+	return o
+}
+
+func (o TestTemplateTestBoundaryOutput) ToTestTemplateTestBoundaryOutputWithContext(ctx context.Context) TestTemplateTestBoundaryOutput {
+	return o
+}
+
+func (o TestTemplateTestBoundaryOutput) ToTestTemplateTestBoundaryPtrOutput() TestTemplateTestBoundaryPtrOutput {
+	return o.ToTestTemplateTestBoundaryPtrOutputWithContext(context.Background())
+}
+
+func (o TestTemplateTestBoundaryOutput) ToTestTemplateTestBoundaryPtrOutputWithContext(ctx context.Context) TestTemplateTestBoundaryPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TestTemplateTestBoundary) *TestTemplateTestBoundary {
+		return &v
+	}).(TestTemplateTestBoundaryPtrOutput)
+}
+
+func (o TestTemplateTestBoundaryOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o TestTemplateTestBoundaryOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e TestTemplateTestBoundary) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o TestTemplateTestBoundaryOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o TestTemplateTestBoundaryOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e TestTemplateTestBoundary) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type TestTemplateTestBoundaryPtrOutput struct{ *pulumi.OutputState }
+
+func (TestTemplateTestBoundaryPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TestTemplateTestBoundary)(nil)).Elem()
+}
+
+func (o TestTemplateTestBoundaryPtrOutput) ToTestTemplateTestBoundaryPtrOutput() TestTemplateTestBoundaryPtrOutput {
+	return o
+}
+
+func (o TestTemplateTestBoundaryPtrOutput) ToTestTemplateTestBoundaryPtrOutputWithContext(ctx context.Context) TestTemplateTestBoundaryPtrOutput {
+	return o
+}
+
+func (o TestTemplateTestBoundaryPtrOutput) Elem() TestTemplateTestBoundaryOutput {
+	return o.ApplyT(func(v *TestTemplateTestBoundary) TestTemplateTestBoundary {
+		if v != nil {
+			return *v
+		}
+		var ret TestTemplateTestBoundary
+		return ret
+	}).(TestTemplateTestBoundaryOutput)
+}
+
+func (o TestTemplateTestBoundaryPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o TestTemplateTestBoundaryPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *TestTemplateTestBoundary) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// TestTemplateTestBoundaryInput is an input type that accepts values of the TestTemplateTestBoundary enum
+// A concrete instance of `TestTemplateTestBoundaryInput` can be one of the following:
+//
+//	TestTemplateTestBoundaryAvailabilityZone
+//	TestTemplateTestBoundaryRegion
+//	TestTemplateTestBoundaryMultiRegion
+type TestTemplateTestBoundaryInput interface {
+	pulumi.Input
+
+	ToTestTemplateTestBoundaryOutput() TestTemplateTestBoundaryOutput
+	ToTestTemplateTestBoundaryOutputWithContext(context.Context) TestTemplateTestBoundaryOutput
+}
+
+var testTemplateTestBoundaryPtrType = reflect.TypeOf((**TestTemplateTestBoundary)(nil)).Elem()
+
+type TestTemplateTestBoundaryPtrInput interface {
+	pulumi.Input
+
+	ToTestTemplateTestBoundaryPtrOutput() TestTemplateTestBoundaryPtrOutput
+	ToTestTemplateTestBoundaryPtrOutputWithContext(context.Context) TestTemplateTestBoundaryPtrOutput
+}
+
+type testTemplateTestBoundaryPtr string
+
+func TestTemplateTestBoundaryPtr(v string) TestTemplateTestBoundaryPtrInput {
+	return (*testTemplateTestBoundaryPtr)(&v)
+}
+
+func (*testTemplateTestBoundaryPtr) ElementType() reflect.Type {
+	return testTemplateTestBoundaryPtrType
+}
+
+func (in *testTemplateTestBoundaryPtr) ToTestTemplateTestBoundaryPtrOutput() TestTemplateTestBoundaryPtrOutput {
+	return pulumi.ToOutput(in).(TestTemplateTestBoundaryPtrOutput)
+}
+
+func (in *testTemplateTestBoundaryPtr) ToTestTemplateTestBoundaryPtrOutputWithContext(ctx context.Context) TestTemplateTestBoundaryPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(TestTemplateTestBoundaryPtrOutput)
+}
+
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*PolicyMultiAzTargetsDisasterRecoveryApproachInput)(nil)).Elem(), PolicyMultiAzTargetsDisasterRecoveryApproach("ACTIVE_ACTIVE"))
 	pulumi.RegisterInputType(reflect.TypeOf((*PolicyMultiAzTargetsDisasterRecoveryApproachPtrInput)(nil)).Elem(), PolicyMultiAzTargetsDisasterRecoveryApproach("ACTIVE_ACTIVE"))
 	pulumi.RegisterInputType(reflect.TypeOf((*PolicyMultiRegionTargetsDisasterRecoveryApproachInput)(nil)).Elem(), PolicyMultiRegionTargetsDisasterRecoveryApproach("ACTIVE_ACTIVE"))
 	pulumi.RegisterInputType(reflect.TypeOf((*PolicyMultiRegionTargetsDisasterRecoveryApproachPtrInput)(nil)).Elem(), PolicyMultiRegionTargetsDisasterRecoveryApproach("ACTIVE_ACTIVE"))
+	pulumi.RegisterInputType(reflect.TypeOf((*ScoringConfigurationScopeInput)(nil)).Elem(), ScoringConfigurationScope("ACCOUNT"))
+	pulumi.RegisterInputType(reflect.TypeOf((*ScoringConfigurationScopePtrInput)(nil)).Elem(), ScoringConfigurationScope("ACCOUNT"))
+	pulumi.RegisterInputType(reflect.TypeOf((*ScoringConfigurationSignalStatusInput)(nil)).Elem(), ScoringConfigurationSignalStatus("ENABLED"))
+	pulumi.RegisterInputType(reflect.TypeOf((*ScoringConfigurationSignalStatusPtrInput)(nil)).Elem(), ScoringConfigurationSignalStatus("ENABLED"))
 	pulumi.RegisterInputType(reflect.TypeOf((*ServiceDependencyDiscoveryInput)(nil)).Elem(), ServiceDependencyDiscovery("ENABLED"))
 	pulumi.RegisterInputType(reflect.TypeOf((*ServiceDependencyDiscoveryPtrInput)(nil)).Elem(), ServiceDependencyDiscovery("ENABLED"))
 	pulumi.RegisterInputType(reflect.TypeOf((*ServiceEksLabelSelectorRequirementOperatorInput)(nil)).Elem(), ServiceEksLabelSelectorRequirementOperator("IN"))
 	pulumi.RegisterInputType(reflect.TypeOf((*ServiceEksLabelSelectorRequirementOperatorPtrInput)(nil)).Elem(), ServiceEksLabelSelectorRequirementOperator("IN"))
 	pulumi.RegisterInputType(reflect.TypeOf((*ServiceFunctionCriticalityInput)(nil)).Elem(), ServiceFunctionCriticality("PRIMARY"))
 	pulumi.RegisterInputType(reflect.TypeOf((*ServiceFunctionCriticalityPtrInput)(nil)).Elem(), ServiceFunctionCriticality("PRIMARY"))
+	pulumi.RegisterInputType(reflect.TypeOf((*TestTemplateEvaluationCriteriaInput)(nil)).Elem(), TestTemplateEvaluationCriteria("RTO"))
+	pulumi.RegisterInputType(reflect.TypeOf((*TestTemplateEvaluationCriteriaPtrInput)(nil)).Elem(), TestTemplateEvaluationCriteria("RTO"))
+	pulumi.RegisterInputType(reflect.TypeOf((*TestTemplateTestBoundaryInput)(nil)).Elem(), TestTemplateTestBoundary("AVAILABILITY_ZONE"))
+	pulumi.RegisterInputType(reflect.TypeOf((*TestTemplateTestBoundaryPtrInput)(nil)).Elem(), TestTemplateTestBoundary("AVAILABILITY_ZONE"))
 	pulumi.RegisterOutputType(PolicyMultiAzTargetsDisasterRecoveryApproachOutput{})
 	pulumi.RegisterOutputType(PolicyMultiAzTargetsDisasterRecoveryApproachPtrOutput{})
 	pulumi.RegisterOutputType(PolicyMultiRegionTargetsDisasterRecoveryApproachOutput{})
 	pulumi.RegisterOutputType(PolicyMultiRegionTargetsDisasterRecoveryApproachPtrOutput{})
+	pulumi.RegisterOutputType(ScoringConfigurationScopeOutput{})
+	pulumi.RegisterOutputType(ScoringConfigurationScopePtrOutput{})
+	pulumi.RegisterOutputType(ScoringConfigurationSignalStatusOutput{})
+	pulumi.RegisterOutputType(ScoringConfigurationSignalStatusPtrOutput{})
+	pulumi.RegisterOutputType(ScoringConfigurationSourceOutput{})
+	pulumi.RegisterOutputType(ScoringConfigurationSourcePtrOutput{})
+	pulumi.RegisterOutputType(ScoringConfigurationStatusOutput{})
+	pulumi.RegisterOutputType(ScoringConfigurationStatusPtrOutput{})
 	pulumi.RegisterOutputType(ServiceDependencyDiscoveryOutput{})
 	pulumi.RegisterOutputType(ServiceDependencyDiscoveryPtrOutput{})
 	pulumi.RegisterOutputType(ServiceEksLabelSelectorRequirementOperatorOutput{})
@@ -972,4 +1835,8 @@ func init() {
 	pulumi.RegisterOutputType(ServiceFunctionCriticalityPtrOutput{})
 	pulumi.RegisterOutputType(ServiceFunctionSourceOutput{})
 	pulumi.RegisterOutputType(ServiceFunctionSourcePtrOutput{})
+	pulumi.RegisterOutputType(TestTemplateEvaluationCriteriaOutput{})
+	pulumi.RegisterOutputType(TestTemplateEvaluationCriteriaPtrOutput{})
+	pulumi.RegisterOutputType(TestTemplateTestBoundaryOutput{})
+	pulumi.RegisterOutputType(TestTemplateTestBoundaryPtrOutput{})
 }

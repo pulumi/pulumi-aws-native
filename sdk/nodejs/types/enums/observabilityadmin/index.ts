@@ -65,6 +65,16 @@ export const OrganizationCentralizationRuleLogsEncryptionConfigurationEncryption
  */
 export type OrganizationCentralizationRuleLogsEncryptionConfigurationEncryptionStrategy = (typeof OrganizationCentralizationRuleLogsEncryptionConfigurationEncryptionStrategy)[keyof typeof OrganizationCentralizationRuleLogsEncryptionConfigurationEncryptionStrategy];
 
+export const OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtection = {
+    Enabled: "ENABLED",
+    Disabled: "DISABLED",
+} as const;
+
+/**
+ * Specifies whether this centralization rule centralizes log events with data protection applied. When ENABLED, the rule centralizes the masked log events, and you can't unmask them in the destination account. When not specified or DISABLED, the rule centralizes the original log events. The setting applies only to log events centralized after you enable it.
+ */
+export type OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtection = (typeof OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtection)[keyof typeof OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtection];
+
 export const OrganizationCentralizationRuleSourceLogsConfigurationEncryptedLogGroupStrategy = {
     Allow: "ALLOW",
     Skip: "SKIP",
@@ -165,6 +175,8 @@ export const OrganizationTelemetryRuleResourceType = {
     AwsCloudFrontDistribution: "AWS::CloudFront::Distribution",
     AwsCloudWatchOTelEnrichment: "AWS::CloudWatch::OTelEnrichment",
     AwsxRayTransactionSearchConfig: "AWS::XRay::TransactionSearchConfig",
+    AwsCloudWatchOmni: "AWS::CloudWatchOmni",
+    AwsConfigConfigurationRecorder: "AWS::Config::ConfigurationRecorder",
 } as const;
 
 /**
@@ -180,6 +192,7 @@ export const OrganizationTelemetryRuleTelemetryDestinationConfigurationLogDelive
     AlbAccessLogs: "ALB_ACCESS_LOGS",
     AlbConnectionLogs: "ALB_CONNECTION_LOGS",
     AlbHealthCheckLogs: "ALB_HEALTH_CHECK_LOGS",
+    AwsConfigConfigurationItemLogs: "AWS_CONFIG_CONFIGURATION_ITEM_LOGS",
 } as const;
 
 export type OrganizationTelemetryRuleTelemetryDestinationConfigurationLogDeliveryParametersPropertiesLogTypesItem = (typeof OrganizationTelemetryRuleTelemetryDestinationConfigurationLogDeliveryParametersPropertiesLogTypesItem)[keyof typeof OrganizationTelemetryRuleTelemetryDestinationConfigurationLogDeliveryParametersPropertiesLogTypesItem];
@@ -348,6 +361,8 @@ export const TelemetryRuleResourceType = {
     AwsBedrockAgentCoreWorkloadIdentity: "AWS::BedrockAgentCore::WorkloadIdentity",
     AwsBedrockAgentCorePaymentManager: "AWS::BedrockAgentCore::PaymentManager",
     AwsxRayTransactionSearchConfig: "AWS::XRay::TransactionSearchConfig",
+    AwsCloudWatchOmni: "AWS::CloudWatchOmni",
+    AwsConfigConfigurationRecorder: "AWS::Config::ConfigurationRecorder",
 } as const;
 
 /**
@@ -365,6 +380,7 @@ export const TelemetryRuleTelemetryDestinationConfigurationLogDeliveryParameters
     AlbAccessLogs: "ALB_ACCESS_LOGS",
     AlbConnectionLogs: "ALB_CONNECTION_LOGS",
     AlbHealthCheckLogs: "ALB_HEALTH_CHECK_LOGS",
+    AwsConfigConfigurationItemLogs: "AWS_CONFIG_CONFIGURATION_ITEM_LOGS",
 } as const;
 
 export type TelemetryRuleTelemetryDestinationConfigurationLogDeliveryParametersPropertiesLogTypesItem = (typeof TelemetryRuleTelemetryDestinationConfigurationLogDeliveryParametersPropertiesLogTypesItem)[keyof typeof TelemetryRuleTelemetryDestinationConfigurationLogDeliveryParametersPropertiesLogTypesItem];

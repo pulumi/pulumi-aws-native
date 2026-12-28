@@ -13,24 +13,25 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Resource Type definition for AWS::APIPortal::OrganizationDiscoveryConfiguration. Organization-wide singleton that configures API discovery across an organization.
+// Resource Type definition for AWS::APIPortal::OrganizationDiscoveryConfiguration
 type OrganizationDiscoveryConfiguration struct {
 	pulumi.CustomResourceState
 
 	// The ARN of the organization discovery configuration.
 	Arn pulumi.StringOutput `pulumi:"arn"`
-	// The timestamp when the organization discovery configuration was created.
+	// When the resource was created.
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
 	// The status of the organization discovery configuration.
 	DiscoveryConfigurationStatus OrganizationDiscoveryConfigurationDiscoveryConfigurationStatusOutput `pulumi:"discoveryConfigurationStatus"`
 	// Optional discovery capabilities to enable.
 	DiscoveryFeatures OrganizationDiscoveryConfigurationDiscoveryFeatureArrayOutput `pulumi:"discoveryFeatures"`
-	DiscoveryFilters  OrganizationDiscoveryConfigurationDiscoveryFiltersPtrOutput   `pulumi:"discoveryFilters"`
-	// The AWS services whose resources are scanned to discover APIs.
+	// The accounts or organizational units included in or excluded from discovery.
+	DiscoveryFilters OrganizationDiscoveryConfigurationDiscoveryFiltersPtrOutput `pulumi:"discoveryFilters"`
+	// The sources APIs are discovered from.
 	DiscoverySources OrganizationDiscoveryConfigurationDiscoverySourceArrayOutput `pulumi:"discoverySources"`
 	// The tags associated with the organization discovery configuration.
 	Tags aws.TagArrayOutput `pulumi:"tags"`
-	// The timestamp when the organization discovery configuration was last modified.
+	// When the resource was last updated.
 	UpdatedAt pulumi.StringOutput `pulumi:"updatedAt"`
 }
 
@@ -85,8 +86,9 @@ func OrganizationDiscoveryConfigurationExists(ctx *pulumi.Context,
 type organizationDiscoveryConfigurationArgs struct {
 	// Optional discovery capabilities to enable.
 	DiscoveryFeatures []OrganizationDiscoveryConfigurationDiscoveryFeature `pulumi:"discoveryFeatures"`
-	DiscoveryFilters  *OrganizationDiscoveryConfigurationDiscoveryFilters  `pulumi:"discoveryFilters"`
-	// The AWS services whose resources are scanned to discover APIs.
+	// The accounts or organizational units included in or excluded from discovery.
+	DiscoveryFilters *OrganizationDiscoveryConfigurationDiscoveryFilters `pulumi:"discoveryFilters"`
+	// The sources APIs are discovered from.
 	DiscoverySources []OrganizationDiscoveryConfigurationDiscoverySource `pulumi:"discoverySources"`
 	// The tags associated with the organization discovery configuration.
 	Tags []aws.Tag `pulumi:"tags"`
@@ -96,8 +98,9 @@ type organizationDiscoveryConfigurationArgs struct {
 type OrganizationDiscoveryConfigurationArgs struct {
 	// Optional discovery capabilities to enable.
 	DiscoveryFeatures OrganizationDiscoveryConfigurationDiscoveryFeatureArrayInput
-	DiscoveryFilters  OrganizationDiscoveryConfigurationDiscoveryFiltersPtrInput
-	// The AWS services whose resources are scanned to discover APIs.
+	// The accounts or organizational units included in or excluded from discovery.
+	DiscoveryFilters OrganizationDiscoveryConfigurationDiscoveryFiltersPtrInput
+	// The sources APIs are discovered from.
 	DiscoverySources OrganizationDiscoveryConfigurationDiscoverySourceArrayInput
 	// The tags associated with the organization discovery configuration.
 	Tags aws.TagArrayInput
@@ -145,7 +148,7 @@ func (o OrganizationDiscoveryConfigurationOutput) Arn() pulumi.StringOutput {
 	return o.ApplyT(func(v *OrganizationDiscoveryConfiguration) pulumi.StringOutput { return v.Arn }).(pulumi.StringOutput)
 }
 
-// The timestamp when the organization discovery configuration was created.
+// When the resource was created.
 func (o OrganizationDiscoveryConfigurationOutput) CreatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *OrganizationDiscoveryConfiguration) pulumi.StringOutput { return v.CreatedAt }).(pulumi.StringOutput)
 }
@@ -164,13 +167,14 @@ func (o OrganizationDiscoveryConfigurationOutput) DiscoveryFeatures() Organizati
 	}).(OrganizationDiscoveryConfigurationDiscoveryFeatureArrayOutput)
 }
 
+// The accounts or organizational units included in or excluded from discovery.
 func (o OrganizationDiscoveryConfigurationOutput) DiscoveryFilters() OrganizationDiscoveryConfigurationDiscoveryFiltersPtrOutput {
 	return o.ApplyT(func(v *OrganizationDiscoveryConfiguration) OrganizationDiscoveryConfigurationDiscoveryFiltersPtrOutput {
 		return v.DiscoveryFilters
 	}).(OrganizationDiscoveryConfigurationDiscoveryFiltersPtrOutput)
 }
 
-// The AWS services whose resources are scanned to discover APIs.
+// The sources APIs are discovered from.
 func (o OrganizationDiscoveryConfigurationOutput) DiscoverySources() OrganizationDiscoveryConfigurationDiscoverySourceArrayOutput {
 	return o.ApplyT(func(v *OrganizationDiscoveryConfiguration) OrganizationDiscoveryConfigurationDiscoverySourceArrayOutput {
 		return v.DiscoverySources
@@ -182,7 +186,7 @@ func (o OrganizationDiscoveryConfigurationOutput) Tags() aws.TagArrayOutput {
 	return o.ApplyT(func(v *OrganizationDiscoveryConfiguration) aws.TagArrayOutput { return v.Tags }).(aws.TagArrayOutput)
 }
 
-// The timestamp when the organization discovery configuration was last modified.
+// When the resource was last updated.
 func (o OrganizationDiscoveryConfigurationOutput) UpdatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *OrganizationDiscoveryConfiguration) pulumi.StringOutput { return v.UpdatedAt }).(pulumi.StringOutput)
 }

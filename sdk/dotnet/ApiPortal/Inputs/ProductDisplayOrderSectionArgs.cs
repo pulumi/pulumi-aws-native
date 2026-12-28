@@ -11,16 +11,12 @@ namespace Pulumi.AwsNative.ApiPortal.Inputs
 {
 
     /// <summary>
-    /// A named grouping of ProductApiPage ARNs inside DisplayOrder.Contents. To represent a labeled placeholder section without endpoints, supply an empty ProductApiPageArns list.
+    /// A named group of API pages in the portal navigation.
     /// </summary>
     public sealed class ProductDisplayOrderSectionArgs : global::Pulumi.ResourceArgs
     {
         [Input("productApiPageArns", required: true)]
         private InputList<string>? _productApiPageArns;
-
-        /// <summary>
-        /// Ordered ProductApiPage ARNs shown under this section. Required; use an empty list for a placeholder section.
-        /// </summary>
         public InputList<string> ProductApiPageArns
         {
             get => _productApiPageArns ?? (_productApiPageArns = new InputList<string>());

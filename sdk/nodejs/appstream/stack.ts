@@ -115,6 +115,10 @@ export class Stack extends pulumi.CustomResource {
      * The actions that are enabled or disabled for users during their streaming sessions. By default, these actions are enabled.
      */
     declare public readonly userSettings: pulumi.Output<outputs.appstream.StackUserSetting[] | undefined>;
+    /**
+     * The WebAuthn redirection settings for the stack. With WebAuthn redirection, your users can complete passkey and security-key authentication from a streaming session by using an authenticator attached to their local device.
+     */
+    declare public readonly webAuthnRedirection: pulumi.Output<outputs.appstream.StackWebAuthnRedirection | undefined>;
 
     /**
      * Create a Stack resource with the given unique name, arguments, and options.
@@ -144,6 +148,7 @@ export class Stack extends pulumi.CustomResource {
             resourceInputs["streamingExperienceSettings"] = args?.streamingExperienceSettings;
             resourceInputs["tags"] = args?.tags;
             resourceInputs["userSettings"] = args?.userSettings;
+            resourceInputs["webAuthnRedirection"] = args?.webAuthnRedirection;
         } else {
             resourceInputs["accessEndpoints"] = undefined /*out*/;
             resourceInputs["agentAccessConfig"] = undefined /*out*/;
@@ -162,6 +167,7 @@ export class Stack extends pulumi.CustomResource {
             resourceInputs["streamingExperienceSettings"] = undefined /*out*/;
             resourceInputs["tags"] = undefined /*out*/;
             resourceInputs["userSettings"] = undefined /*out*/;
+            resourceInputs["webAuthnRedirection"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         const replaceOnChanges = { replaceOnChanges: ["name"] };
@@ -242,4 +248,8 @@ export interface StackArgs {
      * The actions that are enabled or disabled for users during their streaming sessions. By default, these actions are enabled.
      */
     userSettings?: pulumi.Input<pulumi.Input<inputs.appstream.StackUserSettingArgs>[] | undefined>;
+    /**
+     * The WebAuthn redirection settings for the stack. With WebAuthn redirection, your users can complete passkey and security-key authentication from a streaming session by using an authenticator attached to their local device.
+     */
+    webAuthnRedirection?: pulumi.Input<inputs.appstream.StackWebAuthnRedirectionArgs | undefined>;
 }

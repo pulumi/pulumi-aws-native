@@ -437,34 +437,34 @@ namespace Pulumi.AwsNative.Timestream
     }
 
     /// <summary>
-    /// The instance mode reported by DB cluster members.
+    /// A role performed by a Timestream for InfluxDB DB cluster member.
     /// </summary>
     [EnumType]
-    public readonly struct InfluxDbClusterMemberModeCountMode : IEquatable<InfluxDbClusterMemberModeCountMode>
+    public readonly struct InfluxDbClusterInstanceMode : IEquatable<InfluxDbClusterInstanceMode>
     {
         private readonly string _value;
 
-        private InfluxDbClusterMemberModeCountMode(string value)
+        private InfluxDbClusterInstanceMode(string value)
         {
             _value = value ?? throw new ArgumentNullException(nameof(value));
         }
 
-        public static InfluxDbClusterMemberModeCountMode Primary { get; } = new InfluxDbClusterMemberModeCountMode("PRIMARY");
-        public static InfluxDbClusterMemberModeCountMode Standby { get; } = new InfluxDbClusterMemberModeCountMode("STANDBY");
-        public static InfluxDbClusterMemberModeCountMode Replica { get; } = new InfluxDbClusterMemberModeCountMode("REPLICA");
-        public static InfluxDbClusterMemberModeCountMode Ingest { get; } = new InfluxDbClusterMemberModeCountMode("INGEST");
-        public static InfluxDbClusterMemberModeCountMode Query { get; } = new InfluxDbClusterMemberModeCountMode("QUERY");
-        public static InfluxDbClusterMemberModeCountMode Compact { get; } = new InfluxDbClusterMemberModeCountMode("COMPACT");
-        public static InfluxDbClusterMemberModeCountMode Process { get; } = new InfluxDbClusterMemberModeCountMode("PROCESS");
+        public static InfluxDbClusterInstanceMode Primary { get; } = new InfluxDbClusterInstanceMode("PRIMARY");
+        public static InfluxDbClusterInstanceMode Standby { get; } = new InfluxDbClusterInstanceMode("STANDBY");
+        public static InfluxDbClusterInstanceMode Replica { get; } = new InfluxDbClusterInstanceMode("REPLICA");
+        public static InfluxDbClusterInstanceMode Ingest { get; } = new InfluxDbClusterInstanceMode("INGEST");
+        public static InfluxDbClusterInstanceMode Query { get; } = new InfluxDbClusterInstanceMode("QUERY");
+        public static InfluxDbClusterInstanceMode Compact { get; } = new InfluxDbClusterInstanceMode("COMPACT");
+        public static InfluxDbClusterInstanceMode Process { get; } = new InfluxDbClusterInstanceMode("PROCESS");
 
-        public static bool operator ==(InfluxDbClusterMemberModeCountMode left, InfluxDbClusterMemberModeCountMode right) => left.Equals(right);
-        public static bool operator !=(InfluxDbClusterMemberModeCountMode left, InfluxDbClusterMemberModeCountMode right) => !left.Equals(right);
+        public static bool operator ==(InfluxDbClusterInstanceMode left, InfluxDbClusterInstanceMode right) => left.Equals(right);
+        public static bool operator !=(InfluxDbClusterInstanceMode left, InfluxDbClusterInstanceMode right) => !left.Equals(right);
 
-        public static explicit operator string(InfluxDbClusterMemberModeCountMode value) => value._value;
+        public static explicit operator string(InfluxDbClusterInstanceMode value) => value._value;
 
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object? obj) => obj is InfluxDbClusterMemberModeCountMode other && Equals(other);
-        public bool Equals(InfluxDbClusterMemberModeCountMode other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+        public override bool Equals(object? obj) => obj is InfluxDbClusterInstanceMode other && Equals(other);
+        public bool Equals(InfluxDbClusterInstanceMode other) => string.Equals(_value, other._value, StringComparison.Ordinal);
 
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override int GetHashCode() => _value?.GetHashCode() ?? 0;
@@ -496,6 +496,44 @@ namespace Pulumi.AwsNative.Timestream
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override bool Equals(object? obj) => obj is InfluxDbClusterNetworkType other && Equals(other);
         public bool Equals(InfluxDbClusterNetworkType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The compute instance type used by nodes in this group.
+    /// </summary>
+    [EnumType]
+    public readonly struct InfluxDbClusterNodeGroupInstanceType : IEquatable<InfluxDbClusterNodeGroupInstanceType>
+    {
+        private readonly string _value;
+
+        private InfluxDbClusterNodeGroupInstanceType(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static InfluxDbClusterNodeGroupInstanceType DbInfluxMedium { get; } = new InfluxDbClusterNodeGroupInstanceType("db.influx.medium");
+        public static InfluxDbClusterNodeGroupInstanceType DbInfluxLarge { get; } = new InfluxDbClusterNodeGroupInstanceType("db.influx.large");
+        public static InfluxDbClusterNodeGroupInstanceType DbInfluxXlarge { get; } = new InfluxDbClusterNodeGroupInstanceType("db.influx.xlarge");
+        public static InfluxDbClusterNodeGroupInstanceType DbInflux2xlarge { get; } = new InfluxDbClusterNodeGroupInstanceType("db.influx.2xlarge");
+        public static InfluxDbClusterNodeGroupInstanceType DbInflux4xlarge { get; } = new InfluxDbClusterNodeGroupInstanceType("db.influx.4xlarge");
+        public static InfluxDbClusterNodeGroupInstanceType DbInflux8xlarge { get; } = new InfluxDbClusterNodeGroupInstanceType("db.influx.8xlarge");
+        public static InfluxDbClusterNodeGroupInstanceType DbInflux12xlarge { get; } = new InfluxDbClusterNodeGroupInstanceType("db.influx.12xlarge");
+        public static InfluxDbClusterNodeGroupInstanceType DbInflux16xlarge { get; } = new InfluxDbClusterNodeGroupInstanceType("db.influx.16xlarge");
+        public static InfluxDbClusterNodeGroupInstanceType DbInflux24xlarge { get; } = new InfluxDbClusterNodeGroupInstanceType("db.influx.24xlarge");
+
+        public static bool operator ==(InfluxDbClusterNodeGroupInstanceType left, InfluxDbClusterNodeGroupInstanceType right) => left.Equals(right);
+        public static bool operator !=(InfluxDbClusterNodeGroupInstanceType left, InfluxDbClusterNodeGroupInstanceType right) => !left.Equals(right);
+
+        public static explicit operator string(InfluxDbClusterNodeGroupInstanceType value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is InfluxDbClusterNodeGroupInstanceType other && Equals(other);
+        public bool Equals(InfluxDbClusterNodeGroupInstanceType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
 
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override int GetHashCode() => _value?.GetHashCode() ?? 0;

@@ -24,8 +24,14 @@ __all__ = [
     'IndexTextSearchConfigurationArgsDict',
     'VectorBucketEncryptionConfigurationArgs',
     'VectorBucketEncryptionConfigurationArgsDict',
+    'VectorBucketLoggingConfigurationArgs',
+    'VectorBucketLoggingConfigurationArgsDict',
+    'VectorBucketPartitionedPrefixArgs',
+    'VectorBucketPartitionedPrefixArgsDict',
     'VectorBucketPolicyPolicyArgs',
     'VectorBucketPolicyPolicyArgsDict',
+    'VectorBucketTargetObjectKeyFormatArgs',
+    'VectorBucketTargetObjectKeyFormatArgsDict',
 ]
 
 class IndexEncryptionConfigurationArgsDict(TypedDict):
@@ -215,6 +221,103 @@ class VectorBucketEncryptionConfigurationArgs:
         pulumi.set(self, "sse_type", value)
 
 
+class VectorBucketLoggingConfigurationArgsDict(TypedDict):
+    """
+    Describes where logs are stored and the prefix that Amazon S3 assigns to all log object keys for a vector bucket.
+    """
+    target_bucket: pulumi.Input[_builtins.str]
+    """
+    The name of the general purpose bucket that logs are delivered to. The bucket must be in the same AWS Region and owned by the same AWS account as the vector bucket. The bucket can't use SSE-KMS or DSSE-KMS default encryption, can't have S3 Object Lock enabled, and can't have Requester Pays enabled. You can deliver logs from multiple vector buckets to the same target bucket. In this case, choose a different TargetPrefix for each vector bucket so that you can tell their log objects apart.
+    """
+    target_object_key_format: pulumi.Input['VectorBucketTargetObjectKeyFormatArgsDict']
+    target_prefix: pulumi.Input[_builtins.str]
+    """
+    The prefix for the keys of the log objects that are delivered to the target bucket.
+    """
+
+@pulumi.input_type
+class VectorBucketLoggingConfigurationArgs:
+    def __init__(__self__, *,
+                 target_bucket: pulumi.Input[_builtins.str],
+                 target_object_key_format: pulumi.Input['VectorBucketTargetObjectKeyFormatArgs'],
+                 target_prefix: pulumi.Input[_builtins.str]):
+        """
+        Describes where logs are stored and the prefix that Amazon S3 assigns to all log object keys for a vector bucket.
+
+        :param pulumi.Input[_builtins.str] target_bucket: The name of the general purpose bucket that logs are delivered to. The bucket must be in the same AWS Region and owned by the same AWS account as the vector bucket. The bucket can't use SSE-KMS or DSSE-KMS default encryption, can't have S3 Object Lock enabled, and can't have Requester Pays enabled. You can deliver logs from multiple vector buckets to the same target bucket. In this case, choose a different TargetPrefix for each vector bucket so that you can tell their log objects apart.
+        :param pulumi.Input[_builtins.str] target_prefix: The prefix for the keys of the log objects that are delivered to the target bucket.
+        """
+        pulumi.set(__self__, "target_bucket", target_bucket)
+        pulumi.set(__self__, "target_object_key_format", target_object_key_format)
+        pulumi.set(__self__, "target_prefix", target_prefix)
+
+    @_builtins.property
+    @pulumi.getter(name="targetBucket")
+    def target_bucket(self) -> pulumi.Input[_builtins.str]:
+        """
+        The name of the general purpose bucket that logs are delivered to. The bucket must be in the same AWS Region and owned by the same AWS account as the vector bucket. The bucket can't use SSE-KMS or DSSE-KMS default encryption, can't have S3 Object Lock enabled, and can't have Requester Pays enabled. You can deliver logs from multiple vector buckets to the same target bucket. In this case, choose a different TargetPrefix for each vector bucket so that you can tell their log objects apart.
+        """
+        return pulumi.get(self, "target_bucket")
+
+    @target_bucket.setter
+    def target_bucket(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "target_bucket", value)
+
+    @_builtins.property
+    @pulumi.getter(name="targetObjectKeyFormat")
+    def target_object_key_format(self) -> pulumi.Input['VectorBucketTargetObjectKeyFormatArgs']:
+        return pulumi.get(self, "target_object_key_format")
+
+    @target_object_key_format.setter
+    def target_object_key_format(self, value: pulumi.Input['VectorBucketTargetObjectKeyFormatArgs']):
+        pulumi.set(self, "target_object_key_format", value)
+
+    @_builtins.property
+    @pulumi.getter(name="targetPrefix")
+    def target_prefix(self) -> pulumi.Input[_builtins.str]:
+        """
+        The prefix for the keys of the log objects that are delivered to the target bucket.
+        """
+        return pulumi.get(self, "target_prefix")
+
+    @target_prefix.setter
+    def target_prefix(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "target_prefix", value)
+
+
+class VectorBucketPartitionedPrefixArgsDict(TypedDict):
+    """
+    Amazon S3 keys for log objects are partitioned in the following format: [TargetPrefix][SourceAccountId]/[SourceRegion]/[SourceVectorBucket]/[YYYY]/[MM]/[DD]/[YYYY]-[MM]-[DD]-[hh]-[mm]-[ss]-[UniqueString]
+    """
+    partition_date_source: pulumi.Input['VectorBucketPartitionedPrefixPartitionDateSource']
+    """
+    The date to use for the log object key partitions. Valid values are EventTime, the time that the requests in the log were made, and DeliveryTime, the time that the log was delivered.
+    """
+
+@pulumi.input_type
+class VectorBucketPartitionedPrefixArgs:
+    def __init__(__self__, *,
+                 partition_date_source: pulumi.Input['VectorBucketPartitionedPrefixPartitionDateSource']):
+        """
+        Amazon S3 keys for log objects are partitioned in the following format: [TargetPrefix][SourceAccountId]/[SourceRegion]/[SourceVectorBucket]/[YYYY]/[MM]/[DD]/[YYYY]-[MM]-[DD]-[hh]-[mm]-[ss]-[UniqueString]
+
+        :param pulumi.Input['VectorBucketPartitionedPrefixPartitionDateSource'] partition_date_source: The date to use for the log object key partitions. Valid values are EventTime, the time that the requests in the log were made, and DeliveryTime, the time that the log was delivered.
+        """
+        pulumi.set(__self__, "partition_date_source", partition_date_source)
+
+    @_builtins.property
+    @pulumi.getter(name="partitionDateSource")
+    def partition_date_source(self) -> pulumi.Input['VectorBucketPartitionedPrefixPartitionDateSource']:
+        """
+        The date to use for the log object key partitions. Valid values are EventTime, the time that the requests in the log were made, and DeliveryTime, the time that the log was delivered.
+        """
+        return pulumi.get(self, "partition_date_source")
+
+    @partition_date_source.setter
+    def partition_date_source(self, value: pulumi.Input['VectorBucketPartitionedPrefixPartitionDateSource']):
+        pulumi.set(self, "partition_date_source", value)
+
+
 class VectorBucketPolicyPolicyArgsDict(TypedDict):
     """
     A policy document containing permissions to add to the specified vector bucket. In IAM, you must provide policy documents in JSON format. However, in CloudFormation you can provide the policy in JSON or YAML format because CloudFormation converts YAML to JSON before submitting it to IAM.
@@ -228,5 +331,30 @@ class VectorBucketPolicyPolicyArgs:
         A policy document containing permissions to add to the specified vector bucket. In IAM, you must provide policy documents in JSON format. However, in CloudFormation you can provide the policy in JSON or YAML format because CloudFormation converts YAML to JSON before submitting it to IAM.
         """
         pass
+
+
+class VectorBucketTargetObjectKeyFormatArgsDict(TypedDict):
+    """
+    The key format of the log objects. Only PartitionedPrefix is supported.
+    """
+    partitioned_prefix: pulumi.Input['VectorBucketPartitionedPrefixArgsDict']
+
+@pulumi.input_type
+class VectorBucketTargetObjectKeyFormatArgs:
+    def __init__(__self__, *,
+                 partitioned_prefix: pulumi.Input['VectorBucketPartitionedPrefixArgs']):
+        """
+        The key format of the log objects. Only PartitionedPrefix is supported.
+        """
+        pulumi.set(__self__, "partitioned_prefix", partitioned_prefix)
+
+    @_builtins.property
+    @pulumi.getter(name="partitionedPrefix")
+    def partitioned_prefix(self) -> pulumi.Input['VectorBucketPartitionedPrefixArgs']:
+        return pulumi.get(self, "partitioned_prefix")
+
+    @partitioned_prefix.setter
+    def partitioned_prefix(self, value: pulumi.Input['VectorBucketPartitionedPrefixArgs']):
+        pulumi.set(self, "partitioned_prefix", value)
 
 

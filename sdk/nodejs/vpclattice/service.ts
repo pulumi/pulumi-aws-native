@@ -84,6 +84,10 @@ export class Service extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly lastUpdatedAt: pulumi.Output<string>;
     /**
+     * The maximum amount of time, in seconds, that a request to the service can take, including a streamed response, before VPC Lattice ends it. Applies to HTTP and HTTPS listeners. Removing this property doesn't reset the value.
+     */
+    declare public readonly maxRequestDurationSeconds: pulumi.Output<number | undefined>;
+    /**
      * The name of the service. The name must be unique within the account. The valid characters are a-z, 0-9, and hyphens (-). You can't use a hyphen as the first or last character, or immediately after another hyphen.
      *
      * If you don't specify a name, CloudFormation generates one. However, if you specify a name, and later want to replace the resource, you must specify a new name.
@@ -114,6 +118,7 @@ export class Service extends pulumi.CustomResource {
             resourceInputs["customDomainName"] = args?.customDomainName;
             resourceInputs["dnsEntry"] = args?.dnsEntry;
             resourceInputs["idleTimeoutSeconds"] = args?.idleTimeoutSeconds;
+            resourceInputs["maxRequestDurationSeconds"] = args?.maxRequestDurationSeconds;
             resourceInputs["name"] = args?.name;
             resourceInputs["tags"] = args?.tags;
             resourceInputs["arn"] = undefined /*out*/;
@@ -131,6 +136,7 @@ export class Service extends pulumi.CustomResource {
             resourceInputs["dnsEntry"] = undefined /*out*/;
             resourceInputs["idleTimeoutSeconds"] = undefined /*out*/;
             resourceInputs["lastUpdatedAt"] = undefined /*out*/;
+            resourceInputs["maxRequestDurationSeconds"] = undefined /*out*/;
             resourceInputs["name"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;
             resourceInputs["tags"] = undefined /*out*/;
@@ -166,6 +172,10 @@ export interface ServiceArgs {
      */
     dnsEntry?: pulumi.Input<inputs.vpclattice.ServiceDnsEntryArgs | undefined>;
     idleTimeoutSeconds?: pulumi.Input<number | undefined>;
+    /**
+     * The maximum amount of time, in seconds, that a request to the service can take, including a streamed response, before VPC Lattice ends it. Applies to HTTP and HTTPS listeners. Removing this property doesn't reset the value.
+     */
+    maxRequestDurationSeconds?: pulumi.Input<number | undefined>;
     /**
      * The name of the service. The name must be unique within the account. The valid characters are a-z, 0-9, and hyphens (-). You can't use a hyphen as the first or last character, or immediately after another hyphen.
      *

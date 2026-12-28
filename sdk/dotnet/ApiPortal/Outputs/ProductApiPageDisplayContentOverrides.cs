@@ -11,13 +11,13 @@ namespace Pulumi.AwsNative.ApiPortal.Outputs
 {
 
     /// <summary>
-    /// Customer-supplied overrides for the service-rendered API documentation.
+    /// Content that replaces the defaults generated for an API page.
     /// </summary>
     [OutputType]
     public sealed class ProductApiPageDisplayContentOverrides
     {
         /// <summary>
-        /// Override for the API URL.
+        /// The invoke URL shown on the page and used by Try-It.
         /// </summary>
         public readonly string? ApiUrl;
         /// <summary>
@@ -25,7 +25,7 @@ namespace Pulumi.AwsNative.ApiPortal.Outputs
         /// </summary>
         public readonly string? Body;
         /// <summary>
-        /// Override for the operation name.
+        /// The operation name shown as the page title, from 1 to 255 characters.
         /// </summary>
         public readonly string? OperationName;
 

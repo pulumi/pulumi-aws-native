@@ -11,15 +11,18 @@ namespace Pulumi.AwsNative.ApiPortal.Inputs
 {
 
     /// <summary>
-    /// Defines the theme for a portal.
+    /// The visual theme of a portal.
     /// </summary>
     public sealed class PortalThemeArgs : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// The colors used in the portal.
+        /// </summary>
         [Input("customColors", required: true)]
         public Input<Inputs.PortalCustomColorsArgs> CustomColors { get; set; } = null!;
 
         /// <summary>
-        /// The timestamp when the logo was last uploaded.
+        /// When the portal logo was last uploaded. Absent if the portal has no logo.
         /// </summary>
         [Input("logoUploadedAt")]
         public Input<string>? LogoUploadedAt { get; set; }

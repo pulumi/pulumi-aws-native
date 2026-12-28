@@ -11,7 +11,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Resource Type definition for AWS::APIPortal::ProductManagedApiAssociation. Associates a set of AWS::APIPortal::ManagedApi resources with an AWS::APIPortal::Product. The resource owns all of the product's Managed API associations.
+// Resource Type definition for AWS::APIPortal::ProductManagedApiAssociation
 func LookupProductManagedApiAssociation(ctx *pulumi.Context, args *LookupProductManagedApiAssociationArgs, opts ...pulumi.InvokeOption) (*LookupProductManagedApiAssociationResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv LookupProductManagedApiAssociationResult
@@ -23,7 +23,7 @@ func LookupProductManagedApiAssociation(ctx *pulumi.Context, args *LookupProduct
 }
 
 type LookupProductManagedApiAssociationArgs struct {
-	// The identifier of the product. The product must use CUSTOM API selection.
+	// The identifier of the product to associate the Managed APIs with.
 	ProductId string `pulumi:"productId"`
 }
 
@@ -38,7 +38,7 @@ func LookupProductManagedApiAssociationOutput(ctx *pulumi.Context, args LookupPr
 }
 
 type LookupProductManagedApiAssociationOutputArgs struct {
-	// The identifier of the product. The product must use CUSTOM API selection.
+	// The identifier of the product to associate the Managed APIs with.
 	ProductId pulumi.StringInput `pulumi:"productId"`
 }
 

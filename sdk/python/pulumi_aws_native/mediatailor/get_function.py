@@ -26,7 +26,7 @@ __all__ = [
 
 @pulumi.output_type
 class GetFunctionResult:
-    def __init__(__self__, arn=None, aws_service_request_configuration=None, concurrent_executor_configuration=None, custom_output_configuration=None, description=None, function_type=None, http_request_configuration=None, sequential_executor_configuration=None, tags=None, vast_request_configuration=None):
+    def __init__(__self__, arn=None, aws_service_request_configuration=None, concurrent_executor_configuration=None, custom_output_configuration=None, description=None, function_type=None, hls_tag_processor_configuration=None, http_request_configuration=None, sequential_executor_configuration=None, tags=None, vast_request_configuration=None):
         if arn and not isinstance(arn, str):
             raise TypeError("Expected argument 'arn' to be a str")
         pulumi.set(__self__, "arn", arn)
@@ -45,6 +45,9 @@ class GetFunctionResult:
         if function_type and not isinstance(function_type, str):
             raise TypeError("Expected argument 'function_type' to be a str")
         pulumi.set(__self__, "function_type", function_type)
+        if hls_tag_processor_configuration and not isinstance(hls_tag_processor_configuration, dict):
+            raise TypeError("Expected argument 'hls_tag_processor_configuration' to be a dict")
+        pulumi.set(__self__, "hls_tag_processor_configuration", hls_tag_processor_configuration)
         if http_request_configuration and not isinstance(http_request_configuration, dict):
             raise TypeError("Expected argument 'http_request_configuration' to be a dict")
         pulumi.set(__self__, "http_request_configuration", http_request_configuration)
@@ -101,6 +104,14 @@ class GetFunctionResult:
         return pulumi.get(self, "function_type")
 
     @_builtins.property
+    @pulumi.getter(name="hlsTagProcessorConfiguration")
+    def hls_tag_processor_configuration(self) -> Optional['outputs.FunctionHlsTagProcessorConfiguration']:
+        """
+        The configuration for an HLS_TAG_PROCESSOR function. Required when FunctionType is HLS_TAG_PROCESSOR.
+        """
+        return pulumi.get(self, "hls_tag_processor_configuration")
+
+    @_builtins.property
     @pulumi.getter(name="httpRequestConfiguration")
     def http_request_configuration(self) -> Optional['outputs.FunctionHttpRequestConfiguration']:
         return pulumi.get(self, "http_request_configuration")
@@ -136,6 +147,7 @@ class AwaitableGetFunctionResult(GetFunctionResult):
             custom_output_configuration=self.custom_output_configuration,
             description=self.description,
             function_type=self.function_type,
+            hls_tag_processor_configuration=self.hls_tag_processor_configuration,
             http_request_configuration=self.http_request_configuration,
             sequential_executor_configuration=self.sequential_executor_configuration,
             tags=self.tags,
@@ -161,6 +173,7 @@ def get_function(function_id: Optional[_builtins.str] = None,
         custom_output_configuration=pulumi.get(__ret__, 'custom_output_configuration'),
         description=pulumi.get(__ret__, 'description'),
         function_type=pulumi.get(__ret__, 'function_type'),
+        hls_tag_processor_configuration=pulumi.get(__ret__, 'hls_tag_processor_configuration'),
         http_request_configuration=pulumi.get(__ret__, 'http_request_configuration'),
         sequential_executor_configuration=pulumi.get(__ret__, 'sequential_executor_configuration'),
         tags=pulumi.get(__ret__, 'tags'),
@@ -183,6 +196,7 @@ def get_function_output(function_id: pulumi.Input[Optional[_builtins.str]] = Non
         custom_output_configuration=pulumi.get(__response__, 'custom_output_configuration'),
         description=pulumi.get(__response__, 'description'),
         function_type=pulumi.get(__response__, 'function_type'),
+        hls_tag_processor_configuration=pulumi.get(__response__, 'hls_tag_processor_configuration'),
         http_request_configuration=pulumi.get(__response__, 'http_request_configuration'),
         sequential_executor_configuration=pulumi.get(__response__, 'sequential_executor_configuration'),
         tags=pulumi.get(__response__, 'tags'),

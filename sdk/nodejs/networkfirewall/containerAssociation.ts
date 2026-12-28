@@ -56,7 +56,7 @@ export class ContainerAssociation extends pulumi.CustomResource {
      */
     declare public readonly containerAssociationName: pulumi.Output<string>;
     /**
-     * The monitoring configurations for the container association. Each configuration specifies an Amazon ECS or Amazon EKS cluster to monitor and optional attribute filters to narrow which containers are tracked.
+     * The monitoring configurations for the container association. Each configuration specifies an Amazon ECS or Amazon EKS cluster to monitor and optional attribute filters or attribute filter groups to narrow which containers are tracked.
      */
     declare public readonly containerMonitoringConfigurations: pulumi.Output<outputs.networkfirewall.ContainerAssociationContainerMonitoringConfiguration[]>;
     /**
@@ -131,7 +131,7 @@ export interface ContainerAssociationArgs {
      */
     containerAssociationName?: pulumi.Input<string | undefined>;
     /**
-     * The monitoring configurations for the container association. Each configuration specifies an Amazon ECS or Amazon EKS cluster to monitor and optional attribute filters to narrow which containers are tracked.
+     * The monitoring configurations for the container association. Each configuration specifies an Amazon ECS or Amazon EKS cluster to monitor and optional attribute filters or attribute filter groups to narrow which containers are tracked.
      */
     containerMonitoringConfigurations: pulumi.Input<pulumi.Input<inputs.networkfirewall.ContainerAssociationContainerMonitoringConfigurationArgs>[]>;
     /**

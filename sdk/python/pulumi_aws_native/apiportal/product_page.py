@@ -29,7 +29,8 @@ class ProductPageArgs:
         """
         The set of arguments for constructing a ProductPage resource.
 
-        :param pulumi.Input[_builtins.str] product_id: The identifier of the parent Product.
+        :param pulumi.Input['ProductPageDisplayContentArgs'] display_content: The title and body of the page.
+        :param pulumi.Input[_builtins.str] product_id: The identifier of the product.
         :param pulumi.Input[Sequence[pulumi.Input['_root_inputs.TagArgs']]] tags: The tags associated with the product page.
         """
         pulumi.set(__self__, "display_content", display_content)
@@ -40,6 +41,9 @@ class ProductPageArgs:
     @_builtins.property
     @pulumi.getter(name="displayContent")
     def display_content(self) -> pulumi.Input['ProductPageDisplayContentArgs']:
+        """
+        The title and body of the page.
+        """
         return pulumi.get(self, "display_content")
 
     @display_content.setter
@@ -50,7 +54,7 @@ class ProductPageArgs:
     @pulumi.getter(name="productId")
     def product_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The identifier of the parent Product.
+        The identifier of the product.
         """
         return pulumi.get(self, "product_id")
 
@@ -86,7 +90,8 @@ class ProductPage(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] product_id: The identifier of the parent Product.
+        :param pulumi.Input[Union['ProductPageDisplayContentArgs', 'ProductPageDisplayContentArgsDict', 'outputs.ProductPageDisplayContent']] display_content: The title and body of the page.
+        :param pulumi.Input[_builtins.str] product_id: The identifier of the product.
         :param pulumi.Input[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]] tags: The tags associated with the product page.
         """
         ...
@@ -176,13 +181,16 @@ class ProductPage(pulumi.CustomResource):
     @_builtins.property
     @pulumi.getter(name="displayContent")
     def display_content(self) -> pulumi.Output['outputs.ProductPageDisplayContent']:
+        """
+        The title and body of the page.
+        """
         return pulumi.get(self, "display_content")
 
     @_builtins.property
     @pulumi.getter(name="productId")
     def product_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The identifier of the parent Product.
+        The identifier of the product.
         """
         return pulumi.get(self, "product_id")
 
@@ -198,7 +206,7 @@ class ProductPage(pulumi.CustomResource):
     @pulumi.getter(name="productPageId")
     def product_page_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The product page identifier.
+        The identifier of the product page.
         """
         return pulumi.get(self, "product_page_id")
 
@@ -214,7 +222,7 @@ class ProductPage(pulumi.CustomResource):
     @pulumi.getter(name="updatedAt")
     def updated_at(self) -> pulumi.Output[_builtins.str]:
         """
-        The timestamp when the product page was last modified.
+        When the resource was last updated.
         """
         return pulumi.get(self, "updated_at")
 

@@ -31,7 +31,7 @@ type LookupContainerAssociationArgs struct {
 type LookupContainerAssociationResult struct {
 	// The Amazon Resource Name (ARN) of the container association.
 	ContainerAssociationArn *string `pulumi:"containerAssociationArn"`
-	// The monitoring configurations for the container association. Each configuration specifies an Amazon ECS or Amazon EKS cluster to monitor and optional attribute filters to narrow which containers are tracked.
+	// The monitoring configurations for the container association. Each configuration specifies an Amazon ECS or Amazon EKS cluster to monitor and optional attribute filters or attribute filter groups to narrow which containers are tracked.
 	ContainerMonitoringConfigurations []ContainerAssociationContainerMonitoringConfiguration `pulumi:"containerMonitoringConfigurations"`
 	// A description of the container association.
 	Description *string `pulumi:"description"`
@@ -76,7 +76,7 @@ func (o LookupContainerAssociationResultOutput) ContainerAssociationArn() pulumi
 	return o.ApplyT(func(v LookupContainerAssociationResult) *string { return v.ContainerAssociationArn }).(pulumi.StringPtrOutput)
 }
 
-// The monitoring configurations for the container association. Each configuration specifies an Amazon ECS or Amazon EKS cluster to monitor and optional attribute filters to narrow which containers are tracked.
+// The monitoring configurations for the container association. Each configuration specifies an Amazon ECS or Amazon EKS cluster to monitor and optional attribute filters or attribute filter groups to narrow which containers are tracked.
 func (o LookupContainerAssociationResultOutput) ContainerMonitoringConfigurations() ContainerAssociationContainerMonitoringConfigurationArrayOutput {
 	return o.ApplyT(func(v LookupContainerAssociationResult) []ContainerAssociationContainerMonitoringConfiguration {
 		return v.ContainerMonitoringConfigurations

@@ -12,19 +12,19 @@ namespace Pulumi.AwsNative.ApiPortal
     public static class GetProductDisplayOrder
     {
         /// <summary>
-        /// Resource Type definition for AWS::APIPortal::ProductDisplayOrder. Singleton sub-property of an AWS::APIPortal::Product capturing its display layout (overview page, top-level ProductPage ordering, and sectioned ProductApiPage arrangement).
+        /// Resource Type definition for AWS::APIPortal::ProductDisplayOrder
         /// </summary>
         public static Task<GetProductDisplayOrderResult> InvokeAsync(GetProductDisplayOrderArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetProductDisplayOrderResult>("aws-native:apiportal:getProductDisplayOrder", args ?? new GetProductDisplayOrderArgs(), options.WithDefaults());
 
         /// <summary>
-        /// Resource Type definition for AWS::APIPortal::ProductDisplayOrder. Singleton sub-property of an AWS::APIPortal::Product capturing its display layout (overview page, top-level ProductPage ordering, and sectioned ProductApiPage arrangement).
+        /// Resource Type definition for AWS::APIPortal::ProductDisplayOrder
         /// </summary>
         public static Output<GetProductDisplayOrderResult> Invoke(GetProductDisplayOrderInvokeArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetProductDisplayOrderResult>("aws-native:apiportal:getProductDisplayOrder", args ?? new GetProductDisplayOrderInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// Resource Type definition for AWS::APIPortal::ProductDisplayOrder. Singleton sub-property of an AWS::APIPortal::Product capturing its display layout (overview page, top-level ProductPage ordering, and sectioned ProductApiPage arrangement).
+        /// Resource Type definition for AWS::APIPortal::ProductDisplayOrder
         /// </summary>
         public static Output<GetProductDisplayOrderResult> Invoke(GetProductDisplayOrderInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetProductDisplayOrderResult>("aws-native:apiportal:getProductDisplayOrder", args ?? new GetProductDisplayOrderInvokeArgs(), options.WithDefaults());
@@ -34,7 +34,7 @@ namespace Pulumi.AwsNative.ApiPortal
     public sealed class GetProductDisplayOrderArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// The identifier of the parent Product. Singleton key for this CFN type.
+        /// The identifier of the product.
         /// </summary>
         [Input("productId", required: true)]
         public string ProductId { get; set; } = null!;
@@ -48,7 +48,7 @@ namespace Pulumi.AwsNative.ApiPortal
     public sealed class GetProductDisplayOrderInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// The identifier of the parent Product. Singleton key for this CFN type.
+        /// The identifier of the product.
         /// </summary>
         [Input("productId", required: true)]
         public Input<string> ProductId { get; set; } = null!;
@@ -63,17 +63,11 @@ namespace Pulumi.AwsNative.ApiPortal
     [OutputType]
     public sealed class GetProductDisplayOrderResult
     {
-        /// <summary>
-        /// Sectioned arrangement of ProductApiPage ARNs.
-        /// </summary>
         public readonly ImmutableArray<Outputs.ProductDisplayOrderSection> Contents;
         /// <summary>
-        /// ARN of the ProductPage rendered as the overview/landing page.
+        /// The ARN of the product page shown as the product overview.
         /// </summary>
         public readonly string? OverviewPageArn;
-        /// <summary>
-        /// Top-level ProductPage ARNs in display order.
-        /// </summary>
         public readonly ImmutableArray<string> ProductPageArns;
 
         [OutputConstructor]

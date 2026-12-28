@@ -29,14 +29,15 @@ type LookupProductPageArgs struct {
 }
 
 type LookupProductPageResult struct {
+	// The title and body of the page.
 	DisplayContent *ProductPageDisplayContent `pulumi:"displayContent"`
 	// The ARN of the product page.
 	ProductPageArn *string `pulumi:"productPageArn"`
-	// The product page identifier.
+	// The identifier of the product page.
 	ProductPageId *string `pulumi:"productPageId"`
 	// The tags associated with the product page.
 	Tags []aws.Tag `pulumi:"tags"`
-	// The timestamp when the product page was last modified.
+	// When the resource was last updated.
 	UpdatedAt *string `pulumi:"updatedAt"`
 }
 
@@ -68,6 +69,7 @@ func (o LookupProductPageResultOutput) ToLookupProductPageResultOutputWithContex
 	return o
 }
 
+// The title and body of the page.
 func (o LookupProductPageResultOutput) DisplayContent() ProductPageDisplayContentPtrOutput {
 	return o.ApplyT(func(v LookupProductPageResult) *ProductPageDisplayContent { return v.DisplayContent }).(ProductPageDisplayContentPtrOutput)
 }
@@ -77,7 +79,7 @@ func (o LookupProductPageResultOutput) ProductPageArn() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupProductPageResult) *string { return v.ProductPageArn }).(pulumi.StringPtrOutput)
 }
 
-// The product page identifier.
+// The identifier of the product page.
 func (o LookupProductPageResultOutput) ProductPageId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupProductPageResult) *string { return v.ProductPageId }).(pulumi.StringPtrOutput)
 }
@@ -87,7 +89,7 @@ func (o LookupProductPageResultOutput) Tags() aws.TagArrayOutput {
 	return o.ApplyT(func(v LookupProductPageResult) []aws.Tag { return v.Tags }).(aws.TagArrayOutput)
 }
 
-// The timestamp when the product page was last modified.
+// When the resource was last updated.
 func (o LookupProductPageResultOutput) UpdatedAt() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupProductPageResult) *string { return v.UpdatedAt }).(pulumi.StringPtrOutput)
 }

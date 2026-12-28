@@ -11,24 +11,30 @@ namespace Pulumi.AwsNative.ApiPortal.Outputs
 {
 
     /// <summary>
-    /// Three-mode content: write with either Overrides or None; the service populates ApiUrl, OperationName and Body on Read.
+    /// The content shown on the page.
     /// </summary>
     [OutputType]
     public sealed class ProductApiPageDisplayContent
     {
         /// <summary>
-        /// Service-rendered API URL. Read-only.
+        /// The invoke URL shown on the page and used by Try-It.
         /// </summary>
         public readonly string? ApiUrl;
         /// <summary>
-        /// Service-rendered documentation body. Read-only.
+        /// The Markdown body of the page. Absent while the page is IN_PROGRESS.
         /// </summary>
         public readonly string? Body;
+        /// <summary>
+        /// Use the content generated from the Managed API.
+        /// </summary>
         public readonly Outputs.ProductApiPageNone? None;
         /// <summary>
-        /// Service-rendered operation name. Read-only.
+        /// The operation name shown as the page title.
         /// </summary>
         public readonly string? OperationName;
+        /// <summary>
+        /// Replace the generated content with your own.
+        /// </summary>
         public readonly Outputs.ProductApiPageDisplayContentOverrides? Overrides;
 
         [OutputConstructor]

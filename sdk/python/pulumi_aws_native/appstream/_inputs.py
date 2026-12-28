@@ -80,6 +80,8 @@ __all__ = [
     'StackUrlRedirectionConfigArgsDict',
     'StackUserSettingArgs',
     'StackUserSettingArgsDict',
+    'StackWebAuthnRedirectionArgs',
+    'StackWebAuthnRedirectionArgsDict',
 ]
 
 class AppBlockBuilderAccessEndpointArgsDict(TypedDict):
@@ -1842,5 +1844,59 @@ class StackUserSettingArgs:
     @maximum_length.setter
     def maximum_length(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "maximum_length", value)
+
+
+class StackWebAuthnRedirectionArgsDict(TypedDict):
+    """
+    The WebAuthn redirection settings for the stack.
+    """
+    enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Specifies whether WebAuthn redirection is enabled for the stack.
+    """
+    process_compatibility_list: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    The list of process executable names for which you enable WebAuthn redirection. For example, chrome.exe.
+    """
+
+@pulumi.input_type
+class StackWebAuthnRedirectionArgs:
+    def __init__(__self__, *,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 process_compatibility_list: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
+        """
+        The WebAuthn redirection settings for the stack.
+
+        :param pulumi.Input[_builtins.bool] enabled: Specifies whether WebAuthn redirection is enabled for the stack.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] process_compatibility_list: The list of process executable names for which you enable WebAuthn redirection. For example, chrome.exe.
+        """
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+        if process_compatibility_list is not None:
+            pulumi.set(__self__, "process_compatibility_list", process_compatibility_list)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Specifies whether WebAuthn redirection is enabled for the stack.
+        """
+        return pulumi.get(self, "enabled")
+
+    @enabled.setter
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enabled", value)
+
+    @_builtins.property
+    @pulumi.getter(name="processCompatibilityList")
+    def process_compatibility_list(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        The list of process executable names for which you enable WebAuthn redirection. For example, chrome.exe.
+        """
+        return pulumi.get(self, "process_compatibility_list")
+
+    @process_compatibility_list.setter
+    def process_compatibility_list(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "process_compatibility_list", value)
 
 

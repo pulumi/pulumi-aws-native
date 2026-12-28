@@ -8,7 +8,7 @@ import * as enums from "../types/enums";
 import * as utilities from "../utilities";
 
 /**
- * Resource Type definition for AWS::APIPortal::ProductDisplayOrder. Singleton sub-property of an AWS::APIPortal::Product capturing its display layout (overview page, top-level ProductPage ordering, and sectioned ProductApiPage arrangement).
+ * Resource Type definition for AWS::APIPortal::ProductDisplayOrder
  */
 export class ProductDisplayOrder extends pulumi.CustomResource {
     /**
@@ -47,21 +47,15 @@ export class ProductDisplayOrder extends pulumi.CustomResource {
         return obj['__pulumiType'] === ProductDisplayOrder.__pulumiType;
     }
 
-    /**
-     * Sectioned arrangement of ProductApiPage ARNs.
-     */
     declare public readonly contents: pulumi.Output<outputs.apiportal.ProductDisplayOrderSection[] | undefined>;
     /**
-     * ARN of the ProductPage rendered as the overview/landing page.
+     * The ARN of the product page shown as the product overview.
      */
     declare public readonly overviewPageArn: pulumi.Output<string | undefined>;
     /**
-     * The identifier of the parent Product. Singleton key for this CFN type.
+     * The identifier of the product.
      */
     declare public readonly productId: pulumi.Output<string>;
-    /**
-     * Top-level ProductPage ARNs in display order.
-     */
     declare public readonly productPageArns: pulumi.Output<string[] | undefined>;
 
     /**
@@ -99,20 +93,14 @@ export class ProductDisplayOrder extends pulumi.CustomResource {
  * The set of arguments for constructing a ProductDisplayOrder resource.
  */
 export interface ProductDisplayOrderArgs {
-    /**
-     * Sectioned arrangement of ProductApiPage ARNs.
-     */
     contents?: pulumi.Input<pulumi.Input<inputs.apiportal.ProductDisplayOrderSectionArgs>[] | undefined>;
     /**
-     * ARN of the ProductPage rendered as the overview/landing page.
+     * The ARN of the product page shown as the product overview.
      */
     overviewPageArn?: pulumi.Input<string | undefined>;
     /**
-     * The identifier of the parent Product. Singleton key for this CFN type.
+     * The identifier of the product.
      */
     productId: pulumi.Input<string>;
-    /**
-     * Top-level ProductPage ARNs in display order.
-     */
     productPageArns?: pulumi.Input<pulumi.Input<string>[] | undefined>;
 }

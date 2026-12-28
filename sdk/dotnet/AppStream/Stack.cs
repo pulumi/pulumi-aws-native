@@ -117,6 +117,12 @@ namespace Pulumi.AwsNative.AppStream
         [Output("userSettings")]
         public Output<ImmutableArray<Outputs.StackUserSetting>> UserSettings { get; private set; } = null!;
 
+        /// <summary>
+        /// The WebAuthn redirection settings for the stack. With WebAuthn redirection, your users can complete passkey and security-key authentication from a streaming session by using an authenticator attached to their local device.
+        /// </summary>
+        [Output("webAuthnRedirection")]
+        public Output<Outputs.StackWebAuthnRedirection?> WebAuthnRedirection { get; private set; } = null!;
+
 
         /// <summary>
         /// Create a Stack resource with the given unique name, arguments, and options.
@@ -303,6 +309,12 @@ namespace Pulumi.AwsNative.AppStream
             get => _userSettings ?? (_userSettings = new InputList<Inputs.StackUserSettingArgs>());
             set => _userSettings = value;
         }
+
+        /// <summary>
+        /// The WebAuthn redirection settings for the stack. With WebAuthn redirection, your users can complete passkey and security-key authentication from a streaming session by using an authenticator attached to their local device.
+        /// </summary>
+        [Input("webAuthnRedirection")]
+        public Input<Inputs.StackWebAuthnRedirectionArgs>? WebAuthnRedirection { get; set; }
 
         public StackArgs()
         {

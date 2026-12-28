@@ -13,25 +13,25 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Resource Type definition for AWS::APIPortal::DiscoveryConfiguration. Represents an API discovery configuration that controls how APIs are discovered in the account
+// Resource Type definition for AWS::APIPortal::DiscoveryConfiguration
 type DiscoveryConfiguration struct {
 	pulumi.CustomResourceState
 
 	// The ARN of the discovery configuration.
 	Arn pulumi.StringOutput `pulumi:"arn"`
-	// The timestamp when the discovery configuration was created.
+	// When the resource was created.
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
 	// The status of the discovery configuration.
 	DiscoveryConfigurationStatus DiscoveryConfigurationStatusOutput `pulumi:"discoveryConfigurationStatus"`
 	// Optional discovery capabilities to enable.
 	DiscoveryFeatures DiscoveryConfigurationDiscoveryFeatureArrayOutput `pulumi:"discoveryFeatures"`
-	// The AWS services whose resources are scanned to discover APIs.
+	// The sources APIs are discovered from.
 	DiscoverySources DiscoveryConfigurationDiscoverySourceArrayOutput `pulumi:"discoverySources"`
-	// ARNs of resources to exclude from discovery.
+	// The ARNs of resources left out of discovery.
 	ExcludedResources pulumi.StringArrayOutput `pulumi:"excludedResources"`
 	// The tags associated with the discovery configuration.
 	Tags aws.TagArrayOutput `pulumi:"tags"`
-	// The timestamp when the discovery configuration was last modified.
+	// When the resource was last updated.
 	UpdatedAt pulumi.StringOutput `pulumi:"updatedAt"`
 }
 
@@ -86,9 +86,9 @@ func DiscoveryConfigurationExists(ctx *pulumi.Context,
 type discoveryConfigurationArgs struct {
 	// Optional discovery capabilities to enable.
 	DiscoveryFeatures []DiscoveryConfigurationDiscoveryFeature `pulumi:"discoveryFeatures"`
-	// The AWS services whose resources are scanned to discover APIs.
+	// The sources APIs are discovered from.
 	DiscoverySources []DiscoveryConfigurationDiscoverySource `pulumi:"discoverySources"`
-	// ARNs of resources to exclude from discovery.
+	// The ARNs of resources left out of discovery.
 	ExcludedResources []string `pulumi:"excludedResources"`
 	// The tags associated with the discovery configuration.
 	Tags []aws.Tag `pulumi:"tags"`
@@ -98,9 +98,9 @@ type discoveryConfigurationArgs struct {
 type DiscoveryConfigurationArgs struct {
 	// Optional discovery capabilities to enable.
 	DiscoveryFeatures DiscoveryConfigurationDiscoveryFeatureArrayInput
-	// The AWS services whose resources are scanned to discover APIs.
+	// The sources APIs are discovered from.
 	DiscoverySources DiscoveryConfigurationDiscoverySourceArrayInput
-	// ARNs of resources to exclude from discovery.
+	// The ARNs of resources left out of discovery.
 	ExcludedResources pulumi.StringArrayInput
 	// The tags associated with the discovery configuration.
 	Tags aws.TagArrayInput
@@ -148,7 +148,7 @@ func (o DiscoveryConfigurationOutput) Arn() pulumi.StringOutput {
 	return o.ApplyT(func(v *DiscoveryConfiguration) pulumi.StringOutput { return v.Arn }).(pulumi.StringOutput)
 }
 
-// The timestamp when the discovery configuration was created.
+// When the resource was created.
 func (o DiscoveryConfigurationOutput) CreatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *DiscoveryConfiguration) pulumi.StringOutput { return v.CreatedAt }).(pulumi.StringOutput)
 }
@@ -167,14 +167,14 @@ func (o DiscoveryConfigurationOutput) DiscoveryFeatures() DiscoveryConfiguration
 	}).(DiscoveryConfigurationDiscoveryFeatureArrayOutput)
 }
 
-// The AWS services whose resources are scanned to discover APIs.
+// The sources APIs are discovered from.
 func (o DiscoveryConfigurationOutput) DiscoverySources() DiscoveryConfigurationDiscoverySourceArrayOutput {
 	return o.ApplyT(func(v *DiscoveryConfiguration) DiscoveryConfigurationDiscoverySourceArrayOutput {
 		return v.DiscoverySources
 	}).(DiscoveryConfigurationDiscoverySourceArrayOutput)
 }
 
-// ARNs of resources to exclude from discovery.
+// The ARNs of resources left out of discovery.
 func (o DiscoveryConfigurationOutput) ExcludedResources() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *DiscoveryConfiguration) pulumi.StringArrayOutput { return v.ExcludedResources }).(pulumi.StringArrayOutput)
 }
@@ -184,7 +184,7 @@ func (o DiscoveryConfigurationOutput) Tags() aws.TagArrayOutput {
 	return o.ApplyT(func(v *DiscoveryConfiguration) aws.TagArrayOutput { return v.Tags }).(aws.TagArrayOutput)
 }
 
-// The timestamp when the discovery configuration was last modified.
+// When the resource was last updated.
 func (o DiscoveryConfigurationOutput) UpdatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *DiscoveryConfiguration) pulumi.StringOutput { return v.UpdatedAt }).(pulumi.StringOutput)
 }

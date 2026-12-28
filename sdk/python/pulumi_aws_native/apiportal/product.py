@@ -31,9 +31,9 @@ class ProductArgs:
         """
         The set of arguments for constructing a Product resource.
 
-        :param pulumi.Input[_builtins.str] display_name: The display name of the product.
-        :param pulumi.Input['ProductApiSelectionConfigurationArgs'] api_selection_configuration: Configuration controlling how APIs are selected for the product.
-        :param pulumi.Input[_builtins.str] description: A description of the product.
+        :param pulumi.Input[_builtins.str] display_name: The name of the product, from 1 to 255 characters.
+        :param pulumi.Input['ProductApiSelectionConfigurationArgs'] api_selection_configuration: How Managed APIs are selected for a product. With CUSTOM, you associate APIs yourself. With RULE_BASED, the APIs that match RuleFilters are selected.
+        :param pulumi.Input[_builtins.str] description: A description of the product, up to 1024 characters.
         :param pulumi.Input[Sequence[pulumi.Input['_root_inputs.TagArgs']]] tags: The tags associated with the product.
         """
         pulumi.set(__self__, "display_name", display_name)
@@ -48,7 +48,7 @@ class ProductArgs:
     @pulumi.getter(name="displayName")
     def display_name(self) -> pulumi.Input[_builtins.str]:
         """
-        The display name of the product.
+        The name of the product, from 1 to 255 characters.
         """
         return pulumi.get(self, "display_name")
 
@@ -60,7 +60,7 @@ class ProductArgs:
     @pulumi.getter(name="apiSelectionConfiguration")
     def api_selection_configuration(self) -> pulumi.Input[Optional['ProductApiSelectionConfigurationArgs']]:
         """
-        Configuration controlling how APIs are selected for the product.
+        How Managed APIs are selected for a product. With CUSTOM, you associate APIs yourself. With RULE_BASED, the APIs that match RuleFilters are selected.
         """
         return pulumi.get(self, "api_selection_configuration")
 
@@ -72,7 +72,7 @@ class ProductArgs:
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        A description of the product.
+        A description of the product, up to 1024 characters.
         """
         return pulumi.get(self, "description")
 
@@ -109,9 +109,9 @@ class Product(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union['ProductApiSelectionConfigurationArgs', 'ProductApiSelectionConfigurationArgsDict', 'outputs.ProductApiSelectionConfiguration']] api_selection_configuration: Configuration controlling how APIs are selected for the product.
-        :param pulumi.Input[_builtins.str] description: A description of the product.
-        :param pulumi.Input[_builtins.str] display_name: The display name of the product.
+        :param pulumi.Input[Union['ProductApiSelectionConfigurationArgs', 'ProductApiSelectionConfigurationArgsDict', 'outputs.ProductApiSelectionConfiguration']] api_selection_configuration: How Managed APIs are selected for a product. With CUSTOM, you associate APIs yourself. With RULE_BASED, the APIs that match RuleFilters are selected.
+        :param pulumi.Input[_builtins.str] description: A description of the product, up to 1024 characters.
+        :param pulumi.Input[_builtins.str] display_name: The name of the product, from 1 to 255 characters.
         :param pulumi.Input[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]] tags: The tags associated with the product.
         """
         ...
@@ -159,6 +159,7 @@ class Product(pulumi.CustomResource):
             __props__.__dict__["tags"] = tags
             __props__.__dict__["product_arn"] = None
             __props__.__dict__["product_id"] = None
+            __props__.__dict__["status"] = None
             __props__.__dict__["updated_at"] = None
         replace_on_changes = pulumi.ResourceOptions(replace_on_changes=["apiSelectionConfiguration.apiSelectionMode"])
         opts = pulumi.ResourceOptions.merge(opts, replace_on_changes)
@@ -189,6 +190,7 @@ class Product(pulumi.CustomResource):
         __props__.__dict__["display_name"] = None
         __props__.__dict__["product_arn"] = None
         __props__.__dict__["product_id"] = None
+        __props__.__dict__["status"] = None
         __props__.__dict__["tags"] = None
         __props__.__dict__["updated_at"] = None
         return Product(resource_name, opts=opts, __props__=__props__)
@@ -203,7 +205,7 @@ class Product(pulumi.CustomResource):
     @pulumi.getter(name="apiSelectionConfiguration")
     def api_selection_configuration(self) -> pulumi.Output[Optional['outputs.ProductApiSelectionConfiguration']]:
         """
-        Configuration controlling how APIs are selected for the product.
+        How Managed APIs are selected for a product. With CUSTOM, you associate APIs yourself. With RULE_BASED, the APIs that match RuleFilters are selected.
         """
         return pulumi.get(self, "api_selection_configuration")
 
@@ -211,7 +213,7 @@ class Product(pulumi.CustomResource):
     @pulumi.getter
     def description(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        A description of the product.
+        A description of the product, up to 1024 characters.
         """
         return pulumi.get(self, "description")
 
@@ -219,7 +221,7 @@ class Product(pulumi.CustomResource):
     @pulumi.getter(name="displayName")
     def display_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The display name of the product.
+        The name of the product, from 1 to 255 characters.
         """
         return pulumi.get(self, "display_name")
 
@@ -235,9 +237,17 @@ class Product(pulumi.CustomResource):
     @pulumi.getter(name="productId")
     def product_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The product identifier.
+        The identifier of the product.
         """
         return pulumi.get(self, "product_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> pulumi.Output['ProductStatus']:
+        """
+        Whether the product's member APIs match its ApiSelectionConfiguration.
+        """
+        return pulumi.get(self, "status")
 
     @_builtins.property
     @pulumi.getter
@@ -251,7 +261,7 @@ class Product(pulumi.CustomResource):
     @pulumi.getter(name="updatedAt")
     def updated_at(self) -> pulumi.Output[_builtins.str]:
         """
-        The timestamp when the product was last modified.
+        When the resource was last updated.
         """
         return pulumi.get(self, "updated_at")
 

@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Resource Type definition for AWS::APIPortal::OrganizationDiscoveryConfiguration. Organization-wide singleton that configures API discovery across an organization.
+// Resource Type definition for AWS::APIPortal::OrganizationDiscoveryConfiguration
 func LookupOrganizationDiscoveryConfiguration(ctx *pulumi.Context, args *LookupOrganizationDiscoveryConfigurationArgs, opts ...pulumi.InvokeOption) (*LookupOrganizationDiscoveryConfigurationResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv LookupOrganizationDiscoveryConfigurationResult
@@ -31,18 +31,19 @@ type LookupOrganizationDiscoveryConfigurationArgs struct {
 type LookupOrganizationDiscoveryConfigurationResult struct {
 	// The ARN of the organization discovery configuration.
 	Arn *string `pulumi:"arn"`
-	// The timestamp when the organization discovery configuration was created.
+	// When the resource was created.
 	CreatedAt *string `pulumi:"createdAt"`
 	// The status of the organization discovery configuration.
 	DiscoveryConfigurationStatus *OrganizationDiscoveryConfigurationDiscoveryConfigurationStatus `pulumi:"discoveryConfigurationStatus"`
 	// Optional discovery capabilities to enable.
 	DiscoveryFeatures []OrganizationDiscoveryConfigurationDiscoveryFeature `pulumi:"discoveryFeatures"`
-	DiscoveryFilters  *OrganizationDiscoveryConfigurationDiscoveryFilters  `pulumi:"discoveryFilters"`
-	// The AWS services whose resources are scanned to discover APIs.
+	// The accounts or organizational units included in or excluded from discovery.
+	DiscoveryFilters *OrganizationDiscoveryConfigurationDiscoveryFilters `pulumi:"discoveryFilters"`
+	// The sources APIs are discovered from.
 	DiscoverySources []OrganizationDiscoveryConfigurationDiscoverySource `pulumi:"discoverySources"`
 	// The tags associated with the organization discovery configuration.
 	Tags []aws.Tag `pulumi:"tags"`
-	// The timestamp when the organization discovery configuration was last modified.
+	// When the resource was last updated.
 	UpdatedAt *string `pulumi:"updatedAt"`
 }
 
@@ -79,7 +80,7 @@ func (o LookupOrganizationDiscoveryConfigurationResultOutput) Arn() pulumi.Strin
 	return o.ApplyT(func(v LookupOrganizationDiscoveryConfigurationResult) *string { return v.Arn }).(pulumi.StringPtrOutput)
 }
 
-// The timestamp when the organization discovery configuration was created.
+// When the resource was created.
 func (o LookupOrganizationDiscoveryConfigurationResultOutput) CreatedAt() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupOrganizationDiscoveryConfigurationResult) *string { return v.CreatedAt }).(pulumi.StringPtrOutput)
 }
@@ -98,13 +99,14 @@ func (o LookupOrganizationDiscoveryConfigurationResultOutput) DiscoveryFeatures(
 	}).(OrganizationDiscoveryConfigurationDiscoveryFeatureArrayOutput)
 }
 
+// The accounts or organizational units included in or excluded from discovery.
 func (o LookupOrganizationDiscoveryConfigurationResultOutput) DiscoveryFilters() OrganizationDiscoveryConfigurationDiscoveryFiltersPtrOutput {
 	return o.ApplyT(func(v LookupOrganizationDiscoveryConfigurationResult) *OrganizationDiscoveryConfigurationDiscoveryFilters {
 		return v.DiscoveryFilters
 	}).(OrganizationDiscoveryConfigurationDiscoveryFiltersPtrOutput)
 }
 
-// The AWS services whose resources are scanned to discover APIs.
+// The sources APIs are discovered from.
 func (o LookupOrganizationDiscoveryConfigurationResultOutput) DiscoverySources() OrganizationDiscoveryConfigurationDiscoverySourceArrayOutput {
 	return o.ApplyT(func(v LookupOrganizationDiscoveryConfigurationResult) []OrganizationDiscoveryConfigurationDiscoverySource {
 		return v.DiscoverySources
@@ -116,7 +118,7 @@ func (o LookupOrganizationDiscoveryConfigurationResultOutput) Tags() aws.TagArra
 	return o.ApplyT(func(v LookupOrganizationDiscoveryConfigurationResult) []aws.Tag { return v.Tags }).(aws.TagArrayOutput)
 }
 
-// The timestamp when the organization discovery configuration was last modified.
+// When the resource was last updated.
 func (o LookupOrganizationDiscoveryConfigurationResultOutput) UpdatedAt() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupOrganizationDiscoveryConfigurationResult) *string { return v.UpdatedAt }).(pulumi.StringPtrOutput)
 }

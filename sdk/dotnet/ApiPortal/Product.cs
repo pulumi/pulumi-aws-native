@@ -16,19 +16,19 @@ namespace Pulumi.AwsNative.ApiPortal
     public partial class Product : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Configuration controlling how APIs are selected for the product.
+        /// How Managed APIs are selected for a product. With CUSTOM, you associate APIs yourself. With RULE_BASED, the APIs that match RuleFilters are selected.
         /// </summary>
         [Output("apiSelectionConfiguration")]
         public Output<Outputs.ProductApiSelectionConfiguration?> ApiSelectionConfiguration { get; private set; } = null!;
 
         /// <summary>
-        /// A description of the product.
+        /// A description of the product, up to 1024 characters.
         /// </summary>
         [Output("description")]
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// The display name of the product.
+        /// The name of the product, from 1 to 255 characters.
         /// </summary>
         [Output("displayName")]
         public Output<string> DisplayName { get; private set; } = null!;
@@ -40,10 +40,16 @@ namespace Pulumi.AwsNative.ApiPortal
         public Output<string> ProductArn { get; private set; } = null!;
 
         /// <summary>
-        /// The product identifier.
+        /// The identifier of the product.
         /// </summary>
         [Output("productId")]
         public Output<string> ProductId { get; private set; } = null!;
+
+        /// <summary>
+        /// Whether the product's member APIs match its ApiSelectionConfiguration.
+        /// </summary>
+        [Output("status")]
+        public Output<Pulumi.AwsNative.ApiPortal.ProductStatus> Status { get; private set; } = null!;
 
         /// <summary>
         /// The tags associated with the product.
@@ -52,7 +58,7 @@ namespace Pulumi.AwsNative.ApiPortal
         public Output<ImmutableArray<Pulumi.AwsNative.Outputs.Tag>> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// The timestamp when the product was last modified.
+        /// When the resource was last updated.
         /// </summary>
         [Output("updatedAt")]
         public Output<string> UpdatedAt { get; private set; } = null!;
@@ -107,19 +113,19 @@ namespace Pulumi.AwsNative.ApiPortal
     public sealed class ProductArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Configuration controlling how APIs are selected for the product.
+        /// How Managed APIs are selected for a product. With CUSTOM, you associate APIs yourself. With RULE_BASED, the APIs that match RuleFilters are selected.
         /// </summary>
         [Input("apiSelectionConfiguration")]
         public Input<Inputs.ProductApiSelectionConfigurationArgs>? ApiSelectionConfiguration { get; set; }
 
         /// <summary>
-        /// A description of the product.
+        /// A description of the product, up to 1024 characters.
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The display name of the product.
+        /// The name of the product, from 1 to 255 characters.
         /// </summary>
         [Input("displayName", required: true)]
         public Input<string> DisplayName { get; set; } = null!;

@@ -64,15 +64,15 @@ namespace Pulumi.AwsNative.ApiPortal
     public sealed class GetProductResult
     {
         /// <summary>
-        /// Configuration controlling how APIs are selected for the product.
+        /// How Managed APIs are selected for a product. With CUSTOM, you associate APIs yourself. With RULE_BASED, the APIs that match RuleFilters are selected.
         /// </summary>
         public readonly Outputs.ProductApiSelectionConfiguration? ApiSelectionConfiguration;
         /// <summary>
-        /// A description of the product.
+        /// A description of the product, up to 1024 characters.
         /// </summary>
         public readonly string? Description;
         /// <summary>
-        /// The display name of the product.
+        /// The name of the product, from 1 to 255 characters.
         /// </summary>
         public readonly string? DisplayName;
         /// <summary>
@@ -80,15 +80,19 @@ namespace Pulumi.AwsNative.ApiPortal
         /// </summary>
         public readonly string? ProductArn;
         /// <summary>
-        /// The product identifier.
+        /// The identifier of the product.
         /// </summary>
         public readonly string? ProductId;
+        /// <summary>
+        /// Whether the product's member APIs match its ApiSelectionConfiguration.
+        /// </summary>
+        public readonly Pulumi.AwsNative.ApiPortal.ProductStatus? Status;
         /// <summary>
         /// The tags associated with the product.
         /// </summary>
         public readonly ImmutableArray<Pulumi.AwsNative.Outputs.Tag> Tags;
         /// <summary>
-        /// The timestamp when the product was last modified.
+        /// When the resource was last updated.
         /// </summary>
         public readonly string? UpdatedAt;
 
@@ -104,6 +108,8 @@ namespace Pulumi.AwsNative.ApiPortal
 
             string? productId,
 
+            Pulumi.AwsNative.ApiPortal.ProductStatus? status,
+
             ImmutableArray<Pulumi.AwsNative.Outputs.Tag> tags,
 
             string? updatedAt)
@@ -113,6 +119,7 @@ namespace Pulumi.AwsNative.ApiPortal
             DisplayName = displayName;
             ProductArn = productArn;
             ProductId = productId;
+            Status = status;
             Tags = tags;
             UpdatedAt = updatedAt;
         }

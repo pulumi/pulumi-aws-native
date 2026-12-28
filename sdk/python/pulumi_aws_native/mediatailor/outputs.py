@@ -26,6 +26,7 @@ __all__ = [
     'FunctionAwsServiceRequestConfiguration',
     'FunctionConcurrentExecutorConfiguration',
     'FunctionCustomOutputConfiguration',
+    'FunctionHlsTagProcessorConfiguration',
     'FunctionHttpRequestCacheConfiguration',
     'FunctionHttpRequestConfiguration',
     'FunctionRef',
@@ -693,6 +694,79 @@ class FunctionCustomOutputConfiguration(dict):
         A map of output key-value pairs that define the custom output.
         """
         return pulumi.get(self, "output")
+
+
+@pulumi.output_type
+class FunctionHlsTagProcessorConfiguration(dict):
+    """
+    The configuration for an HLS_TAG_PROCESSOR function. It evaluates output expressions for matching HLS tags and can update, remove, or pass through each tag.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "tagFilter":
+            suggest = "tag_filter"
+        elif key == "runCondition":
+            suggest = "run_condition"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in FunctionHlsTagProcessorConfiguration. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        FunctionHlsTagProcessorConfiguration.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        FunctionHlsTagProcessorConfiguration.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 runtime: 'FunctionRuntimeType',
+                 tag_filter: Sequence['FunctionHlsTagProcessorConfigurationTagFilterItem'],
+                 output: Optional[Mapping[str, _builtins.str]] = None,
+                 run_condition: Optional[_builtins.str] = None):
+        """
+        The configuration for an HLS_TAG_PROCESSOR function. It evaluates output expressions for matching HLS tags and can update, remove, or pass through each tag.
+
+        :param Sequence['FunctionHlsTagProcessorConfigurationTagFilterItem'] tag_filter: The HLS tag names that trigger function evaluation.
+        :param Mapping[str, _builtins.str] output: A map of output bindings. The tag binding must return exactly one tag action: $updateTag, $removeTag, or $passthroughTag.
+        :param _builtins.str run_condition: An optional JSONata expression that must evaluate to true for the processor to run.
+        """
+        pulumi.set(__self__, "runtime", runtime)
+        pulumi.set(__self__, "tag_filter", tag_filter)
+        if output is not None:
+            pulumi.set(__self__, "output", output)
+        if run_condition is not None:
+            pulumi.set(__self__, "run_condition", run_condition)
+
+    @_builtins.property
+    @pulumi.getter
+    def runtime(self) -> 'FunctionRuntimeType':
+        return pulumi.get(self, "runtime")
+
+    @_builtins.property
+    @pulumi.getter(name="tagFilter")
+    def tag_filter(self) -> Sequence['FunctionHlsTagProcessorConfigurationTagFilterItem']:
+        """
+        The HLS tag names that trigger function evaluation.
+        """
+        return pulumi.get(self, "tag_filter")
+
+    @_builtins.property
+    @pulumi.getter
+    def output(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        A map of output bindings. The tag binding must return exactly one tag action: $updateTag, $removeTag, or $passthroughTag.
+        """
+        return pulumi.get(self, "output")
+
+    @_builtins.property
+    @pulumi.getter(name="runCondition")
+    def run_condition(self) -> Optional[_builtins.str]:
+        """
+        An optional JSONata expression that must evaluate to true for the processor to run.
+        """
+        return pulumi.get(self, "run_condition")
 
 
 @pulumi.output_type
@@ -2151,6 +2225,8 @@ class PlaybackConfigurationManifestServiceInteractionLog(dict):
         suggest = None
         if key == "excludeEventTypes":
             suggest = "exclude_event_types"
+        elif key == "publishOptInEventTypes":
+            suggest = "publish_opt_in_event_types"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in PlaybackConfigurationManifestServiceInteractionLog. Access the value via the '{suggest}' property getter instead.")
@@ -2164,20 +2240,32 @@ class PlaybackConfigurationManifestServiceInteractionLog(dict):
         return super().get(key, default)
 
     def __init__(__self__, *,
-                 exclude_event_types: Optional[Sequence[_builtins.str]] = None):
+                 exclude_event_types: Optional[Sequence['PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem']] = None,
+                 publish_opt_in_event_types: Optional[Sequence['PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem']] = None):
         """
-        :param Sequence[_builtins.str] exclude_event_types: Indicates that MediaTailor won't emit the selected events in the logs for playback sessions that are initialized with this configuration.
+        :param Sequence['PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem'] exclude_event_types: Indicates that MediaTailor won't emit the selected events in the logs for playback sessions that are initialized with this configuration.
+        :param Sequence['PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem'] publish_opt_in_event_types: The event types that MediaTailor emits only when explicitly enabled.
         """
         if exclude_event_types is not None:
             pulumi.set(__self__, "exclude_event_types", exclude_event_types)
+        if publish_opt_in_event_types is not None:
+            pulumi.set(__self__, "publish_opt_in_event_types", publish_opt_in_event_types)
 
     @_builtins.property
     @pulumi.getter(name="excludeEventTypes")
-    def exclude_event_types(self) -> Optional[Sequence[_builtins.str]]:
+    def exclude_event_types(self) -> Optional[Sequence['PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem']]:
         """
         Indicates that MediaTailor won't emit the selected events in the logs for playback sessions that are initialized with this configuration.
         """
         return pulumi.get(self, "exclude_event_types")
+
+    @_builtins.property
+    @pulumi.getter(name="publishOptInEventTypes")
+    def publish_opt_in_event_types(self) -> Optional[Sequence['PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem']]:
+        """
+        The event types that MediaTailor emits only when explicitly enabled.
+        """
+        return pulumi.get(self, "publish_opt_in_event_types")
 
 
 @pulumi.output_type

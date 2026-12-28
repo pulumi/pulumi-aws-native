@@ -23,13 +23,13 @@ namespace Pulumi.AwsNative.Timestream.Outputs
         /// <summary>
         /// The instance mode reported by DB cluster members.
         /// </summary>
-        public readonly Pulumi.AwsNative.Timestream.InfluxDbClusterMemberModeCountMode Mode;
+        public readonly Pulumi.AwsNative.Timestream.InfluxDbClusterInstanceMode Mode;
 
         [OutputConstructor]
         private InfluxDbClusterMemberModeCount(
             int count,
 
-            Pulumi.AwsNative.Timestream.InfluxDbClusterMemberModeCountMode mode)
+            Pulumi.AwsNative.Timestream.InfluxDbClusterInstanceMode mode)
         {
             Count = count;
             Mode = mode;

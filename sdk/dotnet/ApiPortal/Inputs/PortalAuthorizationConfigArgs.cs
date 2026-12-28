@@ -15,9 +15,15 @@ namespace Pulumi.AwsNative.ApiPortal.Inputs
     /// </summary>
     public sealed class PortalAuthorizationConfigArgs : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// Readers sign in through an Amazon Cognito user pool.
+        /// </summary>
         [Input("cognitoConfig")]
         public Input<Inputs.PortalCognitoConfigArgs>? CognitoConfig { get; set; }
 
+        /// <summary>
+        /// The portal is public and readers do not sign in.
+        /// </summary>
         [Input("none")]
         public Input<Inputs.PortalNoneArgs>? None { get; set; }
 

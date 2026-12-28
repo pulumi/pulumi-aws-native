@@ -42,6 +42,7 @@ namespace Pulumi.AwsNative.BedrockAgentCore.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.OAuth2CredentialProviderPrivateEndpointOverride> PrivateEndpointOverrides;
         public readonly Outputs.OAuth2CredentialProviderPrivateKeyJwtConfig? PrivateKeyJwtConfig;
+        public readonly Outputs.OAuth2CredentialProviderTokenRefreshConfig? TokenRefreshConfig;
 
         [OutputConstructor]
         private OAuth2CredentialProviderCustomOauth2ProviderConfigInput(
@@ -65,7 +66,9 @@ namespace Pulumi.AwsNative.BedrockAgentCore.Outputs
 
             ImmutableArray<Outputs.OAuth2CredentialProviderPrivateEndpointOverride> privateEndpointOverrides,
 
-            Outputs.OAuth2CredentialProviderPrivateKeyJwtConfig? privateKeyJwtConfig)
+            Outputs.OAuth2CredentialProviderPrivateKeyJwtConfig? privateKeyJwtConfig,
+
+            Outputs.OAuth2CredentialProviderTokenRefreshConfig? tokenRefreshConfig)
         {
             CertificateConfigurations = certificateConfigurations;
             ClientAuthenticationMethod = clientAuthenticationMethod;
@@ -78,6 +81,7 @@ namespace Pulumi.AwsNative.BedrockAgentCore.Outputs
             PrivateEndpoint = privateEndpoint;
             PrivateEndpointOverrides = privateEndpointOverrides;
             PrivateKeyJwtConfig = privateKeyJwtConfig;
+            TokenRefreshConfig = tokenRefreshConfig;
         }
     }
 }

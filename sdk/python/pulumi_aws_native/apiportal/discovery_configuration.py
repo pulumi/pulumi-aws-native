@@ -29,9 +29,9 @@ class DiscoveryConfigurationArgs:
         """
         The set of arguments for constructing a DiscoveryConfiguration resource.
 
-        :param pulumi.Input[Sequence[pulumi.Input['DiscoveryConfigurationDiscoverySource']]] discovery_sources: The AWS services whose resources are scanned to discover APIs.
+        :param pulumi.Input[Sequence[pulumi.Input['DiscoveryConfigurationDiscoverySource']]] discovery_sources: The sources APIs are discovered from.
         :param pulumi.Input[Sequence[pulumi.Input['DiscoveryConfigurationDiscoveryFeature']]] discovery_features: Optional discovery capabilities to enable.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] excluded_resources: ARNs of resources to exclude from discovery.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] excluded_resources: The ARNs of resources left out of discovery.
         :param pulumi.Input[Sequence[pulumi.Input['_root_inputs.TagArgs']]] tags: The tags associated with the discovery configuration.
         """
         pulumi.set(__self__, "discovery_sources", discovery_sources)
@@ -46,7 +46,7 @@ class DiscoveryConfigurationArgs:
     @pulumi.getter(name="discoverySources")
     def discovery_sources(self) -> pulumi.Input[Sequence[pulumi.Input['DiscoveryConfigurationDiscoverySource']]]:
         """
-        The AWS services whose resources are scanned to discover APIs.
+        The sources APIs are discovered from.
         """
         return pulumi.get(self, "discovery_sources")
 
@@ -70,7 +70,7 @@ class DiscoveryConfigurationArgs:
     @pulumi.getter(name="excludedResources")
     def excluded_resources(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        ARNs of resources to exclude from discovery.
+        The ARNs of resources left out of discovery.
         """
         return pulumi.get(self, "excluded_resources")
 
@@ -103,13 +103,13 @@ class DiscoveryConfiguration(pulumi.CustomResource):
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]]] = None,
                  __props__=None):
         """
-        Resource Type definition for AWS::APIPortal::DiscoveryConfiguration. Represents an API discovery configuration that controls how APIs are discovered in the account
+        Resource Type definition for AWS::APIPortal::DiscoveryConfiguration
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input['DiscoveryConfigurationDiscoveryFeature']]] discovery_features: Optional discovery capabilities to enable.
-        :param pulumi.Input[Sequence[pulumi.Input['DiscoveryConfigurationDiscoverySource']]] discovery_sources: The AWS services whose resources are scanned to discover APIs.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] excluded_resources: ARNs of resources to exclude from discovery.
+        :param pulumi.Input[Sequence[pulumi.Input['DiscoveryConfigurationDiscoverySource']]] discovery_sources: The sources APIs are discovered from.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] excluded_resources: The ARNs of resources left out of discovery.
         :param pulumi.Input[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]] tags: The tags associated with the discovery configuration.
         """
         ...
@@ -119,7 +119,7 @@ class DiscoveryConfiguration(pulumi.CustomResource):
                  args: DiscoveryConfigurationArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Resource Type definition for AWS::APIPortal::DiscoveryConfiguration. Represents an API discovery configuration that controls how APIs are discovered in the account
+        Resource Type definition for AWS::APIPortal::DiscoveryConfiguration
 
         :param str resource_name: The name of the resource.
         :param DiscoveryConfigurationArgs args: The arguments to use to populate this resource's properties.
@@ -209,7 +209,7 @@ class DiscoveryConfiguration(pulumi.CustomResource):
     @pulumi.getter(name="createdAt")
     def created_at(self) -> pulumi.Output[_builtins.str]:
         """
-        The timestamp when the discovery configuration was created.
+        When the resource was created.
         """
         return pulumi.get(self, "created_at")
 
@@ -233,7 +233,7 @@ class DiscoveryConfiguration(pulumi.CustomResource):
     @pulumi.getter(name="discoverySources")
     def discovery_sources(self) -> pulumi.Output[Sequence['DiscoveryConfigurationDiscoverySource']]:
         """
-        The AWS services whose resources are scanned to discover APIs.
+        The sources APIs are discovered from.
         """
         return pulumi.get(self, "discovery_sources")
 
@@ -241,7 +241,7 @@ class DiscoveryConfiguration(pulumi.CustomResource):
     @pulumi.getter(name="excludedResources")
     def excluded_resources(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
         """
-        ARNs of resources to exclude from discovery.
+        The ARNs of resources left out of discovery.
         """
         return pulumi.get(self, "excluded_resources")
 
@@ -257,7 +257,7 @@ class DiscoveryConfiguration(pulumi.CustomResource):
     @pulumi.getter(name="updatedAt")
     def updated_at(self) -> pulumi.Output[_builtins.str]:
         """
-        The timestamp when the discovery configuration was last modified.
+        When the resource was last updated.
         """
         return pulumi.get(self, "updated_at")
 

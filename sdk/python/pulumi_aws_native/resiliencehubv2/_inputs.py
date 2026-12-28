@@ -24,6 +24,24 @@ __all__ = [
     'PolicyMultiAzTargetsArgsDict',
     'PolicyMultiRegionTargetsArgs',
     'PolicyMultiRegionTargetsArgsDict',
+    'ScoringConfigurationFailureModeAssessmentArgs',
+    'ScoringConfigurationFailureModeAssessmentArgsDict',
+    'ScoringConfigurationFailureModeAssessmentRecencyArgs',
+    'ScoringConfigurationFailureModeAssessmentRecencyArgsDict',
+    'ScoringConfigurationFailureModeFindingResolutionRateArgs',
+    'ScoringConfigurationFailureModeFindingResolutionRateArgsDict',
+    'ScoringConfigurationFailureModeFindingSeverityArgs',
+    'ScoringConfigurationFailureModeFindingSeverityArgsDict',
+    'ScoringConfigurationPolicyAchievabilityArgs',
+    'ScoringConfigurationPolicyAchievabilityArgsDict',
+    'ScoringConfigurationResilienceTestingArgs',
+    'ScoringConfigurationResilienceTestingArgsDict',
+    'ScoringConfigurationSignalsArgs',
+    'ScoringConfigurationSignalsArgsDict',
+    'ScoringConfigurationTestRunSuccessRateArgs',
+    'ScoringConfigurationTestRunSuccessRateArgsDict',
+    'ScoringConfigurationThresholdsArgs',
+    'ScoringConfigurationThresholdsArgsDict',
     'ServiceAssertionDefinitionArgs',
     'ServiceAssertionDefinitionArgsDict',
     'ServiceAssociatedSystemArgs',
@@ -52,6 +70,8 @@ __all__ = [
     'ServiceResourceTagArgsDict',
     'ServiceS3ReportOutputConfigurationArgs',
     'ServiceS3ReportOutputConfigurationArgsDict',
+    'TestTemplateActionArgs',
+    'TestTemplateActionArgsDict',
 ]
 
 class PolicyAvailabilitySloArgsDict(TypedDict):
@@ -248,6 +268,479 @@ class PolicyMultiRegionTargetsArgs:
     @rto_in_minutes.setter
     def rto_in_minutes(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "rto_in_minutes", value)
+
+
+class ScoringConfigurationFailureModeAssessmentArgsDict(TypedDict):
+    """
+    The signals from failure mode assessments.
+    """
+    failure_mode_assessment_recency: NotRequired[pulumi.Input[Optional['ScoringConfigurationFailureModeAssessmentRecencyArgsDict']]]
+    """
+    How recent the latest failure mode assessment is.
+    """
+    failure_mode_finding_resolution_rate: NotRequired[pulumi.Input[Optional['ScoringConfigurationFailureModeFindingResolutionRateArgsDict']]]
+    """
+    How many findings are resolved within the target time.
+    """
+    failure_mode_finding_severity: NotRequired[pulumi.Input[Optional['ScoringConfigurationFailureModeFindingSeverityArgsDict']]]
+    """
+    How severe the open failure mode findings are.
+    """
+    policy_achievability: NotRequired[pulumi.Input[Optional['ScoringConfigurationPolicyAchievabilityArgsDict']]]
+    """
+    How achievable the policy is.
+    """
+
+@pulumi.input_type
+class ScoringConfigurationFailureModeAssessmentArgs:
+    def __init__(__self__, *,
+                 failure_mode_assessment_recency: pulumi.Input[Optional['ScoringConfigurationFailureModeAssessmentRecencyArgs']] = None,
+                 failure_mode_finding_resolution_rate: pulumi.Input[Optional['ScoringConfigurationFailureModeFindingResolutionRateArgs']] = None,
+                 failure_mode_finding_severity: pulumi.Input[Optional['ScoringConfigurationFailureModeFindingSeverityArgs']] = None,
+                 policy_achievability: pulumi.Input[Optional['ScoringConfigurationPolicyAchievabilityArgs']] = None):
+        """
+        The signals from failure mode assessments.
+
+        :param pulumi.Input['ScoringConfigurationFailureModeAssessmentRecencyArgs'] failure_mode_assessment_recency: How recent the latest failure mode assessment is.
+        :param pulumi.Input['ScoringConfigurationFailureModeFindingResolutionRateArgs'] failure_mode_finding_resolution_rate: How many findings are resolved within the target time.
+        :param pulumi.Input['ScoringConfigurationFailureModeFindingSeverityArgs'] failure_mode_finding_severity: How severe the open failure mode findings are.
+        :param pulumi.Input['ScoringConfigurationPolicyAchievabilityArgs'] policy_achievability: How achievable the policy is.
+        """
+        if failure_mode_assessment_recency is not None:
+            pulumi.set(__self__, "failure_mode_assessment_recency", failure_mode_assessment_recency)
+        if failure_mode_finding_resolution_rate is not None:
+            pulumi.set(__self__, "failure_mode_finding_resolution_rate", failure_mode_finding_resolution_rate)
+        if failure_mode_finding_severity is not None:
+            pulumi.set(__self__, "failure_mode_finding_severity", failure_mode_finding_severity)
+        if policy_achievability is not None:
+            pulumi.set(__self__, "policy_achievability", policy_achievability)
+
+    @_builtins.property
+    @pulumi.getter(name="failureModeAssessmentRecency")
+    def failure_mode_assessment_recency(self) -> pulumi.Input[Optional['ScoringConfigurationFailureModeAssessmentRecencyArgs']]:
+        """
+        How recent the latest failure mode assessment is.
+        """
+        return pulumi.get(self, "failure_mode_assessment_recency")
+
+    @failure_mode_assessment_recency.setter
+    def failure_mode_assessment_recency(self, value: pulumi.Input[Optional['ScoringConfigurationFailureModeAssessmentRecencyArgs']]):
+        pulumi.set(self, "failure_mode_assessment_recency", value)
+
+    @_builtins.property
+    @pulumi.getter(name="failureModeFindingResolutionRate")
+    def failure_mode_finding_resolution_rate(self) -> pulumi.Input[Optional['ScoringConfigurationFailureModeFindingResolutionRateArgs']]:
+        """
+        How many findings are resolved within the target time.
+        """
+        return pulumi.get(self, "failure_mode_finding_resolution_rate")
+
+    @failure_mode_finding_resolution_rate.setter
+    def failure_mode_finding_resolution_rate(self, value: pulumi.Input[Optional['ScoringConfigurationFailureModeFindingResolutionRateArgs']]):
+        pulumi.set(self, "failure_mode_finding_resolution_rate", value)
+
+    @_builtins.property
+    @pulumi.getter(name="failureModeFindingSeverity")
+    def failure_mode_finding_severity(self) -> pulumi.Input[Optional['ScoringConfigurationFailureModeFindingSeverityArgs']]:
+        """
+        How severe the open failure mode findings are.
+        """
+        return pulumi.get(self, "failure_mode_finding_severity")
+
+    @failure_mode_finding_severity.setter
+    def failure_mode_finding_severity(self, value: pulumi.Input[Optional['ScoringConfigurationFailureModeFindingSeverityArgs']]):
+        pulumi.set(self, "failure_mode_finding_severity", value)
+
+    @_builtins.property
+    @pulumi.getter(name="policyAchievability")
+    def policy_achievability(self) -> pulumi.Input[Optional['ScoringConfigurationPolicyAchievabilityArgs']]:
+        """
+        How achievable the policy is.
+        """
+        return pulumi.get(self, "policy_achievability")
+
+    @policy_achievability.setter
+    def policy_achievability(self, value: pulumi.Input[Optional['ScoringConfigurationPolicyAchievabilityArgs']]):
+        pulumi.set(self, "policy_achievability", value)
+
+
+class ScoringConfigurationFailureModeAssessmentRecencyArgsDict(TypedDict):
+    """
+    How recent the latest failure mode assessment is.
+    """
+    staleness_threshold_days: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The number of days after which an assessment counts as stale.
+    """
+    status: NotRequired[pulumi.Input[Optional['ScoringConfigurationSignalStatus']]]
+    weight: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+
+@pulumi.input_type
+class ScoringConfigurationFailureModeAssessmentRecencyArgs:
+    def __init__(__self__, *,
+                 staleness_threshold_days: pulumi.Input[Optional[_builtins.int]] = None,
+                 status: pulumi.Input[Optional['ScoringConfigurationSignalStatus']] = None,
+                 weight: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        How recent the latest failure mode assessment is.
+
+        :param pulumi.Input[_builtins.int] staleness_threshold_days: The number of days after which an assessment counts as stale.
+        """
+        if staleness_threshold_days is not None:
+            pulumi.set(__self__, "staleness_threshold_days", staleness_threshold_days)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+        if weight is not None:
+            pulumi.set(__self__, "weight", weight)
+
+    @_builtins.property
+    @pulumi.getter(name="stalenessThresholdDays")
+    def staleness_threshold_days(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The number of days after which an assessment counts as stale.
+        """
+        return pulumi.get(self, "staleness_threshold_days")
+
+    @staleness_threshold_days.setter
+    def staleness_threshold_days(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "staleness_threshold_days", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> pulumi.Input[Optional['ScoringConfigurationSignalStatus']]:
+        return pulumi.get(self, "status")
+
+    @status.setter
+    def status(self, value: pulumi.Input[Optional['ScoringConfigurationSignalStatus']]):
+        pulumi.set(self, "status", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def weight(self) -> pulumi.Input[Optional[_builtins.int]]:
+        return pulumi.get(self, "weight")
+
+    @weight.setter
+    def weight(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "weight", value)
+
+
+class ScoringConfigurationFailureModeFindingResolutionRateArgsDict(TypedDict):
+    """
+    How many findings are resolved within the target time.
+    """
+    resolution_target_days: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The number of days within which a finding should be resolved.
+    """
+    status: NotRequired[pulumi.Input[Optional['ScoringConfigurationSignalStatus']]]
+    weight: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+
+@pulumi.input_type
+class ScoringConfigurationFailureModeFindingResolutionRateArgs:
+    def __init__(__self__, *,
+                 resolution_target_days: pulumi.Input[Optional[_builtins.int]] = None,
+                 status: pulumi.Input[Optional['ScoringConfigurationSignalStatus']] = None,
+                 weight: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        How many findings are resolved within the target time.
+
+        :param pulumi.Input[_builtins.int] resolution_target_days: The number of days within which a finding should be resolved.
+        """
+        if resolution_target_days is not None:
+            pulumi.set(__self__, "resolution_target_days", resolution_target_days)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+        if weight is not None:
+            pulumi.set(__self__, "weight", weight)
+
+    @_builtins.property
+    @pulumi.getter(name="resolutionTargetDays")
+    def resolution_target_days(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The number of days within which a finding should be resolved.
+        """
+        return pulumi.get(self, "resolution_target_days")
+
+    @resolution_target_days.setter
+    def resolution_target_days(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "resolution_target_days", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> pulumi.Input[Optional['ScoringConfigurationSignalStatus']]:
+        return pulumi.get(self, "status")
+
+    @status.setter
+    def status(self, value: pulumi.Input[Optional['ScoringConfigurationSignalStatus']]):
+        pulumi.set(self, "status", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def weight(self) -> pulumi.Input[Optional[_builtins.int]]:
+        return pulumi.get(self, "weight")
+
+    @weight.setter
+    def weight(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "weight", value)
+
+
+class ScoringConfigurationFailureModeFindingSeverityArgsDict(TypedDict):
+    """
+    How severe the open failure mode findings are.
+    """
+    status: NotRequired[pulumi.Input[Optional['ScoringConfigurationSignalStatus']]]
+    weight: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+
+@pulumi.input_type
+class ScoringConfigurationFailureModeFindingSeverityArgs:
+    def __init__(__self__, *,
+                 status: pulumi.Input[Optional['ScoringConfigurationSignalStatus']] = None,
+                 weight: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        How severe the open failure mode findings are.
+        """
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+        if weight is not None:
+            pulumi.set(__self__, "weight", weight)
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> pulumi.Input[Optional['ScoringConfigurationSignalStatus']]:
+        return pulumi.get(self, "status")
+
+    @status.setter
+    def status(self, value: pulumi.Input[Optional['ScoringConfigurationSignalStatus']]):
+        pulumi.set(self, "status", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def weight(self) -> pulumi.Input[Optional[_builtins.int]]:
+        return pulumi.get(self, "weight")
+
+    @weight.setter
+    def weight(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "weight", value)
+
+
+class ScoringConfigurationPolicyAchievabilityArgsDict(TypedDict):
+    """
+    How achievable the policy is.
+    """
+    status: NotRequired[pulumi.Input[Optional['ScoringConfigurationSignalStatus']]]
+    weight: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+
+@pulumi.input_type
+class ScoringConfigurationPolicyAchievabilityArgs:
+    def __init__(__self__, *,
+                 status: pulumi.Input[Optional['ScoringConfigurationSignalStatus']] = None,
+                 weight: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        How achievable the policy is.
+        """
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+        if weight is not None:
+            pulumi.set(__self__, "weight", weight)
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> pulumi.Input[Optional['ScoringConfigurationSignalStatus']]:
+        return pulumi.get(self, "status")
+
+    @status.setter
+    def status(self, value: pulumi.Input[Optional['ScoringConfigurationSignalStatus']]):
+        pulumi.set(self, "status", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def weight(self) -> pulumi.Input[Optional[_builtins.int]]:
+        return pulumi.get(self, "weight")
+
+    @weight.setter
+    def weight(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "weight", value)
+
+
+class ScoringConfigurationResilienceTestingArgsDict(TypedDict):
+    """
+    The signals from resilience tests.
+    """
+    test_run_success_rate: NotRequired[pulumi.Input[Optional['ScoringConfigurationTestRunSuccessRateArgsDict']]]
+    """
+    The success rate of test runs.
+    """
+
+@pulumi.input_type
+class ScoringConfigurationResilienceTestingArgs:
+    def __init__(__self__, *,
+                 test_run_success_rate: pulumi.Input[Optional['ScoringConfigurationTestRunSuccessRateArgs']] = None):
+        """
+        The signals from resilience tests.
+
+        :param pulumi.Input['ScoringConfigurationTestRunSuccessRateArgs'] test_run_success_rate: The success rate of test runs.
+        """
+        if test_run_success_rate is not None:
+            pulumi.set(__self__, "test_run_success_rate", test_run_success_rate)
+
+    @_builtins.property
+    @pulumi.getter(name="testRunSuccessRate")
+    def test_run_success_rate(self) -> pulumi.Input[Optional['ScoringConfigurationTestRunSuccessRateArgs']]:
+        """
+        The success rate of test runs.
+        """
+        return pulumi.get(self, "test_run_success_rate")
+
+    @test_run_success_rate.setter
+    def test_run_success_rate(self, value: pulumi.Input[Optional['ScoringConfigurationTestRunSuccessRateArgs']]):
+        pulumi.set(self, "test_run_success_rate", value)
+
+
+class ScoringConfigurationSignalsArgsDict(TypedDict):
+    """
+    The signals that make up the score.
+    """
+    failure_mode_assessment: NotRequired[pulumi.Input[Optional['ScoringConfigurationFailureModeAssessmentArgsDict']]]
+    """
+    The signals from failure mode assessments.
+    """
+    resilience_testing: NotRequired[pulumi.Input[Optional['ScoringConfigurationResilienceTestingArgsDict']]]
+    """
+    The signals from resilience tests.
+    """
+
+@pulumi.input_type
+class ScoringConfigurationSignalsArgs:
+    def __init__(__self__, *,
+                 failure_mode_assessment: pulumi.Input[Optional['ScoringConfigurationFailureModeAssessmentArgs']] = None,
+                 resilience_testing: pulumi.Input[Optional['ScoringConfigurationResilienceTestingArgs']] = None):
+        """
+        The signals that make up the score.
+
+        :param pulumi.Input['ScoringConfigurationFailureModeAssessmentArgs'] failure_mode_assessment: The signals from failure mode assessments.
+        :param pulumi.Input['ScoringConfigurationResilienceTestingArgs'] resilience_testing: The signals from resilience tests.
+        """
+        if failure_mode_assessment is not None:
+            pulumi.set(__self__, "failure_mode_assessment", failure_mode_assessment)
+        if resilience_testing is not None:
+            pulumi.set(__self__, "resilience_testing", resilience_testing)
+
+    @_builtins.property
+    @pulumi.getter(name="failureModeAssessment")
+    def failure_mode_assessment(self) -> pulumi.Input[Optional['ScoringConfigurationFailureModeAssessmentArgs']]:
+        """
+        The signals from failure mode assessments.
+        """
+        return pulumi.get(self, "failure_mode_assessment")
+
+    @failure_mode_assessment.setter
+    def failure_mode_assessment(self, value: pulumi.Input[Optional['ScoringConfigurationFailureModeAssessmentArgs']]):
+        pulumi.set(self, "failure_mode_assessment", value)
+
+    @_builtins.property
+    @pulumi.getter(name="resilienceTesting")
+    def resilience_testing(self) -> pulumi.Input[Optional['ScoringConfigurationResilienceTestingArgs']]:
+        """
+        The signals from resilience tests.
+        """
+        return pulumi.get(self, "resilience_testing")
+
+    @resilience_testing.setter
+    def resilience_testing(self, value: pulumi.Input[Optional['ScoringConfigurationResilienceTestingArgs']]):
+        pulumi.set(self, "resilience_testing", value)
+
+
+class ScoringConfigurationTestRunSuccessRateArgsDict(TypedDict):
+    """
+    The success rate of test runs.
+    """
+    status: NotRequired[pulumi.Input[Optional['ScoringConfigurationSignalStatus']]]
+    weight: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+
+@pulumi.input_type
+class ScoringConfigurationTestRunSuccessRateArgs:
+    def __init__(__self__, *,
+                 status: pulumi.Input[Optional['ScoringConfigurationSignalStatus']] = None,
+                 weight: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        The success rate of test runs.
+        """
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+        if weight is not None:
+            pulumi.set(__self__, "weight", weight)
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> pulumi.Input[Optional['ScoringConfigurationSignalStatus']]:
+        return pulumi.get(self, "status")
+
+    @status.setter
+    def status(self, value: pulumi.Input[Optional['ScoringConfigurationSignalStatus']]):
+        pulumi.set(self, "status", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def weight(self) -> pulumi.Input[Optional[_builtins.int]]:
+        return pulumi.get(self, "weight")
+
+    @weight.setter
+    def weight(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "weight", value)
+
+
+class ScoringConfigurationThresholdsArgsDict(TypedDict):
+    """
+    The minimum scores of the GOOD and FAIR bands. Good must be greater than Fair.
+    """
+    fair: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The minimum score of the FAIR band.
+    """
+    good: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The minimum score of the GOOD band.
+    """
+
+@pulumi.input_type
+class ScoringConfigurationThresholdsArgs:
+    def __init__(__self__, *,
+                 fair: pulumi.Input[Optional[_builtins.int]] = None,
+                 good: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        The minimum scores of the GOOD and FAIR bands. Good must be greater than Fair.
+
+        :param pulumi.Input[_builtins.int] fair: The minimum score of the FAIR band.
+        :param pulumi.Input[_builtins.int] good: The minimum score of the GOOD band.
+        """
+        if fair is not None:
+            pulumi.set(__self__, "fair", fair)
+        if good is not None:
+            pulumi.set(__self__, "good", good)
+
+    @_builtins.property
+    @pulumi.getter
+    def fair(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The minimum score of the FAIR band.
+        """
+        return pulumi.get(self, "fair")
+
+    @fair.setter
+    def fair(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "fair", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def good(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The minimum score of the GOOD band.
+        """
+        return pulumi.get(self, "good")
+
+    @good.setter
+    def good(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "good", value)
 
 
 class ServiceAssertionDefinitionArgsDict(TypedDict):
@@ -934,5 +1427,92 @@ class ServiceS3ReportOutputConfigurationArgs:
     @bucket_path.setter
     def bucket_path(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "bucket_path", value)
+
+
+class TestTemplateActionArgsDict(TypedDict):
+    action_id: pulumi.Input[_builtins.str]
+    """
+    The AWS FIS action ID, for example aws:ec2:stop-instances.
+    """
+    action_name: pulumi.Input[_builtins.str]
+    """
+    A name for the action, unique within the template.
+    """
+    parameters: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    """
+    The AWS FIS action parameters.
+    """
+    start_after: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    The names of the actions that must finish before this action starts.
+    """
+
+@pulumi.input_type
+class TestTemplateActionArgs:
+    def __init__(__self__, *,
+                 action_id: pulumi.Input[_builtins.str],
+                 action_name: pulumi.Input[_builtins.str],
+                 parameters: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 start_after: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
+        """
+        :param pulumi.Input[_builtins.str] action_id: The AWS FIS action ID, for example aws:ec2:stop-instances.
+        :param pulumi.Input[_builtins.str] action_name: A name for the action, unique within the template.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] parameters: The AWS FIS action parameters.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] start_after: The names of the actions that must finish before this action starts.
+        """
+        pulumi.set(__self__, "action_id", action_id)
+        pulumi.set(__self__, "action_name", action_name)
+        if parameters is not None:
+            pulumi.set(__self__, "parameters", parameters)
+        if start_after is not None:
+            pulumi.set(__self__, "start_after", start_after)
+
+    @_builtins.property
+    @pulumi.getter(name="actionId")
+    def action_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        The AWS FIS action ID, for example aws:ec2:stop-instances.
+        """
+        return pulumi.get(self, "action_id")
+
+    @action_id.setter
+    def action_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "action_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="actionName")
+    def action_name(self) -> pulumi.Input[_builtins.str]:
+        """
+        A name for the action, unique within the template.
+        """
+        return pulumi.get(self, "action_name")
+
+    @action_name.setter
+    def action_name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "action_name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def parameters(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        The AWS FIS action parameters.
+        """
+        return pulumi.get(self, "parameters")
+
+    @parameters.setter
+    def parameters(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "parameters", value)
+
+    @_builtins.property
+    @pulumi.getter(name="startAfter")
+    def start_after(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        The names of the actions that must finish before this action starts.
+        """
+        return pulumi.get(self, "start_after")
+
+    @start_after.setter
+    def start_after(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "start_after", value)
 
 

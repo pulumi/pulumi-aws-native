@@ -50,6 +50,8 @@ type Stack struct {
 	Tags aws.TagArrayOutput `pulumi:"tags"`
 	// The actions that are enabled or disabled for users during their streaming sessions. By default, these actions are enabled.
 	UserSettings StackUserSettingArrayOutput `pulumi:"userSettings"`
+	// The WebAuthn redirection settings for the stack. With WebAuthn redirection, your users can complete passkey and security-key authentication from a streaming session by using an authenticator attached to their local device.
+	WebAuthnRedirection StackWebAuthnRedirectionPtrOutput `pulumi:"webAuthnRedirection"`
 }
 
 // NewStack registers a new resource with the given unique name, arguments, and options.
@@ -136,6 +138,8 @@ type stackArgs struct {
 	Tags []aws.Tag `pulumi:"tags"`
 	// The actions that are enabled or disabled for users during their streaming sessions. By default, these actions are enabled.
 	UserSettings []StackUserSetting `pulumi:"userSettings"`
+	// The WebAuthn redirection settings for the stack. With WebAuthn redirection, your users can complete passkey and security-key authentication from a streaming session by using an authenticator attached to their local device.
+	WebAuthnRedirection *StackWebAuthnRedirection `pulumi:"webAuthnRedirection"`
 }
 
 // The set of arguments for constructing a Stack resource.
@@ -174,6 +178,8 @@ type StackArgs struct {
 	Tags aws.TagArrayInput
 	// The actions that are enabled or disabled for users during their streaming sessions. By default, these actions are enabled.
 	UserSettings StackUserSettingArrayInput
+	// The WebAuthn redirection settings for the stack. With WebAuthn redirection, your users can complete passkey and security-key authentication from a streaming session by using an authenticator attached to their local device.
+	WebAuthnRedirection StackWebAuthnRedirectionPtrInput
 }
 
 func (StackArgs) ElementType() reflect.Type {
@@ -296,6 +302,11 @@ func (o StackOutput) Tags() aws.TagArrayOutput {
 // The actions that are enabled or disabled for users during their streaming sessions. By default, these actions are enabled.
 func (o StackOutput) UserSettings() StackUserSettingArrayOutput {
 	return o.ApplyT(func(v *Stack) StackUserSettingArrayOutput { return v.UserSettings }).(StackUserSettingArrayOutput)
+}
+
+// The WebAuthn redirection settings for the stack. With WebAuthn redirection, your users can complete passkey and security-key authentication from a streaming session by using an authenticator attached to their local device.
+func (o StackOutput) WebAuthnRedirection() StackWebAuthnRedirectionPtrOutput {
+	return o.ApplyT(func(v *Stack) StackWebAuthnRedirectionPtrOutput { return v.WebAuthnRedirection }).(StackWebAuthnRedirectionPtrOutput)
 }
 
 func init() {

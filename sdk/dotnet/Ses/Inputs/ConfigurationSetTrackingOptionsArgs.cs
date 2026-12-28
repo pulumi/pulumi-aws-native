@@ -27,6 +27,9 @@ namespace Pulumi.AwsNative.Ses.Inputs
         [Input("httpsPolicy")]
         public Input<string>? HttpsPolicy { get; set; }
 
+        [Input("messageThreading")]
+        public Input<Inputs.ConfigurationSetMessageThreadingArgs>? MessageThreading { get; set; }
+
         public ConfigurationSetTrackingOptionsArgs()
         {
         }

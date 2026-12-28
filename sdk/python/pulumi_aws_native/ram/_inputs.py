@@ -16,9 +16,140 @@ from .. import _utilities
 from ._enums import *
 
 __all__ = [
+    'PermissionAssociationPermissionTemplateParameterArgs',
+    'PermissionAssociationPermissionTemplateParameterArgsDict',
+    'PermissionTemplateParameterDeclarationArgs',
+    'PermissionTemplateParameterDeclarationArgsDict',
     'ResourceShareConfigurationArgs',
     'ResourceShareConfigurationArgsDict',
+    'ResourceSharePermissionArnTemplateParametersArgs',
+    'ResourceSharePermissionArnTemplateParametersArgsDict',
+    'ResourceSharePermissionTemplateParameterArgs',
+    'ResourceSharePermissionTemplateParameterArgsDict',
 ]
+
+class PermissionAssociationPermissionTemplateParameterArgsDict(TypedDict):
+    """
+    Specifies a template parameter name and its associated values for a managed permission.
+    """
+    name: pulumi.Input[_builtins.str]
+    """
+    The name of the template parameter.
+    """
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    The values for the template parameter.
+    """
+
+@pulumi.input_type
+class PermissionAssociationPermissionTemplateParameterArgs:
+    def __init__(__self__, *,
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        """
+        Specifies a template parameter name and its associated values for a managed permission.
+
+        :param pulumi.Input[_builtins.str] name: The name of the template parameter.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: The values for the template parameter.
+        """
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "values", values)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[_builtins.str]:
+        """
+        The name of the template parameter.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        The values for the template parameter.
+        """
+        return pulumi.get(self, "values")
+
+    @values.setter
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "values", value)
+
+
+class PermissionTemplateParameterDeclarationArgsDict(TypedDict):
+    """
+    A template parameter declared by a customer managed permission's policy template. The name is used as the placeholder in the policy template using the syntax @{parameterName}.
+    """
+    description: pulumi.Input[_builtins.str]
+    """
+    A description of the template parameter that helps consumers understand what value to provide.
+    """
+    name: pulumi.Input[_builtins.str]
+    """
+    The name of the template parameter.
+    """
+    type: pulumi.Input['PermissionTemplateParameterDeclarationType']
+    """
+    The type of the template parameter. STRING substitutes a single string value directly into the template; STRING_LIST expands one or more string values to an array in the rendered policy.
+    """
+
+@pulumi.input_type
+class PermissionTemplateParameterDeclarationArgs:
+    def __init__(__self__, *,
+                 description: pulumi.Input[_builtins.str],
+                 name: pulumi.Input[_builtins.str],
+                 type: pulumi.Input['PermissionTemplateParameterDeclarationType']):
+        """
+        A template parameter declared by a customer managed permission's policy template. The name is used as the placeholder in the policy template using the syntax @{parameterName}.
+
+        :param pulumi.Input[_builtins.str] description: A description of the template parameter that helps consumers understand what value to provide.
+        :param pulumi.Input[_builtins.str] name: The name of the template parameter.
+        :param pulumi.Input['PermissionTemplateParameterDeclarationType'] type: The type of the template parameter. STRING substitutes a single string value directly into the template; STRING_LIST expands one or more string values to an array in the rendered policy.
+        """
+        pulumi.set(__self__, "description", description)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> pulumi.Input[_builtins.str]:
+        """
+        A description of the template parameter that helps consumers understand what value to provide.
+        """
+        return pulumi.get(self, "description")
+
+    @description.setter
+    def description(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "description", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[_builtins.str]:
+        """
+        The name of the template parameter.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input['PermissionTemplateParameterDeclarationType']:
+        """
+        The type of the template parameter. STRING substitutes a single string value directly into the template; STRING_LIST expands one or more string values to an array in the rendered policy.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input['PermissionTemplateParameterDeclarationType']):
+        pulumi.set(self, "type", value)
+
 
 class ResourceShareConfigurationArgsDict(TypedDict):
     """
@@ -72,5 +203,110 @@ class ResourceShareConfigurationArgs:
     @retain_sharing_on_account_leave_organization.setter
     def retain_sharing_on_account_leave_organization(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "retain_sharing_on_account_leave_organization", value)
+
+
+class ResourceSharePermissionArnTemplateParametersArgsDict(TypedDict):
+    """
+    Specifies a permission ARN and its template parameters for a resource share.
+    """
+    permission_arn: pulumi.Input[_builtins.str]
+    """
+    The Amazon Resource Name (ARN) of the permission.
+    """
+    permission_template_parameters: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['ResourceSharePermissionTemplateParameterArgsDict']]]]]
+    """
+    The template parameters for the permission.
+    """
+
+@pulumi.input_type
+class ResourceSharePermissionArnTemplateParametersArgs:
+    def __init__(__self__, *,
+                 permission_arn: pulumi.Input[_builtins.str],
+                 permission_template_parameters: pulumi.Input[Optional[Sequence[pulumi.Input['ResourceSharePermissionTemplateParameterArgs']]]] = None):
+        """
+        Specifies a permission ARN and its template parameters for a resource share.
+
+        :param pulumi.Input[_builtins.str] permission_arn: The Amazon Resource Name (ARN) of the permission.
+        :param pulumi.Input[Sequence[pulumi.Input['ResourceSharePermissionTemplateParameterArgs']]] permission_template_parameters: The template parameters for the permission.
+        """
+        pulumi.set(__self__, "permission_arn", permission_arn)
+        if permission_template_parameters is not None:
+            pulumi.set(__self__, "permission_template_parameters", permission_template_parameters)
+
+    @_builtins.property
+    @pulumi.getter(name="permissionArn")
+    def permission_arn(self) -> pulumi.Input[_builtins.str]:
+        """
+        The Amazon Resource Name (ARN) of the permission.
+        """
+        return pulumi.get(self, "permission_arn")
+
+    @permission_arn.setter
+    def permission_arn(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "permission_arn", value)
+
+    @_builtins.property
+    @pulumi.getter(name="permissionTemplateParameters")
+    def permission_template_parameters(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ResourceSharePermissionTemplateParameterArgs']]]]:
+        """
+        The template parameters for the permission.
+        """
+        return pulumi.get(self, "permission_template_parameters")
+
+    @permission_template_parameters.setter
+    def permission_template_parameters(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ResourceSharePermissionTemplateParameterArgs']]]]):
+        pulumi.set(self, "permission_template_parameters", value)
+
+
+class ResourceSharePermissionTemplateParameterArgsDict(TypedDict):
+    """
+    A single template parameter name and its values for a managed permission.
+    """
+    name: pulumi.Input[_builtins.str]
+    """
+    The name of the template parameter.
+    """
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    The values for the template parameter.
+    """
+
+@pulumi.input_type
+class ResourceSharePermissionTemplateParameterArgs:
+    def __init__(__self__, *,
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        """
+        A single template parameter name and its values for a managed permission.
+
+        :param pulumi.Input[_builtins.str] name: The name of the template parameter.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: The values for the template parameter.
+        """
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "values", values)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[_builtins.str]:
+        """
+        The name of the template parameter.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        The values for the template parameter.
+        """
+        return pulumi.get(self, "values")
+
+    @values.setter
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "values", value)
 
 

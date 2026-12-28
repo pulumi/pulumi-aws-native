@@ -559,4 +559,74 @@ namespace Pulumi.AwsNative.Chime
 
         public override string ToString() => _value;
     }
+
+    /// <summary>
+    /// The AWS Region in which the Voice Connector is created.
+    /// </summary>
+    [EnumType]
+    public readonly struct VoiceConnectorAwsRegion : IEquatable<VoiceConnectorAwsRegion>
+    {
+        private readonly string _value;
+
+        private VoiceConnectorAwsRegion(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static VoiceConnectorAwsRegion UsEast1 { get; } = new VoiceConnectorAwsRegion("us-east-1");
+        public static VoiceConnectorAwsRegion UsWest2 { get; } = new VoiceConnectorAwsRegion("us-west-2");
+        public static VoiceConnectorAwsRegion CaCentral1 { get; } = new VoiceConnectorAwsRegion("ca-central-1");
+        public static VoiceConnectorAwsRegion EuCentral1 { get; } = new VoiceConnectorAwsRegion("eu-central-1");
+        public static VoiceConnectorAwsRegion EuWest1 { get; } = new VoiceConnectorAwsRegion("eu-west-1");
+        public static VoiceConnectorAwsRegion EuWest2 { get; } = new VoiceConnectorAwsRegion("eu-west-2");
+        public static VoiceConnectorAwsRegion ApNortheast2 { get; } = new VoiceConnectorAwsRegion("ap-northeast-2");
+        public static VoiceConnectorAwsRegion ApNortheast1 { get; } = new VoiceConnectorAwsRegion("ap-northeast-1");
+        public static VoiceConnectorAwsRegion ApSoutheast1 { get; } = new VoiceConnectorAwsRegion("ap-southeast-1");
+        public static VoiceConnectorAwsRegion ApSoutheast2 { get; } = new VoiceConnectorAwsRegion("ap-southeast-2");
+
+        public static bool operator ==(VoiceConnectorAwsRegion left, VoiceConnectorAwsRegion right) => left.Equals(right);
+        public static bool operator !=(VoiceConnectorAwsRegion left, VoiceConnectorAwsRegion right) => !left.Equals(right);
+
+        public static explicit operator string(VoiceConnectorAwsRegion value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is VoiceConnectorAwsRegion other && Equals(other);
+        public bool Equals(VoiceConnectorAwsRegion other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The type of network for the Voice Connector.
+    /// </summary>
+    [EnumType]
+    public readonly struct VoiceConnectorNetworkType : IEquatable<VoiceConnectorNetworkType>
+    {
+        private readonly string _value;
+
+        private VoiceConnectorNetworkType(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static VoiceConnectorNetworkType Ipv4Only { get; } = new VoiceConnectorNetworkType("IPV4_ONLY");
+        public static VoiceConnectorNetworkType DualStack { get; } = new VoiceConnectorNetworkType("DUAL_STACK");
+
+        public static bool operator ==(VoiceConnectorNetworkType left, VoiceConnectorNetworkType right) => left.Equals(right);
+        public static bool operator !=(VoiceConnectorNetworkType left, VoiceConnectorNetworkType right) => !left.Equals(right);
+
+        public static explicit operator string(VoiceConnectorNetworkType value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is VoiceConnectorNetworkType other && Equals(other);
+        public bool Equals(VoiceConnectorNetworkType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
 }

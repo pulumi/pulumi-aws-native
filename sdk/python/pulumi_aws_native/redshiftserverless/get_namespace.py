@@ -26,7 +26,7 @@ __all__ = [
 
 @pulumi.output_type
 class GetNamespaceResult:
-    def __init__(__self__, admin_password_secret_kms_key_id=None, admin_username=None, db_name=None, default_iam_role_arn=None, iam_roles=None, kms_key_id=None, log_exports=None, namespace=None, namespace_resource_policy=None, snapshot_copy_configurations=None, tags=None):
+    def __init__(__self__, admin_password_secret_kms_key_id=None, admin_username=None, db_name=None, default_iam_role_arn=None, iam_roles=None, kms_key_id=None, log_exports=None, namespace=None, namespace_resource_policy=None, snapshot_copy_configurations=None, system_table_integration=None, tags=None):
         if admin_password_secret_kms_key_id and not isinstance(admin_password_secret_kms_key_id, str):
             raise TypeError("Expected argument 'admin_password_secret_kms_key_id' to be a str")
         pulumi.set(__self__, "admin_password_secret_kms_key_id", admin_password_secret_kms_key_id)
@@ -57,6 +57,9 @@ class GetNamespaceResult:
         if snapshot_copy_configurations and not isinstance(snapshot_copy_configurations, list):
             raise TypeError("Expected argument 'snapshot_copy_configurations' to be a list")
         pulumi.set(__self__, "snapshot_copy_configurations", snapshot_copy_configurations)
+        if system_table_integration and not isinstance(system_table_integration, dict):
+            raise TypeError("Expected argument 'system_table_integration' to be a dict")
+        pulumi.set(__self__, "system_table_integration", system_table_integration)
         if tags and not isinstance(tags, list):
             raise TypeError("Expected argument 'tags' to be a list")
         pulumi.set(__self__, "tags", tags)
@@ -144,6 +147,11 @@ class GetNamespaceResult:
         return pulumi.get(self, "snapshot_copy_configurations")
 
     @_builtins.property
+    @pulumi.getter(name="systemTableIntegration")
+    def system_table_integration(self) -> Optional['outputs.NamespaceSystemTableIntegration']:
+        return pulumi.get(self, "system_table_integration")
+
+    @_builtins.property
     @pulumi.getter
     def tags(self) -> Optional[Sequence['_root_outputs.Tag']]:
         """
@@ -168,6 +176,7 @@ class AwaitableGetNamespaceResult(GetNamespaceResult):
             namespace=self.namespace,
             namespace_resource_policy=self.namespace_resource_policy,
             snapshot_copy_configurations=self.snapshot_copy_configurations,
+            system_table_integration=self.system_table_integration,
             tags=self.tags)
 
 
@@ -194,6 +203,7 @@ def get_namespace(namespace_name: Optional[_builtins.str] = None,
         namespace=pulumi.get(__ret__, 'namespace'),
         namespace_resource_policy=pulumi.get(__ret__, 'namespace_resource_policy'),
         snapshot_copy_configurations=pulumi.get(__ret__, 'snapshot_copy_configurations'),
+        system_table_integration=pulumi.get(__ret__, 'system_table_integration'),
         tags=pulumi.get(__ret__, 'tags'))
 def get_namespace_output(namespace_name: pulumi.Input[Optional[_builtins.str]] = None,
                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetNamespaceResult]:
@@ -217,4 +227,5 @@ def get_namespace_output(namespace_name: pulumi.Input[Optional[_builtins.str]] =
         namespace=pulumi.get(__response__, 'namespace'),
         namespace_resource_policy=pulumi.get(__response__, 'namespace_resource_policy'),
         snapshot_copy_configurations=pulumi.get(__response__, 'snapshot_copy_configurations'),
+        system_table_integration=pulumi.get(__response__, 'system_table_integration'),
         tags=pulumi.get(__response__, 'tags')))

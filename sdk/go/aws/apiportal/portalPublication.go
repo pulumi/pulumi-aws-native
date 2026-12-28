@@ -12,15 +12,15 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Resource Type definition for AWS::APIPortal::PortalPublication. Drives the publish/unpublish lifecycle of an AWS::APIPortal::Portal. A separate resource keyed on PortalArn with a customer-controlled ChangeToken as the change-trigger. Customers may set ChangeToken to a literal value, a CFN parameter (manual republish), or a Fn::Sub-composed string referencing dependent resources' UpdatedAt attributes (auto-republish through CFN's dependency graph).
+// Resource Type definition for AWS::APIPortal::PortalPublication
 type PortalPublication struct {
 	pulumi.CustomResourceState
 
-	// Customer-supplied change-trigger string. Any change forces a republish on UpdateHandler. Customers may set this to a literal token, a CFN parameter, or a Fn::Sub-composed string (for example, a concatenation of dependent resources' UpdatedAt attributes) to chain republish through CFN's dependency graph.
+	// Customer-supplied change-trigger string. Any change forces a republish on UpdateHandler. Customers may set this to a literal token or to a Fn::Sub-composed string (for example, a concatenation of dependent resources' UpdatedAt attributes).
 	ChangeToken pulumi.StringOutput `pulumi:"changeToken"`
-	// A description of the changes made in this published version. Forwarded to PublishPortal.description.
+	// A description of this publish request, up to 1024 characters.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// The ARN of the parent portal that this PortalPublication targets.
+	// The ARN of the portal.
 	PortalArn pulumi.StringOutput `pulumi:"portalArn"`
 }
 
@@ -80,21 +80,21 @@ func PortalPublicationExists(ctx *pulumi.Context,
 }
 
 type portalPublicationArgs struct {
-	// Customer-supplied change-trigger string. Any change forces a republish on UpdateHandler. Customers may set this to a literal token, a CFN parameter, or a Fn::Sub-composed string (for example, a concatenation of dependent resources' UpdatedAt attributes) to chain republish through CFN's dependency graph.
+	// Customer-supplied change-trigger string. Any change forces a republish on UpdateHandler. Customers may set this to a literal token or to a Fn::Sub-composed string (for example, a concatenation of dependent resources' UpdatedAt attributes).
 	ChangeToken string `pulumi:"changeToken"`
-	// A description of the changes made in this published version. Forwarded to PublishPortal.description.
+	// A description of this publish request, up to 1024 characters.
 	Description *string `pulumi:"description"`
-	// The ARN of the parent portal that this PortalPublication targets.
+	// The ARN of the portal.
 	PortalArn string `pulumi:"portalArn"`
 }
 
 // The set of arguments for constructing a PortalPublication resource.
 type PortalPublicationArgs struct {
-	// Customer-supplied change-trigger string. Any change forces a republish on UpdateHandler. Customers may set this to a literal token, a CFN parameter, or a Fn::Sub-composed string (for example, a concatenation of dependent resources' UpdatedAt attributes) to chain republish through CFN's dependency graph.
+	// Customer-supplied change-trigger string. Any change forces a republish on UpdateHandler. Customers may set this to a literal token or to a Fn::Sub-composed string (for example, a concatenation of dependent resources' UpdatedAt attributes).
 	ChangeToken pulumi.StringInput
-	// A description of the changes made in this published version. Forwarded to PublishPortal.description.
+	// A description of this publish request, up to 1024 characters.
 	Description pulumi.StringPtrInput
-	// The ARN of the parent portal that this PortalPublication targets.
+	// The ARN of the portal.
 	PortalArn pulumi.StringInput
 }
 
@@ -135,17 +135,17 @@ func (o PortalPublicationOutput) ToPortalPublicationOutputWithContext(ctx contex
 	return o
 }
 
-// Customer-supplied change-trigger string. Any change forces a republish on UpdateHandler. Customers may set this to a literal token, a CFN parameter, or a Fn::Sub-composed string (for example, a concatenation of dependent resources' UpdatedAt attributes) to chain republish through CFN's dependency graph.
+// Customer-supplied change-trigger string. Any change forces a republish on UpdateHandler. Customers may set this to a literal token or to a Fn::Sub-composed string (for example, a concatenation of dependent resources' UpdatedAt attributes).
 func (o PortalPublicationOutput) ChangeToken() pulumi.StringOutput {
 	return o.ApplyT(func(v *PortalPublication) pulumi.StringOutput { return v.ChangeToken }).(pulumi.StringOutput)
 }
 
-// A description of the changes made in this published version. Forwarded to PublishPortal.description.
+// A description of this publish request, up to 1024 characters.
 func (o PortalPublicationOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *PortalPublication) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// The ARN of the parent portal that this PortalPublication targets.
+// The ARN of the portal.
 func (o PortalPublicationOutput) PortalArn() pulumi.StringOutput {
 	return o.ApplyT(func(v *PortalPublication) pulumi.StringOutput { return v.PortalArn }).(pulumi.StringOutput)
 }

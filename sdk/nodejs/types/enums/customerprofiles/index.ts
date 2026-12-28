@@ -451,6 +451,15 @@ export const IntegrationZendeskConnectorOperator = {
 
 export type IntegrationZendeskConnectorOperator = (typeof IntegrationZendeskConnectorOperator)[keyof typeof IntegrationZendeskConnectorOperator];
 
+export const IntentDefinitionIntentDomain = {
+    Default: "DEFAULT",
+} as const;
+
+/**
+ * The intent domain the intent definition applies to.
+ */
+export type IntentDefinitionIntentDomain = (typeof IntentDefinitionIntentDomain)[keyof typeof IntentDefinitionIntentDomain];
+
 export const ObjectTypeFieldContentType = {
     String: "STRING",
     Number: "NUMBER",
@@ -542,6 +551,8 @@ export const SegmentDefinitionAttributeDimensionType = {
     GreaterThanOrEqual: "GREATER_THAN_OR_EQUAL",
     LessThanOrEqual: "LESS_THAN_OR_EQUAL",
     Equal: "EQUAL",
+    ListContains: "LIST_CONTAINS",
+    ListContainsAll: "LIST_CONTAINS_ALL",
 } as const;
 
 /**

@@ -81,6 +81,10 @@ export interface GetStackResult {
      * The actions that are enabled or disabled for users during their streaming sessions. By default, these actions are enabled.
      */
     readonly userSettings?: outputs.appstream.StackUserSetting[];
+    /**
+     * The WebAuthn redirection settings for the stack. With WebAuthn redirection, your users can complete passkey and security-key authentication from a streaming session by using an authenticator attached to their local device.
+     */
+    readonly webAuthnRedirection?: outputs.appstream.StackWebAuthnRedirection;
 }
 /**
  * Resource Type definition for AWS::AppStream::Stack

@@ -51,6 +51,7 @@ type LookupNamespaceResult struct {
 	NamespaceResourcePolicy interface{} `pulumi:"namespaceResourcePolicy"`
 	// The snapshot copy configurations for the namespace.
 	SnapshotCopyConfigurations []NamespaceSnapshotCopyConfiguration `pulumi:"snapshotCopyConfigurations"`
+	SystemTableIntegration     *NamespaceSystemTableIntegration     `pulumi:"systemTableIntegration"`
 	// The list of tags for the namespace.
 	Tags []aws.Tag `pulumi:"tags"`
 }
@@ -135,6 +136,10 @@ func (o LookupNamespaceResultOutput) SnapshotCopyConfigurations() NamespaceSnaps
 	return o.ApplyT(func(v LookupNamespaceResult) []NamespaceSnapshotCopyConfiguration {
 		return v.SnapshotCopyConfigurations
 	}).(NamespaceSnapshotCopyConfigurationArrayOutput)
+}
+
+func (o LookupNamespaceResultOutput) SystemTableIntegration() NamespaceSystemTableIntegrationPtrOutput {
+	return o.ApplyT(func(v LookupNamespaceResult) *NamespaceSystemTableIntegration { return v.SystemTableIntegration }).(NamespaceSystemTableIntegrationPtrOutput)
 }
 
 // The list of tags for the namespace.

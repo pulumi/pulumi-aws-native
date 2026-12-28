@@ -21,6 +21,10 @@ namespace Pulumi.AwsNative.Dsql.Outputs
         /// </summary>
         public readonly ImmutableArray<string> Clusters;
         /// <summary>
+        /// Set to true to create a multi-Region cluster.
+        /// </summary>
+        public readonly bool? MultiRegionEnabled;
+        /// <summary>
         /// The witness region in a multi-region cluster.
         /// </summary>
         public readonly string? WitnessRegion;
@@ -29,9 +33,12 @@ namespace Pulumi.AwsNative.Dsql.Outputs
         private MultiRegionPropertiesProperties(
             ImmutableArray<string> clusters,
 
+            bool? multiRegionEnabled,
+
             string? witnessRegion)
         {
             Clusters = clusters;
+            MultiRegionEnabled = multiRegionEnabled;
             WitnessRegion = witnessRegion;
         }
     }

@@ -76,6 +76,129 @@ namespace Pulumi.AwsNative.ResilienceHubV2
     }
 
     /// <summary>
+    /// ACCOUNT applies to this account. ORG_STANDARD applies to every account of the Organization and can be set only by the management account or the delegated administrator. If you don't specify a scope, ACCOUNT is used.
+    /// </summary>
+    [EnumType]
+    public readonly struct ScoringConfigurationScope : IEquatable<ScoringConfigurationScope>
+    {
+        private readonly string _value;
+
+        private ScoringConfigurationScope(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static ScoringConfigurationScope Account { get; } = new ScoringConfigurationScope("ACCOUNT");
+        public static ScoringConfigurationScope OrgStandard { get; } = new ScoringConfigurationScope("ORG_STANDARD");
+
+        public static bool operator ==(ScoringConfigurationScope left, ScoringConfigurationScope right) => left.Equals(right);
+        public static bool operator !=(ScoringConfigurationScope left, ScoringConfigurationScope right) => !left.Equals(right);
+
+        public static explicit operator string(ScoringConfigurationScope value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is ScoringConfigurationScope other && Equals(other);
+        public bool Equals(ScoringConfigurationScope other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// Whether the signal counts in the score.
+    /// </summary>
+    [EnumType]
+    public readonly struct ScoringConfigurationSignalStatus : IEquatable<ScoringConfigurationSignalStatus>
+    {
+        private readonly string _value;
+
+        private ScoringConfigurationSignalStatus(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static ScoringConfigurationSignalStatus Enabled { get; } = new ScoringConfigurationSignalStatus("ENABLED");
+        public static ScoringConfigurationSignalStatus Disabled { get; } = new ScoringConfigurationSignalStatus("DISABLED");
+
+        public static bool operator ==(ScoringConfigurationSignalStatus left, ScoringConfigurationSignalStatus right) => left.Equals(right);
+        public static bool operator !=(ScoringConfigurationSignalStatus left, ScoringConfigurationSignalStatus right) => !left.Equals(right);
+
+        public static explicit operator string(ScoringConfigurationSignalStatus value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is ScoringConfigurationSignalStatus other && Equals(other);
+        public bool Equals(ScoringConfigurationSignalStatus other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// SELF if the account set the configuration, ORG if it is the standard another account of the Organization requires. An ORG configuration can't be created, updated or deleted from this account.
+    /// </summary>
+    [EnumType]
+    public readonly struct ScoringConfigurationSource : IEquatable<ScoringConfigurationSource>
+    {
+        private readonly string _value;
+
+        private ScoringConfigurationSource(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static ScoringConfigurationSource Self { get; } = new ScoringConfigurationSource("SELF");
+        public static ScoringConfigurationSource Org { get; } = new ScoringConfigurationSource("ORG");
+
+        public static bool operator ==(ScoringConfigurationSource left, ScoringConfigurationSource right) => left.Equals(right);
+        public static bool operator !=(ScoringConfigurationSource left, ScoringConfigurationSource right) => !left.Equals(right);
+
+        public static explicit operator string(ScoringConfigurationSource value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is ScoringConfigurationSource other && Equals(other);
+        public bool Equals(ScoringConfigurationSource other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// Whether scoring is on. Always ENABLED while the resource exists: to turn scoring off, delete the resource.
+    /// </summary>
+    [EnumType]
+    public readonly struct ScoringConfigurationStatus : IEquatable<ScoringConfigurationStatus>
+    {
+        private readonly string _value;
+
+        private ScoringConfigurationStatus(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static ScoringConfigurationStatus Enabled { get; } = new ScoringConfigurationStatus("ENABLED");
+
+        public static bool operator ==(ScoringConfigurationStatus left, ScoringConfigurationStatus right) => left.Equals(right);
+        public static bool operator !=(ScoringConfigurationStatus left, ScoringConfigurationStatus right) => !left.Equals(right);
+
+        public static explicit operator string(ScoringConfigurationStatus value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is ScoringConfigurationStatus other && Equals(other);
+        public bool Equals(ScoringConfigurationStatus other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
     /// Dependency discovery state.
     /// </summary>
     [EnumType]
@@ -195,6 +318,69 @@ namespace Pulumi.AwsNative.ResilienceHubV2
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override bool Equals(object? obj) => obj is ServiceFunctionSource other && Equals(other);
         public bool Equals(ServiceFunctionSource other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// How a test run created from the template is evaluated.
+    /// </summary>
+    [EnumType]
+    public readonly struct TestTemplateEvaluationCriteria : IEquatable<TestTemplateEvaluationCriteria>
+    {
+        private readonly string _value;
+
+        private TestTemplateEvaluationCriteria(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static TestTemplateEvaluationCriteria Rto { get; } = new TestTemplateEvaluationCriteria("RTO");
+        public static TestTemplateEvaluationCriteria SustainedHealth { get; } = new TestTemplateEvaluationCriteria("SUSTAINED_HEALTH");
+
+        public static bool operator ==(TestTemplateEvaluationCriteria left, TestTemplateEvaluationCriteria right) => left.Equals(right);
+        public static bool operator !=(TestTemplateEvaluationCriteria left, TestTemplateEvaluationCriteria right) => !left.Equals(right);
+
+        public static explicit operator string(TestTemplateEvaluationCriteria value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is TestTemplateEvaluationCriteria other && Equals(other);
+        public bool Equals(TestTemplateEvaluationCriteria other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The boundary of the tests created from the template.
+    /// </summary>
+    [EnumType]
+    public readonly struct TestTemplateTestBoundary : IEquatable<TestTemplateTestBoundary>
+    {
+        private readonly string _value;
+
+        private TestTemplateTestBoundary(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static TestTemplateTestBoundary AvailabilityZone { get; } = new TestTemplateTestBoundary("AVAILABILITY_ZONE");
+        public static TestTemplateTestBoundary Region { get; } = new TestTemplateTestBoundary("REGION");
+        public static TestTemplateTestBoundary MultiRegion { get; } = new TestTemplateTestBoundary("MULTI_REGION");
+
+        public static bool operator ==(TestTemplateTestBoundary left, TestTemplateTestBoundary right) => left.Equals(right);
+        public static bool operator !=(TestTemplateTestBoundary left, TestTemplateTestBoundary right) => !left.Equals(right);
+
+        public static explicit operator string(TestTemplateTestBoundary value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is TestTemplateTestBoundary other && Equals(other);
+        public bool Equals(TestTemplateTestBoundary other) => string.Equals(_value, other._value, StringComparison.Ordinal);
 
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override int GetHashCode() => _value?.GetHashCode() ?? 0;

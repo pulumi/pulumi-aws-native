@@ -176,9 +176,519 @@ func (in *samlProviderAssertionEncryptionModePtr) ToSamlProviderAssertionEncrypt
 	return pulumi.ToOutputWithContext(ctx, in).(SamlProviderAssertionEncryptionModePtrOutput)
 }
 
+// The scope the provider is created at, which is fixed at creation. ACCOUNT is your account and ORGANIZATION is your organization. IAM defaults an omitted value to ACCOUNT.
+type WorkloadIdentityProviderResourceScope string
+
+const (
+	WorkloadIdentityProviderResourceScopeAccount      = WorkloadIdentityProviderResourceScope("ACCOUNT")
+	WorkloadIdentityProviderResourceScopeOrganization = WorkloadIdentityProviderResourceScope("ORGANIZATION")
+)
+
+func (WorkloadIdentityProviderResourceScope) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkloadIdentityProviderResourceScope)(nil)).Elem()
+}
+
+func (e WorkloadIdentityProviderResourceScope) ToWorkloadIdentityProviderResourceScopeOutput() WorkloadIdentityProviderResourceScopeOutput {
+	return pulumi.ToOutput(e).(WorkloadIdentityProviderResourceScopeOutput)
+}
+
+func (e WorkloadIdentityProviderResourceScope) ToWorkloadIdentityProviderResourceScopeOutputWithContext(ctx context.Context) WorkloadIdentityProviderResourceScopeOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(WorkloadIdentityProviderResourceScopeOutput)
+}
+
+func (e WorkloadIdentityProviderResourceScope) ToWorkloadIdentityProviderResourceScopePtrOutput() WorkloadIdentityProviderResourceScopePtrOutput {
+	return e.ToWorkloadIdentityProviderResourceScopePtrOutputWithContext(context.Background())
+}
+
+func (e WorkloadIdentityProviderResourceScope) ToWorkloadIdentityProviderResourceScopePtrOutputWithContext(ctx context.Context) WorkloadIdentityProviderResourceScopePtrOutput {
+	return WorkloadIdentityProviderResourceScope(e).ToWorkloadIdentityProviderResourceScopeOutputWithContext(ctx).ToWorkloadIdentityProviderResourceScopePtrOutputWithContext(ctx)
+}
+
+func (e WorkloadIdentityProviderResourceScope) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e WorkloadIdentityProviderResourceScope) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e WorkloadIdentityProviderResourceScope) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e WorkloadIdentityProviderResourceScope) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type WorkloadIdentityProviderResourceScopeOutput struct{ *pulumi.OutputState }
+
+func (WorkloadIdentityProviderResourceScopeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkloadIdentityProviderResourceScope)(nil)).Elem()
+}
+
+func (o WorkloadIdentityProviderResourceScopeOutput) ToWorkloadIdentityProviderResourceScopeOutput() WorkloadIdentityProviderResourceScopeOutput {
+	return o
+}
+
+func (o WorkloadIdentityProviderResourceScopeOutput) ToWorkloadIdentityProviderResourceScopeOutputWithContext(ctx context.Context) WorkloadIdentityProviderResourceScopeOutput {
+	return o
+}
+
+func (o WorkloadIdentityProviderResourceScopeOutput) ToWorkloadIdentityProviderResourceScopePtrOutput() WorkloadIdentityProviderResourceScopePtrOutput {
+	return o.ToWorkloadIdentityProviderResourceScopePtrOutputWithContext(context.Background())
+}
+
+func (o WorkloadIdentityProviderResourceScopeOutput) ToWorkloadIdentityProviderResourceScopePtrOutputWithContext(ctx context.Context) WorkloadIdentityProviderResourceScopePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v WorkloadIdentityProviderResourceScope) *WorkloadIdentityProviderResourceScope {
+		return &v
+	}).(WorkloadIdentityProviderResourceScopePtrOutput)
+}
+
+func (o WorkloadIdentityProviderResourceScopeOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o WorkloadIdentityProviderResourceScopeOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e WorkloadIdentityProviderResourceScope) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o WorkloadIdentityProviderResourceScopeOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o WorkloadIdentityProviderResourceScopeOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e WorkloadIdentityProviderResourceScope) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type WorkloadIdentityProviderResourceScopePtrOutput struct{ *pulumi.OutputState }
+
+func (WorkloadIdentityProviderResourceScopePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**WorkloadIdentityProviderResourceScope)(nil)).Elem()
+}
+
+func (o WorkloadIdentityProviderResourceScopePtrOutput) ToWorkloadIdentityProviderResourceScopePtrOutput() WorkloadIdentityProviderResourceScopePtrOutput {
+	return o
+}
+
+func (o WorkloadIdentityProviderResourceScopePtrOutput) ToWorkloadIdentityProviderResourceScopePtrOutputWithContext(ctx context.Context) WorkloadIdentityProviderResourceScopePtrOutput {
+	return o
+}
+
+func (o WorkloadIdentityProviderResourceScopePtrOutput) Elem() WorkloadIdentityProviderResourceScopeOutput {
+	return o.ApplyT(func(v *WorkloadIdentityProviderResourceScope) WorkloadIdentityProviderResourceScope {
+		if v != nil {
+			return *v
+		}
+		var ret WorkloadIdentityProviderResourceScope
+		return ret
+	}).(WorkloadIdentityProviderResourceScopeOutput)
+}
+
+func (o WorkloadIdentityProviderResourceScopePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o WorkloadIdentityProviderResourceScopePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *WorkloadIdentityProviderResourceScope) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// WorkloadIdentityProviderResourceScopeInput is an input type that accepts values of the WorkloadIdentityProviderResourceScope enum
+// A concrete instance of `WorkloadIdentityProviderResourceScopeInput` can be one of the following:
+//
+//	WorkloadIdentityProviderResourceScopeAccount
+//	WorkloadIdentityProviderResourceScopeOrganization
+type WorkloadIdentityProviderResourceScopeInput interface {
+	pulumi.Input
+
+	ToWorkloadIdentityProviderResourceScopeOutput() WorkloadIdentityProviderResourceScopeOutput
+	ToWorkloadIdentityProviderResourceScopeOutputWithContext(context.Context) WorkloadIdentityProviderResourceScopeOutput
+}
+
+var workloadIdentityProviderResourceScopePtrType = reflect.TypeOf((**WorkloadIdentityProviderResourceScope)(nil)).Elem()
+
+type WorkloadIdentityProviderResourceScopePtrInput interface {
+	pulumi.Input
+
+	ToWorkloadIdentityProviderResourceScopePtrOutput() WorkloadIdentityProviderResourceScopePtrOutput
+	ToWorkloadIdentityProviderResourceScopePtrOutputWithContext(context.Context) WorkloadIdentityProviderResourceScopePtrOutput
+}
+
+type workloadIdentityProviderResourceScopePtr string
+
+func WorkloadIdentityProviderResourceScopePtr(v string) WorkloadIdentityProviderResourceScopePtrInput {
+	return (*workloadIdentityProviderResourceScopePtr)(&v)
+}
+
+func (*workloadIdentityProviderResourceScopePtr) ElementType() reflect.Type {
+	return workloadIdentityProviderResourceScopePtrType
+}
+
+func (in *workloadIdentityProviderResourceScopePtr) ToWorkloadIdentityProviderResourceScopePtrOutput() WorkloadIdentityProviderResourceScopePtrOutput {
+	return pulumi.ToOutput(in).(WorkloadIdentityProviderResourceScopePtrOutput)
+}
+
+func (in *workloadIdentityProviderResourceScopePtr) ToWorkloadIdentityProviderResourceScopePtrOutputWithContext(ctx context.Context) WorkloadIdentityProviderResourceScopePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(WorkloadIdentityProviderResourceScopePtrOutput)
+}
+
+// The naming scheme of the identifiers minted under the provider. SPIFFE renders the identifier in the form defined by SPIFFE (Secure Production Identity Framework For Everyone), an open standard for workload identity, rooted at the provider's WorkloadIdentityDomain. NONE renders the path alone, with neither the spiffe:// prefix nor the domain. SPIFFE input requires WorkloadIdentityDomain; NONE input forbids it.
+type WorkloadIdentityProviderScheme string
+
+const (
+	WorkloadIdentityProviderSchemeNone   = WorkloadIdentityProviderScheme("NONE")
+	WorkloadIdentityProviderSchemeSpiffe = WorkloadIdentityProviderScheme("SPIFFE")
+)
+
+func (WorkloadIdentityProviderScheme) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkloadIdentityProviderScheme)(nil)).Elem()
+}
+
+func (e WorkloadIdentityProviderScheme) ToWorkloadIdentityProviderSchemeOutput() WorkloadIdentityProviderSchemeOutput {
+	return pulumi.ToOutput(e).(WorkloadIdentityProviderSchemeOutput)
+}
+
+func (e WorkloadIdentityProviderScheme) ToWorkloadIdentityProviderSchemeOutputWithContext(ctx context.Context) WorkloadIdentityProviderSchemeOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(WorkloadIdentityProviderSchemeOutput)
+}
+
+func (e WorkloadIdentityProviderScheme) ToWorkloadIdentityProviderSchemePtrOutput() WorkloadIdentityProviderSchemePtrOutput {
+	return e.ToWorkloadIdentityProviderSchemePtrOutputWithContext(context.Background())
+}
+
+func (e WorkloadIdentityProviderScheme) ToWorkloadIdentityProviderSchemePtrOutputWithContext(ctx context.Context) WorkloadIdentityProviderSchemePtrOutput {
+	return WorkloadIdentityProviderScheme(e).ToWorkloadIdentityProviderSchemeOutputWithContext(ctx).ToWorkloadIdentityProviderSchemePtrOutputWithContext(ctx)
+}
+
+func (e WorkloadIdentityProviderScheme) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e WorkloadIdentityProviderScheme) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e WorkloadIdentityProviderScheme) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e WorkloadIdentityProviderScheme) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type WorkloadIdentityProviderSchemeOutput struct{ *pulumi.OutputState }
+
+func (WorkloadIdentityProviderSchemeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkloadIdentityProviderScheme)(nil)).Elem()
+}
+
+func (o WorkloadIdentityProviderSchemeOutput) ToWorkloadIdentityProviderSchemeOutput() WorkloadIdentityProviderSchemeOutput {
+	return o
+}
+
+func (o WorkloadIdentityProviderSchemeOutput) ToWorkloadIdentityProviderSchemeOutputWithContext(ctx context.Context) WorkloadIdentityProviderSchemeOutput {
+	return o
+}
+
+func (o WorkloadIdentityProviderSchemeOutput) ToWorkloadIdentityProviderSchemePtrOutput() WorkloadIdentityProviderSchemePtrOutput {
+	return o.ToWorkloadIdentityProviderSchemePtrOutputWithContext(context.Background())
+}
+
+func (o WorkloadIdentityProviderSchemeOutput) ToWorkloadIdentityProviderSchemePtrOutputWithContext(ctx context.Context) WorkloadIdentityProviderSchemePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v WorkloadIdentityProviderScheme) *WorkloadIdentityProviderScheme {
+		return &v
+	}).(WorkloadIdentityProviderSchemePtrOutput)
+}
+
+func (o WorkloadIdentityProviderSchemeOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o WorkloadIdentityProviderSchemeOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e WorkloadIdentityProviderScheme) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o WorkloadIdentityProviderSchemeOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o WorkloadIdentityProviderSchemeOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e WorkloadIdentityProviderScheme) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type WorkloadIdentityProviderSchemePtrOutput struct{ *pulumi.OutputState }
+
+func (WorkloadIdentityProviderSchemePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**WorkloadIdentityProviderScheme)(nil)).Elem()
+}
+
+func (o WorkloadIdentityProviderSchemePtrOutput) ToWorkloadIdentityProviderSchemePtrOutput() WorkloadIdentityProviderSchemePtrOutput {
+	return o
+}
+
+func (o WorkloadIdentityProviderSchemePtrOutput) ToWorkloadIdentityProviderSchemePtrOutputWithContext(ctx context.Context) WorkloadIdentityProviderSchemePtrOutput {
+	return o
+}
+
+func (o WorkloadIdentityProviderSchemePtrOutput) Elem() WorkloadIdentityProviderSchemeOutput {
+	return o.ApplyT(func(v *WorkloadIdentityProviderScheme) WorkloadIdentityProviderScheme {
+		if v != nil {
+			return *v
+		}
+		var ret WorkloadIdentityProviderScheme
+		return ret
+	}).(WorkloadIdentityProviderSchemeOutput)
+}
+
+func (o WorkloadIdentityProviderSchemePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o WorkloadIdentityProviderSchemePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *WorkloadIdentityProviderScheme) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// WorkloadIdentityProviderSchemeInput is an input type that accepts values of the WorkloadIdentityProviderScheme enum
+// A concrete instance of `WorkloadIdentityProviderSchemeInput` can be one of the following:
+//
+//	WorkloadIdentityProviderSchemeNone
+//	WorkloadIdentityProviderSchemeSpiffe
+type WorkloadIdentityProviderSchemeInput interface {
+	pulumi.Input
+
+	ToWorkloadIdentityProviderSchemeOutput() WorkloadIdentityProviderSchemeOutput
+	ToWorkloadIdentityProviderSchemeOutputWithContext(context.Context) WorkloadIdentityProviderSchemeOutput
+}
+
+var workloadIdentityProviderSchemePtrType = reflect.TypeOf((**WorkloadIdentityProviderScheme)(nil)).Elem()
+
+type WorkloadIdentityProviderSchemePtrInput interface {
+	pulumi.Input
+
+	ToWorkloadIdentityProviderSchemePtrOutput() WorkloadIdentityProviderSchemePtrOutput
+	ToWorkloadIdentityProviderSchemePtrOutputWithContext(context.Context) WorkloadIdentityProviderSchemePtrOutput
+}
+
+type workloadIdentityProviderSchemePtr string
+
+func WorkloadIdentityProviderSchemePtr(v string) WorkloadIdentityProviderSchemePtrInput {
+	return (*workloadIdentityProviderSchemePtr)(&v)
+}
+
+func (*workloadIdentityProviderSchemePtr) ElementType() reflect.Type {
+	return workloadIdentityProviderSchemePtrType
+}
+
+func (in *workloadIdentityProviderSchemePtr) ToWorkloadIdentityProviderSchemePtrOutput() WorkloadIdentityProviderSchemePtrOutput {
+	return pulumi.ToOutput(in).(WorkloadIdentityProviderSchemePtrOutput)
+}
+
+func (in *workloadIdentityProviderSchemePtr) ToWorkloadIdentityProviderSchemePtrOutputWithContext(ctx context.Context) WorkloadIdentityProviderSchemePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(WorkloadIdentityProviderSchemePtrOutput)
+}
+
+// The scope the workload identity template is created at. ACCOUNT is your account and ORGANIZATION is your organization. IAM defaults an omitted value to ACCOUNT. Not accepted with TemplateDefinition.
+type WorkloadIdentityTemplateResourceScope string
+
+const (
+	WorkloadIdentityTemplateResourceScopeAccount      = WorkloadIdentityTemplateResourceScope("ACCOUNT")
+	WorkloadIdentityTemplateResourceScopeOrganization = WorkloadIdentityTemplateResourceScope("ORGANIZATION")
+)
+
+func (WorkloadIdentityTemplateResourceScope) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkloadIdentityTemplateResourceScope)(nil)).Elem()
+}
+
+func (e WorkloadIdentityTemplateResourceScope) ToWorkloadIdentityTemplateResourceScopeOutput() WorkloadIdentityTemplateResourceScopeOutput {
+	return pulumi.ToOutput(e).(WorkloadIdentityTemplateResourceScopeOutput)
+}
+
+func (e WorkloadIdentityTemplateResourceScope) ToWorkloadIdentityTemplateResourceScopeOutputWithContext(ctx context.Context) WorkloadIdentityTemplateResourceScopeOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(WorkloadIdentityTemplateResourceScopeOutput)
+}
+
+func (e WorkloadIdentityTemplateResourceScope) ToWorkloadIdentityTemplateResourceScopePtrOutput() WorkloadIdentityTemplateResourceScopePtrOutput {
+	return e.ToWorkloadIdentityTemplateResourceScopePtrOutputWithContext(context.Background())
+}
+
+func (e WorkloadIdentityTemplateResourceScope) ToWorkloadIdentityTemplateResourceScopePtrOutputWithContext(ctx context.Context) WorkloadIdentityTemplateResourceScopePtrOutput {
+	return WorkloadIdentityTemplateResourceScope(e).ToWorkloadIdentityTemplateResourceScopeOutputWithContext(ctx).ToWorkloadIdentityTemplateResourceScopePtrOutputWithContext(ctx)
+}
+
+func (e WorkloadIdentityTemplateResourceScope) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e WorkloadIdentityTemplateResourceScope) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e WorkloadIdentityTemplateResourceScope) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e WorkloadIdentityTemplateResourceScope) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type WorkloadIdentityTemplateResourceScopeOutput struct{ *pulumi.OutputState }
+
+func (WorkloadIdentityTemplateResourceScopeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkloadIdentityTemplateResourceScope)(nil)).Elem()
+}
+
+func (o WorkloadIdentityTemplateResourceScopeOutput) ToWorkloadIdentityTemplateResourceScopeOutput() WorkloadIdentityTemplateResourceScopeOutput {
+	return o
+}
+
+func (o WorkloadIdentityTemplateResourceScopeOutput) ToWorkloadIdentityTemplateResourceScopeOutputWithContext(ctx context.Context) WorkloadIdentityTemplateResourceScopeOutput {
+	return o
+}
+
+func (o WorkloadIdentityTemplateResourceScopeOutput) ToWorkloadIdentityTemplateResourceScopePtrOutput() WorkloadIdentityTemplateResourceScopePtrOutput {
+	return o.ToWorkloadIdentityTemplateResourceScopePtrOutputWithContext(context.Background())
+}
+
+func (o WorkloadIdentityTemplateResourceScopeOutput) ToWorkloadIdentityTemplateResourceScopePtrOutputWithContext(ctx context.Context) WorkloadIdentityTemplateResourceScopePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v WorkloadIdentityTemplateResourceScope) *WorkloadIdentityTemplateResourceScope {
+		return &v
+	}).(WorkloadIdentityTemplateResourceScopePtrOutput)
+}
+
+func (o WorkloadIdentityTemplateResourceScopeOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o WorkloadIdentityTemplateResourceScopeOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e WorkloadIdentityTemplateResourceScope) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o WorkloadIdentityTemplateResourceScopeOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o WorkloadIdentityTemplateResourceScopeOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e WorkloadIdentityTemplateResourceScope) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type WorkloadIdentityTemplateResourceScopePtrOutput struct{ *pulumi.OutputState }
+
+func (WorkloadIdentityTemplateResourceScopePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**WorkloadIdentityTemplateResourceScope)(nil)).Elem()
+}
+
+func (o WorkloadIdentityTemplateResourceScopePtrOutput) ToWorkloadIdentityTemplateResourceScopePtrOutput() WorkloadIdentityTemplateResourceScopePtrOutput {
+	return o
+}
+
+func (o WorkloadIdentityTemplateResourceScopePtrOutput) ToWorkloadIdentityTemplateResourceScopePtrOutputWithContext(ctx context.Context) WorkloadIdentityTemplateResourceScopePtrOutput {
+	return o
+}
+
+func (o WorkloadIdentityTemplateResourceScopePtrOutput) Elem() WorkloadIdentityTemplateResourceScopeOutput {
+	return o.ApplyT(func(v *WorkloadIdentityTemplateResourceScope) WorkloadIdentityTemplateResourceScope {
+		if v != nil {
+			return *v
+		}
+		var ret WorkloadIdentityTemplateResourceScope
+		return ret
+	}).(WorkloadIdentityTemplateResourceScopeOutput)
+}
+
+func (o WorkloadIdentityTemplateResourceScopePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o WorkloadIdentityTemplateResourceScopePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *WorkloadIdentityTemplateResourceScope) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// WorkloadIdentityTemplateResourceScopeInput is an input type that accepts values of the WorkloadIdentityTemplateResourceScope enum
+// A concrete instance of `WorkloadIdentityTemplateResourceScopeInput` can be one of the following:
+//
+//	WorkloadIdentityTemplateResourceScopeAccount
+//	WorkloadIdentityTemplateResourceScopeOrganization
+type WorkloadIdentityTemplateResourceScopeInput interface {
+	pulumi.Input
+
+	ToWorkloadIdentityTemplateResourceScopeOutput() WorkloadIdentityTemplateResourceScopeOutput
+	ToWorkloadIdentityTemplateResourceScopeOutputWithContext(context.Context) WorkloadIdentityTemplateResourceScopeOutput
+}
+
+var workloadIdentityTemplateResourceScopePtrType = reflect.TypeOf((**WorkloadIdentityTemplateResourceScope)(nil)).Elem()
+
+type WorkloadIdentityTemplateResourceScopePtrInput interface {
+	pulumi.Input
+
+	ToWorkloadIdentityTemplateResourceScopePtrOutput() WorkloadIdentityTemplateResourceScopePtrOutput
+	ToWorkloadIdentityTemplateResourceScopePtrOutputWithContext(context.Context) WorkloadIdentityTemplateResourceScopePtrOutput
+}
+
+type workloadIdentityTemplateResourceScopePtr string
+
+func WorkloadIdentityTemplateResourceScopePtr(v string) WorkloadIdentityTemplateResourceScopePtrInput {
+	return (*workloadIdentityTemplateResourceScopePtr)(&v)
+}
+
+func (*workloadIdentityTemplateResourceScopePtr) ElementType() reflect.Type {
+	return workloadIdentityTemplateResourceScopePtrType
+}
+
+func (in *workloadIdentityTemplateResourceScopePtr) ToWorkloadIdentityTemplateResourceScopePtrOutput() WorkloadIdentityTemplateResourceScopePtrOutput {
+	return pulumi.ToOutput(in).(WorkloadIdentityTemplateResourceScopePtrOutput)
+}
+
+func (in *workloadIdentityTemplateResourceScopePtr) ToWorkloadIdentityTemplateResourceScopePtrOutputWithContext(ctx context.Context) WorkloadIdentityTemplateResourceScopePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(WorkloadIdentityTemplateResourceScopePtrOutput)
+}
+
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*SamlProviderAssertionEncryptionModeInput)(nil)).Elem(), SamlProviderAssertionEncryptionMode("Allowed"))
 	pulumi.RegisterInputType(reflect.TypeOf((*SamlProviderAssertionEncryptionModePtrInput)(nil)).Elem(), SamlProviderAssertionEncryptionMode("Allowed"))
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadIdentityProviderResourceScopeInput)(nil)).Elem(), WorkloadIdentityProviderResourceScope("ACCOUNT"))
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadIdentityProviderResourceScopePtrInput)(nil)).Elem(), WorkloadIdentityProviderResourceScope("ACCOUNT"))
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadIdentityProviderSchemeInput)(nil)).Elem(), WorkloadIdentityProviderScheme("NONE"))
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadIdentityProviderSchemePtrInput)(nil)).Elem(), WorkloadIdentityProviderScheme("NONE"))
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadIdentityTemplateResourceScopeInput)(nil)).Elem(), WorkloadIdentityTemplateResourceScope("ACCOUNT"))
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadIdentityTemplateResourceScopePtrInput)(nil)).Elem(), WorkloadIdentityTemplateResourceScope("ACCOUNT"))
 	pulumi.RegisterOutputType(SamlProviderAssertionEncryptionModeOutput{})
 	pulumi.RegisterOutputType(SamlProviderAssertionEncryptionModePtrOutput{})
+	pulumi.RegisterOutputType(WorkloadIdentityProviderResourceScopeOutput{})
+	pulumi.RegisterOutputType(WorkloadIdentityProviderResourceScopePtrOutput{})
+	pulumi.RegisterOutputType(WorkloadIdentityProviderSchemeOutput{})
+	pulumi.RegisterOutputType(WorkloadIdentityProviderSchemePtrOutput{})
+	pulumi.RegisterOutputType(WorkloadIdentityTemplateResourceScopeOutput{})
+	pulumi.RegisterOutputType(WorkloadIdentityTemplateResourceScopePtrOutput{})
 }

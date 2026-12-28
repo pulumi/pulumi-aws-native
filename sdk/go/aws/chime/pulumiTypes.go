@@ -2514,6 +2514,13 @@ type TagsItemProperties struct {
 	Value string `pulumi:"value"`
 }
 
+type VoiceConnectorTag struct {
+	// The tag key.
+	Key string `pulumi:"key"`
+	// The tag value.
+	Value string `pulumi:"value"`
+}
+
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*MediaInsightsPipelineConfigurationAmazonTranscribeCallAnalyticsProcessorConfigurationInput)(nil)).Elem(), MediaInsightsPipelineConfigurationAmazonTranscribeCallAnalyticsProcessorConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*MediaInsightsPipelineConfigurationAmazonTranscribeCallAnalyticsProcessorConfigurationPtrInput)(nil)).Elem(), MediaInsightsPipelineConfigurationAmazonTranscribeCallAnalyticsProcessorConfigurationArgs{})

@@ -19,13 +19,27 @@
       "enum" : [ "CREATED", "POPULATE_STARTED", "POPULATE_SUCCESS", "POPULATE_FAILED", "DISALLOWED_BY_DATA_PROVIDER", "BASE_TABLE_REMOVED" ]
     },
     "PopulationAnalysisConfiguration" : {
-      "type" : "object",
-      "properties" : {
-        "SqlParameters" : {
-          "$ref" : "#/definitions/PopulationAnalysisSqlParameters"
-        }
-      },
-      "additionalProperties" : false
+      "oneOf" : [ {
+        "type" : "object",
+        "title" : "SqlParameters",
+        "properties" : {
+          "SqlParameters" : {
+            "$ref" : "#/definitions/PopulationAnalysisSqlParameters"
+          }
+        },
+        "required" : [ "SqlParameters" ],
+        "additionalProperties" : false
+      }, {
+        "type" : "object",
+        "title" : "JobParameters",
+        "properties" : {
+          "JobParameters" : {
+            "$ref" : "#/definitions/PopulationAnalysisJobParameters"
+          }
+        },
+        "required" : [ "JobParameters" ],
+        "additionalProperties" : false
+      } ]
     },
     "PopulationAnalysisSqlParameters" : {
       "type" : "object",
@@ -39,6 +53,19 @@
           "maxLength" : 256
         }
       },
+      "additionalProperties" : false
+    },
+    "PopulationAnalysisJobParameters" : {
+      "type" : "object",
+      "properties" : {
+        "AnalysisTemplateArn" : {
+          "type" : "string",
+          "minLength" : 0,
+          "maxLength" : 200,
+          "pattern" : "arn:aws[-a-z]*:cleanrooms:[\\w]{2}-[\\w]{4,9}-[\\d]:[\\d]{12}:membership/[\\d\\w-]+/analysistemplate/[\\d\\w-]+"
+        }
+      },
+      "required" : [ "AnalysisTemplateArn" ],
       "additionalProperties" : false
     },
     "IntermediateTableAnalysisRule" : {

@@ -1052,7 +1052,7 @@ func (o FhirDatastoreIdentityProviderConfigurationPtrOutput) Metadata() pulumi.S
 type FhirDatastoreKmsEncryptionConfig struct {
 	// The type of customer-managed-key (CMK) used for encryption. The two types of supported CMKs are customer owned CMKs and AWS owned CMKs.
 	CmkType FhirDatastoreKmsEncryptionConfigCmkType `pulumi:"cmkType"`
-	// The KMS encryption key id/alias used to encrypt the Data Store contents at rest.
+	// The ARN of the KMS key used to encrypt the Data Store contents at rest. A key ID or alias is also accepted, but the Data Store always returns the key ARN, so specify the ARN to avoid drift.
 	KmsKeyId *string `pulumi:"kmsKeyId"`
 }
 
@@ -1071,7 +1071,7 @@ type FhirDatastoreKmsEncryptionConfigInput interface {
 type FhirDatastoreKmsEncryptionConfigArgs struct {
 	// The type of customer-managed-key (CMK) used for encryption. The two types of supported CMKs are customer owned CMKs and AWS owned CMKs.
 	CmkType FhirDatastoreKmsEncryptionConfigCmkTypeInput `pulumi:"cmkType"`
-	// The KMS encryption key id/alias used to encrypt the Data Store contents at rest.
+	// The ARN of the KMS key used to encrypt the Data Store contents at rest. A key ID or alias is also accepted, but the Data Store always returns the key ARN, so specify the ARN to avoid drift.
 	KmsKeyId pulumi.StringPtrInput `pulumi:"kmsKeyId"`
 }
 
@@ -1158,7 +1158,7 @@ func (o FhirDatastoreKmsEncryptionConfigOutput) CmkType() FhirDatastoreKmsEncryp
 	return o.ApplyT(func(v FhirDatastoreKmsEncryptionConfig) FhirDatastoreKmsEncryptionConfigCmkType { return v.CmkType }).(FhirDatastoreKmsEncryptionConfigCmkTypeOutput)
 }
 
-// The KMS encryption key id/alias used to encrypt the Data Store contents at rest.
+// The ARN of the KMS key used to encrypt the Data Store contents at rest. A key ID or alias is also accepted, but the Data Store always returns the key ARN, so specify the ARN to avoid drift.
 func (o FhirDatastoreKmsEncryptionConfigOutput) KmsKeyId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v FhirDatastoreKmsEncryptionConfig) *string { return v.KmsKeyId }).(pulumi.StringPtrOutput)
 }
@@ -1197,7 +1197,7 @@ func (o FhirDatastoreKmsEncryptionConfigPtrOutput) CmkType() FhirDatastoreKmsEnc
 	}).(FhirDatastoreKmsEncryptionConfigCmkTypePtrOutput)
 }
 
-// The KMS encryption key id/alias used to encrypt the Data Store contents at rest.
+// The ARN of the KMS key used to encrypt the Data Store contents at rest. A key ID or alias is also accepted, but the Data Store always returns the key ARN, so specify the ARN to avoid drift.
 func (o FhirDatastoreKmsEncryptionConfigPtrOutput) KmsKeyId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *FhirDatastoreKmsEncryptionConfig) *string {
 		if v == nil {

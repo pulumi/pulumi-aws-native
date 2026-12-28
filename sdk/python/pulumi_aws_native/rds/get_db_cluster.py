@@ -25,7 +25,7 @@ __all__ = [
 
 @pulumi.output_type
 class GetDbClusterResult:
-    def __init__(__self__, allocated_storage=None, associated_roles=None, auto_minor_version_upgrade=None, availability_zones=None, backtrack_window=None, backup_retention_period=None, copy_tags_to_snapshot=None, database_insights_mode=None, db_cluster_arn=None, db_cluster_instance_class=None, db_cluster_parameter_group_name=None, db_cluster_resource_id=None, deletion_protection=None, domain=None, domain_iam_role_name=None, enable_cloudwatch_logs_exports=None, enable_global_write_forwarding=None, enable_http_endpoint=None, enable_iam_database_authentication=None, enable_local_write_forwarding=None, endpoint=None, engine=None, engine_lifecycle_support=None, engine_version=None, global_cluster_identifier=None, iops=None, manage_master_user_password=None, master_user_secret=None, master_username=None, monitoring_interval=None, monitoring_role_arn=None, network_type=None, performance_insights_enabled=None, performance_insights_kms_key_id=None, performance_insights_retention_period=None, port=None, preferred_backup_window=None, preferred_maintenance_window=None, read_endpoint=None, replication_source_identifier=None, scaling_configuration=None, serverless_v2_scaling_configuration=None, storage_encryption_type=None, storage_throughput=None, storage_type=None, tags=None, vpc_security_group_ids=None):
+    def __init__(__self__, allocated_storage=None, associated_roles=None, auto_minor_version_upgrade=None, availability_zones=None, backtrack_window=None, backup_retention_period=None, copy_tags_to_snapshot=None, database_insights_mode=None, db_cluster_arn=None, db_cluster_instance_class=None, db_cluster_parameter_group_name=None, db_cluster_resource_id=None, deletion_protection=None, domain=None, domain_iam_role_name=None, enable_cloudwatch_logs_exports=None, enable_global_write_forwarding=None, enable_http_endpoint=None, enable_iam_database_authentication=None, enable_internet_access_gateway=None, enable_local_write_forwarding=None, enable_vpc_networking=None, endpoint=None, engine=None, engine_lifecycle_support=None, engine_version=None, global_cluster_identifier=None, iops=None, manage_master_user_password=None, master_user_secret=None, master_username=None, monitoring_interval=None, monitoring_role_arn=None, network_type=None, performance_insights_enabled=None, performance_insights_kms_key_id=None, performance_insights_retention_period=None, port=None, preferred_backup_window=None, preferred_maintenance_window=None, read_endpoint=None, replication_source_identifier=None, scaling_configuration=None, serverless_v2_scaling_configuration=None, storage_encryption_type=None, storage_throughput=None, storage_type=None, tags=None, vpc_security_group_ids=None):
         if allocated_storage and not isinstance(allocated_storage, int):
             raise TypeError("Expected argument 'allocated_storage' to be a int")
         pulumi.set(__self__, "allocated_storage", allocated_storage)
@@ -83,9 +83,15 @@ class GetDbClusterResult:
         if enable_iam_database_authentication and not isinstance(enable_iam_database_authentication, bool):
             raise TypeError("Expected argument 'enable_iam_database_authentication' to be a bool")
         pulumi.set(__self__, "enable_iam_database_authentication", enable_iam_database_authentication)
+        if enable_internet_access_gateway and not isinstance(enable_internet_access_gateway, bool):
+            raise TypeError("Expected argument 'enable_internet_access_gateway' to be a bool")
+        pulumi.set(__self__, "enable_internet_access_gateway", enable_internet_access_gateway)
         if enable_local_write_forwarding and not isinstance(enable_local_write_forwarding, bool):
             raise TypeError("Expected argument 'enable_local_write_forwarding' to be a bool")
         pulumi.set(__self__, "enable_local_write_forwarding", enable_local_write_forwarding)
+        if enable_vpc_networking and not isinstance(enable_vpc_networking, bool):
+            raise TypeError("Expected argument 'enable_vpc_networking' to be a bool")
+        pulumi.set(__self__, "enable_vpc_networking", enable_vpc_networking)
         if endpoint and not isinstance(endpoint, dict):
             raise TypeError("Expected argument 'endpoint' to be a dict")
         pulumi.set(__self__, "endpoint", endpoint)
@@ -364,6 +370,11 @@ class GetDbClusterResult:
         return pulumi.get(self, "enable_iam_database_authentication")
 
     @_builtins.property
+    @pulumi.getter(name="enableInternetAccessGateway")
+    def enable_internet_access_gateway(self) -> Optional[_builtins.bool]:
+        return pulumi.get(self, "enable_internet_access_gateway")
+
+    @_builtins.property
     @pulumi.getter(name="enableLocalWriteForwarding")
     def enable_local_write_forwarding(self) -> Optional[_builtins.bool]:
         """
@@ -371,6 +382,11 @@ class GetDbClusterResult:
          Valid for: Aurora DB clusters only
         """
         return pulumi.get(self, "enable_local_write_forwarding")
+
+    @_builtins.property
+    @pulumi.getter(name="enableVpcNetworking")
+    def enable_vpc_networking(self) -> Optional[_builtins.bool]:
+        return pulumi.get(self, "enable_vpc_networking")
 
     @_builtins.property
     @pulumi.getter
@@ -723,7 +739,9 @@ class AwaitableGetDbClusterResult(GetDbClusterResult):
             enable_global_write_forwarding=self.enable_global_write_forwarding,
             enable_http_endpoint=self.enable_http_endpoint,
             enable_iam_database_authentication=self.enable_iam_database_authentication,
+            enable_internet_access_gateway=self.enable_internet_access_gateway,
             enable_local_write_forwarding=self.enable_local_write_forwarding,
+            enable_vpc_networking=self.enable_vpc_networking,
             endpoint=self.endpoint,
             engine=self.engine,
             engine_lifecycle_support=self.engine_lifecycle_support,
@@ -808,7 +826,9 @@ def get_db_cluster(db_cluster_identifier: Optional[_builtins.str] = None,
         enable_global_write_forwarding=pulumi.get(__ret__, 'enable_global_write_forwarding'),
         enable_http_endpoint=pulumi.get(__ret__, 'enable_http_endpoint'),
         enable_iam_database_authentication=pulumi.get(__ret__, 'enable_iam_database_authentication'),
+        enable_internet_access_gateway=pulumi.get(__ret__, 'enable_internet_access_gateway'),
         enable_local_write_forwarding=pulumi.get(__ret__, 'enable_local_write_forwarding'),
+        enable_vpc_networking=pulumi.get(__ret__, 'enable_vpc_networking'),
         endpoint=pulumi.get(__ret__, 'endpoint'),
         engine=pulumi.get(__ret__, 'engine'),
         engine_lifecycle_support=pulumi.get(__ret__, 'engine_lifecycle_support'),
@@ -890,7 +910,9 @@ def get_db_cluster_output(db_cluster_identifier: pulumi.Input[Optional[_builtins
         enable_global_write_forwarding=pulumi.get(__response__, 'enable_global_write_forwarding'),
         enable_http_endpoint=pulumi.get(__response__, 'enable_http_endpoint'),
         enable_iam_database_authentication=pulumi.get(__response__, 'enable_iam_database_authentication'),
+        enable_internet_access_gateway=pulumi.get(__response__, 'enable_internet_access_gateway'),
         enable_local_write_forwarding=pulumi.get(__response__, 'enable_local_write_forwarding'),
+        enable_vpc_networking=pulumi.get(__response__, 'enable_vpc_networking'),
         endpoint=pulumi.get(__response__, 'endpoint'),
         engine=pulumi.get(__response__, 'engine'),
         engine_lifecycle_support=pulumi.get(__response__, 'engine_lifecycle_support'),

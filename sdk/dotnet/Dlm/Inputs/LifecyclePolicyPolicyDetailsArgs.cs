@@ -43,6 +43,9 @@ namespace Pulumi.AwsNative.Dlm.Inputs
         [Input("createInterval")]
         public Input<int>? CreateInterval { get; set; }
 
+        [Input("crossRegionCopyConfiguration")]
+        public Input<Inputs.LifecyclePolicyCrossRegionCopyConfigurationArgs>? CrossRegionCopyConfiguration { get; set; }
+
         [Input("crossRegionCopyTargets")]
         private InputList<Inputs.LifecyclePolicyCrossRegionCopyTargetArgs>? _crossRegionCopyTargets;
 

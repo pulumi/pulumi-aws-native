@@ -10,7 +10,7 @@ using Pulumi.Serialization;
 namespace Pulumi.AwsNative.ApiPortal
 {
     /// <summary>
-    /// Resource Type definition for AWS::APIPortal::ProductManagedApiAssociation. Associates a set of AWS::APIPortal::ManagedApi resources with an AWS::APIPortal::Product. The resource owns all of the product's Managed API associations.
+    /// Resource Type definition for AWS::APIPortal::ProductManagedApiAssociation
     /// </summary>
     [AwsNativeResourceType("aws-native:apiportal:ProductManagedApiAssociation")]
     public partial class ProductManagedApiAssociation : global::Pulumi.CustomResource
@@ -22,7 +22,7 @@ namespace Pulumi.AwsNative.ApiPortal
         public Output<ImmutableArray<string>> ManagedApiIds { get; private set; } = null!;
 
         /// <summary>
-        /// The identifier of the product. The product must use CUSTOM API selection.
+        /// The identifier of the product to associate the Managed APIs with.
         /// </summary>
         [Output("productId")]
         public Output<string> ProductId { get; private set; } = null!;
@@ -89,7 +89,7 @@ namespace Pulumi.AwsNative.ApiPortal
         }
 
         /// <summary>
-        /// The identifier of the product. The product must use CUSTOM API selection.
+        /// The identifier of the product to associate the Managed APIs with.
         /// </summary>
         [Input("productId", required: true)]
         public Input<string> ProductId { get; set; } = null!;

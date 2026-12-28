@@ -113,6 +113,7 @@ export class Namespace extends pulumi.CustomResource {
      * The snapshot copy configurations for the namespace.
      */
     declare public readonly snapshotCopyConfigurations: pulumi.Output<outputs.redshiftserverless.NamespaceSnapshotCopyConfiguration[] | undefined>;
+    declare public readonly systemTableIntegration: pulumi.Output<outputs.redshiftserverless.NamespaceSystemTableIntegration | undefined>;
     /**
      * The list of tags for the namespace.
      */
@@ -144,6 +145,7 @@ export class Namespace extends pulumi.CustomResource {
             resourceInputs["namespaceResourcePolicy"] = args?.namespaceResourcePolicy;
             resourceInputs["redshiftIdcApplicationArn"] = args?.redshiftIdcApplicationArn;
             resourceInputs["snapshotCopyConfigurations"] = args?.snapshotCopyConfigurations;
+            resourceInputs["systemTableIntegration"] = args?.systemTableIntegration;
             resourceInputs["tags"] = args?.tags;
             resourceInputs["namespace"] = undefined /*out*/;
         } else {
@@ -163,6 +165,7 @@ export class Namespace extends pulumi.CustomResource {
             resourceInputs["namespaceResourcePolicy"] = undefined /*out*/;
             resourceInputs["redshiftIdcApplicationArn"] = undefined /*out*/;
             resourceInputs["snapshotCopyConfigurations"] = undefined /*out*/;
+            resourceInputs["systemTableIntegration"] = undefined /*out*/;
             resourceInputs["tags"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
@@ -238,6 +241,7 @@ export interface NamespaceArgs {
      * The snapshot copy configurations for the namespace.
      */
     snapshotCopyConfigurations?: pulumi.Input<pulumi.Input<inputs.redshiftserverless.NamespaceSnapshotCopyConfigurationArgs>[] | undefined>;
+    systemTableIntegration?: pulumi.Input<inputs.redshiftserverless.NamespaceSystemTableIntegrationArgs | undefined>;
     /**
      * The list of tags for the namespace.
      */

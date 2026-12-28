@@ -29,6 +29,7 @@ class InfluxDbClusterArgs:
                  db_instance_type: pulumi.Input[Optional['InfluxDbClusterDbInstanceType']] = None,
                  db_parameter_group_identifier: pulumi.Input[Optional[_builtins.str]] = None,
                  db_storage_type: pulumi.Input[Optional['InfluxDbClusterDbStorageType']] = None,
+                 deployment_configuration: pulumi.Input[Optional['InfluxDbClusterDeploymentConfigurationArgs']] = None,
                  deployment_type: pulumi.Input[Optional['InfluxDbClusterDeploymentType']] = None,
                  failover_mode: pulumi.Input[Optional['InfluxDbClusterFailoverMode']] = None,
                  kms_key_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -52,6 +53,7 @@ class InfluxDbClusterArgs:
         :param pulumi.Input['InfluxDbClusterDbInstanceType'] db_instance_type: The compute instance of the InfluxDB cluster.
         :param pulumi.Input[_builtins.str] db_parameter_group_identifier: The name of an existing InfluxDB parameter group.
         :param pulumi.Input['InfluxDbClusterDbStorageType'] db_storage_type: The storage type of the InfluxDB cluster.
+        :param pulumi.Input['InfluxDbClusterDeploymentConfigurationArgs'] deployment_configuration: The node-group topology for an InfluxDB V3 Enterprise cluster.
         :param pulumi.Input['InfluxDbClusterDeploymentType'] deployment_type: Deployment type of the InfluxDB cluster.
         :param pulumi.Input['InfluxDbClusterFailoverMode'] failover_mode: Failover mode of the InfluxDB cluster.
         :param pulumi.Input[_builtins.str] kms_key_id: The customer managed key used to encrypt data in the InfluxDB cluster.
@@ -78,6 +80,8 @@ class InfluxDbClusterArgs:
             pulumi.set(__self__, "db_parameter_group_identifier", db_parameter_group_identifier)
         if db_storage_type is not None:
             pulumi.set(__self__, "db_storage_type", db_storage_type)
+        if deployment_configuration is not None:
+            pulumi.set(__self__, "deployment_configuration", deployment_configuration)
         if deployment_type is not None:
             pulumi.set(__self__, "deployment_type", deployment_type)
         if failover_mode is not None:
@@ -168,6 +172,18 @@ class InfluxDbClusterArgs:
     @db_storage_type.setter
     def db_storage_type(self, value: pulumi.Input[Optional['InfluxDbClusterDbStorageType']]):
         pulumi.set(self, "db_storage_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="deploymentConfiguration")
+    def deployment_configuration(self) -> pulumi.Input[Optional['InfluxDbClusterDeploymentConfigurationArgs']]:
+        """
+        The node-group topology for an InfluxDB V3 Enterprise cluster.
+        """
+        return pulumi.get(self, "deployment_configuration")
+
+    @deployment_configuration.setter
+    def deployment_configuration(self, value: pulumi.Input[Optional['InfluxDbClusterDeploymentConfigurationArgs']]):
+        pulumi.set(self, "deployment_configuration", value)
 
     @_builtins.property
     @pulumi.getter(name="deploymentType")
@@ -361,6 +377,7 @@ class InfluxDbCluster(pulumi.CustomResource):
                  db_instance_type: pulumi.Input[Optional['InfluxDbClusterDbInstanceType']] = None,
                  db_parameter_group_identifier: pulumi.Input[Optional[_builtins.str]] = None,
                  db_storage_type: pulumi.Input[Optional['InfluxDbClusterDbStorageType']] = None,
+                 deployment_configuration: pulumi.Input[Optional[Union['InfluxDbClusterDeploymentConfigurationArgs', 'InfluxDbClusterDeploymentConfigurationArgsDict', 'outputs.InfluxDbClusterDeploymentConfiguration']]] = None,
                  deployment_type: pulumi.Input[Optional['InfluxDbClusterDeploymentType']] = None,
                  failover_mode: pulumi.Input[Optional['InfluxDbClusterFailoverMode']] = None,
                  kms_key_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -387,6 +404,7 @@ class InfluxDbCluster(pulumi.CustomResource):
         :param pulumi.Input['InfluxDbClusterDbInstanceType'] db_instance_type: The compute instance of the InfluxDB cluster.
         :param pulumi.Input[_builtins.str] db_parameter_group_identifier: The name of an existing InfluxDB parameter group.
         :param pulumi.Input['InfluxDbClusterDbStorageType'] db_storage_type: The storage type of the InfluxDB cluster.
+        :param pulumi.Input[Union['InfluxDbClusterDeploymentConfigurationArgs', 'InfluxDbClusterDeploymentConfigurationArgsDict', 'outputs.InfluxDbClusterDeploymentConfiguration']] deployment_configuration: The node-group topology for an InfluxDB V3 Enterprise cluster.
         :param pulumi.Input['InfluxDbClusterDeploymentType'] deployment_type: Deployment type of the InfluxDB cluster.
         :param pulumi.Input['InfluxDbClusterFailoverMode'] failover_mode: Failover mode of the InfluxDB cluster.
         :param pulumi.Input[_builtins.str] kms_key_id: The customer managed key used to encrypt data in the InfluxDB cluster.
@@ -432,6 +450,7 @@ class InfluxDbCluster(pulumi.CustomResource):
                  db_instance_type: pulumi.Input[Optional['InfluxDbClusterDbInstanceType']] = None,
                  db_parameter_group_identifier: pulumi.Input[Optional[_builtins.str]] = None,
                  db_storage_type: pulumi.Input[Optional['InfluxDbClusterDbStorageType']] = None,
+                 deployment_configuration: pulumi.Input[Optional[Union['InfluxDbClusterDeploymentConfigurationArgs', 'InfluxDbClusterDeploymentConfigurationArgsDict', 'outputs.InfluxDbClusterDeploymentConfiguration']]] = None,
                  deployment_type: pulumi.Input[Optional['InfluxDbClusterDeploymentType']] = None,
                  failover_mode: pulumi.Input[Optional['InfluxDbClusterFailoverMode']] = None,
                  kms_key_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -461,6 +480,7 @@ class InfluxDbCluster(pulumi.CustomResource):
             __props__.__dict__["db_instance_type"] = db_instance_type
             __props__.__dict__["db_parameter_group_identifier"] = db_parameter_group_identifier
             __props__.__dict__["db_storage_type"] = db_storage_type
+            __props__.__dict__["deployment_configuration"] = deployment_configuration
             __props__.__dict__["deployment_type"] = deployment_type
             __props__.__dict__["failover_mode"] = failover_mode
             __props__.__dict__["kms_key_id"] = kms_key_id
@@ -518,6 +538,7 @@ class InfluxDbCluster(pulumi.CustomResource):
         __props__.__dict__["db_instance_type"] = None
         __props__.__dict__["db_parameter_group_identifier"] = None
         __props__.__dict__["db_storage_type"] = None
+        __props__.__dict__["deployment_configuration"] = None
         __props__.__dict__["deployment_type"] = None
         __props__.__dict__["effective_db_parameter_group_identifier"] = None
         __props__.__dict__["endpoint"] = None
@@ -605,6 +626,14 @@ class InfluxDbCluster(pulumi.CustomResource):
         The storage type of the InfluxDB cluster.
         """
         return pulumi.get(self, "db_storage_type")
+
+    @_builtins.property
+    @pulumi.getter(name="deploymentConfiguration")
+    def deployment_configuration(self) -> pulumi.Output[Optional['outputs.InfluxDbClusterDeploymentConfiguration']]:
+        """
+        The node-group topology for an InfluxDB V3 Enterprise cluster.
+        """
+        return pulumi.get(self, "deployment_configuration")
 
     @_builtins.property
     @pulumi.getter(name="deploymentType")

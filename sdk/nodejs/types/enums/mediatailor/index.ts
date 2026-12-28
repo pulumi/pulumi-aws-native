@@ -29,6 +29,12 @@ export const ChannelTier = {
 
 export type ChannelTier = (typeof ChannelTier)[keyof typeof ChannelTier];
 
+export const FunctionHlsTagProcessorConfigurationTagFilterItem = {
+    ExtXDaterange: "EXT-X-DATERANGE",
+} as const;
+
+export type FunctionHlsTagProcessorConfigurationTagFilterItem = (typeof FunctionHlsTagProcessorConfigurationTagFilterItem)[keyof typeof FunctionHlsTagProcessorConfigurationTagFilterItem];
+
 export const FunctionMethodType = {
     Get: "GET",
     Post: "POST",
@@ -52,6 +58,7 @@ export const FunctionType = {
     ConcurrentExecutor: "CONCURRENT_EXECUTOR",
     SequentialExecutor: "SEQUENTIAL_EXECUTOR",
     VastRequest: "VAST_REQUEST",
+    HlsTagProcessor: "HLS_TAG_PROCESSOR",
 } as const;
 
 export type FunctionType = (typeof FunctionType)[keyof typeof FunctionType];
@@ -139,6 +146,56 @@ export const PlaybackConfigurationInsertionMode = {
 } as const;
 
 export type PlaybackConfigurationInsertionMode = (typeof PlaybackConfigurationInsertionMode)[keyof typeof PlaybackConfigurationInsertionMode];
+
+export const PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem = {
+    GeneratedManifest: "GENERATED_MANIFEST",
+    OriginManifest: "ORIGIN_MANIFEST",
+    SessionInitialized: "SESSION_INITIALIZED",
+    TrackingResponse: "TRACKING_RESPONSE",
+    ConfigSyntaxError: "CONFIG_SYNTAX_ERROR",
+    ConfigSecurityError: "CONFIG_SECURITY_ERROR",
+    UnknownHost: "UNKNOWN_HOST",
+    TimeoutError: "TIMEOUT_ERROR",
+    ConnectionError: "CONNECTION_ERROR",
+    IoError: "IO_ERROR",
+    UnknownError: "UNKNOWN_ERROR",
+    HostDisallowed: "HOST_DISALLOWED",
+    ParsingError: "PARSING_ERROR",
+    ManifestError: "MANIFEST_ERROR",
+    NoMasterOrMediaPlaylist: "NO_MASTER_OR_MEDIA_PLAYLIST",
+    NoMasterPlaylist: "NO_MASTER_PLAYLIST",
+    NoMediaPlaylist: "NO_MEDIA_PLAYLIST",
+    IncompatibleHlsVersion: "INCOMPATIBLE_HLS_VERSION",
+    Scte35ParsingError: "SCTE35_PARSING_ERROR",
+    InvalidSinglePeriodDashManifest: "INVALID_SINGLE_PERIOD_DASH_MANIFEST",
+    UnsupportedSinglePeriodDashManifest: "UNSUPPORTED_SINGLE_PERIOD_DASH_MANIFEST",
+    LastPeriodMissingAudio: "LAST_PERIOD_MISSING_AUDIO",
+    LastPeriodMissingAudioWarning: "LAST_PERIOD_MISSING_AUDIO_WARNING",
+    ErrorOriginPrefixInterpolation: "ERROR_ORIGIN_PREFIX_INTERPOLATION",
+    ErrorAdsInterpolation: "ERROR_ADS_INTERPOLATION",
+    ErrorLivePreRollAdsInterpolation: "ERROR_LIVE_PRE_ROLL_ADS_INTERPOLATION",
+    ErrorCdnAdSegmentInterpolation: "ERROR_CDN_AD_SEGMENT_INTERPOLATION",
+    ErrorCdnContentSegmentInterpolation: "ERROR_CDN_CONTENT_SEGMENT_INTERPOLATION",
+    ErrorSlateAdUrlInterpolation: "ERROR_SLATE_AD_URL_INTERPOLATION",
+    ErrorProfileNameInterpolation: "ERROR_PROFILE_NAME_INTERPOLATION",
+    ErrorBumperStartInterpolation: "ERROR_BUMPER_START_INTERPOLATION",
+    ErrorBumperEndInterpolation: "ERROR_BUMPER_END_INTERPOLATION",
+    PreSessionInitHookError: "PRE_SESSION_INIT_HOOK_ERROR",
+    PreSessionInitFunctionError: "PRE_SESSION_INIT_FUNCTION_ERROR",
+    PostOriginResponseHookError: "POST_ORIGIN_RESPONSE_HOOK_ERROR",
+    PostOriginResponseFunctionError: "POST_ORIGIN_RESPONSE_FUNCTION_ERROR",
+} as const;
+
+export type PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem = (typeof PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem)[keyof typeof PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem];
+
+export const PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem = {
+    PreSessionInitHookSummary: "PRE_SESSION_INIT_HOOK_SUMMARY",
+    PreSessionInitFunctionCompleted: "PRE_SESSION_INIT_FUNCTION_COMPLETED",
+    PostOriginResponseHookSummary: "POST_ORIGIN_RESPONSE_HOOK_SUMMARY",
+    PostOriginResponseFunctionCompleted: "POST_ORIGIN_RESPONSE_FUNCTION_COMPLETED",
+} as const;
+
+export type PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem = (typeof PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem)[keyof typeof PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem];
 
 export const PlaybackConfigurationPreRollVastResponseAdSequencingMode = {
     FollowAdSequence: "FOLLOW_AD_SEQUENCE",

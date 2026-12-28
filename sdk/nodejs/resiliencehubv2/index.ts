@@ -10,6 +10,11 @@ export const getPolicy: typeof import("./getPolicy").getPolicy = null as any;
 export const getPolicyOutput: typeof import("./getPolicy").getPolicyOutput = null as any;
 utilities.lazyLoad(exports, ["getPolicy","getPolicyOutput"], () => require("./getPolicy"));
 
+export { GetScoringConfigurationArgs, GetScoringConfigurationResult, GetScoringConfigurationOutputArgs } from "./getScoringConfiguration";
+export const getScoringConfiguration: typeof import("./getScoringConfiguration").getScoringConfiguration = null as any;
+export const getScoringConfigurationOutput: typeof import("./getScoringConfiguration").getScoringConfigurationOutput = null as any;
+utilities.lazyLoad(exports, ["getScoringConfiguration","getScoringConfigurationOutput"], () => require("./getScoringConfiguration"));
+
 export { GetServiceArgs, GetServiceResult, GetServiceOutputArgs } from "./getService";
 export const getService: typeof import("./getService").getService = null as any;
 export const getServiceOutput: typeof import("./getService").getServiceOutput = null as any;
@@ -25,6 +30,11 @@ export const getSystem: typeof import("./getSystem").getSystem = null as any;
 export const getSystemOutput: typeof import("./getSystem").getSystemOutput = null as any;
 utilities.lazyLoad(exports, ["getSystem","getSystemOutput"], () => require("./getSystem"));
 
+export { GetTestTemplateArgs, GetTestTemplateResult, GetTestTemplateOutputArgs } from "./getTestTemplate";
+export const getTestTemplate: typeof import("./getTestTemplate").getTestTemplate = null as any;
+export const getTestTemplateOutput: typeof import("./getTestTemplate").getTestTemplateOutput = null as any;
+utilities.lazyLoad(exports, ["getTestTemplate","getTestTemplateOutput"], () => require("./getTestTemplate"));
+
 export { GetUserJourneyArgs, GetUserJourneyResult, GetUserJourneyOutputArgs } from "./getUserJourney";
 export const getUserJourney: typeof import("./getUserJourney").getUserJourney = null as any;
 export const getUserJourneyOutput: typeof import("./getUserJourney").getUserJourneyOutput = null as any;
@@ -34,6 +44,11 @@ export { PolicyArgs } from "./policy";
 export type Policy = import("./policy").Policy;
 export const Policy: typeof import("./policy").Policy = null as any;
 utilities.lazyLoad(exports, ["Policy"], () => require("./policy"));
+
+export { ScoringConfigurationArgs } from "./scoringConfiguration";
+export type ScoringConfiguration = import("./scoringConfiguration").ScoringConfiguration;
+export const ScoringConfiguration: typeof import("./scoringConfiguration").ScoringConfiguration = null as any;
+utilities.lazyLoad(exports, ["ScoringConfiguration"], () => require("./scoringConfiguration"));
 
 export { ServiceArgs } from "./service";
 export type Service = import("./service").Service;
@@ -50,6 +65,11 @@ export type System = import("./system").System;
 export const System: typeof import("./system").System = null as any;
 utilities.lazyLoad(exports, ["System"], () => require("./system"));
 
+export { TestTemplateArgs } from "./testTemplate";
+export type TestTemplate = import("./testTemplate").TestTemplate;
+export const TestTemplate: typeof import("./testTemplate").TestTemplate = null as any;
+utilities.lazyLoad(exports, ["TestTemplate"], () => require("./testTemplate"));
+
 export { UserJourneyArgs } from "./userJourney";
 export type UserJourney = import("./userJourney").UserJourney;
 export const UserJourney: typeof import("./userJourney").UserJourney = null as any;
@@ -65,12 +85,16 @@ const _module = {
         switch (type) {
             case "aws-native:resiliencehubv2:Policy":
                 return new Policy(name, <any>undefined, { urn })
+            case "aws-native:resiliencehubv2:ScoringConfiguration":
+                return new ScoringConfiguration(name, <any>undefined, { urn })
             case "aws-native:resiliencehubv2:Service":
                 return new Service(name, <any>undefined, { urn })
             case "aws-native:resiliencehubv2:ServiceFunction":
                 return new ServiceFunction(name, <any>undefined, { urn })
             case "aws-native:resiliencehubv2:System":
                 return new System(name, <any>undefined, { urn })
+            case "aws-native:resiliencehubv2:TestTemplate":
+                return new TestTemplate(name, <any>undefined, { urn })
             case "aws-native:resiliencehubv2:UserJourney":
                 return new UserJourney(name, <any>undefined, { urn })
             default:

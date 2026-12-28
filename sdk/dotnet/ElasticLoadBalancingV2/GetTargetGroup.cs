@@ -100,6 +100,10 @@ namespace Pulumi.AwsNative.ElasticLoadBalancingV2
         /// </summary>
         public readonly Outputs.TargetGroupMatcher? Matcher;
         /// <summary>
+        /// The QUIC CID encryption state for the target group. Present only when encryption is enabled.
+        /// </summary>
+        public readonly Outputs.TargetGroupQuicCidEncryption? QuicCidEncryption;
+        /// <summary>
         /// The tags.
         /// </summary>
         public readonly ImmutableArray<Pulumi.AwsNative.Outputs.Tag> Tags;
@@ -152,6 +156,8 @@ namespace Pulumi.AwsNative.ElasticLoadBalancingV2
 
             Outputs.TargetGroupMatcher? matcher,
 
+            Outputs.TargetGroupQuicCidEncryption? quicCidEncryption,
+
             ImmutableArray<Pulumi.AwsNative.Outputs.Tag> tags,
 
             int? targetControlPort,
@@ -177,6 +183,7 @@ namespace Pulumi.AwsNative.ElasticLoadBalancingV2
             HealthyThresholdCount = healthyThresholdCount;
             LoadBalancerArns = loadBalancerArns;
             Matcher = matcher;
+            QuicCidEncryption = quicCidEncryption;
             Tags = tags;
             TargetControlPort = targetControlPort;
             TargetGroupArn = targetGroupArn;

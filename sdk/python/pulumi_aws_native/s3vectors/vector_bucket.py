@@ -25,6 +25,7 @@ __all__ = ['VectorBucketArgs', 'VectorBucket']
 class VectorBucketArgs:
     def __init__(__self__, *,
                  encryption_configuration: pulumi.Input[Optional['VectorBucketEncryptionConfigurationArgs']] = None,
+                 logging_configuration: pulumi.Input[Optional['VectorBucketLoggingConfigurationArgs']] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input['_root_inputs.TagArgs']]]] = None,
                  vector_bucket_name: pulumi.Input[Optional[_builtins.str]] = None):
         """
@@ -40,6 +41,8 @@ class VectorBucketArgs:
         """
         if encryption_configuration is not None:
             pulumi.set(__self__, "encryption_configuration", encryption_configuration)
+        if logging_configuration is not None:
+            pulumi.set(__self__, "logging_configuration", logging_configuration)
         if tags is not None:
             pulumi.set(__self__, "tags", tags)
         if vector_bucket_name is not None:
@@ -56,6 +59,15 @@ class VectorBucketArgs:
     @encryption_configuration.setter
     def encryption_configuration(self, value: pulumi.Input[Optional['VectorBucketEncryptionConfigurationArgs']]):
         pulumi.set(self, "encryption_configuration", value)
+
+    @_builtins.property
+    @pulumi.getter(name="loggingConfiguration")
+    def logging_configuration(self) -> pulumi.Input[Optional['VectorBucketLoggingConfigurationArgs']]:
+        return pulumi.get(self, "logging_configuration")
+
+    @logging_configuration.setter
+    def logging_configuration(self, value: pulumi.Input[Optional['VectorBucketLoggingConfigurationArgs']]):
+        pulumi.set(self, "logging_configuration", value)
 
     @_builtins.property
     @pulumi.getter
@@ -93,6 +105,7 @@ class VectorBucket(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  encryption_configuration: pulumi.Input[Optional[Union['VectorBucketEncryptionConfigurationArgs', 'VectorBucketEncryptionConfigurationArgsDict', 'outputs.VectorBucketEncryptionConfiguration']]] = None,
+                 logging_configuration: pulumi.Input[Optional[Union['VectorBucketLoggingConfigurationArgs', 'VectorBucketLoggingConfigurationArgsDict', 'outputs.VectorBucketLoggingConfiguration']]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]]] = None,
                  vector_bucket_name: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
@@ -134,6 +147,7 @@ class VectorBucket(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  encryption_configuration: pulumi.Input[Optional[Union['VectorBucketEncryptionConfigurationArgs', 'VectorBucketEncryptionConfigurationArgsDict', 'outputs.VectorBucketEncryptionConfiguration']]] = None,
+                 logging_configuration: pulumi.Input[Optional[Union['VectorBucketLoggingConfigurationArgs', 'VectorBucketLoggingConfigurationArgsDict', 'outputs.VectorBucketLoggingConfiguration']]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]]] = None,
                  vector_bucket_name: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
@@ -146,6 +160,7 @@ class VectorBucket(pulumi.CustomResource):
             __props__ = VectorBucketArgs.__new__(VectorBucketArgs)
 
             __props__.__dict__["encryption_configuration"] = encryption_configuration
+            __props__.__dict__["logging_configuration"] = logging_configuration
             __props__.__dict__["tags"] = tags
             __props__.__dict__["vector_bucket_name"] = vector_bucket_name
             __props__.__dict__["creation_time"] = None
@@ -176,6 +191,7 @@ class VectorBucket(pulumi.CustomResource):
 
         __props__.__dict__["creation_time"] = None
         __props__.__dict__["encryption_configuration"] = None
+        __props__.__dict__["logging_configuration"] = None
         __props__.__dict__["tags"] = None
         __props__.__dict__["vector_bucket_arn"] = None
         __props__.__dict__["vector_bucket_name"] = None
@@ -204,6 +220,11 @@ class VectorBucket(pulumi.CustomResource):
         The encryption configuration for the vector bucket.
         """
         return pulumi.get(self, "encryption_configuration")
+
+    @_builtins.property
+    @pulumi.getter(name="loggingConfiguration")
+    def logging_configuration(self) -> pulumi.Output[Optional['outputs.VectorBucketLoggingConfiguration']]:
+        return pulumi.get(self, "logging_configuration")
 
     @_builtins.property
     @pulumi.getter

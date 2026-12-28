@@ -13,7 +13,9 @@ if sys.version_info >= (3, 11):
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from .. import _utilities
+from . import outputs
 from .. import outputs as _root_outputs
+from ._enums import *
 
 __all__ = [
     'GetVectorBucketResult',
@@ -24,10 +26,13 @@ __all__ = [
 
 @pulumi.output_type
 class GetVectorBucketResult:
-    def __init__(__self__, creation_time=None, tags=None, vector_bucket_arn=None):
+    def __init__(__self__, creation_time=None, logging_configuration=None, tags=None, vector_bucket_arn=None):
         if creation_time and not isinstance(creation_time, str):
             raise TypeError("Expected argument 'creation_time' to be a str")
         pulumi.set(__self__, "creation_time", creation_time)
+        if logging_configuration and not isinstance(logging_configuration, dict):
+            raise TypeError("Expected argument 'logging_configuration' to be a dict")
+        pulumi.set(__self__, "logging_configuration", logging_configuration)
         if tags and not isinstance(tags, list):
             raise TypeError("Expected argument 'tags' to be a list")
         pulumi.set(__self__, "tags", tags)
@@ -44,6 +49,11 @@ class GetVectorBucketResult:
         Example: `2024-12-21T10:30:00Z`
         """
         return pulumi.get(self, "creation_time")
+
+    @_builtins.property
+    @pulumi.getter(name="loggingConfiguration")
+    def logging_configuration(self) -> Optional['outputs.VectorBucketLoggingConfiguration']:
+        return pulumi.get(self, "logging_configuration")
 
     @_builtins.property
     @pulumi.getter
@@ -71,6 +81,7 @@ class AwaitableGetVectorBucketResult(GetVectorBucketResult):
             yield self
         return GetVectorBucketResult(
             creation_time=self.creation_time,
+            logging_configuration=self.logging_configuration,
             tags=self.tags,
             vector_bucket_arn=self.vector_bucket_arn)
 
@@ -91,6 +102,7 @@ def get_vector_bucket(vector_bucket_arn: Optional[_builtins.str] = None,
 
     return AwaitableGetVectorBucketResult(
         creation_time=pulumi.get(__ret__, 'creation_time'),
+        logging_configuration=pulumi.get(__ret__, 'logging_configuration'),
         tags=pulumi.get(__ret__, 'tags'),
         vector_bucket_arn=pulumi.get(__ret__, 'vector_bucket_arn'))
 def get_vector_bucket_output(vector_bucket_arn: pulumi.Input[Optional[_builtins.str]] = None,
@@ -108,5 +120,6 @@ def get_vector_bucket_output(vector_bucket_arn: pulumi.Input[Optional[_builtins.
     __ret__ = pulumi.runtime.invoke_output('aws-native:s3vectors:getVectorBucket', __args__, opts=opts, typ=GetVectorBucketResult)
     return __ret__.apply(lambda __response__: GetVectorBucketResult(
         creation_time=pulumi.get(__response__, 'creation_time'),
+        logging_configuration=pulumi.get(__response__, 'logging_configuration'),
         tags=pulumi.get(__response__, 'tags'),
         vector_bucket_arn=pulumi.get(__response__, 'vector_bucket_arn')))

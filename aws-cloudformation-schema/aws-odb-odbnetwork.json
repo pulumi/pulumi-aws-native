@@ -20,7 +20,7 @@
           "maxLength" : 256
         }
       },
-      "required" : [ "Key" ]
+      "required" : [ "Key", "Value" ]
     },
     "ManagedResourceStatus" : {
       "type" : "string",

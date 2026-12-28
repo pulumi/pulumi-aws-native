@@ -16,8 +16,14 @@ from .. import _utilities
 from ._enums import *
 
 __all__ = [
+    'InfluxDbClusterDeploymentConfigurationArgs',
+    'InfluxDbClusterDeploymentConfigurationArgsDict',
+    'InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationArgs',
+    'InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationArgsDict',
     'InfluxDbClusterMaintenanceScheduleArgs',
     'InfluxDbClusterMaintenanceScheduleArgsDict',
+    'InfluxDbClusterNodeGroupArgs',
+    'InfluxDbClusterNodeGroupArgsDict',
     'InfluxDbInstanceMaintenanceScheduleArgs',
     'InfluxDbInstanceMaintenanceScheduleArgsDict',
     'LogDeliveryConfigurationPropertiesArgs',
@@ -59,6 +65,56 @@ __all__ = [
     'TablePartitionKeyArgs',
     'TablePartitionKeyArgsDict',
 ]
+
+class InfluxDbClusterDeploymentConfigurationArgsDict(TypedDict):
+    """
+    The deployment topology for the InfluxDB cluster.
+    """
+    influx_d_bv3_enterprise: pulumi.Input['InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationArgsDict']
+
+@pulumi.input_type
+class InfluxDbClusterDeploymentConfigurationArgs:
+    def __init__(__self__, *,
+                 influx_d_bv3_enterprise: pulumi.Input['InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationArgs']):
+        """
+        The deployment topology for the InfluxDB cluster.
+        """
+        pulumi.set(__self__, "influx_d_bv3_enterprise", influx_d_bv3_enterprise)
+
+    @_builtins.property
+    @pulumi.getter(name="influxDBv3Enterprise")
+    def influx_d_bv3_enterprise(self) -> pulumi.Input['InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationArgs']:
+        return pulumi.get(self, "influx_d_bv3_enterprise")
+
+    @influx_d_bv3_enterprise.setter
+    def influx_d_bv3_enterprise(self, value: pulumi.Input['InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationArgs']):
+        pulumi.set(self, "influx_d_bv3_enterprise", value)
+
+
+class InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationArgsDict(TypedDict):
+    """
+    The node-group topology for an InfluxDB V3 Enterprise cluster.
+    """
+    node_groups: pulumi.Input[Sequence[pulumi.Input['InfluxDbClusterNodeGroupArgsDict']]]
+
+@pulumi.input_type
+class InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationArgs:
+    def __init__(__self__, *,
+                 node_groups: pulumi.Input[Sequence[pulumi.Input['InfluxDbClusterNodeGroupArgs']]]):
+        """
+        The node-group topology for an InfluxDB V3 Enterprise cluster.
+        """
+        pulumi.set(__self__, "node_groups", node_groups)
+
+    @_builtins.property
+    @pulumi.getter(name="nodeGroups")
+    def node_groups(self) -> pulumi.Input[Sequence[pulumi.Input['InfluxDbClusterNodeGroupArgs']]]:
+        return pulumi.get(self, "node_groups")
+
+    @node_groups.setter
+    def node_groups(self, value: pulumi.Input[Sequence[pulumi.Input['InfluxDbClusterNodeGroupArgs']]]):
+        pulumi.set(self, "node_groups", value)
+
 
 class InfluxDbClusterMaintenanceScheduleArgsDict(TypedDict):
     """
@@ -110,6 +166,77 @@ class InfluxDbClusterMaintenanceScheduleArgs:
     @timezone.setter
     def timezone(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "timezone", value)
+
+
+class InfluxDbClusterNodeGroupArgsDict(TypedDict):
+    """
+    A group of InfluxDB nodes with the same modes and instance type.
+    """
+    count: pulumi.Input[_builtins.int]
+    """
+    The number of nodes in this group.
+    """
+    instance_modes: pulumi.Input[Sequence[pulumi.Input['InfluxDbClusterInstanceMode']]]
+    """
+    The modes performed by nodes in this group.
+    """
+    instance_type: pulumi.Input['InfluxDbClusterNodeGroupInstanceType']
+    """
+    The compute instance type used by nodes in this group.
+    """
+
+@pulumi.input_type
+class InfluxDbClusterNodeGroupArgs:
+    def __init__(__self__, *,
+                 count: pulumi.Input[_builtins.int],
+                 instance_modes: pulumi.Input[Sequence[pulumi.Input['InfluxDbClusterInstanceMode']]],
+                 instance_type: pulumi.Input['InfluxDbClusterNodeGroupInstanceType']):
+        """
+        A group of InfluxDB nodes with the same modes and instance type.
+
+        :param pulumi.Input[_builtins.int] count: The number of nodes in this group.
+        :param pulumi.Input[Sequence[pulumi.Input['InfluxDbClusterInstanceMode']]] instance_modes: The modes performed by nodes in this group.
+        :param pulumi.Input['InfluxDbClusterNodeGroupInstanceType'] instance_type: The compute instance type used by nodes in this group.
+        """
+        pulumi.set(__self__, "count", count)
+        pulumi.set(__self__, "instance_modes", instance_modes)
+        pulumi.set(__self__, "instance_type", instance_type)
+
+    @_builtins.property
+    @pulumi.getter
+    def count(self) -> pulumi.Input[_builtins.int]:
+        """
+        The number of nodes in this group.
+        """
+        return pulumi.get(self, "count")
+
+    @count.setter
+    def count(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "count", value)
+
+    @_builtins.property
+    @pulumi.getter(name="instanceModes")
+    def instance_modes(self) -> pulumi.Input[Sequence[pulumi.Input['InfluxDbClusterInstanceMode']]]:
+        """
+        The modes performed by nodes in this group.
+        """
+        return pulumi.get(self, "instance_modes")
+
+    @instance_modes.setter
+    def instance_modes(self, value: pulumi.Input[Sequence[pulumi.Input['InfluxDbClusterInstanceMode']]]):
+        pulumi.set(self, "instance_modes", value)
+
+    @_builtins.property
+    @pulumi.getter(name="instanceType")
+    def instance_type(self) -> pulumi.Input['InfluxDbClusterNodeGroupInstanceType']:
+        """
+        The compute instance type used by nodes in this group.
+        """
+        return pulumi.get(self, "instance_type")
+
+    @instance_type.setter
+    def instance_type(self, value: pulumi.Input['InfluxDbClusterNodeGroupInstanceType']):
+        pulumi.set(self, "instance_type", value)
 
 
 class InfluxDbInstanceMaintenanceScheduleArgsDict(TypedDict):

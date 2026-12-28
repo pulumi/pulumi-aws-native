@@ -74,6 +74,9 @@ namespace Pulumi.AwsNative.BedrockAgentCore.Inputs
         [Input("privateKeyJwtConfig")]
         public Input<Inputs.OAuth2CredentialProviderPrivateKeyJwtConfigArgs>? PrivateKeyJwtConfig { get; set; }
 
+        [Input("tokenRefreshConfig")]
+        public Input<Inputs.OAuth2CredentialProviderTokenRefreshConfigArgs>? TokenRefreshConfig { get; set; }
+
         public OAuth2CredentialProviderCustomOauth2ProviderConfigInputArgs()
         {
         }

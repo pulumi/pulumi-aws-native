@@ -17,6 +17,222 @@ from . import outputs
 from ._enums import *
 
 __all__ = [
+    'ChannelAacSettings',
+    'ChannelAbWatermarkingCustomProfile',
+    'ChannelAbWatermarkingVmaskProfile',
+    'ChannelAc3Settings',
+    'ChannelAdditionalDestinations',
+    'ChannelAncillarySourceSettings',
+    'ChannelAnywhereSettings',
+    'ChannelArchiveCdnSettings',
+    'ChannelArchiveContainerSettings',
+    'ChannelArchiveGroupSettings',
+    'ChannelArchiveOutputSettings',
+    'ChannelArchiveS3Settings',
+    'ChannelAribDestinationSettings',
+    'ChannelAribSourceSettings',
+    'ChannelAudioChannelMapping',
+    'ChannelAudioCodecSettings',
+    'ChannelAudioDescription',
+    'ChannelAudioDolbyEDecode',
+    'ChannelAudioFeedInput',
+    'ChannelAudioHlsRenditionSelection',
+    'ChannelAudioLanguageSelection',
+    'ChannelAudioNormalizationSettings',
+    'ChannelAudioOnlyHlsSettings',
+    'ChannelAudioPid',
+    'ChannelAudioPidSelection',
+    'ChannelAudioPreMixerSettings',
+    'ChannelAudioSelector',
+    'ChannelAudioSelectorSettings',
+    'ChannelAudioSilenceFailoverSettings',
+    'ChannelAudioTrack',
+    'ChannelAudioTrackSelection',
+    'ChannelAudioWatermarkSettings',
+    'ChannelAutoFilterSettings',
+    'ChannelAutomaticInputFailoverSettings',
+    'ChannelAv1ColorSpaceSettings',
+    'ChannelAv1FilterSettings',
+    'ChannelAv1Settings',
+    'ChannelAvailBlanking',
+    'ChannelAvailConfiguration',
+    'ChannelAvailSettings',
+    'ChannelBandwidthReductionFilterSettings',
+    'ChannelBlackoutSlate',
+    'ChannelBurnInDestinationSettings',
+    'ChannelCaptionDescription',
+    'ChannelCaptionDestinationSettings',
+    'ChannelCaptionLanguageMapping',
+    'ChannelCaptionRectangle',
+    'ChannelCaptionSelector',
+    'ChannelCaptionSelectorSettings',
+    'ChannelCdiInputSpecification',
+    'ChannelCmafIngestAbWatermarkerIrdetoSettings',
+    'ChannelCmafIngestCaptionLanguageMapping',
+    'ChannelCmafIngestGroupSettings',
+    'ChannelCmafIngestOutputSettings',
+    'ChannelCmafIngestWatermarkingSettings',
+    'ChannelColorCorrection',
+    'ChannelColorCorrectionSettings',
+    'ChannelColorSpacePassthroughSettings',
+    'ChannelDisabledLockingSettings',
+    'ChannelDolbyVision81Settings',
+    'ChannelDolbyVision84Settings',
+    'ChannelDvbNitSettings',
+    'ChannelDvbSdtSettings',
+    'ChannelDvbSubDestinationSettings',
+    'ChannelDvbSubSourceSettings',
+    'ChannelDvbTdtSettings',
+    'ChannelEac3AtmosSettings',
+    'ChannelEac3Settings',
+    'ChannelEbuTtDDestinationSettings',
+    'ChannelEgressEndpoint',
+    'ChannelEmbeddedCaptionPositionSettings',
+    'ChannelEmbeddedDestinationSettings',
+    'ChannelEmbeddedPlusScte20DestinationSettings',
+    'ChannelEmbeddedSourceSettings',
+    'ChannelEncoderSettings',
+    'ChannelEngineVersionRequest',
+    'ChannelEngineVersionResponse',
+    'ChannelEpochLockingSettings',
+    'ChannelEsam',
+    'ChannelFailoverCondition',
+    'ChannelFailoverConditionSettings',
+    'ChannelFeatureActivations',
+    'ChannelFecOutputSettings',
+    'ChannelFmp4HlsSettings',
+    'ChannelFollowerChannelSettings',
+    'ChannelFrameCaptureCdnSettings',
+    'ChannelFrameCaptureGroupSettings',
+    'ChannelFrameCaptureHlsSettings',
+    'ChannelFrameCaptureOutputSettings',
+    'ChannelFrameCaptureS3Settings',
+    'ChannelFrameCaptureSettings',
+    'ChannelGlobalConfiguration',
+    'ChannelH264ColorSpaceSettings',
+    'ChannelH264FilterSettings',
+    'ChannelH264Settings',
+    'ChannelH265ColorSpaceSettings',
+    'ChannelH265FilterSettings',
+    'ChannelH265Settings',
+    'ChannelHdr10Settings',
+    'ChannelHlg2020Settings',
+    'ChannelHlsAkamaiSettings',
+    'ChannelHlsBasicPutSettings',
+    'ChannelHlsCdnSettings',
+    'ChannelHlsGroupSettings',
+    'ChannelHlsInputSettings',
+    'ChannelHlsMediaStoreSettings',
+    'ChannelHlsOutputSettings',
+    'ChannelHlsS3Settings',
+    'ChannelHlsSettings',
+    'ChannelHlsWebdavSettings',
+    'ChannelHtmlMotionGraphicsSettings',
+    'ChannelInferenceSettings',
+    'ChannelInputAttachment',
+    'ChannelInputChannelLevel',
+    'ChannelInputLocation',
+    'ChannelInputLossBehavior',
+    'ChannelInputLossFailoverSettings',
+    'ChannelInputSettings',
+    'ChannelInputSpecification',
+    'ChannelJpegXsInputSpecification',
+    'ChannelKeyProviderSettings',
+    'ChannelLinkedChannelSettings',
+    'ChannelM2tsSettings',
+    'ChannelM3u8Settings',
+    'ChannelMaintenanceCreateSettings',
+    'ChannelMediaConnectRouterContainerSettings',
+    'ChannelMediaConnectRouterGroupSettings',
+    'ChannelMediaConnectRouterOutputConnectionMap',
+    'ChannelMediaConnectRouterOutputDestinationSettings',
+    'ChannelMediaConnectRouterOutputSettings',
+    'ChannelMediaPackageAdditionalDestinations',
+    'ChannelMediaPackageGroupSettings',
+    'ChannelMediaPackageOutputDestinationSettings',
+    'ChannelMediaPackageOutputSettings',
+    'ChannelMediaPackageV2AbWatermarkerIrdetoSettings',
+    'ChannelMediaPackageV2DestinationSettings',
+    'ChannelMediaPackageV2GroupSettings',
+    'ChannelMediaPackageV2WatermarkingSettings',
+    'ChannelMotionGraphicsConfiguration',
+    'ChannelMotionGraphicsOverlay',
+    'ChannelMotionGraphicsSettings',
+    'ChannelMp2Settings',
+    'ChannelMpeg2FilterSettings',
+    'ChannelMpeg2Settings',
+    'ChannelMsSmoothGroupSettings',
+    'ChannelMsSmoothOutputSettings',
+    'ChannelMulticastInputSettings',
+    'ChannelMultiplexContainerSettings',
+    'ChannelMultiplexGroupSettings',
+    'ChannelMultiplexM2tsSettings',
+    'ChannelMultiplexOutputSettings',
+    'ChannelMultiplexProgramChannelDestinationSettings',
+    'ChannelNetworkInputSettings',
+    'ChannelNielsenCbet',
+    'ChannelNielsenConfiguration',
+    'ChannelNielsenNaesIiNw',
+    'ChannelNielsenNwOnly',
+    'ChannelNielsenWatermarksSettings',
+    'ChannelNoneFilterSettings',
+    'ChannelOutput',
+    'ChannelOutputDestination',
+    'ChannelOutputDestinationSettings',
+    'ChannelOutputGroup',
+    'ChannelOutputGroupSettings',
+    'ChannelOutputLocationRef',
+    'ChannelOutputLockingSettings',
+    'ChannelOutputSettings',
+    'ChannelPassThroughSettings',
+    'ChannelPerceptualFilterSettings',
+    'ChannelPipelineDetail',
+    'ChannelPipelineLockingSettings',
+    'ChannelPrimaryChannelSettings',
+    'ChannelRawSettings',
+    'ChannelRec601Settings',
+    'ChannelRec709Settings',
+    'ChannelRemixSettings',
+    'ChannelRtmpCaptionInfoDestinationSettings',
+    'ChannelRtmpGroupSettings',
+    'ChannelRtmpOutputSettings',
+    'ChannelScte20PlusEmbeddedDestinationSettings',
+    'ChannelScte20SourceSettings',
+    'ChannelScte27DestinationSettings',
+    'ChannelScte27SourceSettings',
+    'ChannelScte35SpliceInsert',
+    'ChannelScte35TimeSignalApos',
+    'ChannelSmartSubtitleSourceSettings',
+    'ChannelSmpteTtDestinationSettings',
+    'ChannelSrtGroupSettings',
+    'ChannelSrtOutputDestinationSettings',
+    'ChannelSrtOutputSettings',
+    'ChannelStandardHlsSettings',
+    'ChannelStaticKeySettings',
+    'ChannelTeletextDestinationSettings',
+    'ChannelTeletextSourceSettings',
+    'ChannelTemporalFilterSettings',
+    'ChannelTextCaptionPositionSettings',
+    'ChannelThumbnailConfiguration',
+    'ChannelTimecodeBurninSettings',
+    'ChannelTimecodeConfig',
+    'ChannelTtmlDestinationSettings',
+    'ChannelUdpContainerSettings',
+    'ChannelUdpGroupSettings',
+    'ChannelUdpOutputSettings',
+    'ChannelVideoBlackFailoverSettings',
+    'ChannelVideoCodecSettings',
+    'ChannelVideoDescription',
+    'ChannelVideoPositionRectangle',
+    'ChannelVideoSelector',
+    'ChannelVideoSelectorColorSpaceSettings',
+    'ChannelVideoSelectorPid',
+    'ChannelVideoSelectorProgramId',
+    'ChannelVideoSelectorSettings',
+    'ChannelVpcOutputSettingsDescription',
+    'ChannelWavSettings',
+    'ChannelWebvttDestinationSettings',
+    'ChannelWebvttSourceSettings',
     'ClusterInterfaceMapping',
     'ClusterNetworkSettings',
     'EventBridgeRuleTemplateTarget',
@@ -59,6 +275,19307 @@ __all__ = [
     'SignalMapMonitorDeployment',
     'SignalMapSuccessfulMonitorDeployment',
 ]
+
+@pulumi.output_type
+class ChannelAacSettings(dict):
+    """
+    Aac Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "codingMode":
+            suggest = "coding_mode"
+        elif key == "inputType":
+            suggest = "input_type"
+        elif key == "rateControlMode":
+            suggest = "rate_control_mode"
+        elif key == "rawFormat":
+            suggest = "raw_format"
+        elif key == "sampleRate":
+            suggest = "sample_rate"
+        elif key == "vbrQuality":
+            suggest = "vbr_quality"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelAacSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelAacSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelAacSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 bitrate: Optional[_builtins.float] = None,
+                 coding_mode: Optional[_builtins.str] = None,
+                 input_type: Optional[_builtins.str] = None,
+                 profile: Optional[_builtins.str] = None,
+                 rate_control_mode: Optional[_builtins.str] = None,
+                 raw_format: Optional[_builtins.str] = None,
+                 sample_rate: Optional[_builtins.float] = None,
+                 spec: Optional[_builtins.str] = None,
+                 vbr_quality: Optional[_builtins.str] = None):
+        """
+        Aac Settings
+
+        :param _builtins.float bitrate: Average bitrate in bits/second. Valid values depend on rate control mode and profile.
+        :param _builtins.str coding_mode: Mono, Stereo, or 5.1 channel layout. Valid values depend on rate control mode and profile. The adReceiverMix setting receives a stereo description plus control track and emits a mono AAC encode of the description track, with control data emitted in the PES header as per ETSI TS 101 154 Annex E.
+        :param _builtins.str input_type: Set to "broadcasterMixedAd" when input contains pre-mixed main audio + AD (narration) as a stereo pair.  The Audio Type field (audioType) will be set to 3, which signals to downstream systems that this stream contains "broadcaster mixed AD". Note that the input received by the encoder must contain pre-mixed audio; the encoder does not perform the mixing. The values in audioTypeControl and audioType (in AudioDescription) are ignored when set to broadcasterMixedAd.
+               
+               Leave set to "normal" when input does not contain pre-mixed audio + AD.
+        :param _builtins.str profile: AAC Profile.
+        :param _builtins.str rate_control_mode: Rate Control Mode.
+        :param _builtins.str raw_format: Sets LATM / LOAS AAC output for raw containers.
+        :param _builtins.float sample_rate: Sample rate in Hz. Valid values depend on rate control mode and profile.
+        :param _builtins.str spec: Use MPEG-2 AAC audio instead of MPEG-4 AAC audio for raw or MPEG-2 Transport Stream containers.
+        :param _builtins.str vbr_quality: VBR Quality Level - Only used if rateControlMode is VBR.
+        """
+        if bitrate is not None:
+            pulumi.set(__self__, "bitrate", bitrate)
+        if coding_mode is not None:
+            pulumi.set(__self__, "coding_mode", coding_mode)
+        if input_type is not None:
+            pulumi.set(__self__, "input_type", input_type)
+        if profile is not None:
+            pulumi.set(__self__, "profile", profile)
+        if rate_control_mode is not None:
+            pulumi.set(__self__, "rate_control_mode", rate_control_mode)
+        if raw_format is not None:
+            pulumi.set(__self__, "raw_format", raw_format)
+        if sample_rate is not None:
+            pulumi.set(__self__, "sample_rate", sample_rate)
+        if spec is not None:
+            pulumi.set(__self__, "spec", spec)
+        if vbr_quality is not None:
+            pulumi.set(__self__, "vbr_quality", vbr_quality)
+
+    @_builtins.property
+    @pulumi.getter
+    def bitrate(self) -> Optional[_builtins.float]:
+        """
+        Average bitrate in bits/second. Valid values depend on rate control mode and profile.
+        """
+        return pulumi.get(self, "bitrate")
+
+    @_builtins.property
+    @pulumi.getter(name="codingMode")
+    def coding_mode(self) -> Optional[_builtins.str]:
+        """
+        Mono, Stereo, or 5.1 channel layout. Valid values depend on rate control mode and profile. The adReceiverMix setting receives a stereo description plus control track and emits a mono AAC encode of the description track, with control data emitted in the PES header as per ETSI TS 101 154 Annex E.
+        """
+        return pulumi.get(self, "coding_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="inputType")
+    def input_type(self) -> Optional[_builtins.str]:
+        """
+        Set to "broadcasterMixedAd" when input contains pre-mixed main audio + AD (narration) as a stereo pair.  The Audio Type field (audioType) will be set to 3, which signals to downstream systems that this stream contains "broadcaster mixed AD". Note that the input received by the encoder must contain pre-mixed audio; the encoder does not perform the mixing. The values in audioTypeControl and audioType (in AudioDescription) are ignored when set to broadcasterMixedAd.
+
+        Leave set to "normal" when input does not contain pre-mixed audio + AD.
+        """
+        return pulumi.get(self, "input_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def profile(self) -> Optional[_builtins.str]:
+        """
+        AAC Profile.
+        """
+        return pulumi.get(self, "profile")
+
+    @_builtins.property
+    @pulumi.getter(name="rateControlMode")
+    def rate_control_mode(self) -> Optional[_builtins.str]:
+        """
+        Rate Control Mode.
+        """
+        return pulumi.get(self, "rate_control_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="rawFormat")
+    def raw_format(self) -> Optional[_builtins.str]:
+        """
+        Sets LATM / LOAS AAC output for raw containers.
+        """
+        return pulumi.get(self, "raw_format")
+
+    @_builtins.property
+    @pulumi.getter(name="sampleRate")
+    def sample_rate(self) -> Optional[_builtins.float]:
+        """
+        Sample rate in Hz. Valid values depend on rate control mode and profile.
+        """
+        return pulumi.get(self, "sample_rate")
+
+    @_builtins.property
+    @pulumi.getter
+    def spec(self) -> Optional[_builtins.str]:
+        """
+        Use MPEG-2 AAC audio instead of MPEG-4 AAC audio for raw or MPEG-2 Transport Stream containers.
+        """
+        return pulumi.get(self, "spec")
+
+    @_builtins.property
+    @pulumi.getter(name="vbrQuality")
+    def vbr_quality(self) -> Optional[_builtins.str]:
+        """
+        VBR Quality Level - Only used if rateControlMode is VBR.
+        """
+        return pulumi.get(self, "vbr_quality")
+
+
+@pulumi.output_type
+class ChannelAbWatermarkingCustomProfile(dict):
+    """
+    The vendor-specified custom profile options
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "embeddingFrequency":
+            suggest = "embedding_frequency"
+        elif key == "frequencyMode":
+            suggest = "frequency_mode"
+        elif key == "initialOffset":
+            suggest = "initial_offset"
+        elif key == "sceneCut":
+            suggest = "scene_cut"
+        elif key == "targetPsnr":
+            suggest = "target_psnr"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelAbWatermarkingCustomProfile. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelAbWatermarkingCustomProfile.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelAbWatermarkingCustomProfile.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 embedding_frequency: Optional[_builtins.float] = None,
+                 frequency_mode: Optional[_builtins.str] = None,
+                 initial_offset: Optional[_builtins.int] = None,
+                 scene_cut: Optional[_builtins.float] = None,
+                 target_psnr: Optional[_builtins.float] = None):
+        """
+        The vendor-specified custom profile options
+
+        :param _builtins.float embedding_frequency: The frequency at which watermarks are embedded. When FrequencyMode is MILLISECONDS, it is in milliseconds. When FrequencyMode is FRAMES or PERIODICAL, it is a frame count. When FrequencyMode is NONE, watermarking is disabled and this property has no effect. See FrequencyMode for how the value is used. Choose a value that gives at least one watermarked frame per GOP.
+        :param _builtins.str frequency_mode: The frequency mode to use with the EmbeddingFrequency and InitialOffset properties. The default is MILLISECONDS. NONE: periodic watermarking is disabled. PERIODICAL: EmbeddingFrequency is a regular distance, in frames, between embedded watermarks, so every Nth frame is watermarked. FRAMES: EmbeddingFrequency is the maximum interval between embedded watermarks, in frames; at least one frame is watermarked in each interval. MILLISECONDS: EmbeddingFrequency is the maximum interval between embedded watermarks, in milliseconds; at least one frame is watermarked in each interval.
+        :param _builtins.int initial_offset: The initial offset for the first embedded watermark, in frames. It is used for periodic watermarking only when FrequencyMode is PERIODICAL or FRAMES. It cannot exceed EmbeddingFrequency. Set it to -1 if you have no preference.
+        :param _builtins.float scene_cut: The number of frames after scene-cut to embed the watermark
+        :param _builtins.float target_psnr: The target PSNR of the watermarked frame
+        """
+        if embedding_frequency is not None:
+            pulumi.set(__self__, "embedding_frequency", embedding_frequency)
+        if frequency_mode is not None:
+            pulumi.set(__self__, "frequency_mode", frequency_mode)
+        if initial_offset is not None:
+            pulumi.set(__self__, "initial_offset", initial_offset)
+        if scene_cut is not None:
+            pulumi.set(__self__, "scene_cut", scene_cut)
+        if target_psnr is not None:
+            pulumi.set(__self__, "target_psnr", target_psnr)
+
+    @_builtins.property
+    @pulumi.getter(name="embeddingFrequency")
+    def embedding_frequency(self) -> Optional[_builtins.float]:
+        """
+        The frequency at which watermarks are embedded. When FrequencyMode is MILLISECONDS, it is in milliseconds. When FrequencyMode is FRAMES or PERIODICAL, it is a frame count. When FrequencyMode is NONE, watermarking is disabled and this property has no effect. See FrequencyMode for how the value is used. Choose a value that gives at least one watermarked frame per GOP.
+        """
+        return pulumi.get(self, "embedding_frequency")
+
+    @_builtins.property
+    @pulumi.getter(name="frequencyMode")
+    def frequency_mode(self) -> Optional[_builtins.str]:
+        """
+        The frequency mode to use with the EmbeddingFrequency and InitialOffset properties. The default is MILLISECONDS. NONE: periodic watermarking is disabled. PERIODICAL: EmbeddingFrequency is a regular distance, in frames, between embedded watermarks, so every Nth frame is watermarked. FRAMES: EmbeddingFrequency is the maximum interval between embedded watermarks, in frames; at least one frame is watermarked in each interval. MILLISECONDS: EmbeddingFrequency is the maximum interval between embedded watermarks, in milliseconds; at least one frame is watermarked in each interval.
+        """
+        return pulumi.get(self, "frequency_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="initialOffset")
+    def initial_offset(self) -> Optional[_builtins.int]:
+        """
+        The initial offset for the first embedded watermark, in frames. It is used for periodic watermarking only when FrequencyMode is PERIODICAL or FRAMES. It cannot exceed EmbeddingFrequency. Set it to -1 if you have no preference.
+        """
+        return pulumi.get(self, "initial_offset")
+
+    @_builtins.property
+    @pulumi.getter(name="sceneCut")
+    def scene_cut(self) -> Optional[_builtins.float]:
+        """
+        The number of frames after scene-cut to embed the watermark
+        """
+        return pulumi.get(self, "scene_cut")
+
+    @_builtins.property
+    @pulumi.getter(name="targetPsnr")
+    def target_psnr(self) -> Optional[_builtins.float]:
+        """
+        The target PSNR of the watermarked frame
+        """
+        return pulumi.get(self, "target_psnr")
+
+
+@pulumi.output_type
+class ChannelAbWatermarkingVmaskProfile(dict):
+    """
+    Choose this profile when preserving video fidelity is your top priority. Offers content-aware watermark placement with fine-grained control over visibility.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "embeddingFrequency":
+            suggest = "embedding_frequency"
+        elif key == "frequencyMode":
+            suggest = "frequency_mode"
+        elif key == "initialOffset":
+            suggest = "initial_offset"
+        elif key == "psnrHf":
+            suggest = "psnr_hf"
+        elif key == "psnrLf":
+            suggest = "psnr_lf"
+        elif key == "sceneCut":
+            suggest = "scene_cut"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelAbWatermarkingVmaskProfile. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelAbWatermarkingVmaskProfile.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelAbWatermarkingVmaskProfile.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 embedding_frequency: Optional[_builtins.float] = None,
+                 frequency_mode: Optional[_builtins.str] = None,
+                 initial_offset: Optional[_builtins.int] = None,
+                 preset: Optional[_builtins.str] = None,
+                 psnr_hf: Optional[_builtins.float] = None,
+                 psnr_lf: Optional[_builtins.float] = None,
+                 scene_cut: Optional[_builtins.float] = None,
+                 strength: Optional[_builtins.float] = None):
+        """
+        Choose this profile when preserving video fidelity is your top priority. Offers content-aware watermark placement with fine-grained control over visibility.
+
+        :param _builtins.float embedding_frequency: The frequency at which watermarks are embedded. When FrequencyMode is MILLISECONDS, it is in milliseconds. When FrequencyMode is FRAMES or PERIODICAL, it is a frame count. When FrequencyMode is NONE, watermarking is disabled and this property has no effect. See FrequencyMode for how the value is used. Choose a value that gives at least one watermarked frame per GOP.
+        :param _builtins.str frequency_mode: The frequency mode to use with the EmbeddingFrequency and InitialOffset properties. The default is MILLISECONDS. NONE: periodic watermarking is disabled. PERIODICAL: EmbeddingFrequency is a regular distance, in frames, between embedded watermarks, so every Nth frame is watermarked. FRAMES: EmbeddingFrequency is the maximum interval between embedded watermarks, in frames; at least one frame is watermarked in each interval. MILLISECONDS: EmbeddingFrequency is the maximum interval between embedded watermarks, in milliseconds; at least one frame is watermarked in each interval.
+        :param _builtins.int initial_offset: The initial offset for the first embedded watermark, in frames. It is used for periodic watermarking only when FrequencyMode is PERIODICAL or FRAMES. It cannot exceed EmbeddingFrequency. Set it to -1 if you have no preference.
+        :param _builtins.str preset: The visibility mask preset. When set to CUSTOM, the PsnrLf, PsnrHf and Strength values are used directly. Other presets use predefined PSNR and strength values.
+        :param _builtins.float psnr_hf: The base PSNR value for high-frequency embedding. Controls watermark strength in textured or detailed areas of the frame. Required when Preset is CUSTOM.
+        :param _builtins.float psnr_lf: The base PSNR value for low-frequency embedding. Controls watermark strength in smooth or flat areas of the frame. Required when Preset is CUSTOM.
+        :param _builtins.float scene_cut: The number of frames after a scene cut to embed the watermark. Set to -1 to disable watermarking by scene-cut detection.
+        :param _builtins.float strength: The visibility mask strength. Higher values mask the watermark more strongly in visually sensitive regions. Required when Preset is CUSTOM.
+        """
+        if embedding_frequency is not None:
+            pulumi.set(__self__, "embedding_frequency", embedding_frequency)
+        if frequency_mode is not None:
+            pulumi.set(__self__, "frequency_mode", frequency_mode)
+        if initial_offset is not None:
+            pulumi.set(__self__, "initial_offset", initial_offset)
+        if preset is not None:
+            pulumi.set(__self__, "preset", preset)
+        if psnr_hf is not None:
+            pulumi.set(__self__, "psnr_hf", psnr_hf)
+        if psnr_lf is not None:
+            pulumi.set(__self__, "psnr_lf", psnr_lf)
+        if scene_cut is not None:
+            pulumi.set(__self__, "scene_cut", scene_cut)
+        if strength is not None:
+            pulumi.set(__self__, "strength", strength)
+
+    @_builtins.property
+    @pulumi.getter(name="embeddingFrequency")
+    def embedding_frequency(self) -> Optional[_builtins.float]:
+        """
+        The frequency at which watermarks are embedded. When FrequencyMode is MILLISECONDS, it is in milliseconds. When FrequencyMode is FRAMES or PERIODICAL, it is a frame count. When FrequencyMode is NONE, watermarking is disabled and this property has no effect. See FrequencyMode for how the value is used. Choose a value that gives at least one watermarked frame per GOP.
+        """
+        return pulumi.get(self, "embedding_frequency")
+
+    @_builtins.property
+    @pulumi.getter(name="frequencyMode")
+    def frequency_mode(self) -> Optional[_builtins.str]:
+        """
+        The frequency mode to use with the EmbeddingFrequency and InitialOffset properties. The default is MILLISECONDS. NONE: periodic watermarking is disabled. PERIODICAL: EmbeddingFrequency is a regular distance, in frames, between embedded watermarks, so every Nth frame is watermarked. FRAMES: EmbeddingFrequency is the maximum interval between embedded watermarks, in frames; at least one frame is watermarked in each interval. MILLISECONDS: EmbeddingFrequency is the maximum interval between embedded watermarks, in milliseconds; at least one frame is watermarked in each interval.
+        """
+        return pulumi.get(self, "frequency_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="initialOffset")
+    def initial_offset(self) -> Optional[_builtins.int]:
+        """
+        The initial offset for the first embedded watermark, in frames. It is used for periodic watermarking only when FrequencyMode is PERIODICAL or FRAMES. It cannot exceed EmbeddingFrequency. Set it to -1 if you have no preference.
+        """
+        return pulumi.get(self, "initial_offset")
+
+    @_builtins.property
+    @pulumi.getter
+    def preset(self) -> Optional[_builtins.str]:
+        """
+        The visibility mask preset. When set to CUSTOM, the PsnrLf, PsnrHf and Strength values are used directly. Other presets use predefined PSNR and strength values.
+        """
+        return pulumi.get(self, "preset")
+
+    @_builtins.property
+    @pulumi.getter(name="psnrHf")
+    def psnr_hf(self) -> Optional[_builtins.float]:
+        """
+        The base PSNR value for high-frequency embedding. Controls watermark strength in textured or detailed areas of the frame. Required when Preset is CUSTOM.
+        """
+        return pulumi.get(self, "psnr_hf")
+
+    @_builtins.property
+    @pulumi.getter(name="psnrLf")
+    def psnr_lf(self) -> Optional[_builtins.float]:
+        """
+        The base PSNR value for low-frequency embedding. Controls watermark strength in smooth or flat areas of the frame. Required when Preset is CUSTOM.
+        """
+        return pulumi.get(self, "psnr_lf")
+
+    @_builtins.property
+    @pulumi.getter(name="sceneCut")
+    def scene_cut(self) -> Optional[_builtins.float]:
+        """
+        The number of frames after a scene cut to embed the watermark. Set to -1 to disable watermarking by scene-cut detection.
+        """
+        return pulumi.get(self, "scene_cut")
+
+    @_builtins.property
+    @pulumi.getter
+    def strength(self) -> Optional[_builtins.float]:
+        """
+        The visibility mask strength. Higher values mask the watermark more strongly in visually sensitive regions. Required when Preset is CUSTOM.
+        """
+        return pulumi.get(self, "strength")
+
+
+@pulumi.output_type
+class ChannelAc3Settings(dict):
+    """
+    Ac3 Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "attenuationControl":
+            suggest = "attenuation_control"
+        elif key == "bitstreamMode":
+            suggest = "bitstream_mode"
+        elif key == "codingMode":
+            suggest = "coding_mode"
+        elif key == "drcProfile":
+            suggest = "drc_profile"
+        elif key == "lfeFilter":
+            suggest = "lfe_filter"
+        elif key == "metadataControl":
+            suggest = "metadata_control"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelAc3Settings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelAc3Settings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelAc3Settings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 attenuation_control: Optional[_builtins.str] = None,
+                 bitrate: Optional[_builtins.float] = None,
+                 bitstream_mode: Optional[_builtins.str] = None,
+                 coding_mode: Optional[_builtins.str] = None,
+                 dialnorm: Optional[_builtins.int] = None,
+                 drc_profile: Optional[_builtins.str] = None,
+                 lfe_filter: Optional[_builtins.str] = None,
+                 metadata_control: Optional[_builtins.str] = None):
+        """
+        Ac3 Settings
+
+        :param _builtins.float bitrate: Average bitrate in bits/second. Valid bitrates depend on the coding mode.
+        :param _builtins.str bitstream_mode: Specifies the bitstream mode (bsmod) for the emitted AC-3 stream. See ATSC A/52-2012 for background on these values.
+        :param _builtins.str coding_mode: Dolby Digital coding mode. Determines number of channels.
+        :param _builtins.int dialnorm: Sets the dialnorm for the output. If excluded and input audio is Dolby Digital, dialnorm will be passed through.
+        :param _builtins.str drc_profile: If set to filmStandard, adds dynamic range compression signaling to the output bitstream as defined in the Dolby Digital specification.
+        :param _builtins.str lfe_filter: When set to enabled, applies a 120Hz lowpass filter to the LFE channel prior to encoding. Only valid in codingMode32Lfe mode.
+        :param _builtins.str metadata_control: When set to "followInput", encoder metadata will be sourced from the DD, DD+, or DolbyE decoder that supplied this audio data. If audio was not supplied from one of these streams, then the static metadata settings will be used.
+        """
+        if attenuation_control is not None:
+            pulumi.set(__self__, "attenuation_control", attenuation_control)
+        if bitrate is not None:
+            pulumi.set(__self__, "bitrate", bitrate)
+        if bitstream_mode is not None:
+            pulumi.set(__self__, "bitstream_mode", bitstream_mode)
+        if coding_mode is not None:
+            pulumi.set(__self__, "coding_mode", coding_mode)
+        if dialnorm is not None:
+            pulumi.set(__self__, "dialnorm", dialnorm)
+        if drc_profile is not None:
+            pulumi.set(__self__, "drc_profile", drc_profile)
+        if lfe_filter is not None:
+            pulumi.set(__self__, "lfe_filter", lfe_filter)
+        if metadata_control is not None:
+            pulumi.set(__self__, "metadata_control", metadata_control)
+
+    @_builtins.property
+    @pulumi.getter(name="attenuationControl")
+    def attenuation_control(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "attenuation_control")
+
+    @_builtins.property
+    @pulumi.getter
+    def bitrate(self) -> Optional[_builtins.float]:
+        """
+        Average bitrate in bits/second. Valid bitrates depend on the coding mode.
+        """
+        return pulumi.get(self, "bitrate")
+
+    @_builtins.property
+    @pulumi.getter(name="bitstreamMode")
+    def bitstream_mode(self) -> Optional[_builtins.str]:
+        """
+        Specifies the bitstream mode (bsmod) for the emitted AC-3 stream. See ATSC A/52-2012 for background on these values.
+        """
+        return pulumi.get(self, "bitstream_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="codingMode")
+    def coding_mode(self) -> Optional[_builtins.str]:
+        """
+        Dolby Digital coding mode. Determines number of channels.
+        """
+        return pulumi.get(self, "coding_mode")
+
+    @_builtins.property
+    @pulumi.getter
+    def dialnorm(self) -> Optional[_builtins.int]:
+        """
+        Sets the dialnorm for the output. If excluded and input audio is Dolby Digital, dialnorm will be passed through.
+        """
+        return pulumi.get(self, "dialnorm")
+
+    @_builtins.property
+    @pulumi.getter(name="drcProfile")
+    def drc_profile(self) -> Optional[_builtins.str]:
+        """
+        If set to filmStandard, adds dynamic range compression signaling to the output bitstream as defined in the Dolby Digital specification.
+        """
+        return pulumi.get(self, "drc_profile")
+
+    @_builtins.property
+    @pulumi.getter(name="lfeFilter")
+    def lfe_filter(self) -> Optional[_builtins.str]:
+        """
+        When set to enabled, applies a 120Hz lowpass filter to the LFE channel prior to encoding. Only valid in codingMode32Lfe mode.
+        """
+        return pulumi.get(self, "lfe_filter")
+
+    @_builtins.property
+    @pulumi.getter(name="metadataControl")
+    def metadata_control(self) -> Optional[_builtins.str]:
+        """
+        When set to "followInput", encoder metadata will be sourced from the DD, DD+, or DolbyE decoder that supplied this audio data. If audio was not supplied from one of these streams, then the static metadata settings will be used.
+        """
+        return pulumi.get(self, "metadata_control")
+
+
+@pulumi.output_type
+class ChannelAdditionalDestinations(dict):
+    """
+    Additional output destinations for a CMAF Ingest output group
+    """
+    def __init__(__self__, *,
+                 destination: Optional['outputs.ChannelOutputLocationRef'] = None):
+        """
+        Additional output destinations for a CMAF Ingest output group
+
+        :param 'ChannelOutputLocationRef' destination: The destination location
+        """
+        if destination is not None:
+            pulumi.set(__self__, "destination", destination)
+
+    @_builtins.property
+    @pulumi.getter
+    def destination(self) -> Optional['outputs.ChannelOutputLocationRef']:
+        """
+        The destination location
+        """
+        return pulumi.get(self, "destination")
+
+
+@pulumi.output_type
+class ChannelAncillarySourceSettings(dict):
+    """
+    Ancillary Source Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "sourceAncillaryChannelNumber":
+            suggest = "source_ancillary_channel_number"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelAncillarySourceSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelAncillarySourceSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelAncillarySourceSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 source_ancillary_channel_number: Optional[_builtins.int] = None):
+        """
+        Ancillary Source Settings
+
+        :param _builtins.int source_ancillary_channel_number: Specifies the number (1 to 4) of the captions channel you want to extract from the ancillary captions. If you plan to convert the ancillary captions to another format, complete this field. If you plan to choose Embedded as the captions destination in the output (to pass through all the channels in the ancillary captions), leave this field blank because MediaLive ignores the field.
+        """
+        if source_ancillary_channel_number is not None:
+            pulumi.set(__self__, "source_ancillary_channel_number", source_ancillary_channel_number)
+
+    @_builtins.property
+    @pulumi.getter(name="sourceAncillaryChannelNumber")
+    def source_ancillary_channel_number(self) -> Optional[_builtins.int]:
+        """
+        Specifies the number (1 to 4) of the captions channel you want to extract from the ancillary captions. If you plan to convert the ancillary captions to another format, complete this field. If you plan to choose Embedded as the captions destination in the output (to pass through all the channels in the ancillary captions), leave this field blank because MediaLive ignores the field.
+        """
+        return pulumi.get(self, "source_ancillary_channel_number")
+
+
+@pulumi.output_type
+class ChannelAnywhereSettings(dict):
+    """
+    Elemental anywhere settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "channelPlacementGroupId":
+            suggest = "channel_placement_group_id"
+        elif key == "clusterId":
+            suggest = "cluster_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelAnywhereSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelAnywhereSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelAnywhereSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 channel_placement_group_id: Optional[_builtins.str] = None,
+                 cluster_id: Optional[_builtins.str] = None):
+        """
+        Elemental anywhere settings
+
+        :param _builtins.str cluster_id: The ID of the cluster for the channel.
+        """
+        if channel_placement_group_id is not None:
+            pulumi.set(__self__, "channel_placement_group_id", channel_placement_group_id)
+        if cluster_id is not None:
+            pulumi.set(__self__, "cluster_id", cluster_id)
+
+    @_builtins.property
+    @pulumi.getter(name="channelPlacementGroupId")
+    def channel_placement_group_id(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "channel_placement_group_id")
+
+    @_builtins.property
+    @pulumi.getter(name="clusterId")
+    def cluster_id(self) -> Optional[_builtins.str]:
+        """
+        The ID of the cluster for the channel.
+        """
+        return pulumi.get(self, "cluster_id")
+
+
+@pulumi.output_type
+class ChannelArchiveCdnSettings(dict):
+    """
+    Archive Cdn Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "archiveS3Settings":
+            suggest = "archive_s3_settings"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelArchiveCdnSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelArchiveCdnSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelArchiveCdnSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 archive_s3_settings: Optional['outputs.ChannelArchiveS3Settings'] = None):
+        """
+        Archive Cdn Settings
+
+        :param 'ChannelArchiveS3Settings' archive_s3_settings: Archive S3 Settings
+        """
+        if archive_s3_settings is not None:
+            pulumi.set(__self__, "archive_s3_settings", archive_s3_settings)
+
+    @_builtins.property
+    @pulumi.getter(name="archiveS3Settings")
+    def archive_s3_settings(self) -> Optional['outputs.ChannelArchiveS3Settings']:
+        """
+        Archive S3 Settings
+        """
+        return pulumi.get(self, "archive_s3_settings")
+
+
+@pulumi.output_type
+class ChannelArchiveContainerSettings(dict):
+    """
+    Archive Container Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "m2tsSettings":
+            suggest = "m2ts_settings"
+        elif key == "rawSettings":
+            suggest = "raw_settings"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelArchiveContainerSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelArchiveContainerSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelArchiveContainerSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 m2ts_settings: Optional['outputs.ChannelM2tsSettings'] = None,
+                 raw_settings: Optional['outputs.ChannelRawSettings'] = None):
+        """
+        Archive Container Settings
+
+        :param 'ChannelM2tsSettings' m2ts_settings: M2ts Settings
+        :param 'ChannelRawSettings' raw_settings: Raw Settings
+        """
+        if m2ts_settings is not None:
+            pulumi.set(__self__, "m2ts_settings", m2ts_settings)
+        if raw_settings is not None:
+            pulumi.set(__self__, "raw_settings", raw_settings)
+
+    @_builtins.property
+    @pulumi.getter(name="m2tsSettings")
+    def m2ts_settings(self) -> Optional['outputs.ChannelM2tsSettings']:
+        """
+        M2ts Settings
+        """
+        return pulumi.get(self, "m2ts_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="rawSettings")
+    def raw_settings(self) -> Optional['outputs.ChannelRawSettings']:
+        """
+        Raw Settings
+        """
+        return pulumi.get(self, "raw_settings")
+
+
+@pulumi.output_type
+class ChannelArchiveGroupSettings(dict):
+    """
+    Archive Group Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "archiveCdnSettings":
+            suggest = "archive_cdn_settings"
+        elif key == "rolloverInterval":
+            suggest = "rollover_interval"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelArchiveGroupSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelArchiveGroupSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelArchiveGroupSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 archive_cdn_settings: Optional['outputs.ChannelArchiveCdnSettings'] = None,
+                 destination: Optional['outputs.ChannelOutputLocationRef'] = None,
+                 rollover_interval: Optional[_builtins.int] = None):
+        """
+        Archive Group Settings
+
+        :param 'ChannelArchiveCdnSettings' archive_cdn_settings: Parameters that control interactions with the CDN.
+        :param 'ChannelOutputLocationRef' destination: A directory and base filename where archive files should be written.
+        :param _builtins.int rollover_interval: Number of seconds to write to archive file before closing and starting a new one.
+        """
+        if archive_cdn_settings is not None:
+            pulumi.set(__self__, "archive_cdn_settings", archive_cdn_settings)
+        if destination is not None:
+            pulumi.set(__self__, "destination", destination)
+        if rollover_interval is not None:
+            pulumi.set(__self__, "rollover_interval", rollover_interval)
+
+    @_builtins.property
+    @pulumi.getter(name="archiveCdnSettings")
+    def archive_cdn_settings(self) -> Optional['outputs.ChannelArchiveCdnSettings']:
+        """
+        Parameters that control interactions with the CDN.
+        """
+        return pulumi.get(self, "archive_cdn_settings")
+
+    @_builtins.property
+    @pulumi.getter
+    def destination(self) -> Optional['outputs.ChannelOutputLocationRef']:
+        """
+        A directory and base filename where archive files should be written.
+        """
+        return pulumi.get(self, "destination")
+
+    @_builtins.property
+    @pulumi.getter(name="rolloverInterval")
+    def rollover_interval(self) -> Optional[_builtins.int]:
+        """
+        Number of seconds to write to archive file before closing and starting a new one.
+        """
+        return pulumi.get(self, "rollover_interval")
+
+
+@pulumi.output_type
+class ChannelArchiveOutputSettings(dict):
+    """
+    Archive Output Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "containerSettings":
+            suggest = "container_settings"
+        elif key == "nameModifier":
+            suggest = "name_modifier"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelArchiveOutputSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelArchiveOutputSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelArchiveOutputSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 container_settings: Optional['outputs.ChannelArchiveContainerSettings'] = None,
+                 extension: Optional[_builtins.str] = None,
+                 name_modifier: Optional[_builtins.str] = None):
+        """
+        Archive Output Settings
+
+        :param 'ChannelArchiveContainerSettings' container_settings: Settings specific to the container type of the file.
+        :param _builtins.str extension: Output file extension. If excluded, this will be auto-selected from the container type.
+        :param _builtins.str name_modifier: String concatenated to the end of the destination filename.  Required for multiple outputs of the same type.
+        """
+        if container_settings is not None:
+            pulumi.set(__self__, "container_settings", container_settings)
+        if extension is not None:
+            pulumi.set(__self__, "extension", extension)
+        if name_modifier is not None:
+            pulumi.set(__self__, "name_modifier", name_modifier)
+
+    @_builtins.property
+    @pulumi.getter(name="containerSettings")
+    def container_settings(self) -> Optional['outputs.ChannelArchiveContainerSettings']:
+        """
+        Settings specific to the container type of the file.
+        """
+        return pulumi.get(self, "container_settings")
+
+    @_builtins.property
+    @pulumi.getter
+    def extension(self) -> Optional[_builtins.str]:
+        """
+        Output file extension. If excluded, this will be auto-selected from the container type.
+        """
+        return pulumi.get(self, "extension")
+
+    @_builtins.property
+    @pulumi.getter(name="nameModifier")
+    def name_modifier(self) -> Optional[_builtins.str]:
+        """
+        String concatenated to the end of the destination filename.  Required for multiple outputs of the same type.
+        """
+        return pulumi.get(self, "name_modifier")
+
+
+@pulumi.output_type
+class ChannelArchiveS3Settings(dict):
+    """
+    Archive S3 Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "cannedAcl":
+            suggest = "canned_acl"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelArchiveS3Settings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelArchiveS3Settings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelArchiveS3Settings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 canned_acl: Optional[_builtins.str] = None):
+        """
+        Archive S3 Settings
+
+        :param _builtins.str canned_acl: Specify the canned ACL to apply to each S3 request. Defaults to none.
+        """
+        if canned_acl is not None:
+            pulumi.set(__self__, "canned_acl", canned_acl)
+
+    @_builtins.property
+    @pulumi.getter(name="cannedAcl")
+    def canned_acl(self) -> Optional[_builtins.str]:
+        """
+        Specify the canned ACL to apply to each S3 request. Defaults to none.
+        """
+        return pulumi.get(self, "canned_acl")
+
+
+@pulumi.output_type
+class ChannelAribDestinationSettings(dict):
+    """
+    Arib Destination Settings
+    """
+    def __init__(__self__):
+        """
+        Arib Destination Settings
+        """
+        pass
+
+
+@pulumi.output_type
+class ChannelAribSourceSettings(dict):
+    """
+    Arib Source Settings
+    """
+    def __init__(__self__):
+        """
+        Arib Source Settings
+        """
+        pass
+
+
+@pulumi.output_type
+class ChannelAudioChannelMapping(dict):
+    """
+    Audio Channel Mapping
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "inputChannelLevels":
+            suggest = "input_channel_levels"
+        elif key == "outputChannel":
+            suggest = "output_channel"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelAudioChannelMapping. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelAudioChannelMapping.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelAudioChannelMapping.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 input_channel_levels: Optional[Sequence['outputs.ChannelInputChannelLevel']] = None,
+                 output_channel: Optional[_builtins.int] = None):
+        """
+        Audio Channel Mapping
+
+        :param Sequence['ChannelInputChannelLevel'] input_channel_levels: Indices and gain values for each input channel that should be remixed into this output channel.
+        :param _builtins.int output_channel: The index of the output channel being produced.
+        """
+        if input_channel_levels is not None:
+            pulumi.set(__self__, "input_channel_levels", input_channel_levels)
+        if output_channel is not None:
+            pulumi.set(__self__, "output_channel", output_channel)
+
+    @_builtins.property
+    @pulumi.getter(name="inputChannelLevels")
+    def input_channel_levels(self) -> Optional[Sequence['outputs.ChannelInputChannelLevel']]:
+        """
+        Indices and gain values for each input channel that should be remixed into this output channel.
+        """
+        return pulumi.get(self, "input_channel_levels")
+
+    @_builtins.property
+    @pulumi.getter(name="outputChannel")
+    def output_channel(self) -> Optional[_builtins.int]:
+        """
+        The index of the output channel being produced.
+        """
+        return pulumi.get(self, "output_channel")
+
+
+@pulumi.output_type
+class ChannelAudioCodecSettings(dict):
+    """
+    Audio Codec Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "aacSettings":
+            suggest = "aac_settings"
+        elif key == "ac3Settings":
+            suggest = "ac3_settings"
+        elif key == "eac3AtmosSettings":
+            suggest = "eac3_atmos_settings"
+        elif key == "eac3Settings":
+            suggest = "eac3_settings"
+        elif key == "mp2Settings":
+            suggest = "mp2_settings"
+        elif key == "passThroughSettings":
+            suggest = "pass_through_settings"
+        elif key == "wavSettings":
+            suggest = "wav_settings"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelAudioCodecSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelAudioCodecSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelAudioCodecSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 aac_settings: Optional['outputs.ChannelAacSettings'] = None,
+                 ac3_settings: Optional['outputs.ChannelAc3Settings'] = None,
+                 eac3_atmos_settings: Optional['outputs.ChannelEac3AtmosSettings'] = None,
+                 eac3_settings: Optional['outputs.ChannelEac3Settings'] = None,
+                 mp2_settings: Optional['outputs.ChannelMp2Settings'] = None,
+                 pass_through_settings: Optional['outputs.ChannelPassThroughSettings'] = None,
+                 wav_settings: Optional['outputs.ChannelWavSettings'] = None):
+        """
+        Audio Codec Settings
+
+        :param 'ChannelAacSettings' aac_settings: Aac Settings
+        :param 'ChannelAc3Settings' ac3_settings: Ac3 Settings
+        :param 'ChannelEac3AtmosSettings' eac3_atmos_settings: Eac3 Atmos Settings
+        :param 'ChannelEac3Settings' eac3_settings: Eac3 Settings
+        :param 'ChannelMp2Settings' mp2_settings: Mp2 Settings
+        :param 'ChannelPassThroughSettings' pass_through_settings: Pass Through Settings
+        :param 'ChannelWavSettings' wav_settings: Wav Settings
+        """
+        if aac_settings is not None:
+            pulumi.set(__self__, "aac_settings", aac_settings)
+        if ac3_settings is not None:
+            pulumi.set(__self__, "ac3_settings", ac3_settings)
+        if eac3_atmos_settings is not None:
+            pulumi.set(__self__, "eac3_atmos_settings", eac3_atmos_settings)
+        if eac3_settings is not None:
+            pulumi.set(__self__, "eac3_settings", eac3_settings)
+        if mp2_settings is not None:
+            pulumi.set(__self__, "mp2_settings", mp2_settings)
+        if pass_through_settings is not None:
+            pulumi.set(__self__, "pass_through_settings", pass_through_settings)
+        if wav_settings is not None:
+            pulumi.set(__self__, "wav_settings", wav_settings)
+
+    @_builtins.property
+    @pulumi.getter(name="aacSettings")
+    def aac_settings(self) -> Optional['outputs.ChannelAacSettings']:
+        """
+        Aac Settings
+        """
+        return pulumi.get(self, "aac_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="ac3Settings")
+    def ac3_settings(self) -> Optional['outputs.ChannelAc3Settings']:
+        """
+        Ac3 Settings
+        """
+        return pulumi.get(self, "ac3_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="eac3AtmosSettings")
+    def eac3_atmos_settings(self) -> Optional['outputs.ChannelEac3AtmosSettings']:
+        """
+        Eac3 Atmos Settings
+        """
+        return pulumi.get(self, "eac3_atmos_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="eac3Settings")
+    def eac3_settings(self) -> Optional['outputs.ChannelEac3Settings']:
+        """
+        Eac3 Settings
+        """
+        return pulumi.get(self, "eac3_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="mp2Settings")
+    def mp2_settings(self) -> Optional['outputs.ChannelMp2Settings']:
+        """
+        Mp2 Settings
+        """
+        return pulumi.get(self, "mp2_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="passThroughSettings")
+    def pass_through_settings(self) -> Optional['outputs.ChannelPassThroughSettings']:
+        """
+        Pass Through Settings
+        """
+        return pulumi.get(self, "pass_through_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="wavSettings")
+    def wav_settings(self) -> Optional['outputs.ChannelWavSettings']:
+        """
+        Wav Settings
+        """
+        return pulumi.get(self, "wav_settings")
+
+
+@pulumi.output_type
+class ChannelAudioDescription(dict):
+    """
+    Audio Description
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "audioDashRoles":
+            suggest = "audio_dash_roles"
+        elif key == "audioNormalizationSettings":
+            suggest = "audio_normalization_settings"
+        elif key == "audioSelectorName":
+            suggest = "audio_selector_name"
+        elif key == "audioType":
+            suggest = "audio_type"
+        elif key == "audioTypeControl":
+            suggest = "audio_type_control"
+        elif key == "audioWatermarkingSettings":
+            suggest = "audio_watermarking_settings"
+        elif key == "codecSettings":
+            suggest = "codec_settings"
+        elif key == "dvbDashAccessibility":
+            suggest = "dvb_dash_accessibility"
+        elif key == "languageCode":
+            suggest = "language_code"
+        elif key == "languageCodeControl":
+            suggest = "language_code_control"
+        elif key == "remixSettings":
+            suggest = "remix_settings"
+        elif key == "streamName":
+            suggest = "stream_name"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelAudioDescription. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelAudioDescription.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelAudioDescription.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 audio_dash_roles: Optional[Sequence[_builtins.str]] = None,
+                 audio_normalization_settings: Optional['outputs.ChannelAudioNormalizationSettings'] = None,
+                 audio_selector_name: Optional[_builtins.str] = None,
+                 audio_type: Optional[_builtins.str] = None,
+                 audio_type_control: Optional[_builtins.str] = None,
+                 audio_watermarking_settings: Optional['outputs.ChannelAudioWatermarkSettings'] = None,
+                 codec_settings: Optional['outputs.ChannelAudioCodecSettings'] = None,
+                 dvb_dash_accessibility: Optional[_builtins.str] = None,
+                 language_code: Optional[_builtins.str] = None,
+                 language_code_control: Optional[_builtins.str] = None,
+                 name: Optional[_builtins.str] = None,
+                 remix_settings: Optional['outputs.ChannelRemixSettings'] = None,
+                 stream_name: Optional[_builtins.str] = None):
+        """
+        Audio Description
+
+        :param Sequence[_builtins.str] audio_dash_roles: Identifies the DASH roles to assign to this audio output. Applies only when the audio output is configured for DVB DASH accessibility signaling.
+        :param 'ChannelAudioNormalizationSettings' audio_normalization_settings: Advanced audio normalization settings.
+        :param _builtins.str audio_selector_name: The name of the AudioSelector used as the source for this AudioDescription.
+        :param _builtins.str audio_type: Applies only if audioTypeControl is useConfigured. The values for audioType are defined in ISO-IEC 13818-1.
+        :param _builtins.str audio_type_control: Determines how audio type is determined.
+                 followInput: If the input contains an ISO 639 audioType, then that value is passed through to the output. If the input contains no ISO 639 audioType, the value in Audio Type is included in the output.
+                 useConfigured: The value in Audio Type is included in the output.
+               Note that this field and audioType are both ignored if inputType is broadcasterMixedAd.
+        :param 'ChannelAudioWatermarkSettings' audio_watermarking_settings: Settings to configure one or more solutions that insert audio watermarks in the audio encode
+        :param 'ChannelAudioCodecSettings' codec_settings: Audio codec settings.
+        :param _builtins.str dvb_dash_accessibility: Identifies DVB DASH accessibility signaling in this audio output. Used in Microsoft Smooth Streaming outputs to signal accessibility information to packagers.
+        :param _builtins.str language_code: RFC 5646 language code representing the language of the audio output track. Only used if languageControlMode is useConfigured, or there is no ISO 639 language code specified in the input.
+        :param _builtins.str language_code_control: Choosing followInput will cause the ISO 639 language code of the output to follow the ISO 639 language code of the input. The languageCode will be used when useConfigured is set, or when followInput is selected but there is no ISO 639 language code specified by the input.
+        :param _builtins.str name: The name of this AudioDescription. Outputs will use this name to uniquely identify this AudioDescription.  Description names should be unique within this Live Event.
+        :param 'ChannelRemixSettings' remix_settings: Settings that control how input audio channels are remixed into the output audio channels.
+        :param _builtins.str stream_name: Used for MS Smooth and Apple HLS outputs. Indicates the name displayed by the player (eg. English, or Director Commentary).
+        """
+        if audio_dash_roles is not None:
+            pulumi.set(__self__, "audio_dash_roles", audio_dash_roles)
+        if audio_normalization_settings is not None:
+            pulumi.set(__self__, "audio_normalization_settings", audio_normalization_settings)
+        if audio_selector_name is not None:
+            pulumi.set(__self__, "audio_selector_name", audio_selector_name)
+        if audio_type is not None:
+            pulumi.set(__self__, "audio_type", audio_type)
+        if audio_type_control is not None:
+            pulumi.set(__self__, "audio_type_control", audio_type_control)
+        if audio_watermarking_settings is not None:
+            pulumi.set(__self__, "audio_watermarking_settings", audio_watermarking_settings)
+        if codec_settings is not None:
+            pulumi.set(__self__, "codec_settings", codec_settings)
+        if dvb_dash_accessibility is not None:
+            pulumi.set(__self__, "dvb_dash_accessibility", dvb_dash_accessibility)
+        if language_code is not None:
+            pulumi.set(__self__, "language_code", language_code)
+        if language_code_control is not None:
+            pulumi.set(__self__, "language_code_control", language_code_control)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if remix_settings is not None:
+            pulumi.set(__self__, "remix_settings", remix_settings)
+        if stream_name is not None:
+            pulumi.set(__self__, "stream_name", stream_name)
+
+    @_builtins.property
+    @pulumi.getter(name="audioDashRoles")
+    def audio_dash_roles(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Identifies the DASH roles to assign to this audio output. Applies only when the audio output is configured for DVB DASH accessibility signaling.
+        """
+        return pulumi.get(self, "audio_dash_roles")
+
+    @_builtins.property
+    @pulumi.getter(name="audioNormalizationSettings")
+    def audio_normalization_settings(self) -> Optional['outputs.ChannelAudioNormalizationSettings']:
+        """
+        Advanced audio normalization settings.
+        """
+        return pulumi.get(self, "audio_normalization_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="audioSelectorName")
+    def audio_selector_name(self) -> Optional[_builtins.str]:
+        """
+        The name of the AudioSelector used as the source for this AudioDescription.
+        """
+        return pulumi.get(self, "audio_selector_name")
+
+    @_builtins.property
+    @pulumi.getter(name="audioType")
+    def audio_type(self) -> Optional[_builtins.str]:
+        """
+        Applies only if audioTypeControl is useConfigured. The values for audioType are defined in ISO-IEC 13818-1.
+        """
+        return pulumi.get(self, "audio_type")
+
+    @_builtins.property
+    @pulumi.getter(name="audioTypeControl")
+    def audio_type_control(self) -> Optional[_builtins.str]:
+        """
+        Determines how audio type is determined.
+          followInput: If the input contains an ISO 639 audioType, then that value is passed through to the output. If the input contains no ISO 639 audioType, the value in Audio Type is included in the output.
+          useConfigured: The value in Audio Type is included in the output.
+        Note that this field and audioType are both ignored if inputType is broadcasterMixedAd.
+        """
+        return pulumi.get(self, "audio_type_control")
+
+    @_builtins.property
+    @pulumi.getter(name="audioWatermarkingSettings")
+    def audio_watermarking_settings(self) -> Optional['outputs.ChannelAudioWatermarkSettings']:
+        """
+        Settings to configure one or more solutions that insert audio watermarks in the audio encode
+        """
+        return pulumi.get(self, "audio_watermarking_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="codecSettings")
+    def codec_settings(self) -> Optional['outputs.ChannelAudioCodecSettings']:
+        """
+        Audio codec settings.
+        """
+        return pulumi.get(self, "codec_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="dvbDashAccessibility")
+    def dvb_dash_accessibility(self) -> Optional[_builtins.str]:
+        """
+        Identifies DVB DASH accessibility signaling in this audio output. Used in Microsoft Smooth Streaming outputs to signal accessibility information to packagers.
+        """
+        return pulumi.get(self, "dvb_dash_accessibility")
+
+    @_builtins.property
+    @pulumi.getter(name="languageCode")
+    def language_code(self) -> Optional[_builtins.str]:
+        """
+        RFC 5646 language code representing the language of the audio output track. Only used if languageControlMode is useConfigured, or there is no ISO 639 language code specified in the input.
+        """
+        return pulumi.get(self, "language_code")
+
+    @_builtins.property
+    @pulumi.getter(name="languageCodeControl")
+    def language_code_control(self) -> Optional[_builtins.str]:
+        """
+        Choosing followInput will cause the ISO 639 language code of the output to follow the ISO 639 language code of the input. The languageCode will be used when useConfigured is set, or when followInput is selected but there is no ISO 639 language code specified by the input.
+        """
+        return pulumi.get(self, "language_code_control")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        The name of this AudioDescription. Outputs will use this name to uniquely identify this AudioDescription.  Description names should be unique within this Live Event.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="remixSettings")
+    def remix_settings(self) -> Optional['outputs.ChannelRemixSettings']:
+        """
+        Settings that control how input audio channels are remixed into the output audio channels.
+        """
+        return pulumi.get(self, "remix_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="streamName")
+    def stream_name(self) -> Optional[_builtins.str]:
+        """
+        Used for MS Smooth and Apple HLS outputs. Indicates the name displayed by the player (eg. English, or Director Commentary).
+        """
+        return pulumi.get(self, "stream_name")
+
+
+@pulumi.output_type
+class ChannelAudioDolbyEDecode(dict):
+    """
+    Audio Dolby EDecode
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "programSelection":
+            suggest = "program_selection"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelAudioDolbyEDecode. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelAudioDolbyEDecode.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelAudioDolbyEDecode.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 program_selection: Optional[_builtins.str] = None):
+        """
+        Audio Dolby EDecode
+
+        :param _builtins.str program_selection: Applies only to Dolby E. Enter the program ID (according to the metadata in the audio) of the Dolby E program to extract from the specified track. One program extracted per audio selector. To select multiple programs, create multiple selectors with the same Track and different Program numbers. "All channels" means to ignore the program IDs and include all the channels in this selector; useful if metadata is known to be incorrect.
+        """
+        if program_selection is not None:
+            pulumi.set(__self__, "program_selection", program_selection)
+
+    @_builtins.property
+    @pulumi.getter(name="programSelection")
+    def program_selection(self) -> Optional[_builtins.str]:
+        """
+        Applies only to Dolby E. Enter the program ID (according to the metadata in the audio) of the Dolby E program to extract from the specified track. One program extracted per audio selector. To select multiple programs, create multiple selectors with the same Track and different Program numbers. "All channels" means to ignore the program IDs and include all the channels in this selector; useful if metadata is known to be incorrect.
+        """
+        return pulumi.get(self, "program_selection")
+
+
+@pulumi.output_type
+class ChannelAudioFeedInput(dict):
+    """
+    Maps an audio selector in the channel to a feed input on the associated Elemental Inference feed.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "audioSelectorName":
+            suggest = "audio_selector_name"
+        elif key == "feedInput":
+            suggest = "feed_input"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelAudioFeedInput. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelAudioFeedInput.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelAudioFeedInput.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 audio_selector_name: Optional[_builtins.str] = None,
+                 feed_input: Optional[_builtins.str] = None):
+        """
+        Maps an audio selector in the channel to a feed input on the associated Elemental Inference feed.
+
+        :param _builtins.str audio_selector_name: The name of the audio selector in the channel that will be sent to the Elemental Inference feed input.
+        :param _builtins.str feed_input: The name of the feed input on the Elemental Inference feed that will receive the audio from the specified audio selector.
+        """
+        if audio_selector_name is not None:
+            pulumi.set(__self__, "audio_selector_name", audio_selector_name)
+        if feed_input is not None:
+            pulumi.set(__self__, "feed_input", feed_input)
+
+    @_builtins.property
+    @pulumi.getter(name="audioSelectorName")
+    def audio_selector_name(self) -> Optional[_builtins.str]:
+        """
+        The name of the audio selector in the channel that will be sent to the Elemental Inference feed input.
+        """
+        return pulumi.get(self, "audio_selector_name")
+
+    @_builtins.property
+    @pulumi.getter(name="feedInput")
+    def feed_input(self) -> Optional[_builtins.str]:
+        """
+        The name of the feed input on the Elemental Inference feed that will receive the audio from the specified audio selector.
+        """
+        return pulumi.get(self, "feed_input")
+
+
+@pulumi.output_type
+class ChannelAudioHlsRenditionSelection(dict):
+    """
+    Audio Hls Rendition Selection
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "groupId":
+            suggest = "group_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelAudioHlsRenditionSelection. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelAudioHlsRenditionSelection.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelAudioHlsRenditionSelection.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 group_id: Optional[_builtins.str] = None,
+                 name: Optional[_builtins.str] = None):
+        """
+        Audio Hls Rendition Selection
+
+        :param _builtins.str group_id: Specifies the GROUP-ID in the #EXT-X-MEDIA tag of the target HLS audio rendition.
+        :param _builtins.str name: Specifies the NAME in the #EXT-X-MEDIA tag of the target HLS audio rendition.
+        """
+        if group_id is not None:
+            pulumi.set(__self__, "group_id", group_id)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+
+    @_builtins.property
+    @pulumi.getter(name="groupId")
+    def group_id(self) -> Optional[_builtins.str]:
+        """
+        Specifies the GROUP-ID in the #EXT-X-MEDIA tag of the target HLS audio rendition.
+        """
+        return pulumi.get(self, "group_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        Specifies the NAME in the #EXT-X-MEDIA tag of the target HLS audio rendition.
+        """
+        return pulumi.get(self, "name")
+
+
+@pulumi.output_type
+class ChannelAudioLanguageSelection(dict):
+    """
+    Audio Language Selection
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "languageCode":
+            suggest = "language_code"
+        elif key == "languageSelectionPolicy":
+            suggest = "language_selection_policy"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelAudioLanguageSelection. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelAudioLanguageSelection.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelAudioLanguageSelection.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 language_code: Optional[_builtins.str] = None,
+                 language_selection_policy: Optional[_builtins.str] = None):
+        """
+        Audio Language Selection
+
+        :param _builtins.str language_code: Selects a specific three-letter language code from within an audio source.
+        :param _builtins.str language_selection_policy: When set to "strict", the transport stream demux strictly identifies audio streams by their language descriptor. If a PMT update occurs such that an audio stream matching the initially selected language is no longer present then mute will be encoded until the language returns. If "loose", then on a PMT update the demux will choose another audio stream in the program with the same stream type if it can't find one with the same language.
+        """
+        if language_code is not None:
+            pulumi.set(__self__, "language_code", language_code)
+        if language_selection_policy is not None:
+            pulumi.set(__self__, "language_selection_policy", language_selection_policy)
+
+    @_builtins.property
+    @pulumi.getter(name="languageCode")
+    def language_code(self) -> Optional[_builtins.str]:
+        """
+        Selects a specific three-letter language code from within an audio source.
+        """
+        return pulumi.get(self, "language_code")
+
+    @_builtins.property
+    @pulumi.getter(name="languageSelectionPolicy")
+    def language_selection_policy(self) -> Optional[_builtins.str]:
+        """
+        When set to "strict", the transport stream demux strictly identifies audio streams by their language descriptor. If a PMT update occurs such that an audio stream matching the initially selected language is no longer present then mute will be encoded until the language returns. If "loose", then on a PMT update the demux will choose another audio stream in the program with the same stream type if it can't find one with the same language.
+        """
+        return pulumi.get(self, "language_selection_policy")
+
+
+@pulumi.output_type
+class ChannelAudioNormalizationSettings(dict):
+    """
+    Audio Normalization Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "algorithmControl":
+            suggest = "algorithm_control"
+        elif key == "peakCalculation":
+            suggest = "peak_calculation"
+        elif key == "peakLimiterThreshold":
+            suggest = "peak_limiter_threshold"
+        elif key == "targetLkfs":
+            suggest = "target_lkfs"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelAudioNormalizationSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelAudioNormalizationSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelAudioNormalizationSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 algorithm: Optional[_builtins.str] = None,
+                 algorithm_control: Optional[_builtins.str] = None,
+                 peak_calculation: Optional[_builtins.str] = None,
+                 peak_limiter_threshold: Optional[_builtins.float] = None,
+                 target_lkfs: Optional[_builtins.float] = None):
+        """
+        Audio Normalization Settings
+
+        :param _builtins.str algorithm: Audio normalization algorithm to use. itu17701 conforms to the CALM Act specification, itu17702 conforms to the EBU R-128 specification.
+        :param _builtins.str algorithm_control: When set to correctAudio the output audio is corrected using the chosen algorithm. If set to measureOnly, the audio will be measured but not adjusted.
+        :param _builtins.str peak_calculation: If set to TRUE_PEAK, calculate the TruePeak for each output's audio track loudness.
+        :param _builtins.float peak_limiter_threshold: Peak limiter threshold in decibels relative to true peak (dBTP) if TRUE_PEAK is enabled.
+               If TRUE_PEAK is not enabled a full scale (dbFS) value is used.
+               The peak inter-audio sample loudness in your output will be limited to the value that you specify,
+               without affecting the overall target LKFS. Leave blank to use the default value 0.
+        :param _builtins.float target_lkfs: Target LKFS(loudness) to adjust volume to. If no value is entered, a default value will be used according to the chosen algorithm.  The CALM Act (1770-1) recommends a target of -24 LKFS. The EBU R-128 specification (1770-2) recommends a target of -23 LKFS.
+        """
+        if algorithm is not None:
+            pulumi.set(__self__, "algorithm", algorithm)
+        if algorithm_control is not None:
+            pulumi.set(__self__, "algorithm_control", algorithm_control)
+        if peak_calculation is not None:
+            pulumi.set(__self__, "peak_calculation", peak_calculation)
+        if peak_limiter_threshold is not None:
+            pulumi.set(__self__, "peak_limiter_threshold", peak_limiter_threshold)
+        if target_lkfs is not None:
+            pulumi.set(__self__, "target_lkfs", target_lkfs)
+
+    @_builtins.property
+    @pulumi.getter
+    def algorithm(self) -> Optional[_builtins.str]:
+        """
+        Audio normalization algorithm to use. itu17701 conforms to the CALM Act specification, itu17702 conforms to the EBU R-128 specification.
+        """
+        return pulumi.get(self, "algorithm")
+
+    @_builtins.property
+    @pulumi.getter(name="algorithmControl")
+    def algorithm_control(self) -> Optional[_builtins.str]:
+        """
+        When set to correctAudio the output audio is corrected using the chosen algorithm. If set to measureOnly, the audio will be measured but not adjusted.
+        """
+        return pulumi.get(self, "algorithm_control")
+
+    @_builtins.property
+    @pulumi.getter(name="peakCalculation")
+    def peak_calculation(self) -> Optional[_builtins.str]:
+        """
+        If set to TRUE_PEAK, calculate the TruePeak for each output's audio track loudness.
+        """
+        return pulumi.get(self, "peak_calculation")
+
+    @_builtins.property
+    @pulumi.getter(name="peakLimiterThreshold")
+    def peak_limiter_threshold(self) -> Optional[_builtins.float]:
+        """
+        Peak limiter threshold in decibels relative to true peak (dBTP) if TRUE_PEAK is enabled.
+        If TRUE_PEAK is not enabled a full scale (dbFS) value is used.
+        The peak inter-audio sample loudness in your output will be limited to the value that you specify,
+        without affecting the overall target LKFS. Leave blank to use the default value 0.
+        """
+        return pulumi.get(self, "peak_limiter_threshold")
+
+    @_builtins.property
+    @pulumi.getter(name="targetLkfs")
+    def target_lkfs(self) -> Optional[_builtins.float]:
+        """
+        Target LKFS(loudness) to adjust volume to. If no value is entered, a default value will be used according to the chosen algorithm.  The CALM Act (1770-1) recommends a target of -24 LKFS. The EBU R-128 specification (1770-2) recommends a target of -23 LKFS.
+        """
+        return pulumi.get(self, "target_lkfs")
+
+
+@pulumi.output_type
+class ChannelAudioOnlyHlsSettings(dict):
+    """
+    Audio Only Hls Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "audioGroupId":
+            suggest = "audio_group_id"
+        elif key == "audioOnlyImage":
+            suggest = "audio_only_image"
+        elif key == "audioTrackType":
+            suggest = "audio_track_type"
+        elif key == "segmentType":
+            suggest = "segment_type"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelAudioOnlyHlsSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelAudioOnlyHlsSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelAudioOnlyHlsSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 audio_group_id: Optional[_builtins.str] = None,
+                 audio_only_image: Optional['outputs.ChannelInputLocation'] = None,
+                 audio_track_type: Optional[_builtins.str] = None,
+                 segment_type: Optional[_builtins.str] = None):
+        """
+        Audio Only Hls Settings
+
+        :param _builtins.str audio_group_id: Specifies the group to which the audio Rendition belongs.
+        :param 'ChannelInputLocation' audio_only_image: Optional. Specifies the .jpg or .png image to use as the cover art for an audio-only output. We recommend a low bit-size file because the image increases the output audio bandwidth.
+               
+               The image is attached to the audio as an ID3 tag, frame type APIC, picture type 0x10, as per the "ID3 tag version 2.4.0 - Native Frames" standard.
+        :param _builtins.str audio_track_type: Four types of audio-only tracks are supported:
+               
+               Audio-Only Variant Stream
+               The client can play back this audio-only stream instead of video in low-bandwidth scenarios. Represented as an EXT-X-STREAM-INF in the HLS manifest.
+               
+               Alternate Audio, Auto Select, Default
+               Alternate rendition that the client should try to play back by default. Represented as an EXT-X-MEDIA in the HLS manifest with DEFAULT=YES, AUTOSELECT=YES
+               
+               Alternate Audio, Auto Select, Not Default
+               Alternate rendition that the client may try to play back by default. Represented as an EXT-X-MEDIA in the HLS manifest with DEFAULT=NO, AUTOSELECT=YES
+               
+               Alternate Audio, not Auto Select
+               Alternate rendition that the client will not try to play back by default. Represented as an EXT-X-MEDIA in the HLS manifest with DEFAULT=NO, AUTOSELECT=NO
+        :param _builtins.str segment_type: Specifies the segment type.
+        """
+        if audio_group_id is not None:
+            pulumi.set(__self__, "audio_group_id", audio_group_id)
+        if audio_only_image is not None:
+            pulumi.set(__self__, "audio_only_image", audio_only_image)
+        if audio_track_type is not None:
+            pulumi.set(__self__, "audio_track_type", audio_track_type)
+        if segment_type is not None:
+            pulumi.set(__self__, "segment_type", segment_type)
+
+    @_builtins.property
+    @pulumi.getter(name="audioGroupId")
+    def audio_group_id(self) -> Optional[_builtins.str]:
+        """
+        Specifies the group to which the audio Rendition belongs.
+        """
+        return pulumi.get(self, "audio_group_id")
+
+    @_builtins.property
+    @pulumi.getter(name="audioOnlyImage")
+    def audio_only_image(self) -> Optional['outputs.ChannelInputLocation']:
+        """
+        Optional. Specifies the .jpg or .png image to use as the cover art for an audio-only output. We recommend a low bit-size file because the image increases the output audio bandwidth.
+
+        The image is attached to the audio as an ID3 tag, frame type APIC, picture type 0x10, as per the "ID3 tag version 2.4.0 - Native Frames" standard.
+        """
+        return pulumi.get(self, "audio_only_image")
+
+    @_builtins.property
+    @pulumi.getter(name="audioTrackType")
+    def audio_track_type(self) -> Optional[_builtins.str]:
+        """
+        Four types of audio-only tracks are supported:
+
+        Audio-Only Variant Stream
+        The client can play back this audio-only stream instead of video in low-bandwidth scenarios. Represented as an EXT-X-STREAM-INF in the HLS manifest.
+
+        Alternate Audio, Auto Select, Default
+        Alternate rendition that the client should try to play back by default. Represented as an EXT-X-MEDIA in the HLS manifest with DEFAULT=YES, AUTOSELECT=YES
+
+        Alternate Audio, Auto Select, Not Default
+        Alternate rendition that the client may try to play back by default. Represented as an EXT-X-MEDIA in the HLS manifest with DEFAULT=NO, AUTOSELECT=YES
+
+        Alternate Audio, not Auto Select
+        Alternate rendition that the client will not try to play back by default. Represented as an EXT-X-MEDIA in the HLS manifest with DEFAULT=NO, AUTOSELECT=NO
+        """
+        return pulumi.get(self, "audio_track_type")
+
+    @_builtins.property
+    @pulumi.getter(name="segmentType")
+    def segment_type(self) -> Optional[_builtins.str]:
+        """
+        Specifies the segment type.
+        """
+        return pulumi.get(self, "segment_type")
+
+
+@pulumi.output_type
+class ChannelAudioPid(dict):
+    """
+    Represents a single PID value for audio selection with optional pre-mixer settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "dolbyEDecode":
+            suggest = "dolby_e_decode"
+        elif key == "premixSettings":
+            suggest = "premix_settings"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelAudioPid. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelAudioPid.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelAudioPid.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 dolby_e_decode: Optional['outputs.ChannelAudioDolbyEDecode'] = None,
+                 pid: Optional[_builtins.int] = None,
+                 premix_settings: Optional['outputs.ChannelAudioPreMixerSettings'] = None):
+        """
+        Represents a single PID value for audio selection with optional pre-mixer settings
+
+        :param 'ChannelAudioDolbyEDecode' dolby_e_decode: Configure decoding options for Dolby E streams - these should be Dolby E frames carried in PCM streams tagged with SMPTE-337.
+               When using the 'pids' array, if this field is not specified and Dolby E content is present,
+               the decoder will extract the specified program. To maintain legacy behavior (allPrograms),
+               explicitly set programSelection to "allChannels".
+        :param _builtins.int pid: PID value from within a source.
+        :param 'ChannelAudioPreMixerSettings' premix_settings: Optional audio pre-mixer settings for this PID.
+               When specified, allows per-PID audio processing including channel remixing,
+               gain adjustment, and loudness normalization before interleaving.
+        """
+        if dolby_e_decode is not None:
+            pulumi.set(__self__, "dolby_e_decode", dolby_e_decode)
+        if pid is not None:
+            pulumi.set(__self__, "pid", pid)
+        if premix_settings is not None:
+            pulumi.set(__self__, "premix_settings", premix_settings)
+
+    @_builtins.property
+    @pulumi.getter(name="dolbyEDecode")
+    def dolby_e_decode(self) -> Optional['outputs.ChannelAudioDolbyEDecode']:
+        """
+        Configure decoding options for Dolby E streams - these should be Dolby E frames carried in PCM streams tagged with SMPTE-337.
+        When using the 'pids' array, if this field is not specified and Dolby E content is present,
+        the decoder will extract the specified program. To maintain legacy behavior (allPrograms),
+        explicitly set programSelection to "allChannels".
+        """
+        return pulumi.get(self, "dolby_e_decode")
+
+    @_builtins.property
+    @pulumi.getter
+    def pid(self) -> Optional[_builtins.int]:
+        """
+        PID value from within a source.
+        """
+        return pulumi.get(self, "pid")
+
+    @_builtins.property
+    @pulumi.getter(name="premixSettings")
+    def premix_settings(self) -> Optional['outputs.ChannelAudioPreMixerSettings']:
+        """
+        Optional audio pre-mixer settings for this PID.
+        When specified, allows per-PID audio processing including channel remixing,
+        gain adjustment, and loudness normalization before interleaving.
+        """
+        return pulumi.get(self, "premix_settings")
+
+
+@pulumi.output_type
+class ChannelAudioPidSelection(dict):
+    """
+    Audio Pid Selection
+    """
+    def __init__(__self__, *,
+                 pid: Optional[_builtins.int] = None,
+                 pids: Optional[Sequence['outputs.ChannelAudioPid']] = None):
+        """
+        Audio Pid Selection
+
+        :param _builtins.int pid: Selects a specific PID from within a source.
+        :param Sequence['ChannelAudioPid'] pids: Selects one or more unique PIDs from within a source.
+               When using 'pids', you can specify per-PID audio pre-mixer settings.
+        """
+        if pid is not None:
+            pulumi.set(__self__, "pid", pid)
+        if pids is not None:
+            pulumi.set(__self__, "pids", pids)
+
+    @_builtins.property
+    @pulumi.getter
+    def pid(self) -> Optional[_builtins.int]:
+        """
+        Selects a specific PID from within a source.
+        """
+        return pulumi.get(self, "pid")
+
+    @_builtins.property
+    @pulumi.getter
+    def pids(self) -> Optional[Sequence['outputs.ChannelAudioPid']]:
+        """
+        Selects one or more unique PIDs from within a source.
+        When using 'pids', you can specify per-PID audio pre-mixer settings.
+        """
+        return pulumi.get(self, "pids")
+
+
+@pulumi.output_type
+class ChannelAudioPreMixerSettings(dict):
+    """
+    Audio pre-mixer settings for normalizing audio before interleaving.
+    These settings can be applied to individual PIDs or tracks before they are combined.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "audioNormalizationSettings":
+            suggest = "audio_normalization_settings"
+        elif key == "gainDb":
+            suggest = "gain_db"
+        elif key == "remixSettings":
+            suggest = "remix_settings"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelAudioPreMixerSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelAudioPreMixerSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelAudioPreMixerSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 audio_normalization_settings: Optional['outputs.ChannelAudioNormalizationSettings'] = None,
+                 channels: Optional[_builtins.int] = None,
+                 gain_db: Optional[_builtins.float] = None,
+                 remix_settings: Optional['outputs.ChannelRemixSettings'] = None):
+        """
+        Audio pre-mixer settings for normalizing audio before interleaving.
+        These settings can be applied to individual PIDs or tracks before they are combined.
+
+        :param 'ChannelAudioNormalizationSettings' audio_normalization_settings: Audio normalization settings for loudness control.
+               When specified, audio loudness will be normalized according to the chosen algorithm.
+        :param _builtins.int channels: Number of audio channels.
+               If specified, the audio will be remixed to match this channel count.
+               Ignored if remixSettings is specified.
+        :param _builtins.float gain_db: Gain adjustment in dB to apply.
+               Range: -60 to +60 dB
+        :param 'ChannelRemixSettings' remix_settings: Settings that control how input audio channels are remixed.
+               When specified, allows fine-grained control over channel mapping and gain levels.
+               Takes precedence over the 'channels' setting.
+        """
+        if audio_normalization_settings is not None:
+            pulumi.set(__self__, "audio_normalization_settings", audio_normalization_settings)
+        if channels is not None:
+            pulumi.set(__self__, "channels", channels)
+        if gain_db is not None:
+            pulumi.set(__self__, "gain_db", gain_db)
+        if remix_settings is not None:
+            pulumi.set(__self__, "remix_settings", remix_settings)
+
+    @_builtins.property
+    @pulumi.getter(name="audioNormalizationSettings")
+    def audio_normalization_settings(self) -> Optional['outputs.ChannelAudioNormalizationSettings']:
+        """
+        Audio normalization settings for loudness control.
+        When specified, audio loudness will be normalized according to the chosen algorithm.
+        """
+        return pulumi.get(self, "audio_normalization_settings")
+
+    @_builtins.property
+    @pulumi.getter
+    def channels(self) -> Optional[_builtins.int]:
+        """
+        Number of audio channels.
+        If specified, the audio will be remixed to match this channel count.
+        Ignored if remixSettings is specified.
+        """
+        return pulumi.get(self, "channels")
+
+    @_builtins.property
+    @pulumi.getter(name="gainDb")
+    def gain_db(self) -> Optional[_builtins.float]:
+        """
+        Gain adjustment in dB to apply.
+        Range: -60 to +60 dB
+        """
+        return pulumi.get(self, "gain_db")
+
+    @_builtins.property
+    @pulumi.getter(name="remixSettings")
+    def remix_settings(self) -> Optional['outputs.ChannelRemixSettings']:
+        """
+        Settings that control how input audio channels are remixed.
+        When specified, allows fine-grained control over channel mapping and gain levels.
+        Takes precedence over the 'channels' setting.
+        """
+        return pulumi.get(self, "remix_settings")
+
+
+@pulumi.output_type
+class ChannelAudioSelector(dict):
+    """
+    Audio Selector
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "selectorSettings":
+            suggest = "selector_settings"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelAudioSelector. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelAudioSelector.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelAudioSelector.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 name: Optional[_builtins.str] = None,
+                 selector_settings: Optional['outputs.ChannelAudioSelectorSettings'] = None):
+        """
+        Audio Selector
+
+        :param _builtins.str name: The name of this AudioSelector. AudioDescriptions will use this name to uniquely identify this Selector.  Selector names should be unique per input.
+        :param 'ChannelAudioSelectorSettings' selector_settings: The audio selector settings.
+        """
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if selector_settings is not None:
+            pulumi.set(__self__, "selector_settings", selector_settings)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        The name of this AudioSelector. AudioDescriptions will use this name to uniquely identify this Selector.  Selector names should be unique per input.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="selectorSettings")
+    def selector_settings(self) -> Optional['outputs.ChannelAudioSelectorSettings']:
+        """
+        The audio selector settings.
+        """
+        return pulumi.get(self, "selector_settings")
+
+
+@pulumi.output_type
+class ChannelAudioSelectorSettings(dict):
+    """
+    Audio Selector Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "audioHlsRenditionSelection":
+            suggest = "audio_hls_rendition_selection"
+        elif key == "audioLanguageSelection":
+            suggest = "audio_language_selection"
+        elif key == "audioPidSelection":
+            suggest = "audio_pid_selection"
+        elif key == "audioTrackSelection":
+            suggest = "audio_track_selection"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelAudioSelectorSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelAudioSelectorSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelAudioSelectorSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 audio_hls_rendition_selection: Optional['outputs.ChannelAudioHlsRenditionSelection'] = None,
+                 audio_language_selection: Optional['outputs.ChannelAudioLanguageSelection'] = None,
+                 audio_pid_selection: Optional['outputs.ChannelAudioPidSelection'] = None,
+                 audio_track_selection: Optional['outputs.ChannelAudioTrackSelection'] = None):
+        """
+        Audio Selector Settings
+
+        :param 'ChannelAudioHlsRenditionSelection' audio_hls_rendition_selection: Audio Hls Rendition Selection
+        :param 'ChannelAudioLanguageSelection' audio_language_selection: Audio Language Selection
+        :param 'ChannelAudioPidSelection' audio_pid_selection: Audio Pid Selection
+        :param 'ChannelAudioTrackSelection' audio_track_selection: Audio Track Selection
+        """
+        if audio_hls_rendition_selection is not None:
+            pulumi.set(__self__, "audio_hls_rendition_selection", audio_hls_rendition_selection)
+        if audio_language_selection is not None:
+            pulumi.set(__self__, "audio_language_selection", audio_language_selection)
+        if audio_pid_selection is not None:
+            pulumi.set(__self__, "audio_pid_selection", audio_pid_selection)
+        if audio_track_selection is not None:
+            pulumi.set(__self__, "audio_track_selection", audio_track_selection)
+
+    @_builtins.property
+    @pulumi.getter(name="audioHlsRenditionSelection")
+    def audio_hls_rendition_selection(self) -> Optional['outputs.ChannelAudioHlsRenditionSelection']:
+        """
+        Audio Hls Rendition Selection
+        """
+        return pulumi.get(self, "audio_hls_rendition_selection")
+
+    @_builtins.property
+    @pulumi.getter(name="audioLanguageSelection")
+    def audio_language_selection(self) -> Optional['outputs.ChannelAudioLanguageSelection']:
+        """
+        Audio Language Selection
+        """
+        return pulumi.get(self, "audio_language_selection")
+
+    @_builtins.property
+    @pulumi.getter(name="audioPidSelection")
+    def audio_pid_selection(self) -> Optional['outputs.ChannelAudioPidSelection']:
+        """
+        Audio Pid Selection
+        """
+        return pulumi.get(self, "audio_pid_selection")
+
+    @_builtins.property
+    @pulumi.getter(name="audioTrackSelection")
+    def audio_track_selection(self) -> Optional['outputs.ChannelAudioTrackSelection']:
+        """
+        Audio Track Selection
+        """
+        return pulumi.get(self, "audio_track_selection")
+
+
+@pulumi.output_type
+class ChannelAudioSilenceFailoverSettings(dict):
+    """
+    Placeholder documentation for AudioSilenceFailoverSettings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "audioSelectorName":
+            suggest = "audio_selector_name"
+        elif key == "audioSilenceThresholdMsec":
+            suggest = "audio_silence_threshold_msec"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelAudioSilenceFailoverSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelAudioSilenceFailoverSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelAudioSilenceFailoverSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 audio_selector_name: Optional[_builtins.str] = None,
+                 audio_silence_threshold_msec: Optional[_builtins.int] = None):
+        """
+        Placeholder documentation for AudioSilenceFailoverSettings
+
+        :param _builtins.str audio_selector_name: The name of the audio selector in the input that MediaLive should monitor to detect silence. Select your most important rendition. If you didn't create an audio selector in this input, leave blank.
+        :param _builtins.int audio_silence_threshold_msec: The amount of time (in milliseconds) that the active input must be silent before automatic input failover occurs. Silence is defined as audio loss or audio quieter than -50 dBFS.
+        """
+        if audio_selector_name is not None:
+            pulumi.set(__self__, "audio_selector_name", audio_selector_name)
+        if audio_silence_threshold_msec is not None:
+            pulumi.set(__self__, "audio_silence_threshold_msec", audio_silence_threshold_msec)
+
+    @_builtins.property
+    @pulumi.getter(name="audioSelectorName")
+    def audio_selector_name(self) -> Optional[_builtins.str]:
+        """
+        The name of the audio selector in the input that MediaLive should monitor to detect silence. Select your most important rendition. If you didn't create an audio selector in this input, leave blank.
+        """
+        return pulumi.get(self, "audio_selector_name")
+
+    @_builtins.property
+    @pulumi.getter(name="audioSilenceThresholdMsec")
+    def audio_silence_threshold_msec(self) -> Optional[_builtins.int]:
+        """
+        The amount of time (in milliseconds) that the active input must be silent before automatic input failover occurs. Silence is defined as audio loss or audio quieter than -50 dBFS.
+        """
+        return pulumi.get(self, "audio_silence_threshold_msec")
+
+
+@pulumi.output_type
+class ChannelAudioTrack(dict):
+    """
+    Audio Track
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "premixSettings":
+            suggest = "premix_settings"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelAudioTrack. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelAudioTrack.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelAudioTrack.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 premix_settings: Optional['outputs.ChannelAudioPreMixerSettings'] = None,
+                 track: Optional[_builtins.int] = None):
+        """
+        Audio Track
+
+        :param 'ChannelAudioPreMixerSettings' premix_settings: Optional audio pre-mixer settings for this track.
+               When specified, allows per-track audio processing including channel remixing,
+               gain adjustment, and loudness normalization before interleaving.
+        :param _builtins.int track: 1-based integer value that maps to a specific audio track
+        """
+        if premix_settings is not None:
+            pulumi.set(__self__, "premix_settings", premix_settings)
+        if track is not None:
+            pulumi.set(__self__, "track", track)
+
+    @_builtins.property
+    @pulumi.getter(name="premixSettings")
+    def premix_settings(self) -> Optional['outputs.ChannelAudioPreMixerSettings']:
+        """
+        Optional audio pre-mixer settings for this track.
+        When specified, allows per-track audio processing including channel remixing,
+        gain adjustment, and loudness normalization before interleaving.
+        """
+        return pulumi.get(self, "premix_settings")
+
+    @_builtins.property
+    @pulumi.getter
+    def track(self) -> Optional[_builtins.int]:
+        """
+        1-based integer value that maps to a specific audio track
+        """
+        return pulumi.get(self, "track")
+
+
+@pulumi.output_type
+class ChannelAudioTrackSelection(dict):
+    """
+    Audio Track Selection
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "dolbyEDecode":
+            suggest = "dolby_e_decode"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelAudioTrackSelection. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelAudioTrackSelection.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelAudioTrackSelection.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 dolby_e_decode: Optional['outputs.ChannelAudioDolbyEDecode'] = None,
+                 tracks: Optional[Sequence['outputs.ChannelAudioTrack']] = None):
+        """
+        Audio Track Selection
+
+        :param 'ChannelAudioDolbyEDecode' dolby_e_decode: Configure decoding options for Dolby E streams - these should be Dolby E frames carried in PCM streams tagged with SMPTE-337
+        :param Sequence['ChannelAudioTrack'] tracks: Selects one or more unique audio tracks from within a source.
+        """
+        if dolby_e_decode is not None:
+            pulumi.set(__self__, "dolby_e_decode", dolby_e_decode)
+        if tracks is not None:
+            pulumi.set(__self__, "tracks", tracks)
+
+    @_builtins.property
+    @pulumi.getter(name="dolbyEDecode")
+    def dolby_e_decode(self) -> Optional['outputs.ChannelAudioDolbyEDecode']:
+        """
+        Configure decoding options for Dolby E streams - these should be Dolby E frames carried in PCM streams tagged with SMPTE-337
+        """
+        return pulumi.get(self, "dolby_e_decode")
+
+    @_builtins.property
+    @pulumi.getter
+    def tracks(self) -> Optional[Sequence['outputs.ChannelAudioTrack']]:
+        """
+        Selects one or more unique audio tracks from within a source.
+        """
+        return pulumi.get(self, "tracks")
+
+
+@pulumi.output_type
+class ChannelAudioWatermarkSettings(dict):
+    """
+    Audio Watermark Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "nielsenWatermarksSettings":
+            suggest = "nielsen_watermarks_settings"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelAudioWatermarkSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelAudioWatermarkSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelAudioWatermarkSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 nielsen_watermarks_settings: Optional['outputs.ChannelNielsenWatermarksSettings'] = None):
+        """
+        Audio Watermark Settings
+
+        :param 'ChannelNielsenWatermarksSettings' nielsen_watermarks_settings: Settings to configure Nielsen Watermarks in the audio encode
+        """
+        if nielsen_watermarks_settings is not None:
+            pulumi.set(__self__, "nielsen_watermarks_settings", nielsen_watermarks_settings)
+
+    @_builtins.property
+    @pulumi.getter(name="nielsenWatermarksSettings")
+    def nielsen_watermarks_settings(self) -> Optional['outputs.ChannelNielsenWatermarksSettings']:
+        """
+        Settings to configure Nielsen Watermarks in the audio encode
+        """
+        return pulumi.get(self, "nielsen_watermarks_settings")
+
+
+@pulumi.output_type
+class ChannelAutoFilterSettings(dict):
+    """
+    MediaLive selects the filter automatically. It applies the perceptual filter at strength 1 for AV1 and H.265, and for H.264 with enhanced quality. It applies no filter for standard-quality H.264. This setting has no configurable properties.
+    """
+    def __init__(__self__):
+        """
+        MediaLive selects the filter automatically. It applies the perceptual filter at strength 1 for AV1 and H.265, and for H.264 with enhanced quality. It applies no filter for standard-quality H.264. This setting has no configurable properties.
+        """
+        pass
+
+
+@pulumi.output_type
+class ChannelAutomaticInputFailoverSettings(dict):
+    """
+    The settings for Automatic Input Failover.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "errorClearTimeMsec":
+            suggest = "error_clear_time_msec"
+        elif key == "failoverConditions":
+            suggest = "failover_conditions"
+        elif key == "inputPreference":
+            suggest = "input_preference"
+        elif key == "secondaryInputId":
+            suggest = "secondary_input_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelAutomaticInputFailoverSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelAutomaticInputFailoverSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelAutomaticInputFailoverSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 error_clear_time_msec: Optional[_builtins.int] = None,
+                 failover_conditions: Optional[Sequence['outputs.ChannelFailoverCondition']] = None,
+                 input_preference: Optional[_builtins.str] = None,
+                 secondary_input_id: Optional[_builtins.str] = None):
+        """
+        The settings for Automatic Input Failover.
+
+        :param _builtins.int error_clear_time_msec: This clear time defines the requirement a recovered input must meet to be considered healthy. The input must have no failover conditions for this length of time. Enter a time in milliseconds. This value is particularly important if the input_preference for the failover pair is set to PRIMARY_INPUT_PREFERRED, because after this time, MediaLive will switch back to the primary input.
+        :param Sequence['ChannelFailoverCondition'] failover_conditions: A list of failover conditions. If any of these conditions occur, MediaLive will perform a failover to the other input.
+        :param _builtins.str input_preference: Input preference when deciding which input to make active when a previously failed input has recovered.
+        :param _builtins.str secondary_input_id: The input ID of the secondary input in the automatic input failover pair.
+        """
+        if error_clear_time_msec is not None:
+            pulumi.set(__self__, "error_clear_time_msec", error_clear_time_msec)
+        if failover_conditions is not None:
+            pulumi.set(__self__, "failover_conditions", failover_conditions)
+        if input_preference is not None:
+            pulumi.set(__self__, "input_preference", input_preference)
+        if secondary_input_id is not None:
+            pulumi.set(__self__, "secondary_input_id", secondary_input_id)
+
+    @_builtins.property
+    @pulumi.getter(name="errorClearTimeMsec")
+    def error_clear_time_msec(self) -> Optional[_builtins.int]:
+        """
+        This clear time defines the requirement a recovered input must meet to be considered healthy. The input must have no failover conditions for this length of time. Enter a time in milliseconds. This value is particularly important if the input_preference for the failover pair is set to PRIMARY_INPUT_PREFERRED, because after this time, MediaLive will switch back to the primary input.
+        """
+        return pulumi.get(self, "error_clear_time_msec")
+
+    @_builtins.property
+    @pulumi.getter(name="failoverConditions")
+    def failover_conditions(self) -> Optional[Sequence['outputs.ChannelFailoverCondition']]:
+        """
+        A list of failover conditions. If any of these conditions occur, MediaLive will perform a failover to the other input.
+        """
+        return pulumi.get(self, "failover_conditions")
+
+    @_builtins.property
+    @pulumi.getter(name="inputPreference")
+    def input_preference(self) -> Optional[_builtins.str]:
+        """
+        Input preference when deciding which input to make active when a previously failed input has recovered.
+        """
+        return pulumi.get(self, "input_preference")
+
+    @_builtins.property
+    @pulumi.getter(name="secondaryInputId")
+    def secondary_input_id(self) -> Optional[_builtins.str]:
+        """
+        The input ID of the secondary input in the automatic input failover pair.
+        """
+        return pulumi.get(self, "secondary_input_id")
+
+
+@pulumi.output_type
+class ChannelAv1ColorSpaceSettings(dict):
+    """
+    Av1 Color Space Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "colorSpacePassthroughSettings":
+            suggest = "color_space_passthrough_settings"
+        elif key == "hdr10Settings":
+            suggest = "hdr10_settings"
+        elif key == "hlg2020Settings":
+            suggest = "hlg2020_settings"
+        elif key == "rec601Settings":
+            suggest = "rec601_settings"
+        elif key == "rec709Settings":
+            suggest = "rec709_settings"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelAv1ColorSpaceSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelAv1ColorSpaceSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelAv1ColorSpaceSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 color_space_passthrough_settings: Optional['outputs.ChannelColorSpacePassthroughSettings'] = None,
+                 hdr10_settings: Optional['outputs.ChannelHdr10Settings'] = None,
+                 hlg2020_settings: Optional['outputs.ChannelHlg2020Settings'] = None,
+                 rec601_settings: Optional['outputs.ChannelRec601Settings'] = None,
+                 rec709_settings: Optional['outputs.ChannelRec709Settings'] = None):
+        """
+        Av1 Color Space Settings
+
+        :param 'ChannelColorSpacePassthroughSettings' color_space_passthrough_settings: Passthrough applies no color space conversion to the output
+        :param 'ChannelHdr10Settings' hdr10_settings: Hdr10 Settings
+        :param 'ChannelHlg2020Settings' hlg2020_settings: Hlg2020 Settings
+        :param 'ChannelRec601Settings' rec601_settings: Rec601 Settings
+        :param 'ChannelRec709Settings' rec709_settings: Rec709 Settings
+        """
+        if color_space_passthrough_settings is not None:
+            pulumi.set(__self__, "color_space_passthrough_settings", color_space_passthrough_settings)
+        if hdr10_settings is not None:
+            pulumi.set(__self__, "hdr10_settings", hdr10_settings)
+        if hlg2020_settings is not None:
+            pulumi.set(__self__, "hlg2020_settings", hlg2020_settings)
+        if rec601_settings is not None:
+            pulumi.set(__self__, "rec601_settings", rec601_settings)
+        if rec709_settings is not None:
+            pulumi.set(__self__, "rec709_settings", rec709_settings)
+
+    @_builtins.property
+    @pulumi.getter(name="colorSpacePassthroughSettings")
+    def color_space_passthrough_settings(self) -> Optional['outputs.ChannelColorSpacePassthroughSettings']:
+        """
+        Passthrough applies no color space conversion to the output
+        """
+        return pulumi.get(self, "color_space_passthrough_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="hdr10Settings")
+    def hdr10_settings(self) -> Optional['outputs.ChannelHdr10Settings']:
+        """
+        Hdr10 Settings
+        """
+        return pulumi.get(self, "hdr10_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="hlg2020Settings")
+    def hlg2020_settings(self) -> Optional['outputs.ChannelHlg2020Settings']:
+        """
+        Hlg2020 Settings
+        """
+        return pulumi.get(self, "hlg2020_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="rec601Settings")
+    def rec601_settings(self) -> Optional['outputs.ChannelRec601Settings']:
+        """
+        Rec601 Settings
+        """
+        return pulumi.get(self, "rec601_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="rec709Settings")
+    def rec709_settings(self) -> Optional['outputs.ChannelRec709Settings']:
+        """
+        Rec709 Settings
+        """
+        return pulumi.get(self, "rec709_settings")
+
+
+@pulumi.output_type
+class ChannelAv1FilterSettings(dict):
+    """
+    Av1 Filter Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "autoFilterSettings":
+            suggest = "auto_filter_settings"
+        elif key == "noneFilterSettings":
+            suggest = "none_filter_settings"
+        elif key == "perceptualFilterSettings":
+            suggest = "perceptual_filter_settings"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelAv1FilterSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelAv1FilterSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelAv1FilterSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 auto_filter_settings: Optional['outputs.ChannelAutoFilterSettings'] = None,
+                 none_filter_settings: Optional['outputs.ChannelNoneFilterSettings'] = None,
+                 perceptual_filter_settings: Optional['outputs.ChannelPerceptualFilterSettings'] = None):
+        """
+        Av1 Filter Settings
+
+        :param 'ChannelAutoFilterSettings' auto_filter_settings: MediaLive selects the filter automatically. It applies the perceptual filter at strength 1 for AV1 and H.265, and for H.264 with enhanced quality. It applies no filter for standard-quality H.264. This setting has no configurable properties.
+        :param 'ChannelNoneFilterSettings' none_filter_settings: Explicitly disables the video filter. MediaLive never overrides this setting with an automatic filter. This setting has no configurable properties.
+        :param 'ChannelPerceptualFilterSettings' perceptual_filter_settings: Perceptual Filter Settings
+        """
+        if auto_filter_settings is not None:
+            pulumi.set(__self__, "auto_filter_settings", auto_filter_settings)
+        if none_filter_settings is not None:
+            pulumi.set(__self__, "none_filter_settings", none_filter_settings)
+        if perceptual_filter_settings is not None:
+            pulumi.set(__self__, "perceptual_filter_settings", perceptual_filter_settings)
+
+    @_builtins.property
+    @pulumi.getter(name="autoFilterSettings")
+    def auto_filter_settings(self) -> Optional['outputs.ChannelAutoFilterSettings']:
+        """
+        MediaLive selects the filter automatically. It applies the perceptual filter at strength 1 for AV1 and H.265, and for H.264 with enhanced quality. It applies no filter for standard-quality H.264. This setting has no configurable properties.
+        """
+        return pulumi.get(self, "auto_filter_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="noneFilterSettings")
+    def none_filter_settings(self) -> Optional['outputs.ChannelNoneFilterSettings']:
+        """
+        Explicitly disables the video filter. MediaLive never overrides this setting with an automatic filter. This setting has no configurable properties.
+        """
+        return pulumi.get(self, "none_filter_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="perceptualFilterSettings")
+    def perceptual_filter_settings(self) -> Optional['outputs.ChannelPerceptualFilterSettings']:
+        """
+        Perceptual Filter Settings
+        """
+        return pulumi.get(self, "perceptual_filter_settings")
+
+
+@pulumi.output_type
+class ChannelAv1Settings(dict):
+    """
+    Av1 Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "afdSignaling":
+            suggest = "afd_signaling"
+        elif key == "bitDepth":
+            suggest = "bit_depth"
+        elif key == "bufSize":
+            suggest = "buf_size"
+        elif key == "colorSpaceSettings":
+            suggest = "color_space_settings"
+        elif key == "filterSettings":
+            suggest = "filter_settings"
+        elif key == "fixedAfd":
+            suggest = "fixed_afd"
+        elif key == "framerateDenominator":
+            suggest = "framerate_denominator"
+        elif key == "framerateNumerator":
+            suggest = "framerate_numerator"
+        elif key == "gopSize":
+            suggest = "gop_size"
+        elif key == "gopSizeUnits":
+            suggest = "gop_size_units"
+        elif key == "lookAheadRateControl":
+            suggest = "look_ahead_rate_control"
+        elif key == "maxBitrate":
+            suggest = "max_bitrate"
+        elif key == "minBitrate":
+            suggest = "min_bitrate"
+        elif key == "minIInterval":
+            suggest = "min_i_interval"
+        elif key == "parDenominator":
+            suggest = "par_denominator"
+        elif key == "parNumerator":
+            suggest = "par_numerator"
+        elif key == "qvbrQualityLevel":
+            suggest = "qvbr_quality_level"
+        elif key == "rateControlMode":
+            suggest = "rate_control_mode"
+        elif key == "sceneChangeDetect":
+            suggest = "scene_change_detect"
+        elif key == "spatialAq":
+            suggest = "spatial_aq"
+        elif key == "temporalAq":
+            suggest = "temporal_aq"
+        elif key == "timecodeBurninSettings":
+            suggest = "timecode_burnin_settings"
+        elif key == "timecodeInsertion":
+            suggest = "timecode_insertion"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelAv1Settings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelAv1Settings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelAv1Settings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 afd_signaling: Optional[_builtins.str] = None,
+                 bit_depth: Optional[_builtins.str] = None,
+                 bitrate: Optional[_builtins.int] = None,
+                 buf_size: Optional[_builtins.int] = None,
+                 color_space_settings: Optional['outputs.ChannelAv1ColorSpaceSettings'] = None,
+                 filter_settings: Optional['outputs.ChannelAv1FilterSettings'] = None,
+                 fixed_afd: Optional[_builtins.str] = None,
+                 framerate_denominator: Optional[_builtins.int] = None,
+                 framerate_numerator: Optional[_builtins.int] = None,
+                 gop_size: Optional[_builtins.float] = None,
+                 gop_size_units: Optional[_builtins.str] = None,
+                 level: Optional[_builtins.str] = None,
+                 look_ahead_rate_control: Optional[_builtins.str] = None,
+                 max_bitrate: Optional[_builtins.int] = None,
+                 min_bitrate: Optional[_builtins.int] = None,
+                 min_i_interval: Optional[_builtins.int] = None,
+                 par_denominator: Optional[_builtins.int] = None,
+                 par_numerator: Optional[_builtins.int] = None,
+                 qvbr_quality_level: Optional[_builtins.int] = None,
+                 rate_control_mode: Optional[_builtins.str] = None,
+                 scene_change_detect: Optional[_builtins.str] = None,
+                 spatial_aq: Optional[_builtins.str] = None,
+                 temporal_aq: Optional[_builtins.str] = None,
+                 timecode_burnin_settings: Optional['outputs.ChannelTimecodeBurninSettings'] = None,
+                 timecode_insertion: Optional[_builtins.str] = None):
+        """
+        Av1 Settings
+
+        :param _builtins.str afd_signaling: Configures whether MediaLive will write AFD values into the video.
+               AUTO: MediaLive will try to preserve the input AFD value (in cases where multiple AFD values are valid).
+               FIXED: the AFD value will be the value configured in the fixedAfd parameter.
+               NONE: MediaLive won't write AFD into the video
+        :param _builtins.str bit_depth: Specifies the bit depth for the output encode. Choose a value. Or leave the field empty to use the default, which is 8 bit.
+        :param _builtins.int bitrate: Average bitrate in bits/second. Required when the rate control mode is CBR. Not used for QVBR.
+        :param _builtins.int buf_size: The size of the buffer (HRD buffer model) in bits.
+        :param 'ChannelAv1ColorSpaceSettings' color_space_settings: Color Space settings
+        :param 'ChannelAv1FilterSettings' filter_settings: Optional filters that you can apply to an encode.
+        :param _builtins.str fixed_afd: Complete this property only if you set the afdSignaling property to FIXED. Choose the AFD value (4 bits) to write on all frames of the video encode.
+        :param _builtins.int framerate_denominator: The denominator for the framerate. Framerate is a fraction, for example, 24000 / 1001.
+        :param _builtins.int framerate_numerator: The numerator for the framerate. Framerate is a fraction, for example, 24000 / 1001.
+        :param _builtins.float gop_size: The GOP size (keyframe interval).
+               If GopSizeUnits is frames, GopSize must be a whole number and must be greater than or equal to 1.
+               If GopSizeUnits is seconds, GopSize must be greater than 0, but it can be a decimal.
+        :param _builtins.str gop_size_units: Choose the units for the GOP size: FRAMES or SECONDS. For SECONDS, MediaLive converts the size into a frame count at run time.
+        :param _builtins.str level: Sets the level. This parameter is one of the properties of the encoding scheme for AV1.
+        :param _builtins.str look_ahead_rate_control: Sets the amount of lookahead. A value of LOW can decrease latency and memory usage. A value of HIGH can produce better quality for certain content.
+        :param _builtins.int max_bitrate: The maximum bitrate to assign.
+               For recommendations, see the description for qvbrQualityLevel.
+        :param _builtins.int min_bitrate: Used for QVBR rate control mode only.
+               Optional.
+               Enter a minimum bitrate if you want to keep the output bitrate about a threshold, in order to prevent the downstream system from de-allocating network bandwidth for this output.
+        :param _builtins.int min_i_interval: Applies only if you enable SceneChangeDetect. Sets the interval between frames. This property ensures a minimum separation between repeated (cadence) I-frames and any I-frames inserted by scene change detection (SCD frames).
+               Enter a number for the interval, measured in number of frames.
+               If an SCD frame and a cadence frame are closer than the specified number of frames, MediaLive shrinks or stretches the GOP to include the SCD frame. Then normal cadence resumes in the next GOP. For GOP stretch to succeed, you must enable LookAheadRateControl.
+               Note that the maximum GOP stretch = (GOP size) + (Minimum I-interval) - 1
+        :param _builtins.int par_denominator: The denominator for the output pixel aspect ratio (PAR).
+        :param _builtins.int par_numerator: The numerator for the output pixel aspect ratio (PAR).
+        :param _builtins.int qvbr_quality_level: Controls the target quality for the video encode. With QVBR rate control mode, the final quality is the target quality, constrained by the maxBitrate.
+               Set values for the qvbrQualityLevel property and maxBitrate property that suit your most important viewing devices.
+               To let MediaLive set the quality level (AUTO mode), leave the qvbrQualityLevel field empty. In this case, MediaLive uses the maximum bitrate, and the quality follows from that: more complex content might have a lower quality.
+               Or set a target quality level and a maximum bitrate. With more complex content, MediaLive will try to achieve the target quality, but it won't exceed the maximum bitrate. With less complex content, This option will use only the bitrate needed to reach the target quality.
+               Recommended values are:
+               Primary screen: qvbrQualityLevel: Leave empty. maxBitrate: 4,000,000
+               PC or tablet: qvbrQualityLevel: Leave empty. maxBitrate: 1,500,000 to 3,000,000
+               Smartphone: qvbrQualityLevel: Leave empty. maxBitrate: 1,000,000 to 1,500,000
+        :param _builtins.str rate_control_mode: Rate control mode.
+               
+               QVBR: Quality will match the specified quality level except when it is constrained by the
+               maximum bitrate.  Recommended if you or your viewers pay for bandwidth.
+               
+               CBR: Quality varies, depending on the video complexity. Recommended only if you distribute
+               your assets to devices that cannot handle variable bitrates.
+        :param _builtins.str scene_change_detect: Controls whether MediaLive inserts I-frames when it detects a scene change. ENABLED or DISABLED.
+        :param _builtins.str spatial_aq: Spatial AQ makes adjustments within each frame based on spatial variation of content complexity. Enabled: MediaLive will determine the appropriate level of spatial AQ to apply. Disabled: No spatial AQ. For more information, see the topic about video adaptive quantization in the MediaLive user guide.
+        :param _builtins.str temporal_aq: Temporal AQ makes adjustments within each frame based on variations in content complexity over time. Enabled: MediaLive will determine the appropriate level of temporal AQ to apply. Disabled: No temporal AQ. For more information, see the topic about video adaptive quantization in the MediaLive user guide.
+        :param 'ChannelTimecodeBurninSettings' timecode_burnin_settings: Configures the timecode burn-in feature. If you enable this feature, the timecode will become part of the video.
+        :param _builtins.str timecode_insertion: Controls how MediaLive inserts timecodes into the video output encode.
+               DISABLED: Do not insert timecodes.
+               METADATA_OBU: Include timecodes. MediaLive inserts timecode metadata based on the timecode from the source specified in the Timecode Config property. The timecode metadata is a metadata OBU (Open Bitstream Unit) of type METADATA_TYPE_TIMECODE, in accordance with https://aomediacodec.github.io/av1-spec/#metadata-timecode-syntax.
+        """
+        if afd_signaling is not None:
+            pulumi.set(__self__, "afd_signaling", afd_signaling)
+        if bit_depth is not None:
+            pulumi.set(__self__, "bit_depth", bit_depth)
+        if bitrate is not None:
+            pulumi.set(__self__, "bitrate", bitrate)
+        if buf_size is not None:
+            pulumi.set(__self__, "buf_size", buf_size)
+        if color_space_settings is not None:
+            pulumi.set(__self__, "color_space_settings", color_space_settings)
+        if filter_settings is not None:
+            pulumi.set(__self__, "filter_settings", filter_settings)
+        if fixed_afd is not None:
+            pulumi.set(__self__, "fixed_afd", fixed_afd)
+        if framerate_denominator is not None:
+            pulumi.set(__self__, "framerate_denominator", framerate_denominator)
+        if framerate_numerator is not None:
+            pulumi.set(__self__, "framerate_numerator", framerate_numerator)
+        if gop_size is not None:
+            pulumi.set(__self__, "gop_size", gop_size)
+        if gop_size_units is not None:
+            pulumi.set(__self__, "gop_size_units", gop_size_units)
+        if level is not None:
+            pulumi.set(__self__, "level", level)
+        if look_ahead_rate_control is not None:
+            pulumi.set(__self__, "look_ahead_rate_control", look_ahead_rate_control)
+        if max_bitrate is not None:
+            pulumi.set(__self__, "max_bitrate", max_bitrate)
+        if min_bitrate is not None:
+            pulumi.set(__self__, "min_bitrate", min_bitrate)
+        if min_i_interval is not None:
+            pulumi.set(__self__, "min_i_interval", min_i_interval)
+        if par_denominator is not None:
+            pulumi.set(__self__, "par_denominator", par_denominator)
+        if par_numerator is not None:
+            pulumi.set(__self__, "par_numerator", par_numerator)
+        if qvbr_quality_level is not None:
+            pulumi.set(__self__, "qvbr_quality_level", qvbr_quality_level)
+        if rate_control_mode is not None:
+            pulumi.set(__self__, "rate_control_mode", rate_control_mode)
+        if scene_change_detect is not None:
+            pulumi.set(__self__, "scene_change_detect", scene_change_detect)
+        if spatial_aq is not None:
+            pulumi.set(__self__, "spatial_aq", spatial_aq)
+        if temporal_aq is not None:
+            pulumi.set(__self__, "temporal_aq", temporal_aq)
+        if timecode_burnin_settings is not None:
+            pulumi.set(__self__, "timecode_burnin_settings", timecode_burnin_settings)
+        if timecode_insertion is not None:
+            pulumi.set(__self__, "timecode_insertion", timecode_insertion)
+
+    @_builtins.property
+    @pulumi.getter(name="afdSignaling")
+    def afd_signaling(self) -> Optional[_builtins.str]:
+        """
+        Configures whether MediaLive will write AFD values into the video.
+        AUTO: MediaLive will try to preserve the input AFD value (in cases where multiple AFD values are valid).
+        FIXED: the AFD value will be the value configured in the fixedAfd parameter.
+        NONE: MediaLive won't write AFD into the video
+        """
+        return pulumi.get(self, "afd_signaling")
+
+    @_builtins.property
+    @pulumi.getter(name="bitDepth")
+    def bit_depth(self) -> Optional[_builtins.str]:
+        """
+        Specifies the bit depth for the output encode. Choose a value. Or leave the field empty to use the default, which is 8 bit.
+        """
+        return pulumi.get(self, "bit_depth")
+
+    @_builtins.property
+    @pulumi.getter
+    def bitrate(self) -> Optional[_builtins.int]:
+        """
+        Average bitrate in bits/second. Required when the rate control mode is CBR. Not used for QVBR.
+        """
+        return pulumi.get(self, "bitrate")
+
+    @_builtins.property
+    @pulumi.getter(name="bufSize")
+    def buf_size(self) -> Optional[_builtins.int]:
+        """
+        The size of the buffer (HRD buffer model) in bits.
+        """
+        return pulumi.get(self, "buf_size")
+
+    @_builtins.property
+    @pulumi.getter(name="colorSpaceSettings")
+    def color_space_settings(self) -> Optional['outputs.ChannelAv1ColorSpaceSettings']:
+        """
+        Color Space settings
+        """
+        return pulumi.get(self, "color_space_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="filterSettings")
+    def filter_settings(self) -> Optional['outputs.ChannelAv1FilterSettings']:
+        """
+        Optional filters that you can apply to an encode.
+        """
+        return pulumi.get(self, "filter_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="fixedAfd")
+    def fixed_afd(self) -> Optional[_builtins.str]:
+        """
+        Complete this property only if you set the afdSignaling property to FIXED. Choose the AFD value (4 bits) to write on all frames of the video encode.
+        """
+        return pulumi.get(self, "fixed_afd")
+
+    @_builtins.property
+    @pulumi.getter(name="framerateDenominator")
+    def framerate_denominator(self) -> Optional[_builtins.int]:
+        """
+        The denominator for the framerate. Framerate is a fraction, for example, 24000 / 1001.
+        """
+        return pulumi.get(self, "framerate_denominator")
+
+    @_builtins.property
+    @pulumi.getter(name="framerateNumerator")
+    def framerate_numerator(self) -> Optional[_builtins.int]:
+        """
+        The numerator for the framerate. Framerate is a fraction, for example, 24000 / 1001.
+        """
+        return pulumi.get(self, "framerate_numerator")
+
+    @_builtins.property
+    @pulumi.getter(name="gopSize")
+    def gop_size(self) -> Optional[_builtins.float]:
+        """
+        The GOP size (keyframe interval).
+        If GopSizeUnits is frames, GopSize must be a whole number and must be greater than or equal to 1.
+        If GopSizeUnits is seconds, GopSize must be greater than 0, but it can be a decimal.
+        """
+        return pulumi.get(self, "gop_size")
+
+    @_builtins.property
+    @pulumi.getter(name="gopSizeUnits")
+    def gop_size_units(self) -> Optional[_builtins.str]:
+        """
+        Choose the units for the GOP size: FRAMES or SECONDS. For SECONDS, MediaLive converts the size into a frame count at run time.
+        """
+        return pulumi.get(self, "gop_size_units")
+
+    @_builtins.property
+    @pulumi.getter
+    def level(self) -> Optional[_builtins.str]:
+        """
+        Sets the level. This parameter is one of the properties of the encoding scheme for AV1.
+        """
+        return pulumi.get(self, "level")
+
+    @_builtins.property
+    @pulumi.getter(name="lookAheadRateControl")
+    def look_ahead_rate_control(self) -> Optional[_builtins.str]:
+        """
+        Sets the amount of lookahead. A value of LOW can decrease latency and memory usage. A value of HIGH can produce better quality for certain content.
+        """
+        return pulumi.get(self, "look_ahead_rate_control")
+
+    @_builtins.property
+    @pulumi.getter(name="maxBitrate")
+    def max_bitrate(self) -> Optional[_builtins.int]:
+        """
+        The maximum bitrate to assign.
+        For recommendations, see the description for qvbrQualityLevel.
+        """
+        return pulumi.get(self, "max_bitrate")
+
+    @_builtins.property
+    @pulumi.getter(name="minBitrate")
+    def min_bitrate(self) -> Optional[_builtins.int]:
+        """
+        Used for QVBR rate control mode only.
+        Optional.
+        Enter a minimum bitrate if you want to keep the output bitrate about a threshold, in order to prevent the downstream system from de-allocating network bandwidth for this output.
+        """
+        return pulumi.get(self, "min_bitrate")
+
+    @_builtins.property
+    @pulumi.getter(name="minIInterval")
+    def min_i_interval(self) -> Optional[_builtins.int]:
+        """
+        Applies only if you enable SceneChangeDetect. Sets the interval between frames. This property ensures a minimum separation between repeated (cadence) I-frames and any I-frames inserted by scene change detection (SCD frames).
+        Enter a number for the interval, measured in number of frames.
+        If an SCD frame and a cadence frame are closer than the specified number of frames, MediaLive shrinks or stretches the GOP to include the SCD frame. Then normal cadence resumes in the next GOP. For GOP stretch to succeed, you must enable LookAheadRateControl.
+        Note that the maximum GOP stretch = (GOP size) + (Minimum I-interval) - 1
+        """
+        return pulumi.get(self, "min_i_interval")
+
+    @_builtins.property
+    @pulumi.getter(name="parDenominator")
+    def par_denominator(self) -> Optional[_builtins.int]:
+        """
+        The denominator for the output pixel aspect ratio (PAR).
+        """
+        return pulumi.get(self, "par_denominator")
+
+    @_builtins.property
+    @pulumi.getter(name="parNumerator")
+    def par_numerator(self) -> Optional[_builtins.int]:
+        """
+        The numerator for the output pixel aspect ratio (PAR).
+        """
+        return pulumi.get(self, "par_numerator")
+
+    @_builtins.property
+    @pulumi.getter(name="qvbrQualityLevel")
+    def qvbr_quality_level(self) -> Optional[_builtins.int]:
+        """
+        Controls the target quality for the video encode. With QVBR rate control mode, the final quality is the target quality, constrained by the maxBitrate.
+        Set values for the qvbrQualityLevel property and maxBitrate property that suit your most important viewing devices.
+        To let MediaLive set the quality level (AUTO mode), leave the qvbrQualityLevel field empty. In this case, MediaLive uses the maximum bitrate, and the quality follows from that: more complex content might have a lower quality.
+        Or set a target quality level and a maximum bitrate. With more complex content, MediaLive will try to achieve the target quality, but it won't exceed the maximum bitrate. With less complex content, This option will use only the bitrate needed to reach the target quality.
+        Recommended values are:
+        Primary screen: qvbrQualityLevel: Leave empty. maxBitrate: 4,000,000
+        PC or tablet: qvbrQualityLevel: Leave empty. maxBitrate: 1,500,000 to 3,000,000
+        Smartphone: qvbrQualityLevel: Leave empty. maxBitrate: 1,000,000 to 1,500,000
+        """
+        return pulumi.get(self, "qvbr_quality_level")
+
+    @_builtins.property
+    @pulumi.getter(name="rateControlMode")
+    def rate_control_mode(self) -> Optional[_builtins.str]:
+        """
+        Rate control mode.
+
+        QVBR: Quality will match the specified quality level except when it is constrained by the
+        maximum bitrate.  Recommended if you or your viewers pay for bandwidth.
+
+        CBR: Quality varies, depending on the video complexity. Recommended only if you distribute
+        your assets to devices that cannot handle variable bitrates.
+        """
+        return pulumi.get(self, "rate_control_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="sceneChangeDetect")
+    def scene_change_detect(self) -> Optional[_builtins.str]:
+        """
+        Controls whether MediaLive inserts I-frames when it detects a scene change. ENABLED or DISABLED.
+        """
+        return pulumi.get(self, "scene_change_detect")
+
+    @_builtins.property
+    @pulumi.getter(name="spatialAq")
+    def spatial_aq(self) -> Optional[_builtins.str]:
+        """
+        Spatial AQ makes adjustments within each frame based on spatial variation of content complexity. Enabled: MediaLive will determine the appropriate level of spatial AQ to apply. Disabled: No spatial AQ. For more information, see the topic about video adaptive quantization in the MediaLive user guide.
+        """
+        return pulumi.get(self, "spatial_aq")
+
+    @_builtins.property
+    @pulumi.getter(name="temporalAq")
+    def temporal_aq(self) -> Optional[_builtins.str]:
+        """
+        Temporal AQ makes adjustments within each frame based on variations in content complexity over time. Enabled: MediaLive will determine the appropriate level of temporal AQ to apply. Disabled: No temporal AQ. For more information, see the topic about video adaptive quantization in the MediaLive user guide.
+        """
+        return pulumi.get(self, "temporal_aq")
+
+    @_builtins.property
+    @pulumi.getter(name="timecodeBurninSettings")
+    def timecode_burnin_settings(self) -> Optional['outputs.ChannelTimecodeBurninSettings']:
+        """
+        Configures the timecode burn-in feature. If you enable this feature, the timecode will become part of the video.
+        """
+        return pulumi.get(self, "timecode_burnin_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="timecodeInsertion")
+    def timecode_insertion(self) -> Optional[_builtins.str]:
+        """
+        Controls how MediaLive inserts timecodes into the video output encode.
+        DISABLED: Do not insert timecodes.
+        METADATA_OBU: Include timecodes. MediaLive inserts timecode metadata based on the timecode from the source specified in the Timecode Config property. The timecode metadata is a metadata OBU (Open Bitstream Unit) of type METADATA_TYPE_TIMECODE, in accordance with https://aomediacodec.github.io/av1-spec/#metadata-timecode-syntax.
+        """
+        return pulumi.get(self, "timecode_insertion")
+
+
+@pulumi.output_type
+class ChannelAvailBlanking(dict):
+    """
+    Avail Blanking
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "availBlankingImage":
+            suggest = "avail_blanking_image"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelAvailBlanking. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelAvailBlanking.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelAvailBlanking.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 avail_blanking_image: Optional['outputs.ChannelInputLocation'] = None,
+                 state: Optional[_builtins.str] = None):
+        """
+        Avail Blanking
+
+        :param 'ChannelInputLocation' avail_blanking_image: Blanking image to be used. Leave empty for solid black. Only bmp and png images are supported.
+        :param _builtins.str state: When set to enabled, causes video, audio and captions to be blanked when insertion metadata is added.
+        """
+        if avail_blanking_image is not None:
+            pulumi.set(__self__, "avail_blanking_image", avail_blanking_image)
+        if state is not None:
+            pulumi.set(__self__, "state", state)
+
+    @_builtins.property
+    @pulumi.getter(name="availBlankingImage")
+    def avail_blanking_image(self) -> Optional['outputs.ChannelInputLocation']:
+        """
+        Blanking image to be used. Leave empty for solid black. Only bmp and png images are supported.
+        """
+        return pulumi.get(self, "avail_blanking_image")
+
+    @_builtins.property
+    @pulumi.getter
+    def state(self) -> Optional[_builtins.str]:
+        """
+        When set to enabled, causes video, audio and captions to be blanked when insertion metadata is added.
+        """
+        return pulumi.get(self, "state")
+
+
+@pulumi.output_type
+class ChannelAvailConfiguration(dict):
+    """
+    Avail Configuration
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "availSettings":
+            suggest = "avail_settings"
+        elif key == "scte35SegmentationScope":
+            suggest = "scte35_segmentation_scope"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelAvailConfiguration. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelAvailConfiguration.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelAvailConfiguration.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 avail_settings: Optional['outputs.ChannelAvailSettings'] = None,
+                 scte35_segmentation_scope: Optional[_builtins.str] = None):
+        """
+        Avail Configuration
+
+        :param 'ChannelAvailSettings' avail_settings: Controls how SCTE-35 messages create cues. Splice Insert mode treats all segmentation signals traditionally. With Time Signal APOS mode only Time Signal Placement Opportunity and Break messages create segment breaks. With ESAM mode, signals are forwarded to an ESAM server for possible update.
+        :param _builtins.str scte35_segmentation_scope: Configures whether SCTE 35 passthrough triggers segment breaks in all output groups that use segmented outputs. Insertion of a SCTE 35 message typically results in a segment break, in addition to the regular cadence of breaks. The segment breaks appear in video outputs, audio outputs, and captions outputs (if any).
+               
+               ALL_OUTPUT_GROUPS: Default. Insert the segment break in in all output groups that have segmented outputs. This is the legacy behavior.
+               SCTE35_ENABLED_OUTPUT_GROUPS: Insert the segment break only in output groups that have SCTE 35 passthrough enabled. This is the recommended value, because it reduces unnecessary segment breaks.
+        """
+        if avail_settings is not None:
+            pulumi.set(__self__, "avail_settings", avail_settings)
+        if scte35_segmentation_scope is not None:
+            pulumi.set(__self__, "scte35_segmentation_scope", scte35_segmentation_scope)
+
+    @_builtins.property
+    @pulumi.getter(name="availSettings")
+    def avail_settings(self) -> Optional['outputs.ChannelAvailSettings']:
+        """
+        Controls how SCTE-35 messages create cues. Splice Insert mode treats all segmentation signals traditionally. With Time Signal APOS mode only Time Signal Placement Opportunity and Break messages create segment breaks. With ESAM mode, signals are forwarded to an ESAM server for possible update.
+        """
+        return pulumi.get(self, "avail_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="scte35SegmentationScope")
+    def scte35_segmentation_scope(self) -> Optional[_builtins.str]:
+        """
+        Configures whether SCTE 35 passthrough triggers segment breaks in all output groups that use segmented outputs. Insertion of a SCTE 35 message typically results in a segment break, in addition to the regular cadence of breaks. The segment breaks appear in video outputs, audio outputs, and captions outputs (if any).
+
+        ALL_OUTPUT_GROUPS: Default. Insert the segment break in in all output groups that have segmented outputs. This is the legacy behavior.
+        SCTE35_ENABLED_OUTPUT_GROUPS: Insert the segment break only in output groups that have SCTE 35 passthrough enabled. This is the recommended value, because it reduces unnecessary segment breaks.
+        """
+        return pulumi.get(self, "scte35_segmentation_scope")
+
+
+@pulumi.output_type
+class ChannelAvailSettings(dict):
+    """
+    Avail Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "scte35SpliceInsert":
+            suggest = "scte35_splice_insert"
+        elif key == "scte35TimeSignalApos":
+            suggest = "scte35_time_signal_apos"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelAvailSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelAvailSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelAvailSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 esam: Optional['outputs.ChannelEsam'] = None,
+                 scte35_splice_insert: Optional['outputs.ChannelScte35SpliceInsert'] = None,
+                 scte35_time_signal_apos: Optional['outputs.ChannelScte35TimeSignalApos'] = None):
+        """
+        Avail Settings
+
+        :param 'ChannelEsam' esam: Esam
+        :param 'ChannelScte35SpliceInsert' scte35_splice_insert: Typical configuration that applies breaks on splice inserts in addition to time signal placement opportunities, breaks, and advertisements.
+        :param 'ChannelScte35TimeSignalApos' scte35_time_signal_apos: Atypical configuration that applies segment breaks only on SCTE-35 time signal placement opportunities and breaks.
+        """
+        if esam is not None:
+            pulumi.set(__self__, "esam", esam)
+        if scte35_splice_insert is not None:
+            pulumi.set(__self__, "scte35_splice_insert", scte35_splice_insert)
+        if scte35_time_signal_apos is not None:
+            pulumi.set(__self__, "scte35_time_signal_apos", scte35_time_signal_apos)
+
+    @_builtins.property
+    @pulumi.getter
+    def esam(self) -> Optional['outputs.ChannelEsam']:
+        """
+        Esam
+        """
+        return pulumi.get(self, "esam")
+
+    @_builtins.property
+    @pulumi.getter(name="scte35SpliceInsert")
+    def scte35_splice_insert(self) -> Optional['outputs.ChannelScte35SpliceInsert']:
+        """
+        Typical configuration that applies breaks on splice inserts in addition to time signal placement opportunities, breaks, and advertisements.
+        """
+        return pulumi.get(self, "scte35_splice_insert")
+
+    @_builtins.property
+    @pulumi.getter(name="scte35TimeSignalApos")
+    def scte35_time_signal_apos(self) -> Optional['outputs.ChannelScte35TimeSignalApos']:
+        """
+        Atypical configuration that applies segment breaks only on SCTE-35 time signal placement opportunities and breaks.
+        """
+        return pulumi.get(self, "scte35_time_signal_apos")
+
+
+@pulumi.output_type
+class ChannelBandwidthReductionFilterSettings(dict):
+    """
+    Bandwidth Reduction Filter Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "postFilterSharpening":
+            suggest = "post_filter_sharpening"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelBandwidthReductionFilterSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelBandwidthReductionFilterSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelBandwidthReductionFilterSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 post_filter_sharpening: Optional[_builtins.str] = None,
+                 strength: Optional[_builtins.str] = None):
+        """
+        Bandwidth Reduction Filter Settings
+
+        :param _builtins.str post_filter_sharpening: Configures the sharpening control, which is available when the bandwidth reduction filter is enabled. This
+               control sharpens edges and contours, which produces a specific artistic effect that you might want.
+               
+               We recommend that you test each of the values (including DISABLED) to observe the sharpening effect on the
+               content.
+        :param _builtins.str strength: Enables the bandwidth reduction filter. The filter strengths range from 1 to 4. We recommend that you always
+               enable this filter and use AUTO, to let MediaLive apply the optimum filtering for the context.
+        """
+        if post_filter_sharpening is not None:
+            pulumi.set(__self__, "post_filter_sharpening", post_filter_sharpening)
+        if strength is not None:
+            pulumi.set(__self__, "strength", strength)
+
+    @_builtins.property
+    @pulumi.getter(name="postFilterSharpening")
+    def post_filter_sharpening(self) -> Optional[_builtins.str]:
+        """
+        Configures the sharpening control, which is available when the bandwidth reduction filter is enabled. This
+        control sharpens edges and contours, which produces a specific artistic effect that you might want.
+
+        We recommend that you test each of the values (including DISABLED) to observe the sharpening effect on the
+        content.
+        """
+        return pulumi.get(self, "post_filter_sharpening")
+
+    @_builtins.property
+    @pulumi.getter
+    def strength(self) -> Optional[_builtins.str]:
+        """
+        Enables the bandwidth reduction filter. The filter strengths range from 1 to 4. We recommend that you always
+        enable this filter and use AUTO, to let MediaLive apply the optimum filtering for the context.
+        """
+        return pulumi.get(self, "strength")
+
+
+@pulumi.output_type
+class ChannelBlackoutSlate(dict):
+    """
+    Blackout Slate
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "blackoutSlateImage":
+            suggest = "blackout_slate_image"
+        elif key == "networkEndBlackout":
+            suggest = "network_end_blackout"
+        elif key == "networkEndBlackoutImage":
+            suggest = "network_end_blackout_image"
+        elif key == "networkId":
+            suggest = "network_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelBlackoutSlate. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelBlackoutSlate.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelBlackoutSlate.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 blackout_slate_image: Optional['outputs.ChannelInputLocation'] = None,
+                 network_end_blackout: Optional[_builtins.str] = None,
+                 network_end_blackout_image: Optional['outputs.ChannelInputLocation'] = None,
+                 network_id: Optional[_builtins.str] = None,
+                 state: Optional[_builtins.str] = None):
+        """
+        Blackout Slate
+
+        :param 'ChannelInputLocation' blackout_slate_image: Blackout slate image to be used. Leave empty for solid black. Only bmp and png images are supported.
+        :param _builtins.str network_end_blackout: Setting to enabled causes the encoder to blackout the video, audio, and captions, and raise the "Network Blackout Image" slate when an SCTE104/35 Network End Segmentation Descriptor is encountered. The blackout will be lifted when the Network Start Segmentation Descriptor is encountered. The Network End and Network Start descriptors must contain a network ID that matches the value entered in "Network ID".
+        :param 'ChannelInputLocation' network_end_blackout_image: Path to local file to use as Network End Blackout image. Image will be scaled to fill the entire output raster.
+        :param _builtins.str network_id: Provides Network ID that matches EIDR ID format (e.g., "10.XXXX/XXXX-XXXX-XXXX-XXXX-XXXX-C").
+        :param _builtins.str state: When set to enabled, causes video, audio and captions to be blanked when indicated by program metadata.
+        """
+        if blackout_slate_image is not None:
+            pulumi.set(__self__, "blackout_slate_image", blackout_slate_image)
+        if network_end_blackout is not None:
+            pulumi.set(__self__, "network_end_blackout", network_end_blackout)
+        if network_end_blackout_image is not None:
+            pulumi.set(__self__, "network_end_blackout_image", network_end_blackout_image)
+        if network_id is not None:
+            pulumi.set(__self__, "network_id", network_id)
+        if state is not None:
+            pulumi.set(__self__, "state", state)
+
+    @_builtins.property
+    @pulumi.getter(name="blackoutSlateImage")
+    def blackout_slate_image(self) -> Optional['outputs.ChannelInputLocation']:
+        """
+        Blackout slate image to be used. Leave empty for solid black. Only bmp and png images are supported.
+        """
+        return pulumi.get(self, "blackout_slate_image")
+
+    @_builtins.property
+    @pulumi.getter(name="networkEndBlackout")
+    def network_end_blackout(self) -> Optional[_builtins.str]:
+        """
+        Setting to enabled causes the encoder to blackout the video, audio, and captions, and raise the "Network Blackout Image" slate when an SCTE104/35 Network End Segmentation Descriptor is encountered. The blackout will be lifted when the Network Start Segmentation Descriptor is encountered. The Network End and Network Start descriptors must contain a network ID that matches the value entered in "Network ID".
+        """
+        return pulumi.get(self, "network_end_blackout")
+
+    @_builtins.property
+    @pulumi.getter(name="networkEndBlackoutImage")
+    def network_end_blackout_image(self) -> Optional['outputs.ChannelInputLocation']:
+        """
+        Path to local file to use as Network End Blackout image. Image will be scaled to fill the entire output raster.
+        """
+        return pulumi.get(self, "network_end_blackout_image")
+
+    @_builtins.property
+    @pulumi.getter(name="networkId")
+    def network_id(self) -> Optional[_builtins.str]:
+        """
+        Provides Network ID that matches EIDR ID format (e.g., "10.XXXX/XXXX-XXXX-XXXX-XXXX-XXXX-C").
+        """
+        return pulumi.get(self, "network_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def state(self) -> Optional[_builtins.str]:
+        """
+        When set to enabled, causes video, audio and captions to be blanked when indicated by program metadata.
+        """
+        return pulumi.get(self, "state")
+
+
+@pulumi.output_type
+class ChannelBurnInDestinationSettings(dict):
+    """
+    Burn In Destination Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "backgroundColor":
+            suggest = "background_color"
+        elif key == "backgroundOpacity":
+            suggest = "background_opacity"
+        elif key == "fontColor":
+            suggest = "font_color"
+        elif key == "fontOpacity":
+            suggest = "font_opacity"
+        elif key == "fontResolution":
+            suggest = "font_resolution"
+        elif key == "fontSize":
+            suggest = "font_size"
+        elif key == "outlineColor":
+            suggest = "outline_color"
+        elif key == "outlineSize":
+            suggest = "outline_size"
+        elif key == "shadowColor":
+            suggest = "shadow_color"
+        elif key == "shadowOpacity":
+            suggest = "shadow_opacity"
+        elif key == "shadowXOffset":
+            suggest = "shadow_x_offset"
+        elif key == "shadowYOffset":
+            suggest = "shadow_y_offset"
+        elif key == "subtitleRows":
+            suggest = "subtitle_rows"
+        elif key == "teletextGridControl":
+            suggest = "teletext_grid_control"
+        elif key == "xPosition":
+            suggest = "x_position"
+        elif key == "yPosition":
+            suggest = "y_position"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelBurnInDestinationSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelBurnInDestinationSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelBurnInDestinationSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 alignment: Optional[_builtins.str] = None,
+                 background_color: Optional[_builtins.str] = None,
+                 background_opacity: Optional[_builtins.int] = None,
+                 font: Optional['outputs.ChannelInputLocation'] = None,
+                 font_color: Optional[_builtins.str] = None,
+                 font_opacity: Optional[_builtins.int] = None,
+                 font_resolution: Optional[_builtins.int] = None,
+                 font_size: Optional[_builtins.str] = None,
+                 outline_color: Optional[_builtins.str] = None,
+                 outline_size: Optional[_builtins.int] = None,
+                 shadow_color: Optional[_builtins.str] = None,
+                 shadow_opacity: Optional[_builtins.int] = None,
+                 shadow_x_offset: Optional[_builtins.int] = None,
+                 shadow_y_offset: Optional[_builtins.int] = None,
+                 subtitle_rows: Optional[_builtins.str] = None,
+                 teletext_grid_control: Optional[_builtins.str] = None,
+                 x_position: Optional[_builtins.int] = None,
+                 y_position: Optional[_builtins.int] = None):
+        """
+        Burn In Destination Settings
+
+        :param _builtins.str alignment: If no explicit xPosition or yPosition is provided, setting alignment to centered will place the captions at the bottom center of the output. Similarly, setting a left alignment will align captions to the bottom left of the output. If x and y positions are given in conjunction with the alignment parameter, the font will be justified (either left or centered) relative to those coordinates. Selecting "smart" justification will left-justify live subtitles and center-justify pre-recorded subtitles.  All burn-in and DVB-Sub font settings must match.
+        :param _builtins.str background_color: Specifies the color of the rectangle behind the captions.  All burn-in and DVB-Sub font settings must match.
+        :param _builtins.int background_opacity: Specifies the opacity of the background rectangle. 255 is opaque; 0 is transparent. Leaving this parameter out is equivalent to setting it to 0 (transparent).  All burn-in and DVB-Sub font settings must match.
+        :param 'ChannelInputLocation' font: External font file used for caption burn-in. File extension must be 'ttf' or 'tte'.  Although the user can select output fonts for many different types of input captions,  embedded, STL and teletext sources use a strict grid system. Using external fonts with these caption sources could cause unexpected display of proportional fonts.  All burn-in and DVB-Sub font settings must match.
+        :param _builtins.str font_color: Specifies the color of the burned-in captions.  This option is not valid for source captions that are STL, 608/embedded or teletext.  These source settings are already pre-defined by the caption stream.  All burn-in and DVB-Sub font settings must match.
+        :param _builtins.int font_opacity: Specifies the opacity of the burned-in captions. 255 is opaque; 0 is transparent.  All burn-in and DVB-Sub font settings must match.
+        :param _builtins.int font_resolution: Font resolution in DPI (dots per inch); default is 96 dpi.  All burn-in and DVB-Sub font settings must match.
+        :param _builtins.str font_size: When set to 'auto' fontSize will scale depending on the size of the output.  Giving a positive integer will specify the exact font size in points.  All burn-in and DVB-Sub font settings must match.
+        :param _builtins.str outline_color: Specifies font outline color. This option is not valid for source captions that are either 608/embedded or teletext. These source settings are already pre-defined by the caption stream. All burn-in and DVB-Sub font settings must match.
+        :param _builtins.int outline_size: Specifies font outline size in pixels. This option is not valid for source captions that are either 608/embedded or teletext. These source settings are already pre-defined by the caption stream. All burn-in and DVB-Sub font settings must match.
+        :param _builtins.str shadow_color: Specifies the color of the shadow cast by the captions.  All burn-in and DVB-Sub font settings must match.
+        :param _builtins.int shadow_opacity: Specifies the opacity of the shadow. 255 is opaque; 0 is transparent. Leaving this parameter out is equivalent to setting it to 0 (transparent).  All burn-in and DVB-Sub font settings must match.
+        :param _builtins.int shadow_x_offset: Specifies the horizontal offset of the shadow relative to the captions in pixels. A value of -2 would result in a shadow offset 2 pixels to the left.  All burn-in and DVB-Sub font settings must match.
+        :param _builtins.int shadow_y_offset: Specifies the vertical offset of the shadow relative to the captions in pixels. A value of -2 would result in a shadow offset 2 pixels above the text.  All burn-in and DVB-Sub font settings must match.
+        :param _builtins.str subtitle_rows: Applies only when the input captions are Teletext and the output captions are DVB-Sub or Burn-In. Choose the number of lines for the captions bitmap. The captions bitmap is 700 wide × 576 high and will be laid over the video. For example, a value of 16 divides the bitmap into 16 lines, with each line 36 pixels high (16 × 36 = 576). The default is 24 (24 pixels high). Enter the same number in every encode in every output that converts the same Teletext source to DVB-Sub or Burn-in.
+        :param _builtins.str teletext_grid_control: Controls whether a fixed grid size will be used to generate the output subtitles bitmap. Only applicable for Teletext inputs and DVB-Sub/Burn-in outputs.
+        :param _builtins.int x_position: Specifies the horizontal position of the caption relative to the left side of the output in pixels. A value of 10 would result in the captions starting 10 pixels from the left of the output. If no explicit xPosition is provided, the horizontal caption position will be determined by the alignment parameter.  All burn-in and DVB-Sub font settings must match.
+        :param _builtins.int y_position: Specifies the vertical position of the caption relative to the top of the output in pixels. A value of 10 would result in the captions starting 10 pixels from the top of the output. If no explicit yPosition is provided, the caption will be positioned towards the bottom of the output.  All burn-in and DVB-Sub font settings must match.
+        """
+        if alignment is not None:
+            pulumi.set(__self__, "alignment", alignment)
+        if background_color is not None:
+            pulumi.set(__self__, "background_color", background_color)
+        if background_opacity is not None:
+            pulumi.set(__self__, "background_opacity", background_opacity)
+        if font is not None:
+            pulumi.set(__self__, "font", font)
+        if font_color is not None:
+            pulumi.set(__self__, "font_color", font_color)
+        if font_opacity is not None:
+            pulumi.set(__self__, "font_opacity", font_opacity)
+        if font_resolution is not None:
+            pulumi.set(__self__, "font_resolution", font_resolution)
+        if font_size is not None:
+            pulumi.set(__self__, "font_size", font_size)
+        if outline_color is not None:
+            pulumi.set(__self__, "outline_color", outline_color)
+        if outline_size is not None:
+            pulumi.set(__self__, "outline_size", outline_size)
+        if shadow_color is not None:
+            pulumi.set(__self__, "shadow_color", shadow_color)
+        if shadow_opacity is not None:
+            pulumi.set(__self__, "shadow_opacity", shadow_opacity)
+        if shadow_x_offset is not None:
+            pulumi.set(__self__, "shadow_x_offset", shadow_x_offset)
+        if shadow_y_offset is not None:
+            pulumi.set(__self__, "shadow_y_offset", shadow_y_offset)
+        if subtitle_rows is not None:
+            pulumi.set(__self__, "subtitle_rows", subtitle_rows)
+        if teletext_grid_control is not None:
+            pulumi.set(__self__, "teletext_grid_control", teletext_grid_control)
+        if x_position is not None:
+            pulumi.set(__self__, "x_position", x_position)
+        if y_position is not None:
+            pulumi.set(__self__, "y_position", y_position)
+
+    @_builtins.property
+    @pulumi.getter
+    def alignment(self) -> Optional[_builtins.str]:
+        """
+        If no explicit xPosition or yPosition is provided, setting alignment to centered will place the captions at the bottom center of the output. Similarly, setting a left alignment will align captions to the bottom left of the output. If x and y positions are given in conjunction with the alignment parameter, the font will be justified (either left or centered) relative to those coordinates. Selecting "smart" justification will left-justify live subtitles and center-justify pre-recorded subtitles.  All burn-in and DVB-Sub font settings must match.
+        """
+        return pulumi.get(self, "alignment")
+
+    @_builtins.property
+    @pulumi.getter(name="backgroundColor")
+    def background_color(self) -> Optional[_builtins.str]:
+        """
+        Specifies the color of the rectangle behind the captions.  All burn-in and DVB-Sub font settings must match.
+        """
+        return pulumi.get(self, "background_color")
+
+    @_builtins.property
+    @pulumi.getter(name="backgroundOpacity")
+    def background_opacity(self) -> Optional[_builtins.int]:
+        """
+        Specifies the opacity of the background rectangle. 255 is opaque; 0 is transparent. Leaving this parameter out is equivalent to setting it to 0 (transparent).  All burn-in and DVB-Sub font settings must match.
+        """
+        return pulumi.get(self, "background_opacity")
+
+    @_builtins.property
+    @pulumi.getter
+    def font(self) -> Optional['outputs.ChannelInputLocation']:
+        """
+        External font file used for caption burn-in. File extension must be 'ttf' or 'tte'.  Although the user can select output fonts for many different types of input captions,  embedded, STL and teletext sources use a strict grid system. Using external fonts with these caption sources could cause unexpected display of proportional fonts.  All burn-in and DVB-Sub font settings must match.
+        """
+        return pulumi.get(self, "font")
+
+    @_builtins.property
+    @pulumi.getter(name="fontColor")
+    def font_color(self) -> Optional[_builtins.str]:
+        """
+        Specifies the color of the burned-in captions.  This option is not valid for source captions that are STL, 608/embedded or teletext.  These source settings are already pre-defined by the caption stream.  All burn-in and DVB-Sub font settings must match.
+        """
+        return pulumi.get(self, "font_color")
+
+    @_builtins.property
+    @pulumi.getter(name="fontOpacity")
+    def font_opacity(self) -> Optional[_builtins.int]:
+        """
+        Specifies the opacity of the burned-in captions. 255 is opaque; 0 is transparent.  All burn-in and DVB-Sub font settings must match.
+        """
+        return pulumi.get(self, "font_opacity")
+
+    @_builtins.property
+    @pulumi.getter(name="fontResolution")
+    def font_resolution(self) -> Optional[_builtins.int]:
+        """
+        Font resolution in DPI (dots per inch); default is 96 dpi.  All burn-in and DVB-Sub font settings must match.
+        """
+        return pulumi.get(self, "font_resolution")
+
+    @_builtins.property
+    @pulumi.getter(name="fontSize")
+    def font_size(self) -> Optional[_builtins.str]:
+        """
+        When set to 'auto' fontSize will scale depending on the size of the output.  Giving a positive integer will specify the exact font size in points.  All burn-in and DVB-Sub font settings must match.
+        """
+        return pulumi.get(self, "font_size")
+
+    @_builtins.property
+    @pulumi.getter(name="outlineColor")
+    def outline_color(self) -> Optional[_builtins.str]:
+        """
+        Specifies font outline color. This option is not valid for source captions that are either 608/embedded or teletext. These source settings are already pre-defined by the caption stream. All burn-in and DVB-Sub font settings must match.
+        """
+        return pulumi.get(self, "outline_color")
+
+    @_builtins.property
+    @pulumi.getter(name="outlineSize")
+    def outline_size(self) -> Optional[_builtins.int]:
+        """
+        Specifies font outline size in pixels. This option is not valid for source captions that are either 608/embedded or teletext. These source settings are already pre-defined by the caption stream. All burn-in and DVB-Sub font settings must match.
+        """
+        return pulumi.get(self, "outline_size")
+
+    @_builtins.property
+    @pulumi.getter(name="shadowColor")
+    def shadow_color(self) -> Optional[_builtins.str]:
+        """
+        Specifies the color of the shadow cast by the captions.  All burn-in and DVB-Sub font settings must match.
+        """
+        return pulumi.get(self, "shadow_color")
+
+    @_builtins.property
+    @pulumi.getter(name="shadowOpacity")
+    def shadow_opacity(self) -> Optional[_builtins.int]:
+        """
+        Specifies the opacity of the shadow. 255 is opaque; 0 is transparent. Leaving this parameter out is equivalent to setting it to 0 (transparent).  All burn-in and DVB-Sub font settings must match.
+        """
+        return pulumi.get(self, "shadow_opacity")
+
+    @_builtins.property
+    @pulumi.getter(name="shadowXOffset")
+    def shadow_x_offset(self) -> Optional[_builtins.int]:
+        """
+        Specifies the horizontal offset of the shadow relative to the captions in pixels. A value of -2 would result in a shadow offset 2 pixels to the left.  All burn-in and DVB-Sub font settings must match.
+        """
+        return pulumi.get(self, "shadow_x_offset")
+
+    @_builtins.property
+    @pulumi.getter(name="shadowYOffset")
+    def shadow_y_offset(self) -> Optional[_builtins.int]:
+        """
+        Specifies the vertical offset of the shadow relative to the captions in pixels. A value of -2 would result in a shadow offset 2 pixels above the text.  All burn-in and DVB-Sub font settings must match.
+        """
+        return pulumi.get(self, "shadow_y_offset")
+
+    @_builtins.property
+    @pulumi.getter(name="subtitleRows")
+    def subtitle_rows(self) -> Optional[_builtins.str]:
+        """
+        Applies only when the input captions are Teletext and the output captions are DVB-Sub or Burn-In. Choose the number of lines for the captions bitmap. The captions bitmap is 700 wide × 576 high and will be laid over the video. For example, a value of 16 divides the bitmap into 16 lines, with each line 36 pixels high (16 × 36 = 576). The default is 24 (24 pixels high). Enter the same number in every encode in every output that converts the same Teletext source to DVB-Sub or Burn-in.
+        """
+        return pulumi.get(self, "subtitle_rows")
+
+    @_builtins.property
+    @pulumi.getter(name="teletextGridControl")
+    def teletext_grid_control(self) -> Optional[_builtins.str]:
+        """
+        Controls whether a fixed grid size will be used to generate the output subtitles bitmap. Only applicable for Teletext inputs and DVB-Sub/Burn-in outputs.
+        """
+        return pulumi.get(self, "teletext_grid_control")
+
+    @_builtins.property
+    @pulumi.getter(name="xPosition")
+    def x_position(self) -> Optional[_builtins.int]:
+        """
+        Specifies the horizontal position of the caption relative to the left side of the output in pixels. A value of 10 would result in the captions starting 10 pixels from the left of the output. If no explicit xPosition is provided, the horizontal caption position will be determined by the alignment parameter.  All burn-in and DVB-Sub font settings must match.
+        """
+        return pulumi.get(self, "x_position")
+
+    @_builtins.property
+    @pulumi.getter(name="yPosition")
+    def y_position(self) -> Optional[_builtins.int]:
+        """
+        Specifies the vertical position of the caption relative to the top of the output in pixels. A value of 10 would result in the captions starting 10 pixels from the top of the output. If no explicit yPosition is provided, the caption will be positioned towards the bottom of the output.  All burn-in and DVB-Sub font settings must match.
+        """
+        return pulumi.get(self, "y_position")
+
+
+@pulumi.output_type
+class ChannelCaptionDescription(dict):
+    """
+    Caption Description
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "captionDashRoles":
+            suggest = "caption_dash_roles"
+        elif key == "captionSelectorName":
+            suggest = "caption_selector_name"
+        elif key == "destinationSettings":
+            suggest = "destination_settings"
+        elif key == "dvbDashAccessibility":
+            suggest = "dvb_dash_accessibility"
+        elif key == "languageCode":
+            suggest = "language_code"
+        elif key == "languageDescription":
+            suggest = "language_description"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelCaptionDescription. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelCaptionDescription.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelCaptionDescription.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 accessibility: Optional[_builtins.str] = None,
+                 caption_dash_roles: Optional[Sequence[_builtins.str]] = None,
+                 caption_selector_name: Optional[_builtins.str] = None,
+                 destination_settings: Optional['outputs.ChannelCaptionDestinationSettings'] = None,
+                 dvb_dash_accessibility: Optional[_builtins.str] = None,
+                 language_code: Optional[_builtins.str] = None,
+                 language_description: Optional[_builtins.str] = None,
+                 name: Optional[_builtins.str] = None):
+        """
+        Caption Description
+
+        :param _builtins.str accessibility: Indicates whether the caption track implements accessibility features such as written descriptions of spoken dialog, music, and sounds. This signaling is added to HLS output group and MediaPackage output group.
+        :param Sequence[_builtins.str] caption_dash_roles: Identifies the DASH roles to assign to this captions output. Applies only when the captions output is configured for DVB DASH accessibility signaling.
+        :param _builtins.str caption_selector_name: Specifies which input caption selector to use as a caption source when generating output captions. This field should match a captionSelector name.
+        :param 'ChannelCaptionDestinationSettings' destination_settings: Additional settings for captions destination that depend on the destination type.
+        :param _builtins.str dvb_dash_accessibility: Identifies DVB DASH accessibility signaling in this captions output. Used in Microsoft Smooth Streaming outputs to signal accessibility information to packagers.
+        :param _builtins.str language_code: ISO 639-2 three-digit code: http://www.loc.gov/standards/iso639-2/
+        :param _builtins.str language_description: Human readable information to indicate captions available for players (eg. English, or Spanish).
+        :param _builtins.str name: Name of the caption description.  Used to associate a caption description with an output.  Names must be unique within an event.
+        """
+        if accessibility is not None:
+            pulumi.set(__self__, "accessibility", accessibility)
+        if caption_dash_roles is not None:
+            pulumi.set(__self__, "caption_dash_roles", caption_dash_roles)
+        if caption_selector_name is not None:
+            pulumi.set(__self__, "caption_selector_name", caption_selector_name)
+        if destination_settings is not None:
+            pulumi.set(__self__, "destination_settings", destination_settings)
+        if dvb_dash_accessibility is not None:
+            pulumi.set(__self__, "dvb_dash_accessibility", dvb_dash_accessibility)
+        if language_code is not None:
+            pulumi.set(__self__, "language_code", language_code)
+        if language_description is not None:
+            pulumi.set(__self__, "language_description", language_description)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+
+    @_builtins.property
+    @pulumi.getter
+    def accessibility(self) -> Optional[_builtins.str]:
+        """
+        Indicates whether the caption track implements accessibility features such as written descriptions of spoken dialog, music, and sounds. This signaling is added to HLS output group and MediaPackage output group.
+        """
+        return pulumi.get(self, "accessibility")
+
+    @_builtins.property
+    @pulumi.getter(name="captionDashRoles")
+    def caption_dash_roles(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Identifies the DASH roles to assign to this captions output. Applies only when the captions output is configured for DVB DASH accessibility signaling.
+        """
+        return pulumi.get(self, "caption_dash_roles")
+
+    @_builtins.property
+    @pulumi.getter(name="captionSelectorName")
+    def caption_selector_name(self) -> Optional[_builtins.str]:
+        """
+        Specifies which input caption selector to use as a caption source when generating output captions. This field should match a captionSelector name.
+        """
+        return pulumi.get(self, "caption_selector_name")
+
+    @_builtins.property
+    @pulumi.getter(name="destinationSettings")
+    def destination_settings(self) -> Optional['outputs.ChannelCaptionDestinationSettings']:
+        """
+        Additional settings for captions destination that depend on the destination type.
+        """
+        return pulumi.get(self, "destination_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="dvbDashAccessibility")
+    def dvb_dash_accessibility(self) -> Optional[_builtins.str]:
+        """
+        Identifies DVB DASH accessibility signaling in this captions output. Used in Microsoft Smooth Streaming outputs to signal accessibility information to packagers.
+        """
+        return pulumi.get(self, "dvb_dash_accessibility")
+
+    @_builtins.property
+    @pulumi.getter(name="languageCode")
+    def language_code(self) -> Optional[_builtins.str]:
+        """
+        ISO 639-2 three-digit code: http://www.loc.gov/standards/iso639-2/
+        """
+        return pulumi.get(self, "language_code")
+
+    @_builtins.property
+    @pulumi.getter(name="languageDescription")
+    def language_description(self) -> Optional[_builtins.str]:
+        """
+        Human readable information to indicate captions available for players (eg. English, or Spanish).
+        """
+        return pulumi.get(self, "language_description")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        Name of the caption description.  Used to associate a caption description with an output.  Names must be unique within an event.
+        """
+        return pulumi.get(self, "name")
+
+
+@pulumi.output_type
+class ChannelCaptionDestinationSettings(dict):
+    """
+    Caption Destination Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "aribDestinationSettings":
+            suggest = "arib_destination_settings"
+        elif key == "burnInDestinationSettings":
+            suggest = "burn_in_destination_settings"
+        elif key == "dvbSubDestinationSettings":
+            suggest = "dvb_sub_destination_settings"
+        elif key == "ebuTtDDestinationSettings":
+            suggest = "ebu_tt_d_destination_settings"
+        elif key == "embeddedDestinationSettings":
+            suggest = "embedded_destination_settings"
+        elif key == "embeddedPlusScte20DestinationSettings":
+            suggest = "embedded_plus_scte20_destination_settings"
+        elif key == "rtmpCaptionInfoDestinationSettings":
+            suggest = "rtmp_caption_info_destination_settings"
+        elif key == "scte20PlusEmbeddedDestinationSettings":
+            suggest = "scte20_plus_embedded_destination_settings"
+        elif key == "scte27DestinationSettings":
+            suggest = "scte27_destination_settings"
+        elif key == "smpteTtDestinationSettings":
+            suggest = "smpte_tt_destination_settings"
+        elif key == "teletextDestinationSettings":
+            suggest = "teletext_destination_settings"
+        elif key == "ttmlDestinationSettings":
+            suggest = "ttml_destination_settings"
+        elif key == "webvttDestinationSettings":
+            suggest = "webvtt_destination_settings"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelCaptionDestinationSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelCaptionDestinationSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelCaptionDestinationSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 arib_destination_settings: Optional['outputs.ChannelAribDestinationSettings'] = None,
+                 burn_in_destination_settings: Optional['outputs.ChannelBurnInDestinationSettings'] = None,
+                 dvb_sub_destination_settings: Optional['outputs.ChannelDvbSubDestinationSettings'] = None,
+                 ebu_tt_d_destination_settings: Optional['outputs.ChannelEbuTtDDestinationSettings'] = None,
+                 embedded_destination_settings: Optional['outputs.ChannelEmbeddedDestinationSettings'] = None,
+                 embedded_plus_scte20_destination_settings: Optional['outputs.ChannelEmbeddedPlusScte20DestinationSettings'] = None,
+                 rtmp_caption_info_destination_settings: Optional['outputs.ChannelRtmpCaptionInfoDestinationSettings'] = None,
+                 scte20_plus_embedded_destination_settings: Optional['outputs.ChannelScte20PlusEmbeddedDestinationSettings'] = None,
+                 scte27_destination_settings: Optional['outputs.ChannelScte27DestinationSettings'] = None,
+                 smpte_tt_destination_settings: Optional['outputs.ChannelSmpteTtDestinationSettings'] = None,
+                 teletext_destination_settings: Optional['outputs.ChannelTeletextDestinationSettings'] = None,
+                 ttml_destination_settings: Optional['outputs.ChannelTtmlDestinationSettings'] = None,
+                 webvtt_destination_settings: Optional['outputs.ChannelWebvttDestinationSettings'] = None):
+        """
+        Caption Destination Settings
+
+        :param 'ChannelAribDestinationSettings' arib_destination_settings: Arib Destination Settings
+        :param 'ChannelBurnInDestinationSettings' burn_in_destination_settings: Burn In Destination Settings
+        :param 'ChannelDvbSubDestinationSettings' dvb_sub_destination_settings: Dvb Sub Destination Settings
+        :param 'ChannelEbuTtDDestinationSettings' ebu_tt_d_destination_settings: Ebu Tt DDestination Settings
+        :param 'ChannelEmbeddedDestinationSettings' embedded_destination_settings: Embedded Destination Settings
+        :param 'ChannelEmbeddedPlusScte20DestinationSettings' embedded_plus_scte20_destination_settings: Embedded Plus Scte20 Destination Settings
+        :param 'ChannelRtmpCaptionInfoDestinationSettings' rtmp_caption_info_destination_settings: Rtmp Caption Info Destination Settings
+        :param 'ChannelScte20PlusEmbeddedDestinationSettings' scte20_plus_embedded_destination_settings: Scte20 Plus Embedded Destination Settings
+        :param 'ChannelScte27DestinationSettings' scte27_destination_settings: Scte27 Destination Settings
+        :param 'ChannelSmpteTtDestinationSettings' smpte_tt_destination_settings: Smpte Tt Destination Settings
+        :param 'ChannelTeletextDestinationSettings' teletext_destination_settings: Teletext Destination Settings
+        :param 'ChannelTtmlDestinationSettings' ttml_destination_settings: Ttml Destination Settings
+        :param 'ChannelWebvttDestinationSettings' webvtt_destination_settings: Webvtt Destination Settings
+        """
+        if arib_destination_settings is not None:
+            pulumi.set(__self__, "arib_destination_settings", arib_destination_settings)
+        if burn_in_destination_settings is not None:
+            pulumi.set(__self__, "burn_in_destination_settings", burn_in_destination_settings)
+        if dvb_sub_destination_settings is not None:
+            pulumi.set(__self__, "dvb_sub_destination_settings", dvb_sub_destination_settings)
+        if ebu_tt_d_destination_settings is not None:
+            pulumi.set(__self__, "ebu_tt_d_destination_settings", ebu_tt_d_destination_settings)
+        if embedded_destination_settings is not None:
+            pulumi.set(__self__, "embedded_destination_settings", embedded_destination_settings)
+        if embedded_plus_scte20_destination_settings is not None:
+            pulumi.set(__self__, "embedded_plus_scte20_destination_settings", embedded_plus_scte20_destination_settings)
+        if rtmp_caption_info_destination_settings is not None:
+            pulumi.set(__self__, "rtmp_caption_info_destination_settings", rtmp_caption_info_destination_settings)
+        if scte20_plus_embedded_destination_settings is not None:
+            pulumi.set(__self__, "scte20_plus_embedded_destination_settings", scte20_plus_embedded_destination_settings)
+        if scte27_destination_settings is not None:
+            pulumi.set(__self__, "scte27_destination_settings", scte27_destination_settings)
+        if smpte_tt_destination_settings is not None:
+            pulumi.set(__self__, "smpte_tt_destination_settings", smpte_tt_destination_settings)
+        if teletext_destination_settings is not None:
+            pulumi.set(__self__, "teletext_destination_settings", teletext_destination_settings)
+        if ttml_destination_settings is not None:
+            pulumi.set(__self__, "ttml_destination_settings", ttml_destination_settings)
+        if webvtt_destination_settings is not None:
+            pulumi.set(__self__, "webvtt_destination_settings", webvtt_destination_settings)
+
+    @_builtins.property
+    @pulumi.getter(name="aribDestinationSettings")
+    def arib_destination_settings(self) -> Optional['outputs.ChannelAribDestinationSettings']:
+        """
+        Arib Destination Settings
+        """
+        return pulumi.get(self, "arib_destination_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="burnInDestinationSettings")
+    def burn_in_destination_settings(self) -> Optional['outputs.ChannelBurnInDestinationSettings']:
+        """
+        Burn In Destination Settings
+        """
+        return pulumi.get(self, "burn_in_destination_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="dvbSubDestinationSettings")
+    def dvb_sub_destination_settings(self) -> Optional['outputs.ChannelDvbSubDestinationSettings']:
+        """
+        Dvb Sub Destination Settings
+        """
+        return pulumi.get(self, "dvb_sub_destination_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="ebuTtDDestinationSettings")
+    def ebu_tt_d_destination_settings(self) -> Optional['outputs.ChannelEbuTtDDestinationSettings']:
+        """
+        Ebu Tt DDestination Settings
+        """
+        return pulumi.get(self, "ebu_tt_d_destination_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="embeddedDestinationSettings")
+    def embedded_destination_settings(self) -> Optional['outputs.ChannelEmbeddedDestinationSettings']:
+        """
+        Embedded Destination Settings
+        """
+        return pulumi.get(self, "embedded_destination_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="embeddedPlusScte20DestinationSettings")
+    def embedded_plus_scte20_destination_settings(self) -> Optional['outputs.ChannelEmbeddedPlusScte20DestinationSettings']:
+        """
+        Embedded Plus Scte20 Destination Settings
+        """
+        return pulumi.get(self, "embedded_plus_scte20_destination_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="rtmpCaptionInfoDestinationSettings")
+    def rtmp_caption_info_destination_settings(self) -> Optional['outputs.ChannelRtmpCaptionInfoDestinationSettings']:
+        """
+        Rtmp Caption Info Destination Settings
+        """
+        return pulumi.get(self, "rtmp_caption_info_destination_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="scte20PlusEmbeddedDestinationSettings")
+    def scte20_plus_embedded_destination_settings(self) -> Optional['outputs.ChannelScte20PlusEmbeddedDestinationSettings']:
+        """
+        Scte20 Plus Embedded Destination Settings
+        """
+        return pulumi.get(self, "scte20_plus_embedded_destination_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="scte27DestinationSettings")
+    def scte27_destination_settings(self) -> Optional['outputs.ChannelScte27DestinationSettings']:
+        """
+        Scte27 Destination Settings
+        """
+        return pulumi.get(self, "scte27_destination_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="smpteTtDestinationSettings")
+    def smpte_tt_destination_settings(self) -> Optional['outputs.ChannelSmpteTtDestinationSettings']:
+        """
+        Smpte Tt Destination Settings
+        """
+        return pulumi.get(self, "smpte_tt_destination_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="teletextDestinationSettings")
+    def teletext_destination_settings(self) -> Optional['outputs.ChannelTeletextDestinationSettings']:
+        """
+        Teletext Destination Settings
+        """
+        return pulumi.get(self, "teletext_destination_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="ttmlDestinationSettings")
+    def ttml_destination_settings(self) -> Optional['outputs.ChannelTtmlDestinationSettings']:
+        """
+        Ttml Destination Settings
+        """
+        return pulumi.get(self, "ttml_destination_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="webvttDestinationSettings")
+    def webvtt_destination_settings(self) -> Optional['outputs.ChannelWebvttDestinationSettings']:
+        """
+        Webvtt Destination Settings
+        """
+        return pulumi.get(self, "webvtt_destination_settings")
+
+
+@pulumi.output_type
+class ChannelCaptionLanguageMapping(dict):
+    """
+    Maps a caption channel to an ISO 693-2 language code (http://www.loc.gov/standards/iso639-2), with an optional description.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "captionChannel":
+            suggest = "caption_channel"
+        elif key == "languageCode":
+            suggest = "language_code"
+        elif key == "languageDescription":
+            suggest = "language_description"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelCaptionLanguageMapping. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelCaptionLanguageMapping.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelCaptionLanguageMapping.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 caption_channel: Optional[_builtins.int] = None,
+                 language_code: Optional[_builtins.str] = None,
+                 language_description: Optional[_builtins.str] = None):
+        """
+        Maps a caption channel to an ISO 693-2 language code (http://www.loc.gov/standards/iso639-2), with an optional description.
+
+        :param _builtins.int caption_channel: The closed caption channel being described by this CaptionLanguageMapping.  Each channel mapping must have a unique channel number (maximum of 4)
+        :param _builtins.str language_code: Three character ISO 639-2 language code (see http://www.loc.gov/standards/iso639-2)
+        :param _builtins.str language_description: Textual description of language
+        """
+        if caption_channel is not None:
+            pulumi.set(__self__, "caption_channel", caption_channel)
+        if language_code is not None:
+            pulumi.set(__self__, "language_code", language_code)
+        if language_description is not None:
+            pulumi.set(__self__, "language_description", language_description)
+
+    @_builtins.property
+    @pulumi.getter(name="captionChannel")
+    def caption_channel(self) -> Optional[_builtins.int]:
+        """
+        The closed caption channel being described by this CaptionLanguageMapping.  Each channel mapping must have a unique channel number (maximum of 4)
+        """
+        return pulumi.get(self, "caption_channel")
+
+    @_builtins.property
+    @pulumi.getter(name="languageCode")
+    def language_code(self) -> Optional[_builtins.str]:
+        """
+        Three character ISO 639-2 language code (see http://www.loc.gov/standards/iso639-2)
+        """
+        return pulumi.get(self, "language_code")
+
+    @_builtins.property
+    @pulumi.getter(name="languageDescription")
+    def language_description(self) -> Optional[_builtins.str]:
+        """
+        Textual description of language
+        """
+        return pulumi.get(self, "language_description")
+
+
+@pulumi.output_type
+class ChannelCaptionRectangle(dict):
+    """
+    Caption Rectangle
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "leftOffset":
+            suggest = "left_offset"
+        elif key == "topOffset":
+            suggest = "top_offset"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelCaptionRectangle. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelCaptionRectangle.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelCaptionRectangle.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 height: Optional[_builtins.float] = None,
+                 left_offset: Optional[_builtins.float] = None,
+                 top_offset: Optional[_builtins.float] = None,
+                 width: Optional[_builtins.float] = None):
+        """
+        Caption Rectangle
+
+        :param _builtins.float height: See the description in leftOffset.
+               For height, specify the entire height of the rectangle as a percentage of the underlying frame height. For example, \\"80\\" means the rectangle height is 80% of the underlying frame height. The topOffset and rectangleHeight must add up to 100% or less.
+               This field corresponds to tts:extent - Y in the TTML standard.
+        :param _builtins.float left_offset: Applies only if you plan to convert these source captions to EBU-TT-D or TTML in an output. (Make sure to leave the default if you don't have either of these formats in the output.) You can define a display rectangle for the captions that is smaller than the underlying video frame. You define the rectangle by specifying the position of the left edge, top edge, bottom edge, and right edge of the rectangle, all within the underlying video frame. The units for the measurements are percentages.
+               If you specify a value for one of these fields, you must specify a value for all of them.
+               For leftOffset, specify the position of the left edge of the rectangle, as a percentage of the underlying frame width, and relative to the left edge of the frame. For example, \\"10\\" means the measurement is 10% of the underlying frame width. The rectangle left edge starts at that position from the left edge of the frame.
+               This field corresponds to tts:origin - X in the TTML standard.
+        :param _builtins.float top_offset: See the description in leftOffset.
+               For topOffset, specify the position of the top edge of the rectangle, as a percentage of the underlying frame height, and relative to the top edge of the frame. For example, \\"10\\" means the measurement is 10% of the underlying frame height. The rectangle top edge starts at that position from the top edge of the frame.
+               This field corresponds to tts:origin - Y in the TTML standard.
+        :param _builtins.float width: See the description in leftOffset.
+               For width, specify the entire width of the rectangle as a percentage of the underlying frame width. For example, \\"80\\" means the rectangle width is 80% of the underlying frame width. The leftOffset and rectangleWidth must add up to 100% or less.
+               This field corresponds to tts:extent - X in the TTML standard.
+        """
+        if height is not None:
+            pulumi.set(__self__, "height", height)
+        if left_offset is not None:
+            pulumi.set(__self__, "left_offset", left_offset)
+        if top_offset is not None:
+            pulumi.set(__self__, "top_offset", top_offset)
+        if width is not None:
+            pulumi.set(__self__, "width", width)
+
+    @_builtins.property
+    @pulumi.getter
+    def height(self) -> Optional[_builtins.float]:
+        """
+        See the description in leftOffset.
+        For height, specify the entire height of the rectangle as a percentage of the underlying frame height. For example, \\"80\\" means the rectangle height is 80% of the underlying frame height. The topOffset and rectangleHeight must add up to 100% or less.
+        This field corresponds to tts:extent - Y in the TTML standard.
+        """
+        return pulumi.get(self, "height")
+
+    @_builtins.property
+    @pulumi.getter(name="leftOffset")
+    def left_offset(self) -> Optional[_builtins.float]:
+        """
+        Applies only if you plan to convert these source captions to EBU-TT-D or TTML in an output. (Make sure to leave the default if you don't have either of these formats in the output.) You can define a display rectangle for the captions that is smaller than the underlying video frame. You define the rectangle by specifying the position of the left edge, top edge, bottom edge, and right edge of the rectangle, all within the underlying video frame. The units for the measurements are percentages.
+        If you specify a value for one of these fields, you must specify a value for all of them.
+        For leftOffset, specify the position of the left edge of the rectangle, as a percentage of the underlying frame width, and relative to the left edge of the frame. For example, \\"10\\" means the measurement is 10% of the underlying frame width. The rectangle left edge starts at that position from the left edge of the frame.
+        This field corresponds to tts:origin - X in the TTML standard.
+        """
+        return pulumi.get(self, "left_offset")
+
+    @_builtins.property
+    @pulumi.getter(name="topOffset")
+    def top_offset(self) -> Optional[_builtins.float]:
+        """
+        See the description in leftOffset.
+        For topOffset, specify the position of the top edge of the rectangle, as a percentage of the underlying frame height, and relative to the top edge of the frame. For example, \\"10\\" means the measurement is 10% of the underlying frame height. The rectangle top edge starts at that position from the top edge of the frame.
+        This field corresponds to tts:origin - Y in the TTML standard.
+        """
+        return pulumi.get(self, "top_offset")
+
+    @_builtins.property
+    @pulumi.getter
+    def width(self) -> Optional[_builtins.float]:
+        """
+        See the description in leftOffset.
+        For width, specify the entire width of the rectangle as a percentage of the underlying frame width. For example, \\"80\\" means the rectangle width is 80% of the underlying frame width. The leftOffset and rectangleWidth must add up to 100% or less.
+        This field corresponds to tts:extent - X in the TTML standard.
+        """
+        return pulumi.get(self, "width")
+
+
+@pulumi.output_type
+class ChannelCaptionSelector(dict):
+    """
+    Caption Selector
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "languageCode":
+            suggest = "language_code"
+        elif key == "selectorSettings":
+            suggest = "selector_settings"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelCaptionSelector. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelCaptionSelector.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelCaptionSelector.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 language_code: Optional[_builtins.str] = None,
+                 name: Optional[_builtins.str] = None,
+                 selector_settings: Optional['outputs.ChannelCaptionSelectorSettings'] = None):
+        """
+        Caption Selector
+
+        :param _builtins.str language_code: When specified this field indicates the three letter language code of the caption track to extract from the source.
+        :param _builtins.str name: Name identifier for a caption selector.  This name is used to associate this caption selector with one or more caption descriptions.  Names must be unique within an event.
+        :param 'ChannelCaptionSelectorSettings' selector_settings: Caption selector settings.
+        """
+        if language_code is not None:
+            pulumi.set(__self__, "language_code", language_code)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if selector_settings is not None:
+            pulumi.set(__self__, "selector_settings", selector_settings)
+
+    @_builtins.property
+    @pulumi.getter(name="languageCode")
+    def language_code(self) -> Optional[_builtins.str]:
+        """
+        When specified this field indicates the three letter language code of the caption track to extract from the source.
+        """
+        return pulumi.get(self, "language_code")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        Name identifier for a caption selector.  This name is used to associate this caption selector with one or more caption descriptions.  Names must be unique within an event.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="selectorSettings")
+    def selector_settings(self) -> Optional['outputs.ChannelCaptionSelectorSettings']:
+        """
+        Caption selector settings.
+        """
+        return pulumi.get(self, "selector_settings")
+
+
+@pulumi.output_type
+class ChannelCaptionSelectorSettings(dict):
+    """
+    Caption Selector Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "ancillarySourceSettings":
+            suggest = "ancillary_source_settings"
+        elif key == "aribSourceSettings":
+            suggest = "arib_source_settings"
+        elif key == "dvbSubSourceSettings":
+            suggest = "dvb_sub_source_settings"
+        elif key == "embeddedSourceSettings":
+            suggest = "embedded_source_settings"
+        elif key == "scte20SourceSettings":
+            suggest = "scte20_source_settings"
+        elif key == "scte27SourceSettings":
+            suggest = "scte27_source_settings"
+        elif key == "smartSubtitleSourceSettings":
+            suggest = "smart_subtitle_source_settings"
+        elif key == "teletextSourceSettings":
+            suggest = "teletext_source_settings"
+        elif key == "webvttSourceSettings":
+            suggest = "webvtt_source_settings"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelCaptionSelectorSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelCaptionSelectorSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelCaptionSelectorSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 ancillary_source_settings: Optional['outputs.ChannelAncillarySourceSettings'] = None,
+                 arib_source_settings: Optional['outputs.ChannelAribSourceSettings'] = None,
+                 dvb_sub_source_settings: Optional['outputs.ChannelDvbSubSourceSettings'] = None,
+                 embedded_source_settings: Optional['outputs.ChannelEmbeddedSourceSettings'] = None,
+                 scte20_source_settings: Optional['outputs.ChannelScte20SourceSettings'] = None,
+                 scte27_source_settings: Optional['outputs.ChannelScte27SourceSettings'] = None,
+                 smart_subtitle_source_settings: Optional['outputs.ChannelSmartSubtitleSourceSettings'] = None,
+                 teletext_source_settings: Optional['outputs.ChannelTeletextSourceSettings'] = None,
+                 webvtt_source_settings: Optional['outputs.ChannelWebvttSourceSettings'] = None):
+        """
+        Caption Selector Settings
+
+        :param 'ChannelAncillarySourceSettings' ancillary_source_settings: Ancillary Source Settings
+        :param 'ChannelAribSourceSettings' arib_source_settings: Arib Source Settings
+        :param 'ChannelDvbSubSourceSettings' dvb_sub_source_settings: Dvb Sub Source Settings
+        :param 'ChannelEmbeddedSourceSettings' embedded_source_settings: Embedded Source Settings
+        :param 'ChannelScte20SourceSettings' scte20_source_settings: Scte20 Source Settings
+        :param 'ChannelScte27SourceSettings' scte27_source_settings: Scte27 Source Settings
+        :param 'ChannelSmartSubtitleSourceSettings' smart_subtitle_source_settings: Smart Subtitle Source Settings
+        :param 'ChannelTeletextSourceSettings' teletext_source_settings: Teletext Source Settings
+        :param 'ChannelWebvttSourceSettings' webvtt_source_settings: Webvtt Source Settings
+        """
+        if ancillary_source_settings is not None:
+            pulumi.set(__self__, "ancillary_source_settings", ancillary_source_settings)
+        if arib_source_settings is not None:
+            pulumi.set(__self__, "arib_source_settings", arib_source_settings)
+        if dvb_sub_source_settings is not None:
+            pulumi.set(__self__, "dvb_sub_source_settings", dvb_sub_source_settings)
+        if embedded_source_settings is not None:
+            pulumi.set(__self__, "embedded_source_settings", embedded_source_settings)
+        if scte20_source_settings is not None:
+            pulumi.set(__self__, "scte20_source_settings", scte20_source_settings)
+        if scte27_source_settings is not None:
+            pulumi.set(__self__, "scte27_source_settings", scte27_source_settings)
+        if smart_subtitle_source_settings is not None:
+            pulumi.set(__self__, "smart_subtitle_source_settings", smart_subtitle_source_settings)
+        if teletext_source_settings is not None:
+            pulumi.set(__self__, "teletext_source_settings", teletext_source_settings)
+        if webvtt_source_settings is not None:
+            pulumi.set(__self__, "webvtt_source_settings", webvtt_source_settings)
+
+    @_builtins.property
+    @pulumi.getter(name="ancillarySourceSettings")
+    def ancillary_source_settings(self) -> Optional['outputs.ChannelAncillarySourceSettings']:
+        """
+        Ancillary Source Settings
+        """
+        return pulumi.get(self, "ancillary_source_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="aribSourceSettings")
+    def arib_source_settings(self) -> Optional['outputs.ChannelAribSourceSettings']:
+        """
+        Arib Source Settings
+        """
+        return pulumi.get(self, "arib_source_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="dvbSubSourceSettings")
+    def dvb_sub_source_settings(self) -> Optional['outputs.ChannelDvbSubSourceSettings']:
+        """
+        Dvb Sub Source Settings
+        """
+        return pulumi.get(self, "dvb_sub_source_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="embeddedSourceSettings")
+    def embedded_source_settings(self) -> Optional['outputs.ChannelEmbeddedSourceSettings']:
+        """
+        Embedded Source Settings
+        """
+        return pulumi.get(self, "embedded_source_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="scte20SourceSettings")
+    def scte20_source_settings(self) -> Optional['outputs.ChannelScte20SourceSettings']:
+        """
+        Scte20 Source Settings
+        """
+        return pulumi.get(self, "scte20_source_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="scte27SourceSettings")
+    def scte27_source_settings(self) -> Optional['outputs.ChannelScte27SourceSettings']:
+        """
+        Scte27 Source Settings
+        """
+        return pulumi.get(self, "scte27_source_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="smartSubtitleSourceSettings")
+    def smart_subtitle_source_settings(self) -> Optional['outputs.ChannelSmartSubtitleSourceSettings']:
+        """
+        Smart Subtitle Source Settings
+        """
+        return pulumi.get(self, "smart_subtitle_source_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="teletextSourceSettings")
+    def teletext_source_settings(self) -> Optional['outputs.ChannelTeletextSourceSettings']:
+        """
+        Teletext Source Settings
+        """
+        return pulumi.get(self, "teletext_source_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="webvttSourceSettings")
+    def webvtt_source_settings(self) -> Optional['outputs.ChannelWebvttSourceSettings']:
+        """
+        Webvtt Source Settings
+        """
+        return pulumi.get(self, "webvtt_source_settings")
+
+
+@pulumi.output_type
+class ChannelCdiInputSpecification(dict):
+    """
+    Placeholder documentation for CdiInputSpecification
+    """
+    def __init__(__self__, *,
+                 resolution: Optional[_builtins.str] = None):
+        """
+        Placeholder documentation for CdiInputSpecification
+
+        :param _builtins.str resolution: Maximum CDI input resolution
+        """
+        if resolution is not None:
+            pulumi.set(__self__, "resolution", resolution)
+
+    @_builtins.property
+    @pulumi.getter
+    def resolution(self) -> Optional[_builtins.str]:
+        """
+        Maximum CDI input resolution
+        """
+        return pulumi.get(self, "resolution")
+
+
+@pulumi.output_type
+class ChannelCmafIngestAbWatermarkerIrdetoSettings(dict):
+    """
+    A/B Watermarker settings for CMAF Ingest output groups.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalDestinationsAlternateDestinations":
+            suggest = "additional_destinations_alternate_destinations"
+        elif key == "alternateDestination":
+            suggest = "alternate_destination"
+        elif key == "customProfile":
+            suggest = "custom_profile"
+        elif key == "operatorId":
+            suggest = "operator_id"
+        elif key == "polyPeriod":
+            suggest = "poly_period"
+        elif key == "vmaskProfile":
+            suggest = "vmask_profile"
+        elif key == "watermarkIdLength":
+            suggest = "watermark_id_length"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelCmafIngestAbWatermarkerIrdetoSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelCmafIngestAbWatermarkerIrdetoSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelCmafIngestAbWatermarkerIrdetoSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_destinations_alternate_destinations: Optional[Sequence['outputs.ChannelOutputLocationRef']] = None,
+                 alternate_destination: Optional['outputs.ChannelOutputLocationRef'] = None,
+                 custom_profile: Optional['outputs.ChannelAbWatermarkingCustomProfile'] = None,
+                 license: Optional[_builtins.str] = None,
+                 operator_id: Optional[_builtins.int] = None,
+                 poly_period: Optional[_builtins.int] = None,
+                 profile: Optional[_builtins.str] = None,
+                 vmask_profile: Optional['outputs.ChannelAbWatermarkingVmaskProfile'] = None,
+                 watermark_id_length: Optional[_builtins.str] = None):
+        """
+        A/B Watermarker settings for CMAF Ingest output groups.
+
+        :param Sequence['ChannelOutputLocationRef'] additional_destinations_alternate_destinations: The "B" pipeline renditions for the additional destinations.
+        :param 'ChannelOutputLocationRef' alternate_destination: The "B" pipeline renditions for the main destination.
+        :param 'ChannelAbWatermarkingCustomProfile' custom_profile: The vendor-provided custom profile values.
+        :param _builtins.str license: The name of the Secrets Manager secret containing the license file.
+        :param _builtins.int operator_id: The vendor-provided Operator ID.
+        :param _builtins.int poly_period: The number of segments per watermarking bit. The total duration of the watermarking bit
+               should be the LCM (least common multiple) of all segments sizes emitted by the downstream packager.
+        :param _builtins.str profile: The vendor-provided profile choice.
+        :param 'ChannelAbWatermarkingVmaskProfile' vmask_profile: The vendor-provided visibility mask profile values. Used when Profile is VMASK. Vmask provides content-adaptive embedding that masks out frame areas where the watermark may become visible.
+        :param _builtins.str watermark_id_length: The number of bits that compose the watermarking identifier to be embedded.
+        """
+        if additional_destinations_alternate_destinations is not None:
+            pulumi.set(__self__, "additional_destinations_alternate_destinations", additional_destinations_alternate_destinations)
+        if alternate_destination is not None:
+            pulumi.set(__self__, "alternate_destination", alternate_destination)
+        if custom_profile is not None:
+            pulumi.set(__self__, "custom_profile", custom_profile)
+        if license is not None:
+            pulumi.set(__self__, "license", license)
+        if operator_id is not None:
+            pulumi.set(__self__, "operator_id", operator_id)
+        if poly_period is not None:
+            pulumi.set(__self__, "poly_period", poly_period)
+        if profile is not None:
+            pulumi.set(__self__, "profile", profile)
+        if vmask_profile is not None:
+            pulumi.set(__self__, "vmask_profile", vmask_profile)
+        if watermark_id_length is not None:
+            pulumi.set(__self__, "watermark_id_length", watermark_id_length)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalDestinationsAlternateDestinations")
+    def additional_destinations_alternate_destinations(self) -> Optional[Sequence['outputs.ChannelOutputLocationRef']]:
+        """
+        The "B" pipeline renditions for the additional destinations.
+        """
+        return pulumi.get(self, "additional_destinations_alternate_destinations")
+
+    @_builtins.property
+    @pulumi.getter(name="alternateDestination")
+    def alternate_destination(self) -> Optional['outputs.ChannelOutputLocationRef']:
+        """
+        The "B" pipeline renditions for the main destination.
+        """
+        return pulumi.get(self, "alternate_destination")
+
+    @_builtins.property
+    @pulumi.getter(name="customProfile")
+    def custom_profile(self) -> Optional['outputs.ChannelAbWatermarkingCustomProfile']:
+        """
+        The vendor-provided custom profile values.
+        """
+        return pulumi.get(self, "custom_profile")
+
+    @_builtins.property
+    @pulumi.getter
+    def license(self) -> Optional[_builtins.str]:
+        """
+        The name of the Secrets Manager secret containing the license file.
+        """
+        return pulumi.get(self, "license")
+
+    @_builtins.property
+    @pulumi.getter(name="operatorId")
+    def operator_id(self) -> Optional[_builtins.int]:
+        """
+        The vendor-provided Operator ID.
+        """
+        return pulumi.get(self, "operator_id")
+
+    @_builtins.property
+    @pulumi.getter(name="polyPeriod")
+    def poly_period(self) -> Optional[_builtins.int]:
+        """
+        The number of segments per watermarking bit. The total duration of the watermarking bit
+        should be the LCM (least common multiple) of all segments sizes emitted by the downstream packager.
+        """
+        return pulumi.get(self, "poly_period")
+
+    @_builtins.property
+    @pulumi.getter
+    def profile(self) -> Optional[_builtins.str]:
+        """
+        The vendor-provided profile choice.
+        """
+        return pulumi.get(self, "profile")
+
+    @_builtins.property
+    @pulumi.getter(name="vmaskProfile")
+    def vmask_profile(self) -> Optional['outputs.ChannelAbWatermarkingVmaskProfile']:
+        """
+        The vendor-provided visibility mask profile values. Used when Profile is VMASK. Vmask provides content-adaptive embedding that masks out frame areas where the watermark may become visible.
+        """
+        return pulumi.get(self, "vmask_profile")
+
+    @_builtins.property
+    @pulumi.getter(name="watermarkIdLength")
+    def watermark_id_length(self) -> Optional[_builtins.str]:
+        """
+        The number of bits that compose the watermarking identifier to be embedded.
+        """
+        return pulumi.get(self, "watermark_id_length")
+
+
+@pulumi.output_type
+class ChannelCmafIngestCaptionLanguageMapping(dict):
+    """
+    Add an array item for each language. Follow the order of the caption descriptions. For example, if the first caption description is for German, then the first array item must be for German, and its caption channel must be set to 1. The second array item must be 2, and so on.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "captionChannel":
+            suggest = "caption_channel"
+        elif key == "languageCode":
+            suggest = "language_code"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelCmafIngestCaptionLanguageMapping. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelCmafIngestCaptionLanguageMapping.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelCmafIngestCaptionLanguageMapping.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 caption_channel: Optional[_builtins.int] = None,
+                 language_code: Optional[_builtins.str] = None):
+        """
+        Add an array item for each language. Follow the order of the caption descriptions. For example, if the first caption description is for German, then the first array item must be for German, and its caption channel must be set to 1. The second array item must be 2, and so on.
+
+        :param _builtins.int caption_channel: A number for the channel for this caption, 1 to 4.
+        :param _builtins.str language_code: Language code for the language of the caption in this channel.  For example, ger/deu. See http://www.loc.gov/standards/iso639-2
+        """
+        if caption_channel is not None:
+            pulumi.set(__self__, "caption_channel", caption_channel)
+        if language_code is not None:
+            pulumi.set(__self__, "language_code", language_code)
+
+    @_builtins.property
+    @pulumi.getter(name="captionChannel")
+    def caption_channel(self) -> Optional[_builtins.int]:
+        """
+        A number for the channel for this caption, 1 to 4.
+        """
+        return pulumi.get(self, "caption_channel")
+
+    @_builtins.property
+    @pulumi.getter(name="languageCode")
+    def language_code(self) -> Optional[_builtins.str]:
+        """
+        Language code for the language of the caption in this channel.  For example, ger/deu. See http://www.loc.gov/standards/iso639-2
+        """
+        return pulumi.get(self, "language_code")
+
+
+@pulumi.output_type
+class ChannelCmafIngestGroupSettings(dict):
+    """
+    Cmaf Ingest Group Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalDestinations":
+            suggest = "additional_destinations"
+        elif key == "captionLanguageMappings":
+            suggest = "caption_language_mappings"
+        elif key == "id3Behavior":
+            suggest = "id3_behavior"
+        elif key == "id3NameModifier":
+            suggest = "id3_name_modifier"
+        elif key == "klvBehavior":
+            suggest = "klv_behavior"
+        elif key == "klvNameModifier":
+            suggest = "klv_name_modifier"
+        elif key == "nielsenId3Behavior":
+            suggest = "nielsen_id3_behavior"
+        elif key == "nielsenId3NameModifier":
+            suggest = "nielsen_id3_name_modifier"
+        elif key == "scte35NameModifier":
+            suggest = "scte35_name_modifier"
+        elif key == "scte35Type":
+            suggest = "scte35_type"
+        elif key == "segmentLength":
+            suggest = "segment_length"
+        elif key == "segmentLengthUnits":
+            suggest = "segment_length_units"
+        elif key == "sendDelayMs":
+            suggest = "send_delay_ms"
+        elif key == "timedMetadataId3Frame":
+            suggest = "timed_metadata_id3_frame"
+        elif key == "timedMetadataId3Period":
+            suggest = "timed_metadata_id3_period"
+        elif key == "timedMetadataPassthrough":
+            suggest = "timed_metadata_passthrough"
+        elif key == "watermarkingSettings":
+            suggest = "watermarking_settings"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelCmafIngestGroupSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelCmafIngestGroupSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelCmafIngestGroupSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_destinations: Optional[Sequence['outputs.ChannelAdditionalDestinations']] = None,
+                 caption_language_mappings: Optional[Sequence['outputs.ChannelCmafIngestCaptionLanguageMapping']] = None,
+                 destination: Optional['outputs.ChannelOutputLocationRef'] = None,
+                 id3_behavior: Optional[_builtins.str] = None,
+                 id3_name_modifier: Optional[_builtins.str] = None,
+                 klv_behavior: Optional[_builtins.str] = None,
+                 klv_name_modifier: Optional[_builtins.str] = None,
+                 nielsen_id3_behavior: Optional[_builtins.str] = None,
+                 nielsen_id3_name_modifier: Optional[_builtins.str] = None,
+                 scte35_name_modifier: Optional[_builtins.str] = None,
+                 scte35_type: Optional[_builtins.str] = None,
+                 segment_length: Optional[_builtins.int] = None,
+                 segment_length_units: Optional[_builtins.str] = None,
+                 send_delay_ms: Optional[_builtins.int] = None,
+                 timed_metadata_id3_frame: Optional[_builtins.str] = None,
+                 timed_metadata_id3_period: Optional[_builtins.int] = None,
+                 timed_metadata_passthrough: Optional[_builtins.str] = None,
+                 watermarking_settings: Optional['outputs.ChannelCmafIngestWatermarkingSettings'] = None):
+        """
+        Cmaf Ingest Group Settings
+
+        :param Sequence['ChannelAdditionalDestinations'] additional_destinations: Optional an array of additional destinational HTTP destinations for the OutputGroup outputs
+        :param Sequence['ChannelCmafIngestCaptionLanguageMapping'] caption_language_mappings: An array that identifies the languages in the four caption channels in the embedded captions.
+        :param 'ChannelOutputLocationRef' destination: A HTTP destination for the tracks
+        :param _builtins.str id3_behavior: Set to ENABLED to enable ID3 metadata insertion. To include metadata, you configure other parameters in the output group, or you add an ID3 action to the channel schedule.
+        :param _builtins.str id3_name_modifier: Change the modifier that MediaLive automatically adds to the Streams() name that identifies an ID3 track. The default is "id3", which means the default name will be Streams(id3.cmfm). Any string you enter here will replace the "id3" string.\\nThe modifier can only contain: numbers, letters, plus (+), minus (-), underscore (_) and period (.) and has a maximum length of 100 characters.
+        :param _builtins.str klv_behavior: If set to passthrough, passes any KLV data from the input source to this output.
+        :param _builtins.str klv_name_modifier: Change the modifier that MediaLive automatically adds to the Streams() name that identifies a KLV track. The default is "klv", which means the default name will be Streams(klv.cmfm). Any string you enter here will replace the "klv" string.\\nThe modifier can only contain: numbers, letters, plus (+), minus (-), underscore (_) and period (.) and has a maximum length of 100 characters.
+        :param _builtins.str nielsen_id3_behavior: If set to passthrough, Nielsen inaudible tones for media tracking will be detected in the input audio and an equivalent ID3 tag will be inserted in the output.
+        :param _builtins.str nielsen_id3_name_modifier: Change the modifier that MediaLive automatically adds to the Streams() name that identifies a Nielsen ID3 track. The default is "nid3", which means the default name will be Streams(nid3.cmfm). Any string you enter here will replace the "nid3" string.\\nThe modifier can only contain: numbers, letters, plus (+), minus (-), underscore (_) and period (.) and has a maximum length of 100 characters.
+        :param _builtins.str scte35_name_modifier: Change the modifier that MediaLive automatically adds to the Streams() name for a SCTE 35 track. The default is "scte", which means the default name will be Streams(scte.cmfm). Any string you enter here will replace the "scte" string.\\nThe modifier can only contain: numbers, letters, plus (+), minus (-), underscore (_) and period (.) and has a maximum length of 100 characters.
+        :param _builtins.str scte35_type: Type of scte35 track to add. none or scte35WithoutSegmentation
+        :param _builtins.int segment_length: The nominal duration of segments. The units are specified in SegmentLengthUnits. The segments will end on the next keyframe after the specified duration, so the actual segment length might be longer, and it might be a fraction of the units.
+        :param _builtins.str segment_length_units: Time unit for segment length parameter.
+        :param _builtins.int send_delay_ms: Number of milliseconds to delay the output from the second pipeline.
+        :param _builtins.str timed_metadata_id3_frame: Set to none if you don't want to insert a timecode in the output. Otherwise choose the frame type for the timecode.
+        :param _builtins.int timed_metadata_id3_period: If you set up to insert a timecode in the output, specify the frequency for the frame, in seconds.
+        :param _builtins.str timed_metadata_passthrough: Set to enabled to pass through ID3 metadata from the input sources.
+        :param 'ChannelCmafIngestWatermarkingSettings' watermarking_settings: Specifies the type of watermarking technology to use.
+        """
+        if additional_destinations is not None:
+            pulumi.set(__self__, "additional_destinations", additional_destinations)
+        if caption_language_mappings is not None:
+            pulumi.set(__self__, "caption_language_mappings", caption_language_mappings)
+        if destination is not None:
+            pulumi.set(__self__, "destination", destination)
+        if id3_behavior is not None:
+            pulumi.set(__self__, "id3_behavior", id3_behavior)
+        if id3_name_modifier is not None:
+            pulumi.set(__self__, "id3_name_modifier", id3_name_modifier)
+        if klv_behavior is not None:
+            pulumi.set(__self__, "klv_behavior", klv_behavior)
+        if klv_name_modifier is not None:
+            pulumi.set(__self__, "klv_name_modifier", klv_name_modifier)
+        if nielsen_id3_behavior is not None:
+            pulumi.set(__self__, "nielsen_id3_behavior", nielsen_id3_behavior)
+        if nielsen_id3_name_modifier is not None:
+            pulumi.set(__self__, "nielsen_id3_name_modifier", nielsen_id3_name_modifier)
+        if scte35_name_modifier is not None:
+            pulumi.set(__self__, "scte35_name_modifier", scte35_name_modifier)
+        if scte35_type is not None:
+            pulumi.set(__self__, "scte35_type", scte35_type)
+        if segment_length is not None:
+            pulumi.set(__self__, "segment_length", segment_length)
+        if segment_length_units is not None:
+            pulumi.set(__self__, "segment_length_units", segment_length_units)
+        if send_delay_ms is not None:
+            pulumi.set(__self__, "send_delay_ms", send_delay_ms)
+        if timed_metadata_id3_frame is not None:
+            pulumi.set(__self__, "timed_metadata_id3_frame", timed_metadata_id3_frame)
+        if timed_metadata_id3_period is not None:
+            pulumi.set(__self__, "timed_metadata_id3_period", timed_metadata_id3_period)
+        if timed_metadata_passthrough is not None:
+            pulumi.set(__self__, "timed_metadata_passthrough", timed_metadata_passthrough)
+        if watermarking_settings is not None:
+            pulumi.set(__self__, "watermarking_settings", watermarking_settings)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalDestinations")
+    def additional_destinations(self) -> Optional[Sequence['outputs.ChannelAdditionalDestinations']]:
+        """
+        Optional an array of additional destinational HTTP destinations for the OutputGroup outputs
+        """
+        return pulumi.get(self, "additional_destinations")
+
+    @_builtins.property
+    @pulumi.getter(name="captionLanguageMappings")
+    def caption_language_mappings(self) -> Optional[Sequence['outputs.ChannelCmafIngestCaptionLanguageMapping']]:
+        """
+        An array that identifies the languages in the four caption channels in the embedded captions.
+        """
+        return pulumi.get(self, "caption_language_mappings")
+
+    @_builtins.property
+    @pulumi.getter
+    def destination(self) -> Optional['outputs.ChannelOutputLocationRef']:
+        """
+        A HTTP destination for the tracks
+        """
+        return pulumi.get(self, "destination")
+
+    @_builtins.property
+    @pulumi.getter(name="id3Behavior")
+    def id3_behavior(self) -> Optional[_builtins.str]:
+        """
+        Set to ENABLED to enable ID3 metadata insertion. To include metadata, you configure other parameters in the output group, or you add an ID3 action to the channel schedule.
+        """
+        return pulumi.get(self, "id3_behavior")
+
+    @_builtins.property
+    @pulumi.getter(name="id3NameModifier")
+    def id3_name_modifier(self) -> Optional[_builtins.str]:
+        """
+        Change the modifier that MediaLive automatically adds to the Streams() name that identifies an ID3 track. The default is "id3", which means the default name will be Streams(id3.cmfm). Any string you enter here will replace the "id3" string.\\nThe modifier can only contain: numbers, letters, plus (+), minus (-), underscore (_) and period (.) and has a maximum length of 100 characters.
+        """
+        return pulumi.get(self, "id3_name_modifier")
+
+    @_builtins.property
+    @pulumi.getter(name="klvBehavior")
+    def klv_behavior(self) -> Optional[_builtins.str]:
+        """
+        If set to passthrough, passes any KLV data from the input source to this output.
+        """
+        return pulumi.get(self, "klv_behavior")
+
+    @_builtins.property
+    @pulumi.getter(name="klvNameModifier")
+    def klv_name_modifier(self) -> Optional[_builtins.str]:
+        """
+        Change the modifier that MediaLive automatically adds to the Streams() name that identifies a KLV track. The default is "klv", which means the default name will be Streams(klv.cmfm). Any string you enter here will replace the "klv" string.\\nThe modifier can only contain: numbers, letters, plus (+), minus (-), underscore (_) and period (.) and has a maximum length of 100 characters.
+        """
+        return pulumi.get(self, "klv_name_modifier")
+
+    @_builtins.property
+    @pulumi.getter(name="nielsenId3Behavior")
+    def nielsen_id3_behavior(self) -> Optional[_builtins.str]:
+        """
+        If set to passthrough, Nielsen inaudible tones for media tracking will be detected in the input audio and an equivalent ID3 tag will be inserted in the output.
+        """
+        return pulumi.get(self, "nielsen_id3_behavior")
+
+    @_builtins.property
+    @pulumi.getter(name="nielsenId3NameModifier")
+    def nielsen_id3_name_modifier(self) -> Optional[_builtins.str]:
+        """
+        Change the modifier that MediaLive automatically adds to the Streams() name that identifies a Nielsen ID3 track. The default is "nid3", which means the default name will be Streams(nid3.cmfm). Any string you enter here will replace the "nid3" string.\\nThe modifier can only contain: numbers, letters, plus (+), minus (-), underscore (_) and period (.) and has a maximum length of 100 characters.
+        """
+        return pulumi.get(self, "nielsen_id3_name_modifier")
+
+    @_builtins.property
+    @pulumi.getter(name="scte35NameModifier")
+    def scte35_name_modifier(self) -> Optional[_builtins.str]:
+        """
+        Change the modifier that MediaLive automatically adds to the Streams() name for a SCTE 35 track. The default is "scte", which means the default name will be Streams(scte.cmfm). Any string you enter here will replace the "scte" string.\\nThe modifier can only contain: numbers, letters, plus (+), minus (-), underscore (_) and period (.) and has a maximum length of 100 characters.
+        """
+        return pulumi.get(self, "scte35_name_modifier")
+
+    @_builtins.property
+    @pulumi.getter(name="scte35Type")
+    def scte35_type(self) -> Optional[_builtins.str]:
+        """
+        Type of scte35 track to add. none or scte35WithoutSegmentation
+        """
+        return pulumi.get(self, "scte35_type")
+
+    @_builtins.property
+    @pulumi.getter(name="segmentLength")
+    def segment_length(self) -> Optional[_builtins.int]:
+        """
+        The nominal duration of segments. The units are specified in SegmentLengthUnits. The segments will end on the next keyframe after the specified duration, so the actual segment length might be longer, and it might be a fraction of the units.
+        """
+        return pulumi.get(self, "segment_length")
+
+    @_builtins.property
+    @pulumi.getter(name="segmentLengthUnits")
+    def segment_length_units(self) -> Optional[_builtins.str]:
+        """
+        Time unit for segment length parameter.
+        """
+        return pulumi.get(self, "segment_length_units")
+
+    @_builtins.property
+    @pulumi.getter(name="sendDelayMs")
+    def send_delay_ms(self) -> Optional[_builtins.int]:
+        """
+        Number of milliseconds to delay the output from the second pipeline.
+        """
+        return pulumi.get(self, "send_delay_ms")
+
+    @_builtins.property
+    @pulumi.getter(name="timedMetadataId3Frame")
+    def timed_metadata_id3_frame(self) -> Optional[_builtins.str]:
+        """
+        Set to none if you don't want to insert a timecode in the output. Otherwise choose the frame type for the timecode.
+        """
+        return pulumi.get(self, "timed_metadata_id3_frame")
+
+    @_builtins.property
+    @pulumi.getter(name="timedMetadataId3Period")
+    def timed_metadata_id3_period(self) -> Optional[_builtins.int]:
+        """
+        If you set up to insert a timecode in the output, specify the frequency for the frame, in seconds.
+        """
+        return pulumi.get(self, "timed_metadata_id3_period")
+
+    @_builtins.property
+    @pulumi.getter(name="timedMetadataPassthrough")
+    def timed_metadata_passthrough(self) -> Optional[_builtins.str]:
+        """
+        Set to enabled to pass through ID3 metadata from the input sources.
+        """
+        return pulumi.get(self, "timed_metadata_passthrough")
+
+    @_builtins.property
+    @pulumi.getter(name="watermarkingSettings")
+    def watermarking_settings(self) -> Optional['outputs.ChannelCmafIngestWatermarkingSettings']:
+        """
+        Specifies the type of watermarking technology to use.
+        """
+        return pulumi.get(self, "watermarking_settings")
+
+
+@pulumi.output_type
+class ChannelCmafIngestOutputSettings(dict):
+    """
+    Cmaf Ingest Output Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "nameModifier":
+            suggest = "name_modifier"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelCmafIngestOutputSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelCmafIngestOutputSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelCmafIngestOutputSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 name_modifier: Optional[_builtins.str] = None):
+        """
+        Cmaf Ingest Output Settings
+
+        :param _builtins.str name_modifier: String concatenated to the end of the destination filename.  Required for multiple outputs of the same type.
+        """
+        if name_modifier is not None:
+            pulumi.set(__self__, "name_modifier", name_modifier)
+
+    @_builtins.property
+    @pulumi.getter(name="nameModifier")
+    def name_modifier(self) -> Optional[_builtins.str]:
+        """
+        String concatenated to the end of the destination filename.  Required for multiple outputs of the same type.
+        """
+        return pulumi.get(self, "name_modifier")
+
+
+@pulumi.output_type
+class ChannelCmafIngestWatermarkingSettings(dict):
+    """
+    A/B Watermarker settings for CMAF Ingest output groups.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "cmafIngestAbWatermarkerIrdetoSettings":
+            suggest = "cmaf_ingest_ab_watermarker_irdeto_settings"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelCmafIngestWatermarkingSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelCmafIngestWatermarkingSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelCmafIngestWatermarkingSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 cmaf_ingest_ab_watermarker_irdeto_settings: Optional['outputs.ChannelCmafIngestAbWatermarkerIrdetoSettings'] = None):
+        """
+        A/B Watermarker settings for CMAF Ingest output groups.
+
+        :param 'ChannelCmafIngestAbWatermarkerIrdetoSettings' cmaf_ingest_ab_watermarker_irdeto_settings: A/B Watermarker settings for CMAF Ingest output groups.
+        """
+        if cmaf_ingest_ab_watermarker_irdeto_settings is not None:
+            pulumi.set(__self__, "cmaf_ingest_ab_watermarker_irdeto_settings", cmaf_ingest_ab_watermarker_irdeto_settings)
+
+    @_builtins.property
+    @pulumi.getter(name="cmafIngestAbWatermarkerIrdetoSettings")
+    def cmaf_ingest_ab_watermarker_irdeto_settings(self) -> Optional['outputs.ChannelCmafIngestAbWatermarkerIrdetoSettings']:
+        """
+        A/B Watermarker settings for CMAF Ingest output groups.
+        """
+        return pulumi.get(self, "cmaf_ingest_ab_watermarker_irdeto_settings")
+
+
+@pulumi.output_type
+class ChannelColorCorrection(dict):
+    """
+    Property of ColorCorrectionSettings. Used for custom color space conversion. The object identifies one 3D LUT file and specifies the input/output color space combination that the file will be used for.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "inputColorSpace":
+            suggest = "input_color_space"
+        elif key == "outputColorSpace":
+            suggest = "output_color_space"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelColorCorrection. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelColorCorrection.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelColorCorrection.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 input_color_space: Optional[_builtins.str] = None,
+                 output_color_space: Optional[_builtins.str] = None,
+                 uri: Optional[_builtins.str] = None):
+        """
+        Property of ColorCorrectionSettings. Used for custom color space conversion. The object identifies one 3D LUT file and specifies the input/output color space combination that the file will be used for.
+
+        :param _builtins.str input_color_space: The color space of the input.
+        :param _builtins.str output_color_space: The color space of the output.
+        :param _builtins.str uri: The URI of the 3D LUT file. The protocol must be 's3:' or 's3ssl:':.
+        """
+        if input_color_space is not None:
+            pulumi.set(__self__, "input_color_space", input_color_space)
+        if output_color_space is not None:
+            pulumi.set(__self__, "output_color_space", output_color_space)
+        if uri is not None:
+            pulumi.set(__self__, "uri", uri)
+
+    @_builtins.property
+    @pulumi.getter(name="inputColorSpace")
+    def input_color_space(self) -> Optional[_builtins.str]:
+        """
+        The color space of the input.
+        """
+        return pulumi.get(self, "input_color_space")
+
+    @_builtins.property
+    @pulumi.getter(name="outputColorSpace")
+    def output_color_space(self) -> Optional[_builtins.str]:
+        """
+        The color space of the output.
+        """
+        return pulumi.get(self, "output_color_space")
+
+    @_builtins.property
+    @pulumi.getter
+    def uri(self) -> Optional[_builtins.str]:
+        """
+        The URI of the 3D LUT file. The protocol must be 's3:' or 's3ssl:':.
+        """
+        return pulumi.get(self, "uri")
+
+
+@pulumi.output_type
+class ChannelColorCorrectionSettings(dict):
+    """
+    Property of encoderSettings. Controls color conversion when you are using 3D LUT files to perform color conversion on video.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "globalColorCorrections":
+            suggest = "global_color_corrections"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelColorCorrectionSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelColorCorrectionSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelColorCorrectionSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 global_color_corrections: Optional[Sequence['outputs.ChannelColorCorrection']] = None):
+        """
+        Property of encoderSettings. Controls color conversion when you are using 3D LUT files to perform color conversion on video.
+
+        :param Sequence['ChannelColorCorrection'] global_color_corrections: An array of colorCorrections that applies when you are using 3D LUT files to perform color conversion on video. Each colorCorrection contains one 3D LUT file (that defines the color mapping for converting an input color space to an output color space), and the input/output combination that this 3D LUT file applies to. MediaLive reads the color space in the input metadata, determines the color space that you have specified for the output, and finds and uses the LUT file that applies to this combination.
+        """
+        if global_color_corrections is not None:
+            pulumi.set(__self__, "global_color_corrections", global_color_corrections)
+
+    @_builtins.property
+    @pulumi.getter(name="globalColorCorrections")
+    def global_color_corrections(self) -> Optional[Sequence['outputs.ChannelColorCorrection']]:
+        """
+        An array of colorCorrections that applies when you are using 3D LUT files to perform color conversion on video. Each colorCorrection contains one 3D LUT file (that defines the color mapping for converting an input color space to an output color space), and the input/output combination that this 3D LUT file applies to. MediaLive reads the color space in the input metadata, determines the color space that you have specified for the output, and finds and uses the LUT file that applies to this combination.
+        """
+        return pulumi.get(self, "global_color_corrections")
+
+
+@pulumi.output_type
+class ChannelColorSpacePassthroughSettings(dict):
+    """
+    Passthrough applies no color space conversion to the output
+    """
+    def __init__(__self__):
+        """
+        Passthrough applies no color space conversion to the output
+        """
+        pass
+
+
+@pulumi.output_type
+class ChannelDisabledLockingSettings(dict):
+    """
+    Disabled Locking Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "customEpoch":
+            suggest = "custom_epoch"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelDisabledLockingSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelDisabledLockingSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelDisabledLockingSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 custom_epoch: Optional[_builtins.str] = None):
+        """
+        Disabled Locking Settings
+
+        :param _builtins.str custom_epoch: Optional. Only applies to CMAF Ingest Output Group and MediaPackage V2 Output Group. Enter a value here to use a custom epoch, instead of the standard epoch (which started at 1970-01-01T00:00:00 UTC). Specify the start time of the custom epoch, in YYYY-MM-DDTHH:MM:SS in UTC. The time must be 2000-01-01T00:00:00 or later. Always set the MM:SS portion to 00:00.
+        """
+        if custom_epoch is not None:
+            pulumi.set(__self__, "custom_epoch", custom_epoch)
+
+    @_builtins.property
+    @pulumi.getter(name="customEpoch")
+    def custom_epoch(self) -> Optional[_builtins.str]:
+        """
+        Optional. Only applies to CMAF Ingest Output Group and MediaPackage V2 Output Group. Enter a value here to use a custom epoch, instead of the standard epoch (which started at 1970-01-01T00:00:00 UTC). Specify the start time of the custom epoch, in YYYY-MM-DDTHH:MM:SS in UTC. The time must be 2000-01-01T00:00:00 or later. Always set the MM:SS portion to 00:00.
+        """
+        return pulumi.get(self, "custom_epoch")
+
+
+@pulumi.output_type
+class ChannelDolbyVision81Settings(dict):
+    """
+    Dolby Vision81 Settings
+    """
+    def __init__(__self__):
+        """
+        Dolby Vision81 Settings
+        """
+        pass
+
+
+@pulumi.output_type
+class ChannelDolbyVision84Settings(dict):
+    """
+    Dolby Vision Profile 8.4 is the HLG-based variant of Dolby Vision Profile 8. Two signaling forms exist, depending on whether to support SDR backward compatibility, selected by AlternativeTransferFunction in H265Settings.
+    """
+    def __init__(__self__):
+        """
+        Dolby Vision Profile 8.4 is the HLG-based variant of Dolby Vision Profile 8. Two signaling forms exist, depending on whether to support SDR backward compatibility, selected by AlternativeTransferFunction in H265Settings.
+        """
+        pass
+
+
+@pulumi.output_type
+class ChannelDvbNitSettings(dict):
+    """
+    DVB Network Information Table (NIT)
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "networkId":
+            suggest = "network_id"
+        elif key == "networkName":
+            suggest = "network_name"
+        elif key == "repInterval":
+            suggest = "rep_interval"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelDvbNitSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelDvbNitSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelDvbNitSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 network_id: Optional[_builtins.int] = None,
+                 network_name: Optional[_builtins.str] = None,
+                 rep_interval: Optional[_builtins.int] = None):
+        """
+        DVB Network Information Table (NIT)
+
+        :param _builtins.int network_id: The numeric value placed in the Network Information Table (NIT).
+        :param _builtins.str network_name: The network name text placed in the networkNameDescriptor inside the Network Information Table. Maximum length is 256 characters.
+        :param _builtins.int rep_interval: The number of milliseconds between instances of this table in the output transport stream.
+        """
+        if network_id is not None:
+            pulumi.set(__self__, "network_id", network_id)
+        if network_name is not None:
+            pulumi.set(__self__, "network_name", network_name)
+        if rep_interval is not None:
+            pulumi.set(__self__, "rep_interval", rep_interval)
+
+    @_builtins.property
+    @pulumi.getter(name="networkId")
+    def network_id(self) -> Optional[_builtins.int]:
+        """
+        The numeric value placed in the Network Information Table (NIT).
+        """
+        return pulumi.get(self, "network_id")
+
+    @_builtins.property
+    @pulumi.getter(name="networkName")
+    def network_name(self) -> Optional[_builtins.str]:
+        """
+        The network name text placed in the networkNameDescriptor inside the Network Information Table. Maximum length is 256 characters.
+        """
+        return pulumi.get(self, "network_name")
+
+    @_builtins.property
+    @pulumi.getter(name="repInterval")
+    def rep_interval(self) -> Optional[_builtins.int]:
+        """
+        The number of milliseconds between instances of this table in the output transport stream.
+        """
+        return pulumi.get(self, "rep_interval")
+
+
+@pulumi.output_type
+class ChannelDvbSdtSettings(dict):
+    """
+    DVB Service Description Table (SDT)
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "outputSdt":
+            suggest = "output_sdt"
+        elif key == "repInterval":
+            suggest = "rep_interval"
+        elif key == "serviceName":
+            suggest = "service_name"
+        elif key == "serviceProviderName":
+            suggest = "service_provider_name"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelDvbSdtSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelDvbSdtSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelDvbSdtSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 output_sdt: Optional[_builtins.str] = None,
+                 rep_interval: Optional[_builtins.int] = None,
+                 service_name: Optional[_builtins.str] = None,
+                 service_provider_name: Optional[_builtins.str] = None):
+        """
+        DVB Service Description Table (SDT)
+
+        :param _builtins.str output_sdt: Selects method of inserting SDT information into output stream. The sdtFollow setting copies SDT information from input stream to output stream. The sdtFollowIfPresent setting copies SDT information from input stream to output stream if SDT information is present in the input, otherwise it will fall back on the user-defined values. The sdtManual setting means user will enter the SDT information. The sdtNone setting means output stream will not contain SDT information.
+        :param _builtins.int rep_interval: The number of milliseconds between instances of this table in the output transport stream.
+        :param _builtins.str service_name: The service name placed in the serviceDescriptor in the Service Description Table. Maximum length is 256 characters.
+        :param _builtins.str service_provider_name: The service provider name placed in the serviceDescriptor in the Service Description Table. Maximum length is 256 characters.
+        """
+        if output_sdt is not None:
+            pulumi.set(__self__, "output_sdt", output_sdt)
+        if rep_interval is not None:
+            pulumi.set(__self__, "rep_interval", rep_interval)
+        if service_name is not None:
+            pulumi.set(__self__, "service_name", service_name)
+        if service_provider_name is not None:
+            pulumi.set(__self__, "service_provider_name", service_provider_name)
+
+    @_builtins.property
+    @pulumi.getter(name="outputSdt")
+    def output_sdt(self) -> Optional[_builtins.str]:
+        """
+        Selects method of inserting SDT information into output stream. The sdtFollow setting copies SDT information from input stream to output stream. The sdtFollowIfPresent setting copies SDT information from input stream to output stream if SDT information is present in the input, otherwise it will fall back on the user-defined values. The sdtManual setting means user will enter the SDT information. The sdtNone setting means output stream will not contain SDT information.
+        """
+        return pulumi.get(self, "output_sdt")
+
+    @_builtins.property
+    @pulumi.getter(name="repInterval")
+    def rep_interval(self) -> Optional[_builtins.int]:
+        """
+        The number of milliseconds between instances of this table in the output transport stream.
+        """
+        return pulumi.get(self, "rep_interval")
+
+    @_builtins.property
+    @pulumi.getter(name="serviceName")
+    def service_name(self) -> Optional[_builtins.str]:
+        """
+        The service name placed in the serviceDescriptor in the Service Description Table. Maximum length is 256 characters.
+        """
+        return pulumi.get(self, "service_name")
+
+    @_builtins.property
+    @pulumi.getter(name="serviceProviderName")
+    def service_provider_name(self) -> Optional[_builtins.str]:
+        """
+        The service provider name placed in the serviceDescriptor in the Service Description Table. Maximum length is 256 characters.
+        """
+        return pulumi.get(self, "service_provider_name")
+
+
+@pulumi.output_type
+class ChannelDvbSubDestinationSettings(dict):
+    """
+    Dvb Sub Destination Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "backgroundColor":
+            suggest = "background_color"
+        elif key == "backgroundOpacity":
+            suggest = "background_opacity"
+        elif key == "fontColor":
+            suggest = "font_color"
+        elif key == "fontOpacity":
+            suggest = "font_opacity"
+        elif key == "fontResolution":
+            suggest = "font_resolution"
+        elif key == "fontSize":
+            suggest = "font_size"
+        elif key == "outlineColor":
+            suggest = "outline_color"
+        elif key == "outlineSize":
+            suggest = "outline_size"
+        elif key == "shadowColor":
+            suggest = "shadow_color"
+        elif key == "shadowOpacity":
+            suggest = "shadow_opacity"
+        elif key == "shadowXOffset":
+            suggest = "shadow_x_offset"
+        elif key == "shadowYOffset":
+            suggest = "shadow_y_offset"
+        elif key == "subtitleRows":
+            suggest = "subtitle_rows"
+        elif key == "teletextGridControl":
+            suggest = "teletext_grid_control"
+        elif key == "xPosition":
+            suggest = "x_position"
+        elif key == "yPosition":
+            suggest = "y_position"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelDvbSubDestinationSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelDvbSubDestinationSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelDvbSubDestinationSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 alignment: Optional[_builtins.str] = None,
+                 background_color: Optional[_builtins.str] = None,
+                 background_opacity: Optional[_builtins.int] = None,
+                 font: Optional['outputs.ChannelInputLocation'] = None,
+                 font_color: Optional[_builtins.str] = None,
+                 font_opacity: Optional[_builtins.int] = None,
+                 font_resolution: Optional[_builtins.int] = None,
+                 font_size: Optional[_builtins.str] = None,
+                 outline_color: Optional[_builtins.str] = None,
+                 outline_size: Optional[_builtins.int] = None,
+                 shadow_color: Optional[_builtins.str] = None,
+                 shadow_opacity: Optional[_builtins.int] = None,
+                 shadow_x_offset: Optional[_builtins.int] = None,
+                 shadow_y_offset: Optional[_builtins.int] = None,
+                 subtitle_rows: Optional[_builtins.str] = None,
+                 teletext_grid_control: Optional[_builtins.str] = None,
+                 x_position: Optional[_builtins.int] = None,
+                 y_position: Optional[_builtins.int] = None):
+        """
+        Dvb Sub Destination Settings
+
+        :param _builtins.str alignment: If no explicit xPosition or yPosition is provided, setting alignment to centered will place the captions at the bottom center of the output. Similarly, setting a left alignment will align captions to the bottom left of the output. If x and y positions are given in conjunction with the alignment parameter, the font will be justified (either left or centered) relative to those coordinates. Selecting "smart" justification will left-justify live subtitles and center-justify pre-recorded subtitles.  This option is not valid for source captions that are STL or 608/embedded.  These source settings are already pre-defined by the caption stream.  All burn-in and DVB-Sub font settings must match.
+        :param _builtins.str background_color: Specifies the color of the rectangle behind the captions.  All burn-in and DVB-Sub font settings must match.
+        :param _builtins.int background_opacity: Specifies the opacity of the background rectangle. 255 is opaque; 0 is transparent. Leaving this parameter blank is equivalent to setting it to 0 (transparent).  All burn-in and DVB-Sub font settings must match.
+        :param 'ChannelInputLocation' font: External font file used for caption burn-in. File extension must be 'ttf' or 'tte'.  Although the user can select output fonts for many different types of input captions, embedded, STL and teletext sources use a strict grid system. Using external fonts with these caption sources could cause unexpected display of proportional fonts.  All burn-in and DVB-Sub font settings must match.
+        :param _builtins.str font_color: Specifies the color of the burned-in captions.  This option is not valid for source captions that are STL, 608/embedded or teletext.  These source settings are already pre-defined by the caption stream.  All burn-in and DVB-Sub font settings must match.
+        :param _builtins.int font_opacity: Specifies the opacity of the burned-in captions. 255 is opaque; 0 is transparent.  All burn-in and DVB-Sub font settings must match.
+        :param _builtins.int font_resolution: Font resolution in DPI (dots per inch); default is 96 dpi.  All burn-in and DVB-Sub font settings must match.
+        :param _builtins.str font_size: When set to auto fontSize will scale depending on the size of the output.  Giving a positive integer will specify the exact font size in points.  All burn-in and DVB-Sub font settings must match.
+        :param _builtins.str outline_color: Specifies font outline color. This option is not valid for source captions that are either 608/embedded or teletext. These source settings are already pre-defined by the caption stream. All burn-in and DVB-Sub font settings must match.
+        :param _builtins.int outline_size: Specifies font outline size in pixels. This option is not valid for source captions that are either 608/embedded or teletext. These source settings are already pre-defined by the caption stream. All burn-in and DVB-Sub font settings must match.
+        :param _builtins.str shadow_color: Specifies the color of the shadow cast by the captions.  All burn-in and DVB-Sub font settings must match.
+        :param _builtins.int shadow_opacity: Specifies the opacity of the shadow. 255 is opaque; 0 is transparent. Leaving this parameter blank is equivalent to setting it to 0 (transparent).  All burn-in and DVB-Sub font settings must match.
+        :param _builtins.int shadow_x_offset: Specifies the horizontal offset of the shadow relative to the captions in pixels. A value of -2 would result in a shadow offset 2 pixels to the left.  All burn-in and DVB-Sub font settings must match.
+        :param _builtins.int shadow_y_offset: Specifies the vertical offset of the shadow relative to the captions in pixels. A value of -2 would result in a shadow offset 2 pixels above the text.  All burn-in and DVB-Sub font settings must match.
+        :param _builtins.str subtitle_rows: Applies only when the input captions are Teletext and the output captions are DVB-Sub or Burn-In. Choose the number of lines for the captions bitmap. The captions bitmap is 700 wide × 576 high and will be laid over the video. For example, a value of 16 divides the bitmap into 16 lines, with each line 36 pixels high (16 × 36 = 576). The default is 24 (24 pixels high). Enter the same number in every encode in every output that converts the same Teletext source to DVB-Sub or Burn-in.
+        :param _builtins.str teletext_grid_control: Controls whether a fixed grid size will be used to generate the output subtitles bitmap. Only applicable for Teletext inputs and DVB-Sub/Burn-in outputs.
+        :param _builtins.int x_position: Specifies the horizontal position of the caption relative to the left side of the output in pixels. A value of 10 would result in the captions starting 10 pixels from the left of the output. If no explicit xPosition is provided, the horizontal caption position will be determined by the alignment parameter.  This option is not valid for source captions that are STL, 608/embedded or teletext. These source settings are already pre-defined by the caption stream.  All burn-in and DVB-Sub font settings must match.
+        :param _builtins.int y_position: Specifies the vertical position of the caption relative to the top of the output in pixels. A value of 10 would result in the captions starting 10 pixels from the top of the output. If no explicit yPosition is provided, the caption will be positioned towards the bottom of the output.  This option is not valid for source captions that are STL, 608/embedded or teletext.  These source settings are already pre-defined by the caption stream.  All burn-in and DVB-Sub font settings must match.
+        """
+        if alignment is not None:
+            pulumi.set(__self__, "alignment", alignment)
+        if background_color is not None:
+            pulumi.set(__self__, "background_color", background_color)
+        if background_opacity is not None:
+            pulumi.set(__self__, "background_opacity", background_opacity)
+        if font is not None:
+            pulumi.set(__self__, "font", font)
+        if font_color is not None:
+            pulumi.set(__self__, "font_color", font_color)
+        if font_opacity is not None:
+            pulumi.set(__self__, "font_opacity", font_opacity)
+        if font_resolution is not None:
+            pulumi.set(__self__, "font_resolution", font_resolution)
+        if font_size is not None:
+            pulumi.set(__self__, "font_size", font_size)
+        if outline_color is not None:
+            pulumi.set(__self__, "outline_color", outline_color)
+        if outline_size is not None:
+            pulumi.set(__self__, "outline_size", outline_size)
+        if shadow_color is not None:
+            pulumi.set(__self__, "shadow_color", shadow_color)
+        if shadow_opacity is not None:
+            pulumi.set(__self__, "shadow_opacity", shadow_opacity)
+        if shadow_x_offset is not None:
+            pulumi.set(__self__, "shadow_x_offset", shadow_x_offset)
+        if shadow_y_offset is not None:
+            pulumi.set(__self__, "shadow_y_offset", shadow_y_offset)
+        if subtitle_rows is not None:
+            pulumi.set(__self__, "subtitle_rows", subtitle_rows)
+        if teletext_grid_control is not None:
+            pulumi.set(__self__, "teletext_grid_control", teletext_grid_control)
+        if x_position is not None:
+            pulumi.set(__self__, "x_position", x_position)
+        if y_position is not None:
+            pulumi.set(__self__, "y_position", y_position)
+
+    @_builtins.property
+    @pulumi.getter
+    def alignment(self) -> Optional[_builtins.str]:
+        """
+        If no explicit xPosition or yPosition is provided, setting alignment to centered will place the captions at the bottom center of the output. Similarly, setting a left alignment will align captions to the bottom left of the output. If x and y positions are given in conjunction with the alignment parameter, the font will be justified (either left or centered) relative to those coordinates. Selecting "smart" justification will left-justify live subtitles and center-justify pre-recorded subtitles.  This option is not valid for source captions that are STL or 608/embedded.  These source settings are already pre-defined by the caption stream.  All burn-in and DVB-Sub font settings must match.
+        """
+        return pulumi.get(self, "alignment")
+
+    @_builtins.property
+    @pulumi.getter(name="backgroundColor")
+    def background_color(self) -> Optional[_builtins.str]:
+        """
+        Specifies the color of the rectangle behind the captions.  All burn-in and DVB-Sub font settings must match.
+        """
+        return pulumi.get(self, "background_color")
+
+    @_builtins.property
+    @pulumi.getter(name="backgroundOpacity")
+    def background_opacity(self) -> Optional[_builtins.int]:
+        """
+        Specifies the opacity of the background rectangle. 255 is opaque; 0 is transparent. Leaving this parameter blank is equivalent to setting it to 0 (transparent).  All burn-in and DVB-Sub font settings must match.
+        """
+        return pulumi.get(self, "background_opacity")
+
+    @_builtins.property
+    @pulumi.getter
+    def font(self) -> Optional['outputs.ChannelInputLocation']:
+        """
+        External font file used for caption burn-in. File extension must be 'ttf' or 'tte'.  Although the user can select output fonts for many different types of input captions, embedded, STL and teletext sources use a strict grid system. Using external fonts with these caption sources could cause unexpected display of proportional fonts.  All burn-in and DVB-Sub font settings must match.
+        """
+        return pulumi.get(self, "font")
+
+    @_builtins.property
+    @pulumi.getter(name="fontColor")
+    def font_color(self) -> Optional[_builtins.str]:
+        """
+        Specifies the color of the burned-in captions.  This option is not valid for source captions that are STL, 608/embedded or teletext.  These source settings are already pre-defined by the caption stream.  All burn-in and DVB-Sub font settings must match.
+        """
+        return pulumi.get(self, "font_color")
+
+    @_builtins.property
+    @pulumi.getter(name="fontOpacity")
+    def font_opacity(self) -> Optional[_builtins.int]:
+        """
+        Specifies the opacity of the burned-in captions. 255 is opaque; 0 is transparent.  All burn-in and DVB-Sub font settings must match.
+        """
+        return pulumi.get(self, "font_opacity")
+
+    @_builtins.property
+    @pulumi.getter(name="fontResolution")
+    def font_resolution(self) -> Optional[_builtins.int]:
+        """
+        Font resolution in DPI (dots per inch); default is 96 dpi.  All burn-in and DVB-Sub font settings must match.
+        """
+        return pulumi.get(self, "font_resolution")
+
+    @_builtins.property
+    @pulumi.getter(name="fontSize")
+    def font_size(self) -> Optional[_builtins.str]:
+        """
+        When set to auto fontSize will scale depending on the size of the output.  Giving a positive integer will specify the exact font size in points.  All burn-in and DVB-Sub font settings must match.
+        """
+        return pulumi.get(self, "font_size")
+
+    @_builtins.property
+    @pulumi.getter(name="outlineColor")
+    def outline_color(self) -> Optional[_builtins.str]:
+        """
+        Specifies font outline color. This option is not valid for source captions that are either 608/embedded or teletext. These source settings are already pre-defined by the caption stream. All burn-in and DVB-Sub font settings must match.
+        """
+        return pulumi.get(self, "outline_color")
+
+    @_builtins.property
+    @pulumi.getter(name="outlineSize")
+    def outline_size(self) -> Optional[_builtins.int]:
+        """
+        Specifies font outline size in pixels. This option is not valid for source captions that are either 608/embedded or teletext. These source settings are already pre-defined by the caption stream. All burn-in and DVB-Sub font settings must match.
+        """
+        return pulumi.get(self, "outline_size")
+
+    @_builtins.property
+    @pulumi.getter(name="shadowColor")
+    def shadow_color(self) -> Optional[_builtins.str]:
+        """
+        Specifies the color of the shadow cast by the captions.  All burn-in and DVB-Sub font settings must match.
+        """
+        return pulumi.get(self, "shadow_color")
+
+    @_builtins.property
+    @pulumi.getter(name="shadowOpacity")
+    def shadow_opacity(self) -> Optional[_builtins.int]:
+        """
+        Specifies the opacity of the shadow. 255 is opaque; 0 is transparent. Leaving this parameter blank is equivalent to setting it to 0 (transparent).  All burn-in and DVB-Sub font settings must match.
+        """
+        return pulumi.get(self, "shadow_opacity")
+
+    @_builtins.property
+    @pulumi.getter(name="shadowXOffset")
+    def shadow_x_offset(self) -> Optional[_builtins.int]:
+        """
+        Specifies the horizontal offset of the shadow relative to the captions in pixels. A value of -2 would result in a shadow offset 2 pixels to the left.  All burn-in and DVB-Sub font settings must match.
+        """
+        return pulumi.get(self, "shadow_x_offset")
+
+    @_builtins.property
+    @pulumi.getter(name="shadowYOffset")
+    def shadow_y_offset(self) -> Optional[_builtins.int]:
+        """
+        Specifies the vertical offset of the shadow relative to the captions in pixels. A value of -2 would result in a shadow offset 2 pixels above the text.  All burn-in and DVB-Sub font settings must match.
+        """
+        return pulumi.get(self, "shadow_y_offset")
+
+    @_builtins.property
+    @pulumi.getter(name="subtitleRows")
+    def subtitle_rows(self) -> Optional[_builtins.str]:
+        """
+        Applies only when the input captions are Teletext and the output captions are DVB-Sub or Burn-In. Choose the number of lines for the captions bitmap. The captions bitmap is 700 wide × 576 high and will be laid over the video. For example, a value of 16 divides the bitmap into 16 lines, with each line 36 pixels high (16 × 36 = 576). The default is 24 (24 pixels high). Enter the same number in every encode in every output that converts the same Teletext source to DVB-Sub or Burn-in.
+        """
+        return pulumi.get(self, "subtitle_rows")
+
+    @_builtins.property
+    @pulumi.getter(name="teletextGridControl")
+    def teletext_grid_control(self) -> Optional[_builtins.str]:
+        """
+        Controls whether a fixed grid size will be used to generate the output subtitles bitmap. Only applicable for Teletext inputs and DVB-Sub/Burn-in outputs.
+        """
+        return pulumi.get(self, "teletext_grid_control")
+
+    @_builtins.property
+    @pulumi.getter(name="xPosition")
+    def x_position(self) -> Optional[_builtins.int]:
+        """
+        Specifies the horizontal position of the caption relative to the left side of the output in pixels. A value of 10 would result in the captions starting 10 pixels from the left of the output. If no explicit xPosition is provided, the horizontal caption position will be determined by the alignment parameter.  This option is not valid for source captions that are STL, 608/embedded or teletext. These source settings are already pre-defined by the caption stream.  All burn-in and DVB-Sub font settings must match.
+        """
+        return pulumi.get(self, "x_position")
+
+    @_builtins.property
+    @pulumi.getter(name="yPosition")
+    def y_position(self) -> Optional[_builtins.int]:
+        """
+        Specifies the vertical position of the caption relative to the top of the output in pixels. A value of 10 would result in the captions starting 10 pixels from the top of the output. If no explicit yPosition is provided, the caption will be positioned towards the bottom of the output.  This option is not valid for source captions that are STL, 608/embedded or teletext.  These source settings are already pre-defined by the caption stream.  All burn-in and DVB-Sub font settings must match.
+        """
+        return pulumi.get(self, "y_position")
+
+
+@pulumi.output_type
+class ChannelDvbSubSourceSettings(dict):
+    """
+    Dvb Sub Source Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "ocrLanguage":
+            suggest = "ocr_language"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelDvbSubSourceSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelDvbSubSourceSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelDvbSubSourceSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 ocr_language: Optional[_builtins.str] = None,
+                 pid: Optional[_builtins.int] = None):
+        """
+        Dvb Sub Source Settings
+
+        :param _builtins.str ocr_language: If you will configure a WebVTT caption description that references this caption selector, use this field to
+               provide the language to consider when translating the image-based source to text.
+        :param _builtins.int pid: When using DVB-Sub with Burn-In or SMPTE-TT, use this PID for the source content. Unused for DVB-Sub passthrough. All DVB-Sub content is passed through, regardless of selectors.
+        """
+        if ocr_language is not None:
+            pulumi.set(__self__, "ocr_language", ocr_language)
+        if pid is not None:
+            pulumi.set(__self__, "pid", pid)
+
+    @_builtins.property
+    @pulumi.getter(name="ocrLanguage")
+    def ocr_language(self) -> Optional[_builtins.str]:
+        """
+        If you will configure a WebVTT caption description that references this caption selector, use this field to
+        provide the language to consider when translating the image-based source to text.
+        """
+        return pulumi.get(self, "ocr_language")
+
+    @_builtins.property
+    @pulumi.getter
+    def pid(self) -> Optional[_builtins.int]:
+        """
+        When using DVB-Sub with Burn-In or SMPTE-TT, use this PID for the source content. Unused for DVB-Sub passthrough. All DVB-Sub content is passed through, regardless of selectors.
+        """
+        return pulumi.get(self, "pid")
+
+
+@pulumi.output_type
+class ChannelDvbTdtSettings(dict):
+    """
+    DVB Time and Date Table (SDT)
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "repInterval":
+            suggest = "rep_interval"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelDvbTdtSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelDvbTdtSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelDvbTdtSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 rep_interval: Optional[_builtins.int] = None):
+        """
+        DVB Time and Date Table (SDT)
+
+        :param _builtins.int rep_interval: The number of milliseconds between instances of this table in the output transport stream.
+        """
+        if rep_interval is not None:
+            pulumi.set(__self__, "rep_interval", rep_interval)
+
+    @_builtins.property
+    @pulumi.getter(name="repInterval")
+    def rep_interval(self) -> Optional[_builtins.int]:
+        """
+        The number of milliseconds between instances of this table in the output transport stream.
+        """
+        return pulumi.get(self, "rep_interval")
+
+
+@pulumi.output_type
+class ChannelEac3AtmosSettings(dict):
+    """
+    Eac3 Atmos Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "codingMode":
+            suggest = "coding_mode"
+        elif key == "drcLine":
+            suggest = "drc_line"
+        elif key == "drcRf":
+            suggest = "drc_rf"
+        elif key == "heightTrim":
+            suggest = "height_trim"
+        elif key == "surroundTrim":
+            suggest = "surround_trim"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelEac3AtmosSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelEac3AtmosSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelEac3AtmosSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 bitrate: Optional[_builtins.float] = None,
+                 coding_mode: Optional[_builtins.str] = None,
+                 dialnorm: Optional[_builtins.int] = None,
+                 drc_line: Optional[_builtins.str] = None,
+                 drc_rf: Optional[_builtins.str] = None,
+                 height_trim: Optional[_builtins.float] = None,
+                 surround_trim: Optional[_builtins.float] = None):
+        """
+        Eac3 Atmos Settings
+
+        :param _builtins.float bitrate: Average bitrate in bits/second. Valid bitrates depend on the coding mode.
+        :param _builtins.str coding_mode: Dolby Digital Plus with Dolby Atmos coding mode. Determines number of channels.
+        :param _builtins.int dialnorm: Sets the dialnorm for the output. Default 23.
+        :param _builtins.str drc_line: Sets the Dolby dynamic range compression profile.
+        :param _builtins.str drc_rf: Sets the profile for heavy Dolby dynamic range compression, ensures that the instantaneous signal peaks do not exceed specified levels.
+        :param _builtins.float height_trim: Height dimensional trim. Sets the maximum amount to attenuate the height channels when the downstream player isn??t configured to handle Dolby Digital Plus with Dolby Atmos and must remix the channels.
+        :param _builtins.float surround_trim: Surround dimensional trim. Sets the maximum amount to attenuate the surround channels when the downstream player isn't configured to handle Dolby Digital Plus with Dolby Atmos and must remix the channels.
+        """
+        if bitrate is not None:
+            pulumi.set(__self__, "bitrate", bitrate)
+        if coding_mode is not None:
+            pulumi.set(__self__, "coding_mode", coding_mode)
+        if dialnorm is not None:
+            pulumi.set(__self__, "dialnorm", dialnorm)
+        if drc_line is not None:
+            pulumi.set(__self__, "drc_line", drc_line)
+        if drc_rf is not None:
+            pulumi.set(__self__, "drc_rf", drc_rf)
+        if height_trim is not None:
+            pulumi.set(__self__, "height_trim", height_trim)
+        if surround_trim is not None:
+            pulumi.set(__self__, "surround_trim", surround_trim)
+
+    @_builtins.property
+    @pulumi.getter
+    def bitrate(self) -> Optional[_builtins.float]:
+        """
+        Average bitrate in bits/second. Valid bitrates depend on the coding mode.
+        """
+        return pulumi.get(self, "bitrate")
+
+    @_builtins.property
+    @pulumi.getter(name="codingMode")
+    def coding_mode(self) -> Optional[_builtins.str]:
+        """
+        Dolby Digital Plus with Dolby Atmos coding mode. Determines number of channels.
+        """
+        return pulumi.get(self, "coding_mode")
+
+    @_builtins.property
+    @pulumi.getter
+    def dialnorm(self) -> Optional[_builtins.int]:
+        """
+        Sets the dialnorm for the output. Default 23.
+        """
+        return pulumi.get(self, "dialnorm")
+
+    @_builtins.property
+    @pulumi.getter(name="drcLine")
+    def drc_line(self) -> Optional[_builtins.str]:
+        """
+        Sets the Dolby dynamic range compression profile.
+        """
+        return pulumi.get(self, "drc_line")
+
+    @_builtins.property
+    @pulumi.getter(name="drcRf")
+    def drc_rf(self) -> Optional[_builtins.str]:
+        """
+        Sets the profile for heavy Dolby dynamic range compression, ensures that the instantaneous signal peaks do not exceed specified levels.
+        """
+        return pulumi.get(self, "drc_rf")
+
+    @_builtins.property
+    @pulumi.getter(name="heightTrim")
+    def height_trim(self) -> Optional[_builtins.float]:
+        """
+        Height dimensional trim. Sets the maximum amount to attenuate the height channels when the downstream player isn??t configured to handle Dolby Digital Plus with Dolby Atmos and must remix the channels.
+        """
+        return pulumi.get(self, "height_trim")
+
+    @_builtins.property
+    @pulumi.getter(name="surroundTrim")
+    def surround_trim(self) -> Optional[_builtins.float]:
+        """
+        Surround dimensional trim. Sets the maximum amount to attenuate the surround channels when the downstream player isn't configured to handle Dolby Digital Plus with Dolby Atmos and must remix the channels.
+        """
+        return pulumi.get(self, "surround_trim")
+
+
+@pulumi.output_type
+class ChannelEac3Settings(dict):
+    """
+    Eac3 Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "attenuationControl":
+            suggest = "attenuation_control"
+        elif key == "bitstreamMode":
+            suggest = "bitstream_mode"
+        elif key == "codingMode":
+            suggest = "coding_mode"
+        elif key == "dcFilter":
+            suggest = "dc_filter"
+        elif key == "drcLine":
+            suggest = "drc_line"
+        elif key == "drcRf":
+            suggest = "drc_rf"
+        elif key == "lfeControl":
+            suggest = "lfe_control"
+        elif key == "lfeFilter":
+            suggest = "lfe_filter"
+        elif key == "loRoCenterMixLevel":
+            suggest = "lo_ro_center_mix_level"
+        elif key == "loRoSurroundMixLevel":
+            suggest = "lo_ro_surround_mix_level"
+        elif key == "ltRtCenterMixLevel":
+            suggest = "lt_rt_center_mix_level"
+        elif key == "ltRtSurroundMixLevel":
+            suggest = "lt_rt_surround_mix_level"
+        elif key == "metadataControl":
+            suggest = "metadata_control"
+        elif key == "passthroughControl":
+            suggest = "passthrough_control"
+        elif key == "phaseControl":
+            suggest = "phase_control"
+        elif key == "stereoDownmix":
+            suggest = "stereo_downmix"
+        elif key == "surroundExMode":
+            suggest = "surround_ex_mode"
+        elif key == "surroundMode":
+            suggest = "surround_mode"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelEac3Settings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelEac3Settings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelEac3Settings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 attenuation_control: Optional[_builtins.str] = None,
+                 bitrate: Optional[_builtins.float] = None,
+                 bitstream_mode: Optional[_builtins.str] = None,
+                 coding_mode: Optional[_builtins.str] = None,
+                 dc_filter: Optional[_builtins.str] = None,
+                 dialnorm: Optional[_builtins.int] = None,
+                 drc_line: Optional[_builtins.str] = None,
+                 drc_rf: Optional[_builtins.str] = None,
+                 lfe_control: Optional[_builtins.str] = None,
+                 lfe_filter: Optional[_builtins.str] = None,
+                 lo_ro_center_mix_level: Optional[_builtins.float] = None,
+                 lo_ro_surround_mix_level: Optional[_builtins.float] = None,
+                 lt_rt_center_mix_level: Optional[_builtins.float] = None,
+                 lt_rt_surround_mix_level: Optional[_builtins.float] = None,
+                 metadata_control: Optional[_builtins.str] = None,
+                 passthrough_control: Optional[_builtins.str] = None,
+                 phase_control: Optional[_builtins.str] = None,
+                 stereo_downmix: Optional[_builtins.str] = None,
+                 surround_ex_mode: Optional[_builtins.str] = None,
+                 surround_mode: Optional[_builtins.str] = None):
+        """
+        Eac3 Settings
+
+        :param _builtins.str attenuation_control: When set to attenuate3Db, applies a 3 dB attenuation to the surround channels. Only used for 3/2 coding mode.
+        :param _builtins.float bitrate: Average bitrate in bits/second. Valid bitrates depend on the coding mode.
+        :param _builtins.str bitstream_mode: Specifies the bitstream mode (bsmod) for the emitted E-AC-3 stream. See ATSC A/52-2012 (Annex E) for background on these values.
+        :param _builtins.str coding_mode: Dolby Digital Plus coding mode. Determines number of channels.
+        :param _builtins.str dc_filter: When set to enabled, activates a DC highpass filter for all input channels.
+        :param _builtins.int dialnorm: Sets the dialnorm for the output. If blank and input audio is Dolby Digital Plus, dialnorm will be passed through.
+        :param _builtins.str drc_line: Sets the Dolby dynamic range compression profile.
+        :param _builtins.str drc_rf: Sets the profile for heavy Dolby dynamic range compression, ensures that the instantaneous signal peaks do not exceed specified levels.
+        :param _builtins.str lfe_control: When encoding 3/2 audio, setting to lfe enables the LFE channel
+        :param _builtins.str lfe_filter: When set to enabled, applies a 120Hz lowpass filter to the LFE channel prior to encoding. Only valid with codingMode32 coding mode.
+        :param _builtins.float lo_ro_center_mix_level: Left only/Right only center mix level. Only used for 3/2 coding mode.
+        :param _builtins.float lo_ro_surround_mix_level: Left only/Right only surround mix level. Only used for 3/2 coding mode.
+        :param _builtins.float lt_rt_center_mix_level: Left total/Right total center mix level. Only used for 3/2 coding mode.
+        :param _builtins.float lt_rt_surround_mix_level: Left total/Right total surround mix level. Only used for 3/2 coding mode.
+        :param _builtins.str metadata_control: When set to followInput, encoder metadata will be sourced from the DD, DD+, or DolbyE decoder that supplied this audio data. If audio was not supplied from one of these streams, then the static metadata settings will be used.
+        :param _builtins.str passthrough_control: When set to whenPossible, input DD+ audio will be passed through if it is present on the input. This detection is dynamic over the life of the transcode. Inputs that alternate between DD+ and non-DD+ content will have a consistent DD+ output as the system alternates between passthrough and encoding.
+        :param _builtins.str phase_control: When set to shift90Degrees, applies a 90-degree phase shift to the surround channels. Only used for 3/2 coding mode.
+        :param _builtins.str stereo_downmix: Stereo downmix preference. Only used for 3/2 coding mode.
+        :param _builtins.str surround_ex_mode: When encoding 3/2 audio, sets whether an extra center back surround channel is matrix encoded into the left and right surround channels.
+        :param _builtins.str surround_mode: When encoding 2/0 audio, sets whether Dolby Surround is matrix encoded into the two channels.
+        """
+        if attenuation_control is not None:
+            pulumi.set(__self__, "attenuation_control", attenuation_control)
+        if bitrate is not None:
+            pulumi.set(__self__, "bitrate", bitrate)
+        if bitstream_mode is not None:
+            pulumi.set(__self__, "bitstream_mode", bitstream_mode)
+        if coding_mode is not None:
+            pulumi.set(__self__, "coding_mode", coding_mode)
+        if dc_filter is not None:
+            pulumi.set(__self__, "dc_filter", dc_filter)
+        if dialnorm is not None:
+            pulumi.set(__self__, "dialnorm", dialnorm)
+        if drc_line is not None:
+            pulumi.set(__self__, "drc_line", drc_line)
+        if drc_rf is not None:
+            pulumi.set(__self__, "drc_rf", drc_rf)
+        if lfe_control is not None:
+            pulumi.set(__self__, "lfe_control", lfe_control)
+        if lfe_filter is not None:
+            pulumi.set(__self__, "lfe_filter", lfe_filter)
+        if lo_ro_center_mix_level is not None:
+            pulumi.set(__self__, "lo_ro_center_mix_level", lo_ro_center_mix_level)
+        if lo_ro_surround_mix_level is not None:
+            pulumi.set(__self__, "lo_ro_surround_mix_level", lo_ro_surround_mix_level)
+        if lt_rt_center_mix_level is not None:
+            pulumi.set(__self__, "lt_rt_center_mix_level", lt_rt_center_mix_level)
+        if lt_rt_surround_mix_level is not None:
+            pulumi.set(__self__, "lt_rt_surround_mix_level", lt_rt_surround_mix_level)
+        if metadata_control is not None:
+            pulumi.set(__self__, "metadata_control", metadata_control)
+        if passthrough_control is not None:
+            pulumi.set(__self__, "passthrough_control", passthrough_control)
+        if phase_control is not None:
+            pulumi.set(__self__, "phase_control", phase_control)
+        if stereo_downmix is not None:
+            pulumi.set(__self__, "stereo_downmix", stereo_downmix)
+        if surround_ex_mode is not None:
+            pulumi.set(__self__, "surround_ex_mode", surround_ex_mode)
+        if surround_mode is not None:
+            pulumi.set(__self__, "surround_mode", surround_mode)
+
+    @_builtins.property
+    @pulumi.getter(name="attenuationControl")
+    def attenuation_control(self) -> Optional[_builtins.str]:
+        """
+        When set to attenuate3Db, applies a 3 dB attenuation to the surround channels. Only used for 3/2 coding mode.
+        """
+        return pulumi.get(self, "attenuation_control")
+
+    @_builtins.property
+    @pulumi.getter
+    def bitrate(self) -> Optional[_builtins.float]:
+        """
+        Average bitrate in bits/second. Valid bitrates depend on the coding mode.
+        """
+        return pulumi.get(self, "bitrate")
+
+    @_builtins.property
+    @pulumi.getter(name="bitstreamMode")
+    def bitstream_mode(self) -> Optional[_builtins.str]:
+        """
+        Specifies the bitstream mode (bsmod) for the emitted E-AC-3 stream. See ATSC A/52-2012 (Annex E) for background on these values.
+        """
+        return pulumi.get(self, "bitstream_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="codingMode")
+    def coding_mode(self) -> Optional[_builtins.str]:
+        """
+        Dolby Digital Plus coding mode. Determines number of channels.
+        """
+        return pulumi.get(self, "coding_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="dcFilter")
+    def dc_filter(self) -> Optional[_builtins.str]:
+        """
+        When set to enabled, activates a DC highpass filter for all input channels.
+        """
+        return pulumi.get(self, "dc_filter")
+
+    @_builtins.property
+    @pulumi.getter
+    def dialnorm(self) -> Optional[_builtins.int]:
+        """
+        Sets the dialnorm for the output. If blank and input audio is Dolby Digital Plus, dialnorm will be passed through.
+        """
+        return pulumi.get(self, "dialnorm")
+
+    @_builtins.property
+    @pulumi.getter(name="drcLine")
+    def drc_line(self) -> Optional[_builtins.str]:
+        """
+        Sets the Dolby dynamic range compression profile.
+        """
+        return pulumi.get(self, "drc_line")
+
+    @_builtins.property
+    @pulumi.getter(name="drcRf")
+    def drc_rf(self) -> Optional[_builtins.str]:
+        """
+        Sets the profile for heavy Dolby dynamic range compression, ensures that the instantaneous signal peaks do not exceed specified levels.
+        """
+        return pulumi.get(self, "drc_rf")
+
+    @_builtins.property
+    @pulumi.getter(name="lfeControl")
+    def lfe_control(self) -> Optional[_builtins.str]:
+        """
+        When encoding 3/2 audio, setting to lfe enables the LFE channel
+        """
+        return pulumi.get(self, "lfe_control")
+
+    @_builtins.property
+    @pulumi.getter(name="lfeFilter")
+    def lfe_filter(self) -> Optional[_builtins.str]:
+        """
+        When set to enabled, applies a 120Hz lowpass filter to the LFE channel prior to encoding. Only valid with codingMode32 coding mode.
+        """
+        return pulumi.get(self, "lfe_filter")
+
+    @_builtins.property
+    @pulumi.getter(name="loRoCenterMixLevel")
+    def lo_ro_center_mix_level(self) -> Optional[_builtins.float]:
+        """
+        Left only/Right only center mix level. Only used for 3/2 coding mode.
+        """
+        return pulumi.get(self, "lo_ro_center_mix_level")
+
+    @_builtins.property
+    @pulumi.getter(name="loRoSurroundMixLevel")
+    def lo_ro_surround_mix_level(self) -> Optional[_builtins.float]:
+        """
+        Left only/Right only surround mix level. Only used for 3/2 coding mode.
+        """
+        return pulumi.get(self, "lo_ro_surround_mix_level")
+
+    @_builtins.property
+    @pulumi.getter(name="ltRtCenterMixLevel")
+    def lt_rt_center_mix_level(self) -> Optional[_builtins.float]:
+        """
+        Left total/Right total center mix level. Only used for 3/2 coding mode.
+        """
+        return pulumi.get(self, "lt_rt_center_mix_level")
+
+    @_builtins.property
+    @pulumi.getter(name="ltRtSurroundMixLevel")
+    def lt_rt_surround_mix_level(self) -> Optional[_builtins.float]:
+        """
+        Left total/Right total surround mix level. Only used for 3/2 coding mode.
+        """
+        return pulumi.get(self, "lt_rt_surround_mix_level")
+
+    @_builtins.property
+    @pulumi.getter(name="metadataControl")
+    def metadata_control(self) -> Optional[_builtins.str]:
+        """
+        When set to followInput, encoder metadata will be sourced from the DD, DD+, or DolbyE decoder that supplied this audio data. If audio was not supplied from one of these streams, then the static metadata settings will be used.
+        """
+        return pulumi.get(self, "metadata_control")
+
+    @_builtins.property
+    @pulumi.getter(name="passthroughControl")
+    def passthrough_control(self) -> Optional[_builtins.str]:
+        """
+        When set to whenPossible, input DD+ audio will be passed through if it is present on the input. This detection is dynamic over the life of the transcode. Inputs that alternate between DD+ and non-DD+ content will have a consistent DD+ output as the system alternates between passthrough and encoding.
+        """
+        return pulumi.get(self, "passthrough_control")
+
+    @_builtins.property
+    @pulumi.getter(name="phaseControl")
+    def phase_control(self) -> Optional[_builtins.str]:
+        """
+        When set to shift90Degrees, applies a 90-degree phase shift to the surround channels. Only used for 3/2 coding mode.
+        """
+        return pulumi.get(self, "phase_control")
+
+    @_builtins.property
+    @pulumi.getter(name="stereoDownmix")
+    def stereo_downmix(self) -> Optional[_builtins.str]:
+        """
+        Stereo downmix preference. Only used for 3/2 coding mode.
+        """
+        return pulumi.get(self, "stereo_downmix")
+
+    @_builtins.property
+    @pulumi.getter(name="surroundExMode")
+    def surround_ex_mode(self) -> Optional[_builtins.str]:
+        """
+        When encoding 3/2 audio, sets whether an extra center back surround channel is matrix encoded into the left and right surround channels.
+        """
+        return pulumi.get(self, "surround_ex_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="surroundMode")
+    def surround_mode(self) -> Optional[_builtins.str]:
+        """
+        When encoding 2/0 audio, sets whether Dolby Surround is matrix encoded into the two channels.
+        """
+        return pulumi.get(self, "surround_mode")
+
+
+@pulumi.output_type
+class ChannelEbuTtDDestinationSettings(dict):
+    """
+    Ebu Tt DDestination Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "copyrightHolder":
+            suggest = "copyright_holder"
+        elif key == "defaultFontSize":
+            suggest = "default_font_size"
+        elif key == "defaultLineHeight":
+            suggest = "default_line_height"
+        elif key == "fillLineGap":
+            suggest = "fill_line_gap"
+        elif key == "fontFamily":
+            suggest = "font_family"
+        elif key == "styleControl":
+            suggest = "style_control"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelEbuTtDDestinationSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelEbuTtDDestinationSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelEbuTtDDestinationSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 copyright_holder: Optional[_builtins.str] = None,
+                 default_font_size: Optional[_builtins.int] = None,
+                 default_line_height: Optional[_builtins.int] = None,
+                 fill_line_gap: Optional[_builtins.str] = None,
+                 font_family: Optional[_builtins.str] = None,
+                 style_control: Optional[_builtins.str] = None):
+        """
+        Ebu Tt DDestination Settings
+
+        :param _builtins.str copyright_holder: Complete this field if you want to include the name of the copyright holder in the copyright tag in the captions metadata.
+        :param _builtins.int default_font_size: Specifies the default font size as a percentage of the computed cell size. Valid only if the defaultLineHeight is also set. If you leave this field empty, the default font size is 80% of the cell size.
+        :param _builtins.int default_line_height: Documentation update needed
+        :param _builtins.str fill_line_gap: Specifies how to handle the gap between the lines (in multi-line captions). ENABLED: Fill with the captions background color (as specified in the input captions). DISABLED: Leave the gap unfilled
+        :param _builtins.str font_family: Specifies the font family to include in the font data attached to the EBU-TT captions. Valid only if style_control is set to include. (If style_control is set to exclude, the font family is always set to monospaced.) Enter a list of font families, as a comma-separated list of font names, in order of preference. The name can be a font family (such as Arial), or a generic font family (such as serif), or default (to let the downstream player choose the font). Or leave blank to set the family to monospace. Note that you can specify only the font family. All other style information (color, bold, position and so on) is copied from the input captions. The size is always set to 100% to allow the downstream player to choose the size.
+        :param _builtins.str style_control: Specifies the style information to include in the font data that is attached to the EBU-TT captions. INCLUDE: Take the style information from the source captions and include that information in the font data attached to the EBU-TT captions. This option is valid only if the source captions are Embedded or Teletext. EXCLUDE: Set the font family to monospaced. Do not include any other style information.
+        """
+        if copyright_holder is not None:
+            pulumi.set(__self__, "copyright_holder", copyright_holder)
+        if default_font_size is not None:
+            pulumi.set(__self__, "default_font_size", default_font_size)
+        if default_line_height is not None:
+            pulumi.set(__self__, "default_line_height", default_line_height)
+        if fill_line_gap is not None:
+            pulumi.set(__self__, "fill_line_gap", fill_line_gap)
+        if font_family is not None:
+            pulumi.set(__self__, "font_family", font_family)
+        if style_control is not None:
+            pulumi.set(__self__, "style_control", style_control)
+
+    @_builtins.property
+    @pulumi.getter(name="copyrightHolder")
+    def copyright_holder(self) -> Optional[_builtins.str]:
+        """
+        Complete this field if you want to include the name of the copyright holder in the copyright tag in the captions metadata.
+        """
+        return pulumi.get(self, "copyright_holder")
+
+    @_builtins.property
+    @pulumi.getter(name="defaultFontSize")
+    def default_font_size(self) -> Optional[_builtins.int]:
+        """
+        Specifies the default font size as a percentage of the computed cell size. Valid only if the defaultLineHeight is also set. If you leave this field empty, the default font size is 80% of the cell size.
+        """
+        return pulumi.get(self, "default_font_size")
+
+    @_builtins.property
+    @pulumi.getter(name="defaultLineHeight")
+    def default_line_height(self) -> Optional[_builtins.int]:
+        """
+        Documentation update needed
+        """
+        return pulumi.get(self, "default_line_height")
+
+    @_builtins.property
+    @pulumi.getter(name="fillLineGap")
+    def fill_line_gap(self) -> Optional[_builtins.str]:
+        """
+        Specifies how to handle the gap between the lines (in multi-line captions). ENABLED: Fill with the captions background color (as specified in the input captions). DISABLED: Leave the gap unfilled
+        """
+        return pulumi.get(self, "fill_line_gap")
+
+    @_builtins.property
+    @pulumi.getter(name="fontFamily")
+    def font_family(self) -> Optional[_builtins.str]:
+        """
+        Specifies the font family to include in the font data attached to the EBU-TT captions. Valid only if style_control is set to include. (If style_control is set to exclude, the font family is always set to monospaced.) Enter a list of font families, as a comma-separated list of font names, in order of preference. The name can be a font family (such as Arial), or a generic font family (such as serif), or default (to let the downstream player choose the font). Or leave blank to set the family to monospace. Note that you can specify only the font family. All other style information (color, bold, position and so on) is copied from the input captions. The size is always set to 100% to allow the downstream player to choose the size.
+        """
+        return pulumi.get(self, "font_family")
+
+    @_builtins.property
+    @pulumi.getter(name="styleControl")
+    def style_control(self) -> Optional[_builtins.str]:
+        """
+        Specifies the style information to include in the font data that is attached to the EBU-TT captions. INCLUDE: Take the style information from the source captions and include that information in the font data attached to the EBU-TT captions. This option is valid only if the source captions are Embedded or Teletext. EXCLUDE: Set the font family to monospaced. Do not include any other style information.
+        """
+        return pulumi.get(self, "style_control")
+
+
+@pulumi.output_type
+class ChannelEgressEndpoint(dict):
+    """
+    Placeholder documentation for ChannelEgressEndpoint
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "sourceIp":
+            suggest = "source_ip"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelEgressEndpoint. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelEgressEndpoint.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelEgressEndpoint.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 source_ip: Optional[_builtins.str] = None):
+        """
+        Placeholder documentation for ChannelEgressEndpoint
+
+        :param _builtins.str source_ip: Public IP of where a channel's output comes from
+        """
+        if source_ip is not None:
+            pulumi.set(__self__, "source_ip", source_ip)
+
+    @_builtins.property
+    @pulumi.getter(name="sourceIp")
+    def source_ip(self) -> Optional[_builtins.str]:
+        """
+        Public IP of where a channel's output comes from
+        """
+        return pulumi.get(self, "source_ip")
+
+
+@pulumi.output_type
+class ChannelEmbeddedCaptionPositionSettings(dict):
+    """
+    Embedded Caption Position Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "yPositionLine":
+            suggest = "y_position_line"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelEmbeddedCaptionPositionSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelEmbeddedCaptionPositionSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelEmbeddedCaptionPositionSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 y_position_line: Optional[_builtins.int] = None):
+        """
+        Embedded Caption Position Settings
+
+        :param _builtins.int y_position_line: Specifies the vertical position of the caption as a row counted from the top of the output. Row 1 is the topmost row. Acceptable values are 1 through 15.
+        """
+        if y_position_line is not None:
+            pulumi.set(__self__, "y_position_line", y_position_line)
+
+    @_builtins.property
+    @pulumi.getter(name="yPositionLine")
+    def y_position_line(self) -> Optional[_builtins.int]:
+        """
+        Specifies the vertical position of the caption as a row counted from the top of the output. Row 1 is the topmost row. Acceptable values are 1 through 15.
+        """
+        return pulumi.get(self, "y_position_line")
+
+
+@pulumi.output_type
+class ChannelEmbeddedDestinationSettings(dict):
+    """
+    Embedded Destination Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "captionServiceChannel":
+            suggest = "caption_service_channel"
+        elif key == "embeddedMode":
+            suggest = "embedded_mode"
+        elif key == "styleControl":
+            suggest = "style_control"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelEmbeddedDestinationSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelEmbeddedDestinationSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelEmbeddedDestinationSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 caption_service_channel: Optional[_builtins.int] = None,
+                 embedded_mode: Optional[_builtins.str] = None,
+                 position: Optional['outputs.ChannelEmbeddedCaptionPositionSettings'] = None,
+                 style_control: Optional[_builtins.str] = None):
+        """
+        Embedded Destination Settings
+
+        :param _builtins.int caption_service_channel: The caption service channel that the embedded encoder writes to. Set it together with EmbeddedMode, and only when the caption source is Teletext, Smart Subtitles or WebVTT. With EMBEDDED_608_ONLY use 1-4. With EMBEDDED_708_ONLY use 1-63. With EMBEDDED_608_AND_708, 1-4 writes both 608 and 708, and 5-63 writes 708 only.
+        :param _builtins.str embedded_mode: Which embedded captions the embedded encoder generates: EMBEDDED_608_ONLY, EMBEDDED_708_ONLY or EMBEDDED_608_AND_708. Set it together with CaptionServiceChannel.
+        :param 'ChannelEmbeddedCaptionPositionSettings' position: Specifies the position of the output captions. Applies only when styleControl is set to manual.
+        :param _builtins.str style_control: Controls the source of position and style information for the output captions.
+               
+               - "passthrough": Carry the caption position and style from the source captions. When the source captions are embedded, SCTE-20, or ancillary, the position and style are preserved exactly. When the source captions are another format, the position and any supported style are carried over.
+               - "manual": Applies the specified styling and positioning. All other styling and positioning is given default values.
+        """
+        if caption_service_channel is not None:
+            pulumi.set(__self__, "caption_service_channel", caption_service_channel)
+        if embedded_mode is not None:
+            pulumi.set(__self__, "embedded_mode", embedded_mode)
+        if position is not None:
+            pulumi.set(__self__, "position", position)
+        if style_control is not None:
+            pulumi.set(__self__, "style_control", style_control)
+
+    @_builtins.property
+    @pulumi.getter(name="captionServiceChannel")
+    def caption_service_channel(self) -> Optional[_builtins.int]:
+        """
+        The caption service channel that the embedded encoder writes to. Set it together with EmbeddedMode, and only when the caption source is Teletext, Smart Subtitles or WebVTT. With EMBEDDED_608_ONLY use 1-4. With EMBEDDED_708_ONLY use 1-63. With EMBEDDED_608_AND_708, 1-4 writes both 608 and 708, and 5-63 writes 708 only.
+        """
+        return pulumi.get(self, "caption_service_channel")
+
+    @_builtins.property
+    @pulumi.getter(name="embeddedMode")
+    def embedded_mode(self) -> Optional[_builtins.str]:
+        """
+        Which embedded captions the embedded encoder generates: EMBEDDED_608_ONLY, EMBEDDED_708_ONLY or EMBEDDED_608_AND_708. Set it together with CaptionServiceChannel.
+        """
+        return pulumi.get(self, "embedded_mode")
+
+    @_builtins.property
+    @pulumi.getter
+    def position(self) -> Optional['outputs.ChannelEmbeddedCaptionPositionSettings']:
+        """
+        Specifies the position of the output captions. Applies only when styleControl is set to manual.
+        """
+        return pulumi.get(self, "position")
+
+    @_builtins.property
+    @pulumi.getter(name="styleControl")
+    def style_control(self) -> Optional[_builtins.str]:
+        """
+        Controls the source of position and style information for the output captions.
+
+        - "passthrough": Carry the caption position and style from the source captions. When the source captions are embedded, SCTE-20, or ancillary, the position and style are preserved exactly. When the source captions are another format, the position and any supported style are carried over.
+        - "manual": Applies the specified styling and positioning. All other styling and positioning is given default values.
+        """
+        return pulumi.get(self, "style_control")
+
+
+@pulumi.output_type
+class ChannelEmbeddedPlusScte20DestinationSettings(dict):
+    """
+    Embedded Plus Scte20 Destination Settings
+    """
+    def __init__(__self__):
+        """
+        Embedded Plus Scte20 Destination Settings
+        """
+        pass
+
+
+@pulumi.output_type
+class ChannelEmbeddedSourceSettings(dict):
+    """
+    Embedded Source Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "convert608To708":
+            suggest = "convert608_to708"
+        elif key == "scte20Detection":
+            suggest = "scte20_detection"
+        elif key == "source608ChannelNumber":
+            suggest = "source608_channel_number"
+        elif key == "source608TrackNumber":
+            suggest = "source608_track_number"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelEmbeddedSourceSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelEmbeddedSourceSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelEmbeddedSourceSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 convert608_to708: Optional[_builtins.str] = None,
+                 scte20_detection: Optional[_builtins.str] = None,
+                 source608_channel_number: Optional[_builtins.int] = None,
+                 source608_track_number: Optional[_builtins.int] = None):
+        """
+        Embedded Source Settings
+
+        :param _builtins.str convert608_to708: If upconvert, 608 data is both passed through via the "608 compatibility bytes" fields of the 708 wrapper as well as translated into 708. 708 data present in the source content will be discarded.
+        :param _builtins.str scte20_detection: Set to "auto" to handle streams with intermittent and/or non-aligned SCTE-20 and Embedded captions.
+        :param _builtins.int source608_channel_number: Specifies the 608/708 channel number within the video track from which to extract captions. Unused for passthrough.
+        :param _builtins.int source608_track_number: This field is unused and deprecated.
+        """
+        if convert608_to708 is not None:
+            pulumi.set(__self__, "convert608_to708", convert608_to708)
+        if scte20_detection is not None:
+            pulumi.set(__self__, "scte20_detection", scte20_detection)
+        if source608_channel_number is not None:
+            pulumi.set(__self__, "source608_channel_number", source608_channel_number)
+        if source608_track_number is not None:
+            pulumi.set(__self__, "source608_track_number", source608_track_number)
+
+    @_builtins.property
+    @pulumi.getter(name="convert608To708")
+    def convert608_to708(self) -> Optional[_builtins.str]:
+        """
+        If upconvert, 608 data is both passed through via the "608 compatibility bytes" fields of the 708 wrapper as well as translated into 708. 708 data present in the source content will be discarded.
+        """
+        return pulumi.get(self, "convert608_to708")
+
+    @_builtins.property
+    @pulumi.getter(name="scte20Detection")
+    def scte20_detection(self) -> Optional[_builtins.str]:
+        """
+        Set to "auto" to handle streams with intermittent and/or non-aligned SCTE-20 and Embedded captions.
+        """
+        return pulumi.get(self, "scte20_detection")
+
+    @_builtins.property
+    @pulumi.getter(name="source608ChannelNumber")
+    def source608_channel_number(self) -> Optional[_builtins.int]:
+        """
+        Specifies the 608/708 channel number within the video track from which to extract captions. Unused for passthrough.
+        """
+        return pulumi.get(self, "source608_channel_number")
+
+    @_builtins.property
+    @pulumi.getter(name="source608TrackNumber")
+    def source608_track_number(self) -> Optional[_builtins.int]:
+        """
+        This field is unused and deprecated.
+        """
+        return pulumi.get(self, "source608_track_number")
+
+
+@pulumi.output_type
+class ChannelEncoderSettings(dict):
+    """
+    Encoder Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "audioDescriptions":
+            suggest = "audio_descriptions"
+        elif key == "availBlanking":
+            suggest = "avail_blanking"
+        elif key == "availConfiguration":
+            suggest = "avail_configuration"
+        elif key == "blackoutSlate":
+            suggest = "blackout_slate"
+        elif key == "captionDescriptions":
+            suggest = "caption_descriptions"
+        elif key == "colorCorrectionSettings":
+            suggest = "color_correction_settings"
+        elif key == "featureActivations":
+            suggest = "feature_activations"
+        elif key == "globalConfiguration":
+            suggest = "global_configuration"
+        elif key == "motionGraphicsConfiguration":
+            suggest = "motion_graphics_configuration"
+        elif key == "nielsenConfiguration":
+            suggest = "nielsen_configuration"
+        elif key == "outputGroups":
+            suggest = "output_groups"
+        elif key == "thumbnailConfiguration":
+            suggest = "thumbnail_configuration"
+        elif key == "timecodeConfig":
+            suggest = "timecode_config"
+        elif key == "videoDescriptions":
+            suggest = "video_descriptions"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelEncoderSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelEncoderSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelEncoderSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 audio_descriptions: Optional[Sequence['outputs.ChannelAudioDescription']] = None,
+                 avail_blanking: Optional['outputs.ChannelAvailBlanking'] = None,
+                 avail_configuration: Optional['outputs.ChannelAvailConfiguration'] = None,
+                 blackout_slate: Optional['outputs.ChannelBlackoutSlate'] = None,
+                 caption_descriptions: Optional[Sequence['outputs.ChannelCaptionDescription']] = None,
+                 color_correction_settings: Optional['outputs.ChannelColorCorrectionSettings'] = None,
+                 feature_activations: Optional['outputs.ChannelFeatureActivations'] = None,
+                 global_configuration: Optional['outputs.ChannelGlobalConfiguration'] = None,
+                 motion_graphics_configuration: Optional['outputs.ChannelMotionGraphicsConfiguration'] = None,
+                 nielsen_configuration: Optional['outputs.ChannelNielsenConfiguration'] = None,
+                 output_groups: Optional[Sequence['outputs.ChannelOutputGroup']] = None,
+                 thumbnail_configuration: Optional['outputs.ChannelThumbnailConfiguration'] = None,
+                 timecode_config: Optional['outputs.ChannelTimecodeConfig'] = None,
+                 video_descriptions: Optional[Sequence['outputs.ChannelVideoDescription']] = None):
+        """
+        Encoder Settings
+
+        :param Sequence['ChannelAudioDescription'] audio_descriptions: Placeholder documentation for __listOfAudioDescription
+        :param 'ChannelAvailBlanking' avail_blanking: Settings for ad avail blanking.
+        :param 'ChannelAvailConfiguration' avail_configuration: Event-wide configuration settings for ad avail insertion.
+        :param 'ChannelBlackoutSlate' blackout_slate: Settings for blackout slate.
+        :param Sequence['ChannelCaptionDescription'] caption_descriptions: Settings for caption decriptions
+        :param 'ChannelColorCorrectionSettings' color_correction_settings: Color Correction Settings
+        :param 'ChannelFeatureActivations' feature_activations: Feature Activations
+        :param 'ChannelGlobalConfiguration' global_configuration: Configuration settings that apply to the event as a whole.
+        :param 'ChannelMotionGraphicsConfiguration' motion_graphics_configuration: Settings for motion graphics.
+        :param 'ChannelNielsenConfiguration' nielsen_configuration: Nielsen configuration settings.
+        :param Sequence['ChannelOutputGroup'] output_groups: Placeholder documentation for __listOfOutputGroup
+        :param 'ChannelThumbnailConfiguration' thumbnail_configuration: Thumbnail configuration settings.
+        :param 'ChannelTimecodeConfig' timecode_config: Contains settings used to acquire and adjust timecode information from inputs.
+        :param Sequence['ChannelVideoDescription'] video_descriptions: Placeholder documentation for __listOfVideoDescription
+        """
+        if audio_descriptions is not None:
+            pulumi.set(__self__, "audio_descriptions", audio_descriptions)
+        if avail_blanking is not None:
+            pulumi.set(__self__, "avail_blanking", avail_blanking)
+        if avail_configuration is not None:
+            pulumi.set(__self__, "avail_configuration", avail_configuration)
+        if blackout_slate is not None:
+            pulumi.set(__self__, "blackout_slate", blackout_slate)
+        if caption_descriptions is not None:
+            pulumi.set(__self__, "caption_descriptions", caption_descriptions)
+        if color_correction_settings is not None:
+            pulumi.set(__self__, "color_correction_settings", color_correction_settings)
+        if feature_activations is not None:
+            pulumi.set(__self__, "feature_activations", feature_activations)
+        if global_configuration is not None:
+            pulumi.set(__self__, "global_configuration", global_configuration)
+        if motion_graphics_configuration is not None:
+            pulumi.set(__self__, "motion_graphics_configuration", motion_graphics_configuration)
+        if nielsen_configuration is not None:
+            pulumi.set(__self__, "nielsen_configuration", nielsen_configuration)
+        if output_groups is not None:
+            pulumi.set(__self__, "output_groups", output_groups)
+        if thumbnail_configuration is not None:
+            pulumi.set(__self__, "thumbnail_configuration", thumbnail_configuration)
+        if timecode_config is not None:
+            pulumi.set(__self__, "timecode_config", timecode_config)
+        if video_descriptions is not None:
+            pulumi.set(__self__, "video_descriptions", video_descriptions)
+
+    @_builtins.property
+    @pulumi.getter(name="audioDescriptions")
+    def audio_descriptions(self) -> Optional[Sequence['outputs.ChannelAudioDescription']]:
+        """
+        Placeholder documentation for __listOfAudioDescription
+        """
+        return pulumi.get(self, "audio_descriptions")
+
+    @_builtins.property
+    @pulumi.getter(name="availBlanking")
+    def avail_blanking(self) -> Optional['outputs.ChannelAvailBlanking']:
+        """
+        Settings for ad avail blanking.
+        """
+        return pulumi.get(self, "avail_blanking")
+
+    @_builtins.property
+    @pulumi.getter(name="availConfiguration")
+    def avail_configuration(self) -> Optional['outputs.ChannelAvailConfiguration']:
+        """
+        Event-wide configuration settings for ad avail insertion.
+        """
+        return pulumi.get(self, "avail_configuration")
+
+    @_builtins.property
+    @pulumi.getter(name="blackoutSlate")
+    def blackout_slate(self) -> Optional['outputs.ChannelBlackoutSlate']:
+        """
+        Settings for blackout slate.
+        """
+        return pulumi.get(self, "blackout_slate")
+
+    @_builtins.property
+    @pulumi.getter(name="captionDescriptions")
+    def caption_descriptions(self) -> Optional[Sequence['outputs.ChannelCaptionDescription']]:
+        """
+        Settings for caption decriptions
+        """
+        return pulumi.get(self, "caption_descriptions")
+
+    @_builtins.property
+    @pulumi.getter(name="colorCorrectionSettings")
+    def color_correction_settings(self) -> Optional['outputs.ChannelColorCorrectionSettings']:
+        """
+        Color Correction Settings
+        """
+        return pulumi.get(self, "color_correction_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="featureActivations")
+    def feature_activations(self) -> Optional['outputs.ChannelFeatureActivations']:
+        """
+        Feature Activations
+        """
+        return pulumi.get(self, "feature_activations")
+
+    @_builtins.property
+    @pulumi.getter(name="globalConfiguration")
+    def global_configuration(self) -> Optional['outputs.ChannelGlobalConfiguration']:
+        """
+        Configuration settings that apply to the event as a whole.
+        """
+        return pulumi.get(self, "global_configuration")
+
+    @_builtins.property
+    @pulumi.getter(name="motionGraphicsConfiguration")
+    def motion_graphics_configuration(self) -> Optional['outputs.ChannelMotionGraphicsConfiguration']:
+        """
+        Settings for motion graphics.
+        """
+        return pulumi.get(self, "motion_graphics_configuration")
+
+    @_builtins.property
+    @pulumi.getter(name="nielsenConfiguration")
+    def nielsen_configuration(self) -> Optional['outputs.ChannelNielsenConfiguration']:
+        """
+        Nielsen configuration settings.
+        """
+        return pulumi.get(self, "nielsen_configuration")
+
+    @_builtins.property
+    @pulumi.getter(name="outputGroups")
+    def output_groups(self) -> Optional[Sequence['outputs.ChannelOutputGroup']]:
+        """
+        Placeholder documentation for __listOfOutputGroup
+        """
+        return pulumi.get(self, "output_groups")
+
+    @_builtins.property
+    @pulumi.getter(name="thumbnailConfiguration")
+    def thumbnail_configuration(self) -> Optional['outputs.ChannelThumbnailConfiguration']:
+        """
+        Thumbnail configuration settings.
+        """
+        return pulumi.get(self, "thumbnail_configuration")
+
+    @_builtins.property
+    @pulumi.getter(name="timecodeConfig")
+    def timecode_config(self) -> Optional['outputs.ChannelTimecodeConfig']:
+        """
+        Contains settings used to acquire and adjust timecode information from inputs.
+        """
+        return pulumi.get(self, "timecode_config")
+
+    @_builtins.property
+    @pulumi.getter(name="videoDescriptions")
+    def video_descriptions(self) -> Optional[Sequence['outputs.ChannelVideoDescription']]:
+        """
+        Placeholder documentation for __listOfVideoDescription
+        """
+        return pulumi.get(self, "video_descriptions")
+
+
+@pulumi.output_type
+class ChannelEngineVersionRequest(dict):
+    """
+    The engine version to use for the channel. MediaLive accepts only Version here; the expiration date is read-only, and is reported in PipelineDetails while the channel is running.
+    """
+    def __init__(__self__, *,
+                 version: Optional[_builtins.str] = None):
+        """
+        The engine version to use for the channel. MediaLive accepts only Version here; the expiration date is read-only, and is reported in PipelineDetails while the channel is running.
+
+        :param _builtins.str version: The build identifier of the engine version to use for this channel. Specify 'DEFAULT' to reset to the default version.
+        """
+        if version is not None:
+            pulumi.set(__self__, "version", version)
+
+    @_builtins.property
+    @pulumi.getter
+    def version(self) -> Optional[_builtins.str]:
+        """
+        The build identifier of the engine version to use for this channel. Specify 'DEFAULT' to reset to the default version.
+        """
+        return pulumi.get(self, "version")
+
+
+@pulumi.output_type
+class ChannelEngineVersionResponse(dict):
+    """
+    The engine version a channel pipeline is running, as reported by MediaLive.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "expirationDate":
+            suggest = "expiration_date"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelEngineVersionResponse. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelEngineVersionResponse.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelEngineVersionResponse.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 expiration_date: Optional[_builtins.str] = None,
+                 version: Optional[_builtins.str] = None):
+        """
+        The engine version a channel pipeline is running, as reported by MediaLive.
+
+        :param _builtins.str expiration_date: The UTC time when the version expires.
+        :param _builtins.str version: The build identifier for this version of the channel version.
+        """
+        if expiration_date is not None:
+            pulumi.set(__self__, "expiration_date", expiration_date)
+        if version is not None:
+            pulumi.set(__self__, "version", version)
+
+    @_builtins.property
+    @pulumi.getter(name="expirationDate")
+    def expiration_date(self) -> Optional[_builtins.str]:
+        """
+        The UTC time when the version expires.
+        """
+        return pulumi.get(self, "expiration_date")
+
+    @_builtins.property
+    @pulumi.getter
+    def version(self) -> Optional[_builtins.str]:
+        """
+        The build identifier for this version of the channel version.
+        """
+        return pulumi.get(self, "version")
+
+
+@pulumi.output_type
+class ChannelEpochLockingSettings(dict):
+    """
+    Epoch Locking Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "customEpoch":
+            suggest = "custom_epoch"
+        elif key == "jamSyncTime":
+            suggest = "jam_sync_time"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelEpochLockingSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelEpochLockingSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelEpochLockingSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 custom_epoch: Optional[_builtins.str] = None,
+                 jam_sync_time: Optional[_builtins.str] = None):
+        """
+        Epoch Locking Settings
+
+        :param _builtins.str custom_epoch: Optional. Enter a value here to use a custom epoch, instead of the standard epoch (which started at 1970-01-01T00:00:00 UTC). Specify the start time of the custom epoch, in YYYY-MM-DDTHH:MM:SS in UTC. The time must be 2000-01-01T00:00:00 or later. Always set the MM:SS portion to 00:00.
+        :param _builtins.str jam_sync_time: Optional. Enter a time for the jam sync. The default is midnight UTC. When epoch locking is enabled, MediaLive performs a daily jam sync on every output encode to ensure timecodes don’t diverge from the wall clock. The jam sync applies only to encodes with frame rate of 29.97 or 59.94 FPS. To override, enter a time in HH:MM:SS in UTC. Always set the MM:SS portion to 00:00.
+        """
+        if custom_epoch is not None:
+            pulumi.set(__self__, "custom_epoch", custom_epoch)
+        if jam_sync_time is not None:
+            pulumi.set(__self__, "jam_sync_time", jam_sync_time)
+
+    @_builtins.property
+    @pulumi.getter(name="customEpoch")
+    def custom_epoch(self) -> Optional[_builtins.str]:
+        """
+        Optional. Enter a value here to use a custom epoch, instead of the standard epoch (which started at 1970-01-01T00:00:00 UTC). Specify the start time of the custom epoch, in YYYY-MM-DDTHH:MM:SS in UTC. The time must be 2000-01-01T00:00:00 or later. Always set the MM:SS portion to 00:00.
+        """
+        return pulumi.get(self, "custom_epoch")
+
+    @_builtins.property
+    @pulumi.getter(name="jamSyncTime")
+    def jam_sync_time(self) -> Optional[_builtins.str]:
+        """
+        Optional. Enter a time for the jam sync. The default is midnight UTC. When epoch locking is enabled, MediaLive performs a daily jam sync on every output encode to ensure timecodes don’t diverge from the wall clock. The jam sync applies only to encodes with frame rate of 29.97 or 59.94 FPS. To override, enter a time in HH:MM:SS in UTC. Always set the MM:SS portion to 00:00.
+        """
+        return pulumi.get(self, "jam_sync_time")
+
+
+@pulumi.output_type
+class ChannelEsam(dict):
+    """
+    Esam
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "acquisitionPointId":
+            suggest = "acquisition_point_id"
+        elif key == "adAvailOffset":
+            suggest = "ad_avail_offset"
+        elif key == "passwordParam":
+            suggest = "password_param"
+        elif key == "poisEndpoint":
+            suggest = "pois_endpoint"
+        elif key == "zoneIdentity":
+            suggest = "zone_identity"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelEsam. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelEsam.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelEsam.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 acquisition_point_id: Optional[_builtins.str] = None,
+                 ad_avail_offset: Optional[_builtins.int] = None,
+                 password_param: Optional[_builtins.str] = None,
+                 pois_endpoint: Optional[_builtins.str] = None,
+                 username: Optional[_builtins.str] = None,
+                 zone_identity: Optional[_builtins.str] = None):
+        """
+        Esam
+
+        :param _builtins.str acquisition_point_id: Sent as acquisitionPointIdentity to identify the MediaLive channel to the POIS.
+        :param _builtins.int ad_avail_offset: When specified, this offset (in milliseconds) is added to the input Ad Avail PTS time. This only applies to embedded SCTE 104/35 messages and does not apply to OOB messages.
+        :param _builtins.str password_param: Documentation update needed
+        :param _builtins.str pois_endpoint: The URL of the signal conditioner endpoint on the Placement Opportunity Information System (POIS). MediaLive sends SignalProcessingEvents here when SCTE-35 messages are read.
+        :param _builtins.str username: Documentation update needed
+        :param _builtins.str zone_identity: Optional data sent as zoneIdentity to identify the MediaLive channel to the POIS.
+        """
+        if acquisition_point_id is not None:
+            pulumi.set(__self__, "acquisition_point_id", acquisition_point_id)
+        if ad_avail_offset is not None:
+            pulumi.set(__self__, "ad_avail_offset", ad_avail_offset)
+        if password_param is not None:
+            pulumi.set(__self__, "password_param", password_param)
+        if pois_endpoint is not None:
+            pulumi.set(__self__, "pois_endpoint", pois_endpoint)
+        if username is not None:
+            pulumi.set(__self__, "username", username)
+        if zone_identity is not None:
+            pulumi.set(__self__, "zone_identity", zone_identity)
+
+    @_builtins.property
+    @pulumi.getter(name="acquisitionPointId")
+    def acquisition_point_id(self) -> Optional[_builtins.str]:
+        """
+        Sent as acquisitionPointIdentity to identify the MediaLive channel to the POIS.
+        """
+        return pulumi.get(self, "acquisition_point_id")
+
+    @_builtins.property
+    @pulumi.getter(name="adAvailOffset")
+    def ad_avail_offset(self) -> Optional[_builtins.int]:
+        """
+        When specified, this offset (in milliseconds) is added to the input Ad Avail PTS time. This only applies to embedded SCTE 104/35 messages and does not apply to OOB messages.
+        """
+        return pulumi.get(self, "ad_avail_offset")
+
+    @_builtins.property
+    @pulumi.getter(name="passwordParam")
+    def password_param(self) -> Optional[_builtins.str]:
+        """
+        Documentation update needed
+        """
+        return pulumi.get(self, "password_param")
+
+    @_builtins.property
+    @pulumi.getter(name="poisEndpoint")
+    def pois_endpoint(self) -> Optional[_builtins.str]:
+        """
+        The URL of the signal conditioner endpoint on the Placement Opportunity Information System (POIS). MediaLive sends SignalProcessingEvents here when SCTE-35 messages are read.
+        """
+        return pulumi.get(self, "pois_endpoint")
+
+    @_builtins.property
+    @pulumi.getter
+    def username(self) -> Optional[_builtins.str]:
+        """
+        Documentation update needed
+        """
+        return pulumi.get(self, "username")
+
+    @_builtins.property
+    @pulumi.getter(name="zoneIdentity")
+    def zone_identity(self) -> Optional[_builtins.str]:
+        """
+        Optional data sent as zoneIdentity to identify the MediaLive channel to the POIS.
+        """
+        return pulumi.get(self, "zone_identity")
+
+
+@pulumi.output_type
+class ChannelFailoverCondition(dict):
+    """
+    Failover Condition settings. There can be multiple failover conditions inside AutomaticInputFailoverSettings.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "failoverConditionSettings":
+            suggest = "failover_condition_settings"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelFailoverCondition. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelFailoverCondition.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelFailoverCondition.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 failover_condition_settings: Optional['outputs.ChannelFailoverConditionSettings'] = None):
+        """
+        Failover Condition settings. There can be multiple failover conditions inside AutomaticInputFailoverSettings.
+
+        :param 'ChannelFailoverConditionSettings' failover_condition_settings: Failover condition type-specific settings.
+        """
+        if failover_condition_settings is not None:
+            pulumi.set(__self__, "failover_condition_settings", failover_condition_settings)
+
+    @_builtins.property
+    @pulumi.getter(name="failoverConditionSettings")
+    def failover_condition_settings(self) -> Optional['outputs.ChannelFailoverConditionSettings']:
+        """
+        Failover condition type-specific settings.
+        """
+        return pulumi.get(self, "failover_condition_settings")
+
+
+@pulumi.output_type
+class ChannelFailoverConditionSettings(dict):
+    """
+    Settings for one failover condition.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "audioSilenceSettings":
+            suggest = "audio_silence_settings"
+        elif key == "inputLossSettings":
+            suggest = "input_loss_settings"
+        elif key == "videoBlackSettings":
+            suggest = "video_black_settings"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelFailoverConditionSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelFailoverConditionSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelFailoverConditionSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 audio_silence_settings: Optional['outputs.ChannelAudioSilenceFailoverSettings'] = None,
+                 input_loss_settings: Optional['outputs.ChannelInputLossFailoverSettings'] = None,
+                 video_black_settings: Optional['outputs.ChannelVideoBlackFailoverSettings'] = None):
+        """
+        Settings for one failover condition.
+
+        :param 'ChannelAudioSilenceFailoverSettings' audio_silence_settings: MediaLive will perform a failover if the specified audio selector is silent for the specified period.
+        :param 'ChannelInputLossFailoverSettings' input_loss_settings: MediaLive will perform a failover if content is not detected in this input for the specified period.
+        :param 'ChannelVideoBlackFailoverSettings' video_black_settings: MediaLive will perform a failover if content is considered black for the specified period.
+        """
+        if audio_silence_settings is not None:
+            pulumi.set(__self__, "audio_silence_settings", audio_silence_settings)
+        if input_loss_settings is not None:
+            pulumi.set(__self__, "input_loss_settings", input_loss_settings)
+        if video_black_settings is not None:
+            pulumi.set(__self__, "video_black_settings", video_black_settings)
+
+    @_builtins.property
+    @pulumi.getter(name="audioSilenceSettings")
+    def audio_silence_settings(self) -> Optional['outputs.ChannelAudioSilenceFailoverSettings']:
+        """
+        MediaLive will perform a failover if the specified audio selector is silent for the specified period.
+        """
+        return pulumi.get(self, "audio_silence_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="inputLossSettings")
+    def input_loss_settings(self) -> Optional['outputs.ChannelInputLossFailoverSettings']:
+        """
+        MediaLive will perform a failover if content is not detected in this input for the specified period.
+        """
+        return pulumi.get(self, "input_loss_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="videoBlackSettings")
+    def video_black_settings(self) -> Optional['outputs.ChannelVideoBlackFailoverSettings']:
+        """
+        MediaLive will perform a failover if content is considered black for the specified period.
+        """
+        return pulumi.get(self, "video_black_settings")
+
+
+@pulumi.output_type
+class ChannelFeatureActivations(dict):
+    """
+    Feature Activations
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "inputPrepareScheduleActions":
+            suggest = "input_prepare_schedule_actions"
+        elif key == "outputStaticImageOverlayScheduleActions":
+            suggest = "output_static_image_overlay_schedule_actions"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelFeatureActivations. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelFeatureActivations.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelFeatureActivations.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 input_prepare_schedule_actions: Optional[_builtins.str] = None,
+                 output_static_image_overlay_schedule_actions: Optional[_builtins.str] = None):
+        """
+        Feature Activations
+
+        :param _builtins.str input_prepare_schedule_actions: Enables the Input Prepare feature. You can create Input Prepare actions in the schedule only if this feature is enabled.
+               If you disable the feature on an existing schedule, make sure that you first delete all input prepare actions from the schedule.
+        :param _builtins.str output_static_image_overlay_schedule_actions: Enables the output static image overlay feature. Enabling this feature allows you to send channel schedule updates
+               to display/clear/modify image overlays on an output-by-output bases.
+        """
+        if input_prepare_schedule_actions is not None:
+            pulumi.set(__self__, "input_prepare_schedule_actions", input_prepare_schedule_actions)
+        if output_static_image_overlay_schedule_actions is not None:
+            pulumi.set(__self__, "output_static_image_overlay_schedule_actions", output_static_image_overlay_schedule_actions)
+
+    @_builtins.property
+    @pulumi.getter(name="inputPrepareScheduleActions")
+    def input_prepare_schedule_actions(self) -> Optional[_builtins.str]:
+        """
+        Enables the Input Prepare feature. You can create Input Prepare actions in the schedule only if this feature is enabled.
+        If you disable the feature on an existing schedule, make sure that you first delete all input prepare actions from the schedule.
+        """
+        return pulumi.get(self, "input_prepare_schedule_actions")
+
+    @_builtins.property
+    @pulumi.getter(name="outputStaticImageOverlayScheduleActions")
+    def output_static_image_overlay_schedule_actions(self) -> Optional[_builtins.str]:
+        """
+        Enables the output static image overlay feature. Enabling this feature allows you to send channel schedule updates
+        to display/clear/modify image overlays on an output-by-output bases.
+        """
+        return pulumi.get(self, "output_static_image_overlay_schedule_actions")
+
+
+@pulumi.output_type
+class ChannelFecOutputSettings(dict):
+    """
+    Fec Output Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "columnDepth":
+            suggest = "column_depth"
+        elif key == "includeFec":
+            suggest = "include_fec"
+        elif key == "rowLength":
+            suggest = "row_length"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelFecOutputSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelFecOutputSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelFecOutputSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 column_depth: Optional[_builtins.int] = None,
+                 include_fec: Optional[_builtins.str] = None,
+                 row_length: Optional[_builtins.int] = None):
+        """
+        Fec Output Settings
+
+        :param _builtins.int column_depth: Parameter D from SMPTE 2022-1. The height of the FEC protection matrix.  The number of transport stream packets per column error correction packet. Must be between 4 and 20, inclusive.
+        :param _builtins.str include_fec: Enables column only or column and row based FEC
+        :param _builtins.int row_length: Parameter L from SMPTE 2022-1. The width of the FEC protection matrix.  Must be between 1 and 20, inclusive. If only Column FEC is used, then larger values increase robustness.  If Row FEC is used, then this is the number of transport stream packets per row error correction packet, and the value must be between 4 and 20, inclusive, if includeFec is columnAndRow. If includeFec is column, this value must be 1 to 20, inclusive.
+        """
+        if column_depth is not None:
+            pulumi.set(__self__, "column_depth", column_depth)
+        if include_fec is not None:
+            pulumi.set(__self__, "include_fec", include_fec)
+        if row_length is not None:
+            pulumi.set(__self__, "row_length", row_length)
+
+    @_builtins.property
+    @pulumi.getter(name="columnDepth")
+    def column_depth(self) -> Optional[_builtins.int]:
+        """
+        Parameter D from SMPTE 2022-1. The height of the FEC protection matrix.  The number of transport stream packets per column error correction packet. Must be between 4 and 20, inclusive.
+        """
+        return pulumi.get(self, "column_depth")
+
+    @_builtins.property
+    @pulumi.getter(name="includeFec")
+    def include_fec(self) -> Optional[_builtins.str]:
+        """
+        Enables column only or column and row based FEC
+        """
+        return pulumi.get(self, "include_fec")
+
+    @_builtins.property
+    @pulumi.getter(name="rowLength")
+    def row_length(self) -> Optional[_builtins.int]:
+        """
+        Parameter L from SMPTE 2022-1. The width of the FEC protection matrix.  Must be between 1 and 20, inclusive. If only Column FEC is used, then larger values increase robustness.  If Row FEC is used, then this is the number of transport stream packets per row error correction packet, and the value must be between 4 and 20, inclusive, if includeFec is columnAndRow. If includeFec is column, this value must be 1 to 20, inclusive.
+        """
+        return pulumi.get(self, "row_length")
+
+
+@pulumi.output_type
+class ChannelFmp4HlsSettings(dict):
+    """
+    Fmp4 Hls Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "audioRenditionSets":
+            suggest = "audio_rendition_sets"
+        elif key == "nielsenId3Behavior":
+            suggest = "nielsen_id3_behavior"
+        elif key == "timedMetadataBehavior":
+            suggest = "timed_metadata_behavior"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelFmp4HlsSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelFmp4HlsSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelFmp4HlsSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 audio_rendition_sets: Optional[_builtins.str] = None,
+                 nielsen_id3_behavior: Optional[_builtins.str] = None,
+                 timed_metadata_behavior: Optional[_builtins.str] = None):
+        """
+        Fmp4 Hls Settings
+
+        :param _builtins.str audio_rendition_sets: List all the audio groups that are used with the video output stream. Input all the audio GROUP-IDs that are associated to the video, separate by ','.
+        :param _builtins.str nielsen_id3_behavior: If set to passthrough, Nielsen inaudible tones for media tracking will be detected in the input audio and an equivalent ID3 tag will be inserted in the output.
+        :param _builtins.str timed_metadata_behavior: Set to PASSTHROUGH to enable ID3 metadata insertion. To include metadata, you configure other parameters in the output group or individual outputs, or you add an ID3 action to the channel schedule.
+        """
+        if audio_rendition_sets is not None:
+            pulumi.set(__self__, "audio_rendition_sets", audio_rendition_sets)
+        if nielsen_id3_behavior is not None:
+            pulumi.set(__self__, "nielsen_id3_behavior", nielsen_id3_behavior)
+        if timed_metadata_behavior is not None:
+            pulumi.set(__self__, "timed_metadata_behavior", timed_metadata_behavior)
+
+    @_builtins.property
+    @pulumi.getter(name="audioRenditionSets")
+    def audio_rendition_sets(self) -> Optional[_builtins.str]:
+        """
+        List all the audio groups that are used with the video output stream. Input all the audio GROUP-IDs that are associated to the video, separate by ','.
+        """
+        return pulumi.get(self, "audio_rendition_sets")
+
+    @_builtins.property
+    @pulumi.getter(name="nielsenId3Behavior")
+    def nielsen_id3_behavior(self) -> Optional[_builtins.str]:
+        """
+        If set to passthrough, Nielsen inaudible tones for media tracking will be detected in the input audio and an equivalent ID3 tag will be inserted in the output.
+        """
+        return pulumi.get(self, "nielsen_id3_behavior")
+
+    @_builtins.property
+    @pulumi.getter(name="timedMetadataBehavior")
+    def timed_metadata_behavior(self) -> Optional[_builtins.str]:
+        """
+        Set to PASSTHROUGH to enable ID3 metadata insertion. To include metadata, you configure other parameters in the output group or individual outputs, or you add an ID3 action to the channel schedule.
+        """
+        return pulumi.get(self, "timed_metadata_behavior")
+
+
+@pulumi.output_type
+class ChannelFollowerChannelSettings(dict):
+    """
+    Settings for a follower channel in a linked pair
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "linkedChannelType":
+            suggest = "linked_channel_type"
+        elif key == "primaryChannelArn":
+            suggest = "primary_channel_arn"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelFollowerChannelSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelFollowerChannelSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelFollowerChannelSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 linked_channel_type: Optional[_builtins.str] = None,
+                 primary_channel_arn: Optional[_builtins.str] = None):
+        """
+        Settings for a follower channel in a linked pair
+
+        :param _builtins.str linked_channel_type: Specifies this as a follower channel
+        :param _builtins.str primary_channel_arn: The ARN of the primary channel to follow
+        """
+        if linked_channel_type is not None:
+            pulumi.set(__self__, "linked_channel_type", linked_channel_type)
+        if primary_channel_arn is not None:
+            pulumi.set(__self__, "primary_channel_arn", primary_channel_arn)
+
+    @_builtins.property
+    @pulumi.getter(name="linkedChannelType")
+    def linked_channel_type(self) -> Optional[_builtins.str]:
+        """
+        Specifies this as a follower channel
+        """
+        return pulumi.get(self, "linked_channel_type")
+
+    @_builtins.property
+    @pulumi.getter(name="primaryChannelArn")
+    def primary_channel_arn(self) -> Optional[_builtins.str]:
+        """
+        The ARN of the primary channel to follow
+        """
+        return pulumi.get(self, "primary_channel_arn")
+
+
+@pulumi.output_type
+class ChannelFrameCaptureCdnSettings(dict):
+    """
+    Frame Capture Cdn Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "frameCaptureS3Settings":
+            suggest = "frame_capture_s3_settings"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelFrameCaptureCdnSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelFrameCaptureCdnSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelFrameCaptureCdnSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 frame_capture_s3_settings: Optional['outputs.ChannelFrameCaptureS3Settings'] = None):
+        """
+        Frame Capture Cdn Settings
+
+        :param 'ChannelFrameCaptureS3Settings' frame_capture_s3_settings: Frame Capture S3 Settings
+        """
+        if frame_capture_s3_settings is not None:
+            pulumi.set(__self__, "frame_capture_s3_settings", frame_capture_s3_settings)
+
+    @_builtins.property
+    @pulumi.getter(name="frameCaptureS3Settings")
+    def frame_capture_s3_settings(self) -> Optional['outputs.ChannelFrameCaptureS3Settings']:
+        """
+        Frame Capture S3 Settings
+        """
+        return pulumi.get(self, "frame_capture_s3_settings")
+
+
+@pulumi.output_type
+class ChannelFrameCaptureGroupSettings(dict):
+    """
+    Frame Capture Group Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "frameCaptureCdnSettings":
+            suggest = "frame_capture_cdn_settings"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelFrameCaptureGroupSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelFrameCaptureGroupSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelFrameCaptureGroupSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 destination: Optional['outputs.ChannelOutputLocationRef'] = None,
+                 frame_capture_cdn_settings: Optional['outputs.ChannelFrameCaptureCdnSettings'] = None):
+        """
+        Frame Capture Group Settings
+
+        :param 'ChannelOutputLocationRef' destination: The destination for the frame capture files. Either the URI for an Amazon S3 bucket and object, plus a file name prefix (for example, s3ssl://sportsDelivery/highlights/20180820/curling-) or the URI for a MediaStore container, plus a file name prefix (for example, mediastoressl://sportsDelivery/20180820/curling-). The final file names consist of the prefix from the destination field (for example, "curling-") + name modifier + the counter (5 digits, starting from 00001) + extension (which is always .jpg).  For example, curling-low.00001.jpg
+        :param 'ChannelFrameCaptureCdnSettings' frame_capture_cdn_settings: Parameters that control interactions with the CDN.
+        """
+        if destination is not None:
+            pulumi.set(__self__, "destination", destination)
+        if frame_capture_cdn_settings is not None:
+            pulumi.set(__self__, "frame_capture_cdn_settings", frame_capture_cdn_settings)
+
+    @_builtins.property
+    @pulumi.getter
+    def destination(self) -> Optional['outputs.ChannelOutputLocationRef']:
+        """
+        The destination for the frame capture files. Either the URI for an Amazon S3 bucket and object, plus a file name prefix (for example, s3ssl://sportsDelivery/highlights/20180820/curling-) or the URI for a MediaStore container, plus a file name prefix (for example, mediastoressl://sportsDelivery/20180820/curling-). The final file names consist of the prefix from the destination field (for example, "curling-") + name modifier + the counter (5 digits, starting from 00001) + extension (which is always .jpg).  For example, curling-low.00001.jpg
+        """
+        return pulumi.get(self, "destination")
+
+    @_builtins.property
+    @pulumi.getter(name="frameCaptureCdnSettings")
+    def frame_capture_cdn_settings(self) -> Optional['outputs.ChannelFrameCaptureCdnSettings']:
+        """
+        Parameters that control interactions with the CDN.
+        """
+        return pulumi.get(self, "frame_capture_cdn_settings")
+
+
+@pulumi.output_type
+class ChannelFrameCaptureHlsSettings(dict):
+    """
+    Frame Capture Hls Settings
+    """
+    def __init__(__self__):
+        """
+        Frame Capture Hls Settings
+        """
+        pass
+
+
+@pulumi.output_type
+class ChannelFrameCaptureOutputSettings(dict):
+    """
+    Frame Capture Output Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "nameModifier":
+            suggest = "name_modifier"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelFrameCaptureOutputSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelFrameCaptureOutputSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelFrameCaptureOutputSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 name_modifier: Optional[_builtins.str] = None):
+        """
+        Frame Capture Output Settings
+
+        :param _builtins.str name_modifier: Required if the output group contains more than one output. This modifier forms part of the output file name.
+        """
+        if name_modifier is not None:
+            pulumi.set(__self__, "name_modifier", name_modifier)
+
+    @_builtins.property
+    @pulumi.getter(name="nameModifier")
+    def name_modifier(self) -> Optional[_builtins.str]:
+        """
+        Required if the output group contains more than one output. This modifier forms part of the output file name.
+        """
+        return pulumi.get(self, "name_modifier")
+
+
+@pulumi.output_type
+class ChannelFrameCaptureS3Settings(dict):
+    """
+    Frame Capture S3 Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "cannedAcl":
+            suggest = "canned_acl"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelFrameCaptureS3Settings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelFrameCaptureS3Settings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelFrameCaptureS3Settings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 canned_acl: Optional[_builtins.str] = None):
+        """
+        Frame Capture S3 Settings
+
+        :param _builtins.str canned_acl: Specify the canned ACL to apply to each S3 request. Defaults to none.
+        """
+        if canned_acl is not None:
+            pulumi.set(__self__, "canned_acl", canned_acl)
+
+    @_builtins.property
+    @pulumi.getter(name="cannedAcl")
+    def canned_acl(self) -> Optional[_builtins.str]:
+        """
+        Specify the canned ACL to apply to each S3 request. Defaults to none.
+        """
+        return pulumi.get(self, "canned_acl")
+
+
+@pulumi.output_type
+class ChannelFrameCaptureSettings(dict):
+    """
+    Frame Capture Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "captureInterval":
+            suggest = "capture_interval"
+        elif key == "captureIntervalUnits":
+            suggest = "capture_interval_units"
+        elif key == "timecodeBurninSettings":
+            suggest = "timecode_burnin_settings"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelFrameCaptureSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelFrameCaptureSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelFrameCaptureSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 capture_interval: Optional[_builtins.int] = None,
+                 capture_interval_units: Optional[_builtins.str] = None,
+                 timecode_burnin_settings: Optional['outputs.ChannelTimecodeBurninSettings'] = None):
+        """
+        Frame Capture Settings
+
+        :param _builtins.int capture_interval: The frequency at which to capture frames for inclusion in the output. May be specified in either seconds or milliseconds, as specified by captureIntervalUnits.
+        :param _builtins.str capture_interval_units: Unit for the frame capture interval.
+        :param 'ChannelTimecodeBurninSettings' timecode_burnin_settings: Timecode burn-in settings
+        """
+        if capture_interval is not None:
+            pulumi.set(__self__, "capture_interval", capture_interval)
+        if capture_interval_units is not None:
+            pulumi.set(__self__, "capture_interval_units", capture_interval_units)
+        if timecode_burnin_settings is not None:
+            pulumi.set(__self__, "timecode_burnin_settings", timecode_burnin_settings)
+
+    @_builtins.property
+    @pulumi.getter(name="captureInterval")
+    def capture_interval(self) -> Optional[_builtins.int]:
+        """
+        The frequency at which to capture frames for inclusion in the output. May be specified in either seconds or milliseconds, as specified by captureIntervalUnits.
+        """
+        return pulumi.get(self, "capture_interval")
+
+    @_builtins.property
+    @pulumi.getter(name="captureIntervalUnits")
+    def capture_interval_units(self) -> Optional[_builtins.str]:
+        """
+        Unit for the frame capture interval.
+        """
+        return pulumi.get(self, "capture_interval_units")
+
+    @_builtins.property
+    @pulumi.getter(name="timecodeBurninSettings")
+    def timecode_burnin_settings(self) -> Optional['outputs.ChannelTimecodeBurninSettings']:
+        """
+        Timecode burn-in settings
+        """
+        return pulumi.get(self, "timecode_burnin_settings")
+
+
+@pulumi.output_type
+class ChannelGlobalConfiguration(dict):
+    """
+    Global Configuration
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "initialAudioGain":
+            suggest = "initial_audio_gain"
+        elif key == "inputEndAction":
+            suggest = "input_end_action"
+        elif key == "inputLossBehavior":
+            suggest = "input_loss_behavior"
+        elif key == "outputLockingMode":
+            suggest = "output_locking_mode"
+        elif key == "outputLockingSettings":
+            suggest = "output_locking_settings"
+        elif key == "outputTimingSource":
+            suggest = "output_timing_source"
+        elif key == "supportLowFramerateInputs":
+            suggest = "support_low_framerate_inputs"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelGlobalConfiguration. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelGlobalConfiguration.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelGlobalConfiguration.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 initial_audio_gain: Optional[_builtins.int] = None,
+                 input_end_action: Optional[_builtins.str] = None,
+                 input_loss_behavior: Optional['outputs.ChannelInputLossBehavior'] = None,
+                 output_locking_mode: Optional[_builtins.str] = None,
+                 output_locking_settings: Optional['outputs.ChannelOutputLockingSettings'] = None,
+                 output_timing_source: Optional[_builtins.str] = None,
+                 support_low_framerate_inputs: Optional[_builtins.str] = None):
+        """
+        Global Configuration
+
+        :param _builtins.int initial_audio_gain: Value to set the initial audio gain for the Live Event.
+        :param _builtins.str input_end_action: Indicates the action to take when the current input completes (e.g. end-of-file). When switchAndLoopInputs is configured the encoder will restart at the beginning of the first input.  When "none" is configured the encoder will transcode either black, a solid color, or a user specified slate images per the "Input Loss Behavior" configuration until the next input switch occurs (which is controlled through the Channel Schedule API).
+        :param 'ChannelInputLossBehavior' input_loss_behavior: Settings for system actions when input is lost.
+        :param _builtins.str output_locking_mode: Indicates how MediaLive pipelines are synchronized.
+               
+               PIPELINE_LOCKING - MediaLive will attempt to synchronize the output of each pipeline to the other.
+               EPOCH_LOCKING - MediaLive will attempt to synchronize the output of each pipeline to the Unix epoch.
+               DISABLED - MediaLive will not attempt to synchronize the output of pipelines. We advise against disabling output locking because it has negative side effects in most workflows. For more information, see the section about output locking (pipeline locking) in the Medialive user guide.
+        :param 'ChannelOutputLockingSettings' output_locking_settings: Advanced output locking settings
+        :param _builtins.str output_timing_source: Indicates whether the rate of frames emitted by the Live encoder should be paced by its system clock (which optionally may be locked to another source via NTP) or should be locked to the clock of the source that is providing the input stream.
+        :param _builtins.str support_low_framerate_inputs: Adjusts video input buffer for streams with very low video framerates. This is commonly set to enabled for music channels with less than one video frame per second.
+        """
+        if initial_audio_gain is not None:
+            pulumi.set(__self__, "initial_audio_gain", initial_audio_gain)
+        if input_end_action is not None:
+            pulumi.set(__self__, "input_end_action", input_end_action)
+        if input_loss_behavior is not None:
+            pulumi.set(__self__, "input_loss_behavior", input_loss_behavior)
+        if output_locking_mode is not None:
+            pulumi.set(__self__, "output_locking_mode", output_locking_mode)
+        if output_locking_settings is not None:
+            pulumi.set(__self__, "output_locking_settings", output_locking_settings)
+        if output_timing_source is not None:
+            pulumi.set(__self__, "output_timing_source", output_timing_source)
+        if support_low_framerate_inputs is not None:
+            pulumi.set(__self__, "support_low_framerate_inputs", support_low_framerate_inputs)
+
+    @_builtins.property
+    @pulumi.getter(name="initialAudioGain")
+    def initial_audio_gain(self) -> Optional[_builtins.int]:
+        """
+        Value to set the initial audio gain for the Live Event.
+        """
+        return pulumi.get(self, "initial_audio_gain")
+
+    @_builtins.property
+    @pulumi.getter(name="inputEndAction")
+    def input_end_action(self) -> Optional[_builtins.str]:
+        """
+        Indicates the action to take when the current input completes (e.g. end-of-file). When switchAndLoopInputs is configured the encoder will restart at the beginning of the first input.  When "none" is configured the encoder will transcode either black, a solid color, or a user specified slate images per the "Input Loss Behavior" configuration until the next input switch occurs (which is controlled through the Channel Schedule API).
+        """
+        return pulumi.get(self, "input_end_action")
+
+    @_builtins.property
+    @pulumi.getter(name="inputLossBehavior")
+    def input_loss_behavior(self) -> Optional['outputs.ChannelInputLossBehavior']:
+        """
+        Settings for system actions when input is lost.
+        """
+        return pulumi.get(self, "input_loss_behavior")
+
+    @_builtins.property
+    @pulumi.getter(name="outputLockingMode")
+    def output_locking_mode(self) -> Optional[_builtins.str]:
+        """
+        Indicates how MediaLive pipelines are synchronized.
+
+        PIPELINE_LOCKING - MediaLive will attempt to synchronize the output of each pipeline to the other.
+        EPOCH_LOCKING - MediaLive will attempt to synchronize the output of each pipeline to the Unix epoch.
+        DISABLED - MediaLive will not attempt to synchronize the output of pipelines. We advise against disabling output locking because it has negative side effects in most workflows. For more information, see the section about output locking (pipeline locking) in the Medialive user guide.
+        """
+        return pulumi.get(self, "output_locking_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="outputLockingSettings")
+    def output_locking_settings(self) -> Optional['outputs.ChannelOutputLockingSettings']:
+        """
+        Advanced output locking settings
+        """
+        return pulumi.get(self, "output_locking_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="outputTimingSource")
+    def output_timing_source(self) -> Optional[_builtins.str]:
+        """
+        Indicates whether the rate of frames emitted by the Live encoder should be paced by its system clock (which optionally may be locked to another source via NTP) or should be locked to the clock of the source that is providing the input stream.
+        """
+        return pulumi.get(self, "output_timing_source")
+
+    @_builtins.property
+    @pulumi.getter(name="supportLowFramerateInputs")
+    def support_low_framerate_inputs(self) -> Optional[_builtins.str]:
+        """
+        Adjusts video input buffer for streams with very low video framerates. This is commonly set to enabled for music channels with less than one video frame per second.
+        """
+        return pulumi.get(self, "support_low_framerate_inputs")
+
+
+@pulumi.output_type
+class ChannelH264ColorSpaceSettings(dict):
+    """
+    H264 Color Space Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "colorSpacePassthroughSettings":
+            suggest = "color_space_passthrough_settings"
+        elif key == "rec601Settings":
+            suggest = "rec601_settings"
+        elif key == "rec709Settings":
+            suggest = "rec709_settings"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelH264ColorSpaceSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelH264ColorSpaceSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelH264ColorSpaceSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 color_space_passthrough_settings: Optional['outputs.ChannelColorSpacePassthroughSettings'] = None,
+                 rec601_settings: Optional['outputs.ChannelRec601Settings'] = None,
+                 rec709_settings: Optional['outputs.ChannelRec709Settings'] = None):
+        """
+        H264 Color Space Settings
+
+        :param 'ChannelColorSpacePassthroughSettings' color_space_passthrough_settings: Passthrough applies no color space conversion to the output
+        :param 'ChannelRec601Settings' rec601_settings: Rec601 Settings
+        :param 'ChannelRec709Settings' rec709_settings: Rec709 Settings
+        """
+        if color_space_passthrough_settings is not None:
+            pulumi.set(__self__, "color_space_passthrough_settings", color_space_passthrough_settings)
+        if rec601_settings is not None:
+            pulumi.set(__self__, "rec601_settings", rec601_settings)
+        if rec709_settings is not None:
+            pulumi.set(__self__, "rec709_settings", rec709_settings)
+
+    @_builtins.property
+    @pulumi.getter(name="colorSpacePassthroughSettings")
+    def color_space_passthrough_settings(self) -> Optional['outputs.ChannelColorSpacePassthroughSettings']:
+        """
+        Passthrough applies no color space conversion to the output
+        """
+        return pulumi.get(self, "color_space_passthrough_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="rec601Settings")
+    def rec601_settings(self) -> Optional['outputs.ChannelRec601Settings']:
+        """
+        Rec601 Settings
+        """
+        return pulumi.get(self, "rec601_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="rec709Settings")
+    def rec709_settings(self) -> Optional['outputs.ChannelRec709Settings']:
+        """
+        Rec709 Settings
+        """
+        return pulumi.get(self, "rec709_settings")
+
+
+@pulumi.output_type
+class ChannelH264FilterSettings(dict):
+    """
+    H264 Filter Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "autoFilterSettings":
+            suggest = "auto_filter_settings"
+        elif key == "bandwidthReductionFilterSettings":
+            suggest = "bandwidth_reduction_filter_settings"
+        elif key == "noneFilterSettings":
+            suggest = "none_filter_settings"
+        elif key == "perceptualFilterSettings":
+            suggest = "perceptual_filter_settings"
+        elif key == "temporalFilterSettings":
+            suggest = "temporal_filter_settings"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelH264FilterSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelH264FilterSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelH264FilterSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 auto_filter_settings: Optional['outputs.ChannelAutoFilterSettings'] = None,
+                 bandwidth_reduction_filter_settings: Optional['outputs.ChannelBandwidthReductionFilterSettings'] = None,
+                 none_filter_settings: Optional['outputs.ChannelNoneFilterSettings'] = None,
+                 perceptual_filter_settings: Optional['outputs.ChannelPerceptualFilterSettings'] = None,
+                 temporal_filter_settings: Optional['outputs.ChannelTemporalFilterSettings'] = None):
+        """
+        H264 Filter Settings
+
+        :param 'ChannelAutoFilterSettings' auto_filter_settings: MediaLive selects the filter automatically. It applies the perceptual filter at strength 1 for AV1 and H.265, and for H.264 with enhanced quality. It applies no filter for standard-quality H.264. This setting has no configurable properties.
+        :param 'ChannelBandwidthReductionFilterSettings' bandwidth_reduction_filter_settings: Bandwidth Reduction Filter Settings
+        :param 'ChannelNoneFilterSettings' none_filter_settings: Explicitly disables the video filter. MediaLive never overrides this setting with an automatic filter. This setting has no configurable properties.
+        :param 'ChannelPerceptualFilterSettings' perceptual_filter_settings: Perceptual Filter Settings
+        :param 'ChannelTemporalFilterSettings' temporal_filter_settings: Temporal Filter Settings
+        """
+        if auto_filter_settings is not None:
+            pulumi.set(__self__, "auto_filter_settings", auto_filter_settings)
+        if bandwidth_reduction_filter_settings is not None:
+            pulumi.set(__self__, "bandwidth_reduction_filter_settings", bandwidth_reduction_filter_settings)
+        if none_filter_settings is not None:
+            pulumi.set(__self__, "none_filter_settings", none_filter_settings)
+        if perceptual_filter_settings is not None:
+            pulumi.set(__self__, "perceptual_filter_settings", perceptual_filter_settings)
+        if temporal_filter_settings is not None:
+            pulumi.set(__self__, "temporal_filter_settings", temporal_filter_settings)
+
+    @_builtins.property
+    @pulumi.getter(name="autoFilterSettings")
+    def auto_filter_settings(self) -> Optional['outputs.ChannelAutoFilterSettings']:
+        """
+        MediaLive selects the filter automatically. It applies the perceptual filter at strength 1 for AV1 and H.265, and for H.264 with enhanced quality. It applies no filter for standard-quality H.264. This setting has no configurable properties.
+        """
+        return pulumi.get(self, "auto_filter_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="bandwidthReductionFilterSettings")
+    def bandwidth_reduction_filter_settings(self) -> Optional['outputs.ChannelBandwidthReductionFilterSettings']:
+        """
+        Bandwidth Reduction Filter Settings
+        """
+        return pulumi.get(self, "bandwidth_reduction_filter_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="noneFilterSettings")
+    def none_filter_settings(self) -> Optional['outputs.ChannelNoneFilterSettings']:
+        """
+        Explicitly disables the video filter. MediaLive never overrides this setting with an automatic filter. This setting has no configurable properties.
+        """
+        return pulumi.get(self, "none_filter_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="perceptualFilterSettings")
+    def perceptual_filter_settings(self) -> Optional['outputs.ChannelPerceptualFilterSettings']:
+        """
+        Perceptual Filter Settings
+        """
+        return pulumi.get(self, "perceptual_filter_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="temporalFilterSettings")
+    def temporal_filter_settings(self) -> Optional['outputs.ChannelTemporalFilterSettings']:
+        """
+        Temporal Filter Settings
+        """
+        return pulumi.get(self, "temporal_filter_settings")
+
+
+@pulumi.output_type
+class ChannelH264Settings(dict):
+    """
+    H264 Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "adaptiveQuantization":
+            suggest = "adaptive_quantization"
+        elif key == "afdSignaling":
+            suggest = "afd_signaling"
+        elif key == "allowExplicitWeightedPrediction":
+            suggest = "allow_explicit_weighted_prediction"
+        elif key == "bufFillPct":
+            suggest = "buf_fill_pct"
+        elif key == "bufSize":
+            suggest = "buf_size"
+        elif key == "colorMetadata":
+            suggest = "color_metadata"
+        elif key == "colorSpaceSettings":
+            suggest = "color_space_settings"
+        elif key == "entropyEncoding":
+            suggest = "entropy_encoding"
+        elif key == "filterSettings":
+            suggest = "filter_settings"
+        elif key == "fixedAfd":
+            suggest = "fixed_afd"
+        elif key == "flickerAq":
+            suggest = "flicker_aq"
+        elif key == "forceFieldPictures":
+            suggest = "force_field_pictures"
+        elif key == "framerateControl":
+            suggest = "framerate_control"
+        elif key == "framerateDenominator":
+            suggest = "framerate_denominator"
+        elif key == "framerateNumerator":
+            suggest = "framerate_numerator"
+        elif key == "gopBReference":
+            suggest = "gop_b_reference"
+        elif key == "gopClosedCadence":
+            suggest = "gop_closed_cadence"
+        elif key == "gopNumBFrames":
+            suggest = "gop_num_b_frames"
+        elif key == "gopSize":
+            suggest = "gop_size"
+        elif key == "gopSizeUnits":
+            suggest = "gop_size_units"
+        elif key == "lookAheadRateControl":
+            suggest = "look_ahead_rate_control"
+        elif key == "maxBitrate":
+            suggest = "max_bitrate"
+        elif key == "minBitrate":
+            suggest = "min_bitrate"
+        elif key == "minIInterval":
+            suggest = "min_i_interval"
+        elif key == "minQp":
+            suggest = "min_qp"
+        elif key == "numRefFrames":
+            suggest = "num_ref_frames"
+        elif key == "parControl":
+            suggest = "par_control"
+        elif key == "parDenominator":
+            suggest = "par_denominator"
+        elif key == "parNumerator":
+            suggest = "par_numerator"
+        elif key == "qualityLevel":
+            suggest = "quality_level"
+        elif key == "qvbrQualityLevel":
+            suggest = "qvbr_quality_level"
+        elif key == "rateControlMode":
+            suggest = "rate_control_mode"
+        elif key == "scanType":
+            suggest = "scan_type"
+        elif key == "sceneChangeDetect":
+            suggest = "scene_change_detect"
+        elif key == "spatialAq":
+            suggest = "spatial_aq"
+        elif key == "subgopLength":
+            suggest = "subgop_length"
+        elif key == "temporalAq":
+            suggest = "temporal_aq"
+        elif key == "timecodeBurninSettings":
+            suggest = "timecode_burnin_settings"
+        elif key == "timecodeInsertion":
+            suggest = "timecode_insertion"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelH264Settings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelH264Settings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelH264Settings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 adaptive_quantization: Optional[_builtins.str] = None,
+                 afd_signaling: Optional[_builtins.str] = None,
+                 allow_explicit_weighted_prediction: Optional[_builtins.str] = None,
+                 bitrate: Optional[_builtins.int] = None,
+                 buf_fill_pct: Optional[_builtins.int] = None,
+                 buf_size: Optional[_builtins.int] = None,
+                 color_metadata: Optional[_builtins.str] = None,
+                 color_space_settings: Optional['outputs.ChannelH264ColorSpaceSettings'] = None,
+                 entropy_encoding: Optional[_builtins.str] = None,
+                 filter_settings: Optional['outputs.ChannelH264FilterSettings'] = None,
+                 fixed_afd: Optional[_builtins.str] = None,
+                 flicker_aq: Optional[_builtins.str] = None,
+                 force_field_pictures: Optional[_builtins.str] = None,
+                 framerate_control: Optional[_builtins.str] = None,
+                 framerate_denominator: Optional[_builtins.int] = None,
+                 framerate_numerator: Optional[_builtins.int] = None,
+                 gop_b_reference: Optional[_builtins.str] = None,
+                 gop_closed_cadence: Optional[_builtins.int] = None,
+                 gop_num_b_frames: Optional[_builtins.int] = None,
+                 gop_size: Optional[_builtins.float] = None,
+                 gop_size_units: Optional[_builtins.str] = None,
+                 level: Optional[_builtins.str] = None,
+                 look_ahead_rate_control: Optional[_builtins.str] = None,
+                 max_bitrate: Optional[_builtins.int] = None,
+                 min_bitrate: Optional[_builtins.int] = None,
+                 min_i_interval: Optional[_builtins.int] = None,
+                 min_qp: Optional[_builtins.int] = None,
+                 num_ref_frames: Optional[_builtins.int] = None,
+                 par_control: Optional[_builtins.str] = None,
+                 par_denominator: Optional[_builtins.int] = None,
+                 par_numerator: Optional[_builtins.int] = None,
+                 profile: Optional[_builtins.str] = None,
+                 quality_level: Optional[_builtins.str] = None,
+                 qvbr_quality_level: Optional[_builtins.int] = None,
+                 rate_control_mode: Optional[_builtins.str] = None,
+                 scan_type: Optional[_builtins.str] = None,
+                 scene_change_detect: Optional[_builtins.str] = None,
+                 slices: Optional[_builtins.int] = None,
+                 softness: Optional[_builtins.int] = None,
+                 spatial_aq: Optional[_builtins.str] = None,
+                 subgop_length: Optional[_builtins.str] = None,
+                 syntax: Optional[_builtins.str] = None,
+                 temporal_aq: Optional[_builtins.str] = None,
+                 timecode_burnin_settings: Optional['outputs.ChannelTimecodeBurninSettings'] = None,
+                 timecode_insertion: Optional[_builtins.str] = None):
+        """
+        H264 Settings
+
+        :param _builtins.str adaptive_quantization: Enables or disables adaptive quantization (AQ), which is a technique MediaLive can apply to video on a frame-by-frame basis to produce more compression without losing quality. There are three types of adaptive quantization: spatial, temporal, and flicker. We recommend that you set the field to Auto. For more information about all the options, see the topic about video adaptive quantization in the MediaLive user guide.
+        :param _builtins.str afd_signaling: Indicates that AFD values will be written into the output stream.  If afdSignaling is "auto", the system will try to preserve the input AFD value (in cases where multiple AFD values are valid). If set to "fixed", the AFD value will be the value configured in the fixedAfd parameter.
+        :param _builtins.str allow_explicit_weighted_prediction: Specifies whether the encoder may apply explicit weighted prediction (EWP), an H.264 coding tool that can improve compression. EWP applies a scaling factor and offset to reference frames, which helps when brightness changes between frames, such as during a fade. When this setting is enabled, the encoder decides whether to apply EWP based on the output's other codec settings, such as profile and quality level. We recommend that you keep the default, enabled. When disabled, the encoder never applies EWP.
+        :param _builtins.int bitrate: Average bitrate in bits/second. Required when the rate control mode is VBR or CBR. Not used for QVBR. In an MS Smooth output group, each output must have a unique value when its bitrate is rounded down to the nearest multiple of 1000.
+        :param _builtins.int buf_fill_pct: Percentage of the buffer that should initially be filled (HRD buffer model).
+        :param _builtins.int buf_size: Size of buffer (HRD buffer model) in bits.
+        :param _builtins.str color_metadata: Includes colorspace metadata in the output.
+        :param 'ChannelH264ColorSpaceSettings' color_space_settings: Color Space settings
+        :param _builtins.str entropy_encoding: Entropy encoding mode.  Use cabac (must be in Main or High profile) or cavlc.
+        :param 'ChannelH264FilterSettings' filter_settings: Optional. Both filters reduce bandwidth by removing imperceptible details. You can enable one of the filters. We
+               recommend that you try both filters and observe the results to decide which one to use.
+               
+               The Temporal Filter reduces bandwidth by removing imperceptible details in the content. It combines perceptual
+               filtering and motion compensated temporal filtering (MCTF). It operates independently of the compression level.
+               
+               The Bandwidth Reduction filter is a perceptual filter located within the encoding loop. It adapts to the current
+               compression level to filter imperceptible signals. This filter works only when the resolution is 1080p or lower.
+        :param _builtins.str fixed_afd: Four bit AFD value to write on all frames of video in the output stream. Only valid when afdSignaling is set to 'Fixed'.
+        :param _builtins.str flicker_aq: Flicker AQ makes adjustments within each frame to reduce flicker or 'pop' on I-frames. The value to enter in this field depends on the value in the Adaptive quantization field. For more information, see the topic about video adaptive quantization in the MediaLive user guide.
+        :param _builtins.str force_field_pictures: This setting applies only when scan type is "interlaced." It controls whether coding is performed on a field basis or on a frame basis. (When the video is progressive, the coding is always performed on a frame basis.)
+               enabled: Force MediaLive to code on a field basis, so that odd and even sets of fields are coded separately.
+               disabled: Code the two sets of fields separately (on a field basis) or together (on a frame basis using PAFF), depending on what is most appropriate for the content.
+        :param _builtins.str framerate_control: This field indicates how the output video frame rate is specified.  If "specified" is selected then the output video frame rate is determined by framerateNumerator and framerateDenominator, else if "initializeFromSource" is selected then the output video frame rate will be set equal to the input video frame rate of the first input.
+        :param _builtins.int framerate_denominator: Framerate denominator.
+        :param _builtins.int framerate_numerator: Framerate numerator - framerate is a fraction, e.g. 24000 / 1001 = 23.976 fps.
+        :param _builtins.str gop_b_reference: Documentation update needed
+        :param _builtins.int gop_closed_cadence: Frequency of closed GOPs. In streaming applications, it is recommended that this be set to 1 so a decoder joining mid-stream will receive an IDR frame as quickly as possible. Setting this value to 0 will break output segmenting.
+        :param _builtins.int gop_num_b_frames: Number of B-frames between reference frames.
+        :param _builtins.float gop_size: GOP size (keyframe interval) in units of either frames or seconds per gopSizeUnits.
+               If gopSizeUnits is frames, gopSize must be an integer and must be greater than or equal to 1.
+               If gopSizeUnits is seconds, gopSize must be greater than 0, but need not be an integer.
+        :param _builtins.str gop_size_units: Indicates if the gopSize is specified in frames or seconds. If seconds the system will convert the gopSize into a frame count at run time.
+        :param _builtins.str level: H.264 Level.
+        :param _builtins.str look_ahead_rate_control: Amount of lookahead. A value of low can decrease latency and memory usage, while high can produce better quality for certain content.
+        :param _builtins.int max_bitrate: For QVBR: See the tooltip for Quality level
+               
+               For VBR: Set the maximum bitrate in order to accommodate expected spikes in the complexity of the video.
+        :param _builtins.int min_bitrate: Used for QVBR rate control mode only.
+               Optional.
+               Enter a minimum bitrate if you want to keep the output bitrate about a threshold, in order to prevent the downstream system from de-allocating network bandwidth for this output.
+        :param _builtins.int min_i_interval: Only meaningful if sceneChangeDetect is set to enabled.  Defaults to 5 if multiplex rate control is used.  Enforces separation between repeated (cadence) I-frames and I-frames inserted by Scene Change Detection. If a scene change I-frame is within I-interval frames of a cadence I-frame, the GOP is shrunk and/or stretched to the scene change I-frame. GOP stretch requires enabling lookahead as well as setting I-interval. The normal cadence resumes for the next GOP. Note: Maximum GOP stretch = GOP size + Min-I-interval - 1
+        :param _builtins.int min_qp: Sets the minimum QP. If you aren't familiar with quantization adjustment, leave the field empty. MediaLive will
+               apply an appropriate value.
+        :param _builtins.int num_ref_frames: Number of reference frames to use. The encoder may use more than requested if using B-frames and/or interlaced encoding.
+        :param _builtins.str par_control: This field indicates how the output pixel aspect ratio is specified.  If "specified" is selected then the output video pixel aspect ratio is determined by parNumerator and parDenominator, else if "initializeFromSource" is selected then the output pixsel aspect ratio will be set equal to the input video pixel aspect ratio of the first input.
+        :param _builtins.int par_denominator: Pixel Aspect Ratio denominator.
+        :param _builtins.int par_numerator: Pixel Aspect Ratio numerator.
+        :param _builtins.str profile: H.264 Profile.
+        :param _builtins.str quality_level: Leave as STANDARD_QUALITY or choose a different value (which might result in additional costs to run the channel).
+               - ENHANCED_QUALITY: Produces a slightly better video quality without an increase in the bitrate. Has an effect only when the Rate control mode is QVBR or CBR. If this channel is in a MediaLive multiplex, the value must be ENHANCED_QUALITY.
+               - STANDARD_QUALITY: Valid for any Rate control mode.
+        :param _builtins.int qvbr_quality_level: Controls the target quality for the video encode. Applies only when the rate control mode is QVBR. You can set a target quality or you can let MediaLive determine the best quality. To set a target quality, enter values in the QVBR quality level field and the Max bitrate field. Enter values that suit your most important viewing devices. Recommended values are:
+               - Primary screen: Quality level: 8 to 10. Max bitrate: 4M
+               - PC or tablet: Quality level: 7. Max bitrate: 1.5M to 3M
+               - Smartphone: Quality level: 6. Max bitrate: 1M to 1.5M
+                 To let MediaLive decide, leave the QVBR quality level field empty, and in Max bitrate enter the maximum rate you want in the video. For more information, see the section called "Video - rate control mode" in the MediaLive user guide
+        :param _builtins.str rate_control_mode: Rate control mode.
+               
+               QVBR: Quality will match the specified quality level except when it is constrained by the
+               maximum bitrate.  Recommended if you or your viewers pay for bandwidth.
+               
+               VBR: Quality and bitrate vary, depending on the video complexity. Recommended instead of QVBR
+               if you want to maintain a specific average bitrate over the duration of the channel.
+               
+               CBR: Quality varies, depending on the video complexity. Recommended only if you distribute
+               your assets to devices that cannot handle variable bitrates.
+               
+               Multiplex: This rate control mode is only supported (and is required) when the video is being
+               delivered to a MediaLive Multiplex in which case the rate control configuration is controlled
+               by the properties within the Multiplex Program.
+        :param _builtins.str scan_type: Sets the scan type of the output to progressive or top-field-first interlaced.
+        :param _builtins.str scene_change_detect: Scene change detection.
+               
+               - On: inserts I-frames when scene change is detected.
+               - Off: does not force an I-frame when scene change is detected.
+        :param _builtins.int slices: Number of slices per picture. Must be less than or equal to the number of macroblock rows for progressive pictures, and less than or equal to half the number of macroblock rows for interlaced pictures.
+               This field is optional; when no value is specified the encoder will choose the number of slices based on encode resolution.
+        :param _builtins.int softness: Softness. Selects quantizer matrix, larger values reduce high-frequency content in the encoded image.  If not set to zero, must be greater than 15.
+        :param _builtins.str spatial_aq: Spatial AQ makes adjustments within each frame based on spatial variation of content complexity. The value to enter in this field depends on the value in the Adaptive quantization field. For more information, see the topic about video adaptive quantization in the MediaLive user guide.
+        :param _builtins.str subgop_length: If set to fixed, use gopNumBFrames B-frames per sub-GOP. If set to dynamic, optimize the number of B-frames used for each sub-GOP to improve visual quality.
+        :param _builtins.str syntax: Produces a bitstream compliant with SMPTE RP-2027.
+        :param _builtins.str temporal_aq: Temporal makes adjustments within each frame based on variations in content complexity over time. The value to enter in this field depends on the value in the Adaptive quantization field. For more information, see the topic about video adaptive quantization in the MediaLive user guide.
+        :param 'ChannelTimecodeBurninSettings' timecode_burnin_settings: Timecode burn-in settings
+        :param _builtins.str timecode_insertion: Determines how timecodes should be inserted into the video elementary stream.
+               - 'disabled': Do not include timecodes
+               - 'picTimingSei': Pass through picture timing SEI messages from the source specified in Timecode Config
+        """
+        if adaptive_quantization is not None:
+            pulumi.set(__self__, "adaptive_quantization", adaptive_quantization)
+        if afd_signaling is not None:
+            pulumi.set(__self__, "afd_signaling", afd_signaling)
+        if allow_explicit_weighted_prediction is not None:
+            pulumi.set(__self__, "allow_explicit_weighted_prediction", allow_explicit_weighted_prediction)
+        if bitrate is not None:
+            pulumi.set(__self__, "bitrate", bitrate)
+        if buf_fill_pct is not None:
+            pulumi.set(__self__, "buf_fill_pct", buf_fill_pct)
+        if buf_size is not None:
+            pulumi.set(__self__, "buf_size", buf_size)
+        if color_metadata is not None:
+            pulumi.set(__self__, "color_metadata", color_metadata)
+        if color_space_settings is not None:
+            pulumi.set(__self__, "color_space_settings", color_space_settings)
+        if entropy_encoding is not None:
+            pulumi.set(__self__, "entropy_encoding", entropy_encoding)
+        if filter_settings is not None:
+            pulumi.set(__self__, "filter_settings", filter_settings)
+        if fixed_afd is not None:
+            pulumi.set(__self__, "fixed_afd", fixed_afd)
+        if flicker_aq is not None:
+            pulumi.set(__self__, "flicker_aq", flicker_aq)
+        if force_field_pictures is not None:
+            pulumi.set(__self__, "force_field_pictures", force_field_pictures)
+        if framerate_control is not None:
+            pulumi.set(__self__, "framerate_control", framerate_control)
+        if framerate_denominator is not None:
+            pulumi.set(__self__, "framerate_denominator", framerate_denominator)
+        if framerate_numerator is not None:
+            pulumi.set(__self__, "framerate_numerator", framerate_numerator)
+        if gop_b_reference is not None:
+            pulumi.set(__self__, "gop_b_reference", gop_b_reference)
+        if gop_closed_cadence is not None:
+            pulumi.set(__self__, "gop_closed_cadence", gop_closed_cadence)
+        if gop_num_b_frames is not None:
+            pulumi.set(__self__, "gop_num_b_frames", gop_num_b_frames)
+        if gop_size is not None:
+            pulumi.set(__self__, "gop_size", gop_size)
+        if gop_size_units is not None:
+            pulumi.set(__self__, "gop_size_units", gop_size_units)
+        if level is not None:
+            pulumi.set(__self__, "level", level)
+        if look_ahead_rate_control is not None:
+            pulumi.set(__self__, "look_ahead_rate_control", look_ahead_rate_control)
+        if max_bitrate is not None:
+            pulumi.set(__self__, "max_bitrate", max_bitrate)
+        if min_bitrate is not None:
+            pulumi.set(__self__, "min_bitrate", min_bitrate)
+        if min_i_interval is not None:
+            pulumi.set(__self__, "min_i_interval", min_i_interval)
+        if min_qp is not None:
+            pulumi.set(__self__, "min_qp", min_qp)
+        if num_ref_frames is not None:
+            pulumi.set(__self__, "num_ref_frames", num_ref_frames)
+        if par_control is not None:
+            pulumi.set(__self__, "par_control", par_control)
+        if par_denominator is not None:
+            pulumi.set(__self__, "par_denominator", par_denominator)
+        if par_numerator is not None:
+            pulumi.set(__self__, "par_numerator", par_numerator)
+        if profile is not None:
+            pulumi.set(__self__, "profile", profile)
+        if quality_level is not None:
+            pulumi.set(__self__, "quality_level", quality_level)
+        if qvbr_quality_level is not None:
+            pulumi.set(__self__, "qvbr_quality_level", qvbr_quality_level)
+        if rate_control_mode is not None:
+            pulumi.set(__self__, "rate_control_mode", rate_control_mode)
+        if scan_type is not None:
+            pulumi.set(__self__, "scan_type", scan_type)
+        if scene_change_detect is not None:
+            pulumi.set(__self__, "scene_change_detect", scene_change_detect)
+        if slices is not None:
+            pulumi.set(__self__, "slices", slices)
+        if softness is not None:
+            pulumi.set(__self__, "softness", softness)
+        if spatial_aq is not None:
+            pulumi.set(__self__, "spatial_aq", spatial_aq)
+        if subgop_length is not None:
+            pulumi.set(__self__, "subgop_length", subgop_length)
+        if syntax is not None:
+            pulumi.set(__self__, "syntax", syntax)
+        if temporal_aq is not None:
+            pulumi.set(__self__, "temporal_aq", temporal_aq)
+        if timecode_burnin_settings is not None:
+            pulumi.set(__self__, "timecode_burnin_settings", timecode_burnin_settings)
+        if timecode_insertion is not None:
+            pulumi.set(__self__, "timecode_insertion", timecode_insertion)
+
+    @_builtins.property
+    @pulumi.getter(name="adaptiveQuantization")
+    def adaptive_quantization(self) -> Optional[_builtins.str]:
+        """
+        Enables or disables adaptive quantization (AQ), which is a technique MediaLive can apply to video on a frame-by-frame basis to produce more compression without losing quality. There are three types of adaptive quantization: spatial, temporal, and flicker. We recommend that you set the field to Auto. For more information about all the options, see the topic about video adaptive quantization in the MediaLive user guide.
+        """
+        return pulumi.get(self, "adaptive_quantization")
+
+    @_builtins.property
+    @pulumi.getter(name="afdSignaling")
+    def afd_signaling(self) -> Optional[_builtins.str]:
+        """
+        Indicates that AFD values will be written into the output stream.  If afdSignaling is "auto", the system will try to preserve the input AFD value (in cases where multiple AFD values are valid). If set to "fixed", the AFD value will be the value configured in the fixedAfd parameter.
+        """
+        return pulumi.get(self, "afd_signaling")
+
+    @_builtins.property
+    @pulumi.getter(name="allowExplicitWeightedPrediction")
+    def allow_explicit_weighted_prediction(self) -> Optional[_builtins.str]:
+        """
+        Specifies whether the encoder may apply explicit weighted prediction (EWP), an H.264 coding tool that can improve compression. EWP applies a scaling factor and offset to reference frames, which helps when brightness changes between frames, such as during a fade. When this setting is enabled, the encoder decides whether to apply EWP based on the output's other codec settings, such as profile and quality level. We recommend that you keep the default, enabled. When disabled, the encoder never applies EWP.
+        """
+        return pulumi.get(self, "allow_explicit_weighted_prediction")
+
+    @_builtins.property
+    @pulumi.getter
+    def bitrate(self) -> Optional[_builtins.int]:
+        """
+        Average bitrate in bits/second. Required when the rate control mode is VBR or CBR. Not used for QVBR. In an MS Smooth output group, each output must have a unique value when its bitrate is rounded down to the nearest multiple of 1000.
+        """
+        return pulumi.get(self, "bitrate")
+
+    @_builtins.property
+    @pulumi.getter(name="bufFillPct")
+    def buf_fill_pct(self) -> Optional[_builtins.int]:
+        """
+        Percentage of the buffer that should initially be filled (HRD buffer model).
+        """
+        return pulumi.get(self, "buf_fill_pct")
+
+    @_builtins.property
+    @pulumi.getter(name="bufSize")
+    def buf_size(self) -> Optional[_builtins.int]:
+        """
+        Size of buffer (HRD buffer model) in bits.
+        """
+        return pulumi.get(self, "buf_size")
+
+    @_builtins.property
+    @pulumi.getter(name="colorMetadata")
+    def color_metadata(self) -> Optional[_builtins.str]:
+        """
+        Includes colorspace metadata in the output.
+        """
+        return pulumi.get(self, "color_metadata")
+
+    @_builtins.property
+    @pulumi.getter(name="colorSpaceSettings")
+    def color_space_settings(self) -> Optional['outputs.ChannelH264ColorSpaceSettings']:
+        """
+        Color Space settings
+        """
+        return pulumi.get(self, "color_space_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="entropyEncoding")
+    def entropy_encoding(self) -> Optional[_builtins.str]:
+        """
+        Entropy encoding mode.  Use cabac (must be in Main or High profile) or cavlc.
+        """
+        return pulumi.get(self, "entropy_encoding")
+
+    @_builtins.property
+    @pulumi.getter(name="filterSettings")
+    def filter_settings(self) -> Optional['outputs.ChannelH264FilterSettings']:
+        """
+        Optional. Both filters reduce bandwidth by removing imperceptible details. You can enable one of the filters. We
+        recommend that you try both filters and observe the results to decide which one to use.
+
+        The Temporal Filter reduces bandwidth by removing imperceptible details in the content. It combines perceptual
+        filtering and motion compensated temporal filtering (MCTF). It operates independently of the compression level.
+
+        The Bandwidth Reduction filter is a perceptual filter located within the encoding loop. It adapts to the current
+        compression level to filter imperceptible signals. This filter works only when the resolution is 1080p or lower.
+        """
+        return pulumi.get(self, "filter_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="fixedAfd")
+    def fixed_afd(self) -> Optional[_builtins.str]:
+        """
+        Four bit AFD value to write on all frames of video in the output stream. Only valid when afdSignaling is set to 'Fixed'.
+        """
+        return pulumi.get(self, "fixed_afd")
+
+    @_builtins.property
+    @pulumi.getter(name="flickerAq")
+    def flicker_aq(self) -> Optional[_builtins.str]:
+        """
+        Flicker AQ makes adjustments within each frame to reduce flicker or 'pop' on I-frames. The value to enter in this field depends on the value in the Adaptive quantization field. For more information, see the topic about video adaptive quantization in the MediaLive user guide.
+        """
+        return pulumi.get(self, "flicker_aq")
+
+    @_builtins.property
+    @pulumi.getter(name="forceFieldPictures")
+    def force_field_pictures(self) -> Optional[_builtins.str]:
+        """
+        This setting applies only when scan type is "interlaced." It controls whether coding is performed on a field basis or on a frame basis. (When the video is progressive, the coding is always performed on a frame basis.)
+        enabled: Force MediaLive to code on a field basis, so that odd and even sets of fields are coded separately.
+        disabled: Code the two sets of fields separately (on a field basis) or together (on a frame basis using PAFF), depending on what is most appropriate for the content.
+        """
+        return pulumi.get(self, "force_field_pictures")
+
+    @_builtins.property
+    @pulumi.getter(name="framerateControl")
+    def framerate_control(self) -> Optional[_builtins.str]:
+        """
+        This field indicates how the output video frame rate is specified.  If "specified" is selected then the output video frame rate is determined by framerateNumerator and framerateDenominator, else if "initializeFromSource" is selected then the output video frame rate will be set equal to the input video frame rate of the first input.
+        """
+        return pulumi.get(self, "framerate_control")
+
+    @_builtins.property
+    @pulumi.getter(name="framerateDenominator")
+    def framerate_denominator(self) -> Optional[_builtins.int]:
+        """
+        Framerate denominator.
+        """
+        return pulumi.get(self, "framerate_denominator")
+
+    @_builtins.property
+    @pulumi.getter(name="framerateNumerator")
+    def framerate_numerator(self) -> Optional[_builtins.int]:
+        """
+        Framerate numerator - framerate is a fraction, e.g. 24000 / 1001 = 23.976 fps.
+        """
+        return pulumi.get(self, "framerate_numerator")
+
+    @_builtins.property
+    @pulumi.getter(name="gopBReference")
+    def gop_b_reference(self) -> Optional[_builtins.str]:
+        """
+        Documentation update needed
+        """
+        return pulumi.get(self, "gop_b_reference")
+
+    @_builtins.property
+    @pulumi.getter(name="gopClosedCadence")
+    def gop_closed_cadence(self) -> Optional[_builtins.int]:
+        """
+        Frequency of closed GOPs. In streaming applications, it is recommended that this be set to 1 so a decoder joining mid-stream will receive an IDR frame as quickly as possible. Setting this value to 0 will break output segmenting.
+        """
+        return pulumi.get(self, "gop_closed_cadence")
+
+    @_builtins.property
+    @pulumi.getter(name="gopNumBFrames")
+    def gop_num_b_frames(self) -> Optional[_builtins.int]:
+        """
+        Number of B-frames between reference frames.
+        """
+        return pulumi.get(self, "gop_num_b_frames")
+
+    @_builtins.property
+    @pulumi.getter(name="gopSize")
+    def gop_size(self) -> Optional[_builtins.float]:
+        """
+        GOP size (keyframe interval) in units of either frames or seconds per gopSizeUnits.
+        If gopSizeUnits is frames, gopSize must be an integer and must be greater than or equal to 1.
+        If gopSizeUnits is seconds, gopSize must be greater than 0, but need not be an integer.
+        """
+        return pulumi.get(self, "gop_size")
+
+    @_builtins.property
+    @pulumi.getter(name="gopSizeUnits")
+    def gop_size_units(self) -> Optional[_builtins.str]:
+        """
+        Indicates if the gopSize is specified in frames or seconds. If seconds the system will convert the gopSize into a frame count at run time.
+        """
+        return pulumi.get(self, "gop_size_units")
+
+    @_builtins.property
+    @pulumi.getter
+    def level(self) -> Optional[_builtins.str]:
+        """
+        H.264 Level.
+        """
+        return pulumi.get(self, "level")
+
+    @_builtins.property
+    @pulumi.getter(name="lookAheadRateControl")
+    def look_ahead_rate_control(self) -> Optional[_builtins.str]:
+        """
+        Amount of lookahead. A value of low can decrease latency and memory usage, while high can produce better quality for certain content.
+        """
+        return pulumi.get(self, "look_ahead_rate_control")
+
+    @_builtins.property
+    @pulumi.getter(name="maxBitrate")
+    def max_bitrate(self) -> Optional[_builtins.int]:
+        """
+        For QVBR: See the tooltip for Quality level
+
+        For VBR: Set the maximum bitrate in order to accommodate expected spikes in the complexity of the video.
+        """
+        return pulumi.get(self, "max_bitrate")
+
+    @_builtins.property
+    @pulumi.getter(name="minBitrate")
+    def min_bitrate(self) -> Optional[_builtins.int]:
+        """
+        Used for QVBR rate control mode only.
+        Optional.
+        Enter a minimum bitrate if you want to keep the output bitrate about a threshold, in order to prevent the downstream system from de-allocating network bandwidth for this output.
+        """
+        return pulumi.get(self, "min_bitrate")
+
+    @_builtins.property
+    @pulumi.getter(name="minIInterval")
+    def min_i_interval(self) -> Optional[_builtins.int]:
+        """
+        Only meaningful if sceneChangeDetect is set to enabled.  Defaults to 5 if multiplex rate control is used.  Enforces separation between repeated (cadence) I-frames and I-frames inserted by Scene Change Detection. If a scene change I-frame is within I-interval frames of a cadence I-frame, the GOP is shrunk and/or stretched to the scene change I-frame. GOP stretch requires enabling lookahead as well as setting I-interval. The normal cadence resumes for the next GOP. Note: Maximum GOP stretch = GOP size + Min-I-interval - 1
+        """
+        return pulumi.get(self, "min_i_interval")
+
+    @_builtins.property
+    @pulumi.getter(name="minQp")
+    def min_qp(self) -> Optional[_builtins.int]:
+        """
+        Sets the minimum QP. If you aren't familiar with quantization adjustment, leave the field empty. MediaLive will
+        apply an appropriate value.
+        """
+        return pulumi.get(self, "min_qp")
+
+    @_builtins.property
+    @pulumi.getter(name="numRefFrames")
+    def num_ref_frames(self) -> Optional[_builtins.int]:
+        """
+        Number of reference frames to use. The encoder may use more than requested if using B-frames and/or interlaced encoding.
+        """
+        return pulumi.get(self, "num_ref_frames")
+
+    @_builtins.property
+    @pulumi.getter(name="parControl")
+    def par_control(self) -> Optional[_builtins.str]:
+        """
+        This field indicates how the output pixel aspect ratio is specified.  If "specified" is selected then the output video pixel aspect ratio is determined by parNumerator and parDenominator, else if "initializeFromSource" is selected then the output pixsel aspect ratio will be set equal to the input video pixel aspect ratio of the first input.
+        """
+        return pulumi.get(self, "par_control")
+
+    @_builtins.property
+    @pulumi.getter(name="parDenominator")
+    def par_denominator(self) -> Optional[_builtins.int]:
+        """
+        Pixel Aspect Ratio denominator.
+        """
+        return pulumi.get(self, "par_denominator")
+
+    @_builtins.property
+    @pulumi.getter(name="parNumerator")
+    def par_numerator(self) -> Optional[_builtins.int]:
+        """
+        Pixel Aspect Ratio numerator.
+        """
+        return pulumi.get(self, "par_numerator")
+
+    @_builtins.property
+    @pulumi.getter
+    def profile(self) -> Optional[_builtins.str]:
+        """
+        H.264 Profile.
+        """
+        return pulumi.get(self, "profile")
+
+    @_builtins.property
+    @pulumi.getter(name="qualityLevel")
+    def quality_level(self) -> Optional[_builtins.str]:
+        """
+        Leave as STANDARD_QUALITY or choose a different value (which might result in additional costs to run the channel).
+        - ENHANCED_QUALITY: Produces a slightly better video quality without an increase in the bitrate. Has an effect only when the Rate control mode is QVBR or CBR. If this channel is in a MediaLive multiplex, the value must be ENHANCED_QUALITY.
+        - STANDARD_QUALITY: Valid for any Rate control mode.
+        """
+        return pulumi.get(self, "quality_level")
+
+    @_builtins.property
+    @pulumi.getter(name="qvbrQualityLevel")
+    def qvbr_quality_level(self) -> Optional[_builtins.int]:
+        """
+        Controls the target quality for the video encode. Applies only when the rate control mode is QVBR. You can set a target quality or you can let MediaLive determine the best quality. To set a target quality, enter values in the QVBR quality level field and the Max bitrate field. Enter values that suit your most important viewing devices. Recommended values are:
+        - Primary screen: Quality level: 8 to 10. Max bitrate: 4M
+        - PC or tablet: Quality level: 7. Max bitrate: 1.5M to 3M
+        - Smartphone: Quality level: 6. Max bitrate: 1M to 1.5M
+          To let MediaLive decide, leave the QVBR quality level field empty, and in Max bitrate enter the maximum rate you want in the video. For more information, see the section called "Video - rate control mode" in the MediaLive user guide
+        """
+        return pulumi.get(self, "qvbr_quality_level")
+
+    @_builtins.property
+    @pulumi.getter(name="rateControlMode")
+    def rate_control_mode(self) -> Optional[_builtins.str]:
+        """
+        Rate control mode.
+
+        QVBR: Quality will match the specified quality level except when it is constrained by the
+        maximum bitrate.  Recommended if you or your viewers pay for bandwidth.
+
+        VBR: Quality and bitrate vary, depending on the video complexity. Recommended instead of QVBR
+        if you want to maintain a specific average bitrate over the duration of the channel.
+
+        CBR: Quality varies, depending on the video complexity. Recommended only if you distribute
+        your assets to devices that cannot handle variable bitrates.
+
+        Multiplex: This rate control mode is only supported (and is required) when the video is being
+        delivered to a MediaLive Multiplex in which case the rate control configuration is controlled
+        by the properties within the Multiplex Program.
+        """
+        return pulumi.get(self, "rate_control_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="scanType")
+    def scan_type(self) -> Optional[_builtins.str]:
+        """
+        Sets the scan type of the output to progressive or top-field-first interlaced.
+        """
+        return pulumi.get(self, "scan_type")
+
+    @_builtins.property
+    @pulumi.getter(name="sceneChangeDetect")
+    def scene_change_detect(self) -> Optional[_builtins.str]:
+        """
+        Scene change detection.
+
+        - On: inserts I-frames when scene change is detected.
+        - Off: does not force an I-frame when scene change is detected.
+        """
+        return pulumi.get(self, "scene_change_detect")
+
+    @_builtins.property
+    @pulumi.getter
+    def slices(self) -> Optional[_builtins.int]:
+        """
+        Number of slices per picture. Must be less than or equal to the number of macroblock rows for progressive pictures, and less than or equal to half the number of macroblock rows for interlaced pictures.
+        This field is optional; when no value is specified the encoder will choose the number of slices based on encode resolution.
+        """
+        return pulumi.get(self, "slices")
+
+    @_builtins.property
+    @pulumi.getter
+    def softness(self) -> Optional[_builtins.int]:
+        """
+        Softness. Selects quantizer matrix, larger values reduce high-frequency content in the encoded image.  If not set to zero, must be greater than 15.
+        """
+        return pulumi.get(self, "softness")
+
+    @_builtins.property
+    @pulumi.getter(name="spatialAq")
+    def spatial_aq(self) -> Optional[_builtins.str]:
+        """
+        Spatial AQ makes adjustments within each frame based on spatial variation of content complexity. The value to enter in this field depends on the value in the Adaptive quantization field. For more information, see the topic about video adaptive quantization in the MediaLive user guide.
+        """
+        return pulumi.get(self, "spatial_aq")
+
+    @_builtins.property
+    @pulumi.getter(name="subgopLength")
+    def subgop_length(self) -> Optional[_builtins.str]:
+        """
+        If set to fixed, use gopNumBFrames B-frames per sub-GOP. If set to dynamic, optimize the number of B-frames used for each sub-GOP to improve visual quality.
+        """
+        return pulumi.get(self, "subgop_length")
+
+    @_builtins.property
+    @pulumi.getter
+    def syntax(self) -> Optional[_builtins.str]:
+        """
+        Produces a bitstream compliant with SMPTE RP-2027.
+        """
+        return pulumi.get(self, "syntax")
+
+    @_builtins.property
+    @pulumi.getter(name="temporalAq")
+    def temporal_aq(self) -> Optional[_builtins.str]:
+        """
+        Temporal makes adjustments within each frame based on variations in content complexity over time. The value to enter in this field depends on the value in the Adaptive quantization field. For more information, see the topic about video adaptive quantization in the MediaLive user guide.
+        """
+        return pulumi.get(self, "temporal_aq")
+
+    @_builtins.property
+    @pulumi.getter(name="timecodeBurninSettings")
+    def timecode_burnin_settings(self) -> Optional['outputs.ChannelTimecodeBurninSettings']:
+        """
+        Timecode burn-in settings
+        """
+        return pulumi.get(self, "timecode_burnin_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="timecodeInsertion")
+    def timecode_insertion(self) -> Optional[_builtins.str]:
+        """
+        Determines how timecodes should be inserted into the video elementary stream.
+        - 'disabled': Do not include timecodes
+        - 'picTimingSei': Pass through picture timing SEI messages from the source specified in Timecode Config
+        """
+        return pulumi.get(self, "timecode_insertion")
+
+
+@pulumi.output_type
+class ChannelH265ColorSpaceSettings(dict):
+    """
+    H265 Color Space Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "colorSpacePassthroughSettings":
+            suggest = "color_space_passthrough_settings"
+        elif key == "dolbyVision81Settings":
+            suggest = "dolby_vision81_settings"
+        elif key == "dolbyVision84Settings":
+            suggest = "dolby_vision84_settings"
+        elif key == "hdr10Settings":
+            suggest = "hdr10_settings"
+        elif key == "hlg2020Settings":
+            suggest = "hlg2020_settings"
+        elif key == "rec601Settings":
+            suggest = "rec601_settings"
+        elif key == "rec709Settings":
+            suggest = "rec709_settings"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelH265ColorSpaceSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelH265ColorSpaceSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelH265ColorSpaceSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 color_space_passthrough_settings: Optional['outputs.ChannelColorSpacePassthroughSettings'] = None,
+                 dolby_vision81_settings: Optional['outputs.ChannelDolbyVision81Settings'] = None,
+                 dolby_vision84_settings: Optional['outputs.ChannelDolbyVision84Settings'] = None,
+                 hdr10_settings: Optional['outputs.ChannelHdr10Settings'] = None,
+                 hlg2020_settings: Optional['outputs.ChannelHlg2020Settings'] = None,
+                 rec601_settings: Optional['outputs.ChannelRec601Settings'] = None,
+                 rec709_settings: Optional['outputs.ChannelRec709Settings'] = None):
+        """
+        H265 Color Space Settings
+
+        :param 'ChannelColorSpacePassthroughSettings' color_space_passthrough_settings: Passthrough applies no color space conversion to the output
+        :param 'ChannelDolbyVision81Settings' dolby_vision81_settings: Dolby Vision81 Settings
+        :param 'ChannelDolbyVision84Settings' dolby_vision84_settings: Dolby Vision Profile 8.4 is the HLG-based variant of Dolby Vision Profile 8. Two signaling forms exist, depending on whether to support SDR backward compatibility, selected by AlternativeTransferFunction in H265Settings.
+        :param 'ChannelHdr10Settings' hdr10_settings: Hdr10 Settings
+        :param 'ChannelHlg2020Settings' hlg2020_settings: Hlg2020 Settings
+        :param 'ChannelRec601Settings' rec601_settings: Rec601 Settings
+        :param 'ChannelRec709Settings' rec709_settings: Rec709 Settings
+        """
+        if color_space_passthrough_settings is not None:
+            pulumi.set(__self__, "color_space_passthrough_settings", color_space_passthrough_settings)
+        if dolby_vision81_settings is not None:
+            pulumi.set(__self__, "dolby_vision81_settings", dolby_vision81_settings)
+        if dolby_vision84_settings is not None:
+            pulumi.set(__self__, "dolby_vision84_settings", dolby_vision84_settings)
+        if hdr10_settings is not None:
+            pulumi.set(__self__, "hdr10_settings", hdr10_settings)
+        if hlg2020_settings is not None:
+            pulumi.set(__self__, "hlg2020_settings", hlg2020_settings)
+        if rec601_settings is not None:
+            pulumi.set(__self__, "rec601_settings", rec601_settings)
+        if rec709_settings is not None:
+            pulumi.set(__self__, "rec709_settings", rec709_settings)
+
+    @_builtins.property
+    @pulumi.getter(name="colorSpacePassthroughSettings")
+    def color_space_passthrough_settings(self) -> Optional['outputs.ChannelColorSpacePassthroughSettings']:
+        """
+        Passthrough applies no color space conversion to the output
+        """
+        return pulumi.get(self, "color_space_passthrough_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="dolbyVision81Settings")
+    def dolby_vision81_settings(self) -> Optional['outputs.ChannelDolbyVision81Settings']:
+        """
+        Dolby Vision81 Settings
+        """
+        return pulumi.get(self, "dolby_vision81_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="dolbyVision84Settings")
+    def dolby_vision84_settings(self) -> Optional['outputs.ChannelDolbyVision84Settings']:
+        """
+        Dolby Vision Profile 8.4 is the HLG-based variant of Dolby Vision Profile 8. Two signaling forms exist, depending on whether to support SDR backward compatibility, selected by AlternativeTransferFunction in H265Settings.
+        """
+        return pulumi.get(self, "dolby_vision84_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="hdr10Settings")
+    def hdr10_settings(self) -> Optional['outputs.ChannelHdr10Settings']:
+        """
+        Hdr10 Settings
+        """
+        return pulumi.get(self, "hdr10_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="hlg2020Settings")
+    def hlg2020_settings(self) -> Optional['outputs.ChannelHlg2020Settings']:
+        """
+        Hlg2020 Settings
+        """
+        return pulumi.get(self, "hlg2020_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="rec601Settings")
+    def rec601_settings(self) -> Optional['outputs.ChannelRec601Settings']:
+        """
+        Rec601 Settings
+        """
+        return pulumi.get(self, "rec601_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="rec709Settings")
+    def rec709_settings(self) -> Optional['outputs.ChannelRec709Settings']:
+        """
+        Rec709 Settings
+        """
+        return pulumi.get(self, "rec709_settings")
+
+
+@pulumi.output_type
+class ChannelH265FilterSettings(dict):
+    """
+    H265 Filter Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "autoFilterSettings":
+            suggest = "auto_filter_settings"
+        elif key == "bandwidthReductionFilterSettings":
+            suggest = "bandwidth_reduction_filter_settings"
+        elif key == "noneFilterSettings":
+            suggest = "none_filter_settings"
+        elif key == "perceptualFilterSettings":
+            suggest = "perceptual_filter_settings"
+        elif key == "temporalFilterSettings":
+            suggest = "temporal_filter_settings"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelH265FilterSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelH265FilterSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelH265FilterSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 auto_filter_settings: Optional['outputs.ChannelAutoFilterSettings'] = None,
+                 bandwidth_reduction_filter_settings: Optional['outputs.ChannelBandwidthReductionFilterSettings'] = None,
+                 none_filter_settings: Optional['outputs.ChannelNoneFilterSettings'] = None,
+                 perceptual_filter_settings: Optional['outputs.ChannelPerceptualFilterSettings'] = None,
+                 temporal_filter_settings: Optional['outputs.ChannelTemporalFilterSettings'] = None):
+        """
+        H265 Filter Settings
+
+        :param 'ChannelAutoFilterSettings' auto_filter_settings: MediaLive selects the filter automatically. It applies the perceptual filter at strength 1 for AV1 and H.265, and for H.264 with enhanced quality. It applies no filter for standard-quality H.264. This setting has no configurable properties.
+        :param 'ChannelBandwidthReductionFilterSettings' bandwidth_reduction_filter_settings: Bandwidth Reduction Filter Settings
+        :param 'ChannelNoneFilterSettings' none_filter_settings: Explicitly disables the video filter. MediaLive never overrides this setting with an automatic filter. This setting has no configurable properties.
+        :param 'ChannelPerceptualFilterSettings' perceptual_filter_settings: Perceptual Filter Settings
+        :param 'ChannelTemporalFilterSettings' temporal_filter_settings: Temporal Filter Settings
+        """
+        if auto_filter_settings is not None:
+            pulumi.set(__self__, "auto_filter_settings", auto_filter_settings)
+        if bandwidth_reduction_filter_settings is not None:
+            pulumi.set(__self__, "bandwidth_reduction_filter_settings", bandwidth_reduction_filter_settings)
+        if none_filter_settings is not None:
+            pulumi.set(__self__, "none_filter_settings", none_filter_settings)
+        if perceptual_filter_settings is not None:
+            pulumi.set(__self__, "perceptual_filter_settings", perceptual_filter_settings)
+        if temporal_filter_settings is not None:
+            pulumi.set(__self__, "temporal_filter_settings", temporal_filter_settings)
+
+    @_builtins.property
+    @pulumi.getter(name="autoFilterSettings")
+    def auto_filter_settings(self) -> Optional['outputs.ChannelAutoFilterSettings']:
+        """
+        MediaLive selects the filter automatically. It applies the perceptual filter at strength 1 for AV1 and H.265, and for H.264 with enhanced quality. It applies no filter for standard-quality H.264. This setting has no configurable properties.
+        """
+        return pulumi.get(self, "auto_filter_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="bandwidthReductionFilterSettings")
+    def bandwidth_reduction_filter_settings(self) -> Optional['outputs.ChannelBandwidthReductionFilterSettings']:
+        """
+        Bandwidth Reduction Filter Settings
+        """
+        return pulumi.get(self, "bandwidth_reduction_filter_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="noneFilterSettings")
+    def none_filter_settings(self) -> Optional['outputs.ChannelNoneFilterSettings']:
+        """
+        Explicitly disables the video filter. MediaLive never overrides this setting with an automatic filter. This setting has no configurable properties.
+        """
+        return pulumi.get(self, "none_filter_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="perceptualFilterSettings")
+    def perceptual_filter_settings(self) -> Optional['outputs.ChannelPerceptualFilterSettings']:
+        """
+        Perceptual Filter Settings
+        """
+        return pulumi.get(self, "perceptual_filter_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="temporalFilterSettings")
+    def temporal_filter_settings(self) -> Optional['outputs.ChannelTemporalFilterSettings']:
+        """
+        Temporal Filter Settings
+        """
+        return pulumi.get(self, "temporal_filter_settings")
+
+
+@pulumi.output_type
+class ChannelH265Settings(dict):
+    """
+    H265 Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "adaptiveQuantization":
+            suggest = "adaptive_quantization"
+        elif key == "afdSignaling":
+            suggest = "afd_signaling"
+        elif key == "alternativeTransferFunction":
+            suggest = "alternative_transfer_function"
+        elif key == "bufSize":
+            suggest = "buf_size"
+        elif key == "colorMetadata":
+            suggest = "color_metadata"
+        elif key == "colorSpaceSettings":
+            suggest = "color_space_settings"
+        elif key == "filterSettings":
+            suggest = "filter_settings"
+        elif key == "fixedAfd":
+            suggest = "fixed_afd"
+        elif key == "flickerAq":
+            suggest = "flicker_aq"
+        elif key == "framerateDenominator":
+            suggest = "framerate_denominator"
+        elif key == "framerateNumerator":
+            suggest = "framerate_numerator"
+        elif key == "gopBReference":
+            suggest = "gop_b_reference"
+        elif key == "gopClosedCadence":
+            suggest = "gop_closed_cadence"
+        elif key == "gopNumBFrames":
+            suggest = "gop_num_b_frames"
+        elif key == "gopSize":
+            suggest = "gop_size"
+        elif key == "gopSizeUnits":
+            suggest = "gop_size_units"
+        elif key == "lookAheadRateControl":
+            suggest = "look_ahead_rate_control"
+        elif key == "maxBitrate":
+            suggest = "max_bitrate"
+        elif key == "minBitrate":
+            suggest = "min_bitrate"
+        elif key == "minIInterval":
+            suggest = "min_i_interval"
+        elif key == "minQp":
+            suggest = "min_qp"
+        elif key == "mvOverPictureBoundaries":
+            suggest = "mv_over_picture_boundaries"
+        elif key == "mvTemporalPredictor":
+            suggest = "mv_temporal_predictor"
+        elif key == "parDenominator":
+            suggest = "par_denominator"
+        elif key == "parNumerator":
+            suggest = "par_numerator"
+        elif key == "qvbrQualityLevel":
+            suggest = "qvbr_quality_level"
+        elif key == "rateControlMode":
+            suggest = "rate_control_mode"
+        elif key == "scanType":
+            suggest = "scan_type"
+        elif key == "sceneChangeDetect":
+            suggest = "scene_change_detect"
+        elif key == "subgopLength":
+            suggest = "subgop_length"
+        elif key == "tileHeight":
+            suggest = "tile_height"
+        elif key == "tilePadding":
+            suggest = "tile_padding"
+        elif key == "tileWidth":
+            suggest = "tile_width"
+        elif key == "timecodeBurninSettings":
+            suggest = "timecode_burnin_settings"
+        elif key == "timecodeInsertion":
+            suggest = "timecode_insertion"
+        elif key == "treeblockSize":
+            suggest = "treeblock_size"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelH265Settings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelH265Settings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelH265Settings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 adaptive_quantization: Optional[_builtins.str] = None,
+                 afd_signaling: Optional[_builtins.str] = None,
+                 alternative_transfer_function: Optional[_builtins.str] = None,
+                 bitrate: Optional[_builtins.int] = None,
+                 buf_size: Optional[_builtins.int] = None,
+                 color_metadata: Optional[_builtins.str] = None,
+                 color_space_settings: Optional['outputs.ChannelH265ColorSpaceSettings'] = None,
+                 deblocking: Optional[_builtins.str] = None,
+                 filter_settings: Optional['outputs.ChannelH265FilterSettings'] = None,
+                 fixed_afd: Optional[_builtins.str] = None,
+                 flicker_aq: Optional[_builtins.str] = None,
+                 framerate_denominator: Optional[_builtins.int] = None,
+                 framerate_numerator: Optional[_builtins.int] = None,
+                 gop_b_reference: Optional[_builtins.str] = None,
+                 gop_closed_cadence: Optional[_builtins.int] = None,
+                 gop_num_b_frames: Optional[_builtins.int] = None,
+                 gop_size: Optional[_builtins.float] = None,
+                 gop_size_units: Optional[_builtins.str] = None,
+                 level: Optional[_builtins.str] = None,
+                 look_ahead_rate_control: Optional[_builtins.str] = None,
+                 max_bitrate: Optional[_builtins.int] = None,
+                 min_bitrate: Optional[_builtins.int] = None,
+                 min_i_interval: Optional[_builtins.int] = None,
+                 min_qp: Optional[_builtins.int] = None,
+                 mv_over_picture_boundaries: Optional[_builtins.str] = None,
+                 mv_temporal_predictor: Optional[_builtins.str] = None,
+                 par_denominator: Optional[_builtins.int] = None,
+                 par_numerator: Optional[_builtins.int] = None,
+                 profile: Optional[_builtins.str] = None,
+                 qvbr_quality_level: Optional[_builtins.int] = None,
+                 rate_control_mode: Optional[_builtins.str] = None,
+                 scan_type: Optional[_builtins.str] = None,
+                 scene_change_detect: Optional[_builtins.str] = None,
+                 slices: Optional[_builtins.int] = None,
+                 subgop_length: Optional[_builtins.str] = None,
+                 tier: Optional[_builtins.str] = None,
+                 tile_height: Optional[_builtins.int] = None,
+                 tile_padding: Optional[_builtins.str] = None,
+                 tile_width: Optional[_builtins.int] = None,
+                 timecode_burnin_settings: Optional['outputs.ChannelTimecodeBurninSettings'] = None,
+                 timecode_insertion: Optional[_builtins.str] = None,
+                 treeblock_size: Optional[_builtins.str] = None):
+        """
+        H265 Settings
+
+        :param _builtins.str adaptive_quantization: Enables or disables adaptive quantization (AQ), which is a technique MediaLive can apply to video on a frame-by-frame basis to produce more compression without losing quality. There are three types of adaptive quantization: spatial, temporal, and flicker. Flicker is the only type that you can customize. We recommend that you set the field to Auto. For more information about all the options, see the topic about video adaptive quantization in the MediaLive user guide.
+        :param _builtins.str afd_signaling: Indicates that AFD values will be written into the output stream.  If afdSignaling is "auto", the system will try to preserve the input AFD value (in cases where multiple AFD values are valid). If set to "fixed", the AFD value will be the value configured in the fixedAfd parameter.
+        :param _builtins.str alternative_transfer_function: Whether or not EML should insert an Alternative Transfer Function SEI message to support backwards compatibility with non-HDR decoders and displays.
+        :param _builtins.int bitrate: Average bitrate in bits/second. Required when the rate control mode is VBR or CBR. Not used for QVBR. In an MS Smooth output group, each output must have a unique value when its bitrate is rounded down to the nearest multiple of 1000.
+        :param _builtins.int buf_size: Size of buffer (HRD buffer model) in bits.
+        :param _builtins.str color_metadata: Includes colorspace metadata in the output.
+        :param 'ChannelH265ColorSpaceSettings' color_space_settings: Color Space settings
+        :param _builtins.str deblocking: Enable or disable the deblocking filter for this codec. The filter reduces blocking artifacts at block boundaries,
+               which improves overall video quality. If the filter is disabled, visible block edges might appear in the output,
+               especially at lower bitrates.
+        :param 'ChannelH265FilterSettings' filter_settings: Optional. Both filters reduce bandwidth by removing imperceptible details. You can enable one of the filters. We
+               recommend that you try both filters and observe the results to decide which one to use.
+               
+               The Temporal Filter reduces bandwidth by removing imperceptible details in the content. It combines perceptual
+               filtering and motion compensated temporal filtering (MCTF). It operates independently of the compression level.
+               
+               The Bandwidth Reduction filter is a perceptual filter located within the encoding loop. It adapts to the current
+               compression level to filter imperceptible signals. This filter works only when the resolution is 1080p or lower.
+        :param _builtins.str fixed_afd: Four bit AFD value to write on all frames of video in the output stream. Only valid when afdSignaling is set to 'Fixed'.
+        :param _builtins.str flicker_aq: Flicker AQ makes adjustments within each frame to reduce flicker or 'pop' on I-frames. The value to enter in this field depends on the value in the Adaptive quantization field. For more information, see the topic about video adaptive quantization in the MediaLive user guide.
+        :param _builtins.int framerate_denominator: Framerate denominator.
+        :param _builtins.int framerate_numerator: Framerate numerator - framerate is a fraction, e.g. 24000 / 1001 = 23.976 fps.
+        :param _builtins.str gop_b_reference: Allows the encoder to use a B-Frame as a reference frame as well.
+               ENABLED: B-frames will also serve as reference frames.
+               DISABLED: B-frames won't be reference frames.
+               Must be DISABLED if resolution is greater than 1080p or when using tiled hevc encoding.
+        :param _builtins.int gop_closed_cadence: Frequency of closed GOPs. In streaming applications, it is recommended that this be set to 1 so a decoder joining mid-stream will receive an IDR frame as quickly as possible. Setting this value to 0 will break output segmenting.
+        :param _builtins.int gop_num_b_frames: Sets the number of B-frames between reference frames.
+               Set to 2 if resolution is greater than 1080p or when using tiled hevc encoding.
+        :param _builtins.float gop_size: GOP size (keyframe interval) in units of either frames or seconds per gopSizeUnits.
+               If gopSizeUnits is frames, gopSize must be an integer and must be greater than or equal to 1.
+               If gopSizeUnits is seconds, gopSize must be greater than 0, but need not be an integer.
+        :param _builtins.str gop_size_units: Indicates if the gopSize is specified in frames or seconds. If seconds the system will convert the gopSize into a frame count at run time.
+        :param _builtins.str level: H.265 Level.
+        :param _builtins.str look_ahead_rate_control: Amount of lookahead. A value of low can decrease latency and memory usage, while high can produce better quality for certain content.
+        :param _builtins.int max_bitrate: For QVBR: See the tooltip for Quality level
+        :param _builtins.int min_bitrate: Used for QVBR rate control mode only.
+               Optional.
+               Enter a minimum bitrate if you want to keep the output bitrate about a threshold, in order to prevent the downstream system from de-allocating network bandwidth for this output.
+        :param _builtins.int min_i_interval: Only meaningful if sceneChangeDetect is set to enabled.  Defaults to 5 if multiplex rate control is used.  Enforces separation between repeated (cadence) I-frames and I-frames inserted by Scene Change Detection. If a scene change I-frame is within I-interval frames of a cadence I-frame, the GOP is shrunk and/or stretched to the scene change I-frame. GOP stretch requires enabling lookahead as well as setting I-interval. The normal cadence resumes for the next GOP. Note: Maximum GOP stretch = GOP size + Min-I-interval - 1
+        :param _builtins.int min_qp: Sets the minimum QP. If you aren't familiar with quantization adjustment, leave the field empty. MediaLive will
+               apply an appropriate value.
+        :param _builtins.str mv_over_picture_boundaries: If you are setting up the picture as a tile, you must set this to "disabled". In all other configurations, you typically enter "enabled".
+        :param _builtins.str mv_temporal_predictor: If you are setting up the picture as a tile, you must set this to "disabled". In other configurations, you typically enter "enabled".
+        :param _builtins.int par_denominator: Pixel Aspect Ratio denominator.
+        :param _builtins.int par_numerator: Pixel Aspect Ratio numerator.
+        :param _builtins.str profile: H.265 Profile.
+        :param _builtins.int qvbr_quality_level: Controls the target quality for the video encode. Applies only when the rate control mode is QVBR. Set values for the QVBR quality level field and Max bitrate field that suit your most important viewing devices. Recommended values are:
+               - Primary screen: Quality level: 8 to 10. Max bitrate: 4M
+               - PC or tablet: Quality level: 7. Max bitrate: 1.5M to 3M
+               - Smartphone: Quality level: 6. Max bitrate: 1M to 1.5M
+        :param _builtins.str rate_control_mode: Rate control mode.
+               
+               QVBR: Quality will match the specified quality level except when it is constrained by the
+               maximum bitrate.  Recommended if you or your viewers pay for bandwidth.
+               
+               CBR: Quality varies, depending on the video complexity. Recommended only if you distribute
+               your assets to devices that cannot handle variable bitrates.
+               
+               Multiplex: This rate control mode is only supported (and is required) when the video is being
+               delivered to a MediaLive Multiplex in which case the rate control configuration is controlled
+               by the properties within the Multiplex Program.
+        :param _builtins.str scan_type: Sets the scan type of the output to progressive or top-field-first interlaced.
+        :param _builtins.str scene_change_detect: Scene change detection.
+        :param _builtins.int slices: Number of slices per picture. Must be less than or equal to the number of macroblock rows for progressive pictures, and less than or equal to half the number of macroblock rows for interlaced pictures.
+               This field is optional; when no value is specified the encoder will choose the number of slices based on encode resolution.
+        :param _builtins.str subgop_length: Sets the number of B-frames in each sub-GOP.
+               FIXED: Use the value in Num B-frames.
+               DYNAMIC: Optimizes the number of B-frames in each sub-GOP to improve visual quality.
+               Must be FIXED if resolution is greater than 1080p or when using tiled hevc encoding.
+        :param _builtins.str tier: H.265 Tier.
+        :param _builtins.int tile_height: Set this field to set up the picture as a tile. You must also set tileWidth.
+               The tile height must result in 22 or fewer rows in the frame. The tile width
+               must result in 20 or fewer columns in the frame. And finally, the product of the
+               column count and row count must be 64 of less.
+               If the tile width and height are specified, MediaLive will override the video
+               codec slices field with a value that MediaLive calculates
+        :param _builtins.str tile_padding: Set to "padded" to force MediaLive to add padding to the frame, to obtain a frame that is a whole multiple of the tile size.
+               If you are setting up the picture as a tile, you must enter "padded".
+               In all other configurations, you typically enter "none".
+        :param _builtins.int tile_width: Set this field to set up the picture as a tile. See tileHeight for more information.
+        :param 'ChannelTimecodeBurninSettings' timecode_burnin_settings: Timecode burn-in settings
+        :param _builtins.str timecode_insertion: Determines how timecodes should be inserted into the video elementary stream.
+               - 'disabled': Do not include timecodes
+               - 'picTimingSei': Pass through picture timing SEI messages from the source specified in Timecode Config
+        :param _builtins.str treeblock_size: Select the tree block size used for encoding. If you enter "auto", the encoder will pick the best size. If you are setting up the picture as a tile, you must set this to 32x32. In all other configurations, you typically enter "auto".
+        """
+        if adaptive_quantization is not None:
+            pulumi.set(__self__, "adaptive_quantization", adaptive_quantization)
+        if afd_signaling is not None:
+            pulumi.set(__self__, "afd_signaling", afd_signaling)
+        if alternative_transfer_function is not None:
+            pulumi.set(__self__, "alternative_transfer_function", alternative_transfer_function)
+        if bitrate is not None:
+            pulumi.set(__self__, "bitrate", bitrate)
+        if buf_size is not None:
+            pulumi.set(__self__, "buf_size", buf_size)
+        if color_metadata is not None:
+            pulumi.set(__self__, "color_metadata", color_metadata)
+        if color_space_settings is not None:
+            pulumi.set(__self__, "color_space_settings", color_space_settings)
+        if deblocking is not None:
+            pulumi.set(__self__, "deblocking", deblocking)
+        if filter_settings is not None:
+            pulumi.set(__self__, "filter_settings", filter_settings)
+        if fixed_afd is not None:
+            pulumi.set(__self__, "fixed_afd", fixed_afd)
+        if flicker_aq is not None:
+            pulumi.set(__self__, "flicker_aq", flicker_aq)
+        if framerate_denominator is not None:
+            pulumi.set(__self__, "framerate_denominator", framerate_denominator)
+        if framerate_numerator is not None:
+            pulumi.set(__self__, "framerate_numerator", framerate_numerator)
+        if gop_b_reference is not None:
+            pulumi.set(__self__, "gop_b_reference", gop_b_reference)
+        if gop_closed_cadence is not None:
+            pulumi.set(__self__, "gop_closed_cadence", gop_closed_cadence)
+        if gop_num_b_frames is not None:
+            pulumi.set(__self__, "gop_num_b_frames", gop_num_b_frames)
+        if gop_size is not None:
+            pulumi.set(__self__, "gop_size", gop_size)
+        if gop_size_units is not None:
+            pulumi.set(__self__, "gop_size_units", gop_size_units)
+        if level is not None:
+            pulumi.set(__self__, "level", level)
+        if look_ahead_rate_control is not None:
+            pulumi.set(__self__, "look_ahead_rate_control", look_ahead_rate_control)
+        if max_bitrate is not None:
+            pulumi.set(__self__, "max_bitrate", max_bitrate)
+        if min_bitrate is not None:
+            pulumi.set(__self__, "min_bitrate", min_bitrate)
+        if min_i_interval is not None:
+            pulumi.set(__self__, "min_i_interval", min_i_interval)
+        if min_qp is not None:
+            pulumi.set(__self__, "min_qp", min_qp)
+        if mv_over_picture_boundaries is not None:
+            pulumi.set(__self__, "mv_over_picture_boundaries", mv_over_picture_boundaries)
+        if mv_temporal_predictor is not None:
+            pulumi.set(__self__, "mv_temporal_predictor", mv_temporal_predictor)
+        if par_denominator is not None:
+            pulumi.set(__self__, "par_denominator", par_denominator)
+        if par_numerator is not None:
+            pulumi.set(__self__, "par_numerator", par_numerator)
+        if profile is not None:
+            pulumi.set(__self__, "profile", profile)
+        if qvbr_quality_level is not None:
+            pulumi.set(__self__, "qvbr_quality_level", qvbr_quality_level)
+        if rate_control_mode is not None:
+            pulumi.set(__self__, "rate_control_mode", rate_control_mode)
+        if scan_type is not None:
+            pulumi.set(__self__, "scan_type", scan_type)
+        if scene_change_detect is not None:
+            pulumi.set(__self__, "scene_change_detect", scene_change_detect)
+        if slices is not None:
+            pulumi.set(__self__, "slices", slices)
+        if subgop_length is not None:
+            pulumi.set(__self__, "subgop_length", subgop_length)
+        if tier is not None:
+            pulumi.set(__self__, "tier", tier)
+        if tile_height is not None:
+            pulumi.set(__self__, "tile_height", tile_height)
+        if tile_padding is not None:
+            pulumi.set(__self__, "tile_padding", tile_padding)
+        if tile_width is not None:
+            pulumi.set(__self__, "tile_width", tile_width)
+        if timecode_burnin_settings is not None:
+            pulumi.set(__self__, "timecode_burnin_settings", timecode_burnin_settings)
+        if timecode_insertion is not None:
+            pulumi.set(__self__, "timecode_insertion", timecode_insertion)
+        if treeblock_size is not None:
+            pulumi.set(__self__, "treeblock_size", treeblock_size)
+
+    @_builtins.property
+    @pulumi.getter(name="adaptiveQuantization")
+    def adaptive_quantization(self) -> Optional[_builtins.str]:
+        """
+        Enables or disables adaptive quantization (AQ), which is a technique MediaLive can apply to video on a frame-by-frame basis to produce more compression without losing quality. There are three types of adaptive quantization: spatial, temporal, and flicker. Flicker is the only type that you can customize. We recommend that you set the field to Auto. For more information about all the options, see the topic about video adaptive quantization in the MediaLive user guide.
+        """
+        return pulumi.get(self, "adaptive_quantization")
+
+    @_builtins.property
+    @pulumi.getter(name="afdSignaling")
+    def afd_signaling(self) -> Optional[_builtins.str]:
+        """
+        Indicates that AFD values will be written into the output stream.  If afdSignaling is "auto", the system will try to preserve the input AFD value (in cases where multiple AFD values are valid). If set to "fixed", the AFD value will be the value configured in the fixedAfd parameter.
+        """
+        return pulumi.get(self, "afd_signaling")
+
+    @_builtins.property
+    @pulumi.getter(name="alternativeTransferFunction")
+    def alternative_transfer_function(self) -> Optional[_builtins.str]:
+        """
+        Whether or not EML should insert an Alternative Transfer Function SEI message to support backwards compatibility with non-HDR decoders and displays.
+        """
+        return pulumi.get(self, "alternative_transfer_function")
+
+    @_builtins.property
+    @pulumi.getter
+    def bitrate(self) -> Optional[_builtins.int]:
+        """
+        Average bitrate in bits/second. Required when the rate control mode is VBR or CBR. Not used for QVBR. In an MS Smooth output group, each output must have a unique value when its bitrate is rounded down to the nearest multiple of 1000.
+        """
+        return pulumi.get(self, "bitrate")
+
+    @_builtins.property
+    @pulumi.getter(name="bufSize")
+    def buf_size(self) -> Optional[_builtins.int]:
+        """
+        Size of buffer (HRD buffer model) in bits.
+        """
+        return pulumi.get(self, "buf_size")
+
+    @_builtins.property
+    @pulumi.getter(name="colorMetadata")
+    def color_metadata(self) -> Optional[_builtins.str]:
+        """
+        Includes colorspace metadata in the output.
+        """
+        return pulumi.get(self, "color_metadata")
+
+    @_builtins.property
+    @pulumi.getter(name="colorSpaceSettings")
+    def color_space_settings(self) -> Optional['outputs.ChannelH265ColorSpaceSettings']:
+        """
+        Color Space settings
+        """
+        return pulumi.get(self, "color_space_settings")
+
+    @_builtins.property
+    @pulumi.getter
+    def deblocking(self) -> Optional[_builtins.str]:
+        """
+        Enable or disable the deblocking filter for this codec. The filter reduces blocking artifacts at block boundaries,
+        which improves overall video quality. If the filter is disabled, visible block edges might appear in the output,
+        especially at lower bitrates.
+        """
+        return pulumi.get(self, "deblocking")
+
+    @_builtins.property
+    @pulumi.getter(name="filterSettings")
+    def filter_settings(self) -> Optional['outputs.ChannelH265FilterSettings']:
+        """
+        Optional. Both filters reduce bandwidth by removing imperceptible details. You can enable one of the filters. We
+        recommend that you try both filters and observe the results to decide which one to use.
+
+        The Temporal Filter reduces bandwidth by removing imperceptible details in the content. It combines perceptual
+        filtering and motion compensated temporal filtering (MCTF). It operates independently of the compression level.
+
+        The Bandwidth Reduction filter is a perceptual filter located within the encoding loop. It adapts to the current
+        compression level to filter imperceptible signals. This filter works only when the resolution is 1080p or lower.
+        """
+        return pulumi.get(self, "filter_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="fixedAfd")
+    def fixed_afd(self) -> Optional[_builtins.str]:
+        """
+        Four bit AFD value to write on all frames of video in the output stream. Only valid when afdSignaling is set to 'Fixed'.
+        """
+        return pulumi.get(self, "fixed_afd")
+
+    @_builtins.property
+    @pulumi.getter(name="flickerAq")
+    def flicker_aq(self) -> Optional[_builtins.str]:
+        """
+        Flicker AQ makes adjustments within each frame to reduce flicker or 'pop' on I-frames. The value to enter in this field depends on the value in the Adaptive quantization field. For more information, see the topic about video adaptive quantization in the MediaLive user guide.
+        """
+        return pulumi.get(self, "flicker_aq")
+
+    @_builtins.property
+    @pulumi.getter(name="framerateDenominator")
+    def framerate_denominator(self) -> Optional[_builtins.int]:
+        """
+        Framerate denominator.
+        """
+        return pulumi.get(self, "framerate_denominator")
+
+    @_builtins.property
+    @pulumi.getter(name="framerateNumerator")
+    def framerate_numerator(self) -> Optional[_builtins.int]:
+        """
+        Framerate numerator - framerate is a fraction, e.g. 24000 / 1001 = 23.976 fps.
+        """
+        return pulumi.get(self, "framerate_numerator")
+
+    @_builtins.property
+    @pulumi.getter(name="gopBReference")
+    def gop_b_reference(self) -> Optional[_builtins.str]:
+        """
+        Allows the encoder to use a B-Frame as a reference frame as well.
+        ENABLED: B-frames will also serve as reference frames.
+        DISABLED: B-frames won't be reference frames.
+        Must be DISABLED if resolution is greater than 1080p or when using tiled hevc encoding.
+        """
+        return pulumi.get(self, "gop_b_reference")
+
+    @_builtins.property
+    @pulumi.getter(name="gopClosedCadence")
+    def gop_closed_cadence(self) -> Optional[_builtins.int]:
+        """
+        Frequency of closed GOPs. In streaming applications, it is recommended that this be set to 1 so a decoder joining mid-stream will receive an IDR frame as quickly as possible. Setting this value to 0 will break output segmenting.
+        """
+        return pulumi.get(self, "gop_closed_cadence")
+
+    @_builtins.property
+    @pulumi.getter(name="gopNumBFrames")
+    def gop_num_b_frames(self) -> Optional[_builtins.int]:
+        """
+        Sets the number of B-frames between reference frames.
+        Set to 2 if resolution is greater than 1080p or when using tiled hevc encoding.
+        """
+        return pulumi.get(self, "gop_num_b_frames")
+
+    @_builtins.property
+    @pulumi.getter(name="gopSize")
+    def gop_size(self) -> Optional[_builtins.float]:
+        """
+        GOP size (keyframe interval) in units of either frames or seconds per gopSizeUnits.
+        If gopSizeUnits is frames, gopSize must be an integer and must be greater than or equal to 1.
+        If gopSizeUnits is seconds, gopSize must be greater than 0, but need not be an integer.
+        """
+        return pulumi.get(self, "gop_size")
+
+    @_builtins.property
+    @pulumi.getter(name="gopSizeUnits")
+    def gop_size_units(self) -> Optional[_builtins.str]:
+        """
+        Indicates if the gopSize is specified in frames or seconds. If seconds the system will convert the gopSize into a frame count at run time.
+        """
+        return pulumi.get(self, "gop_size_units")
+
+    @_builtins.property
+    @pulumi.getter
+    def level(self) -> Optional[_builtins.str]:
+        """
+        H.265 Level.
+        """
+        return pulumi.get(self, "level")
+
+    @_builtins.property
+    @pulumi.getter(name="lookAheadRateControl")
+    def look_ahead_rate_control(self) -> Optional[_builtins.str]:
+        """
+        Amount of lookahead. A value of low can decrease latency and memory usage, while high can produce better quality for certain content.
+        """
+        return pulumi.get(self, "look_ahead_rate_control")
+
+    @_builtins.property
+    @pulumi.getter(name="maxBitrate")
+    def max_bitrate(self) -> Optional[_builtins.int]:
+        """
+        For QVBR: See the tooltip for Quality level
+        """
+        return pulumi.get(self, "max_bitrate")
+
+    @_builtins.property
+    @pulumi.getter(name="minBitrate")
+    def min_bitrate(self) -> Optional[_builtins.int]:
+        """
+        Used for QVBR rate control mode only.
+        Optional.
+        Enter a minimum bitrate if you want to keep the output bitrate about a threshold, in order to prevent the downstream system from de-allocating network bandwidth for this output.
+        """
+        return pulumi.get(self, "min_bitrate")
+
+    @_builtins.property
+    @pulumi.getter(name="minIInterval")
+    def min_i_interval(self) -> Optional[_builtins.int]:
+        """
+        Only meaningful if sceneChangeDetect is set to enabled.  Defaults to 5 if multiplex rate control is used.  Enforces separation between repeated (cadence) I-frames and I-frames inserted by Scene Change Detection. If a scene change I-frame is within I-interval frames of a cadence I-frame, the GOP is shrunk and/or stretched to the scene change I-frame. GOP stretch requires enabling lookahead as well as setting I-interval. The normal cadence resumes for the next GOP. Note: Maximum GOP stretch = GOP size + Min-I-interval - 1
+        """
+        return pulumi.get(self, "min_i_interval")
+
+    @_builtins.property
+    @pulumi.getter(name="minQp")
+    def min_qp(self) -> Optional[_builtins.int]:
+        """
+        Sets the minimum QP. If you aren't familiar with quantization adjustment, leave the field empty. MediaLive will
+        apply an appropriate value.
+        """
+        return pulumi.get(self, "min_qp")
+
+    @_builtins.property
+    @pulumi.getter(name="mvOverPictureBoundaries")
+    def mv_over_picture_boundaries(self) -> Optional[_builtins.str]:
+        """
+        If you are setting up the picture as a tile, you must set this to "disabled". In all other configurations, you typically enter "enabled".
+        """
+        return pulumi.get(self, "mv_over_picture_boundaries")
+
+    @_builtins.property
+    @pulumi.getter(name="mvTemporalPredictor")
+    def mv_temporal_predictor(self) -> Optional[_builtins.str]:
+        """
+        If you are setting up the picture as a tile, you must set this to "disabled". In other configurations, you typically enter "enabled".
+        """
+        return pulumi.get(self, "mv_temporal_predictor")
+
+    @_builtins.property
+    @pulumi.getter(name="parDenominator")
+    def par_denominator(self) -> Optional[_builtins.int]:
+        """
+        Pixel Aspect Ratio denominator.
+        """
+        return pulumi.get(self, "par_denominator")
+
+    @_builtins.property
+    @pulumi.getter(name="parNumerator")
+    def par_numerator(self) -> Optional[_builtins.int]:
+        """
+        Pixel Aspect Ratio numerator.
+        """
+        return pulumi.get(self, "par_numerator")
+
+    @_builtins.property
+    @pulumi.getter
+    def profile(self) -> Optional[_builtins.str]:
+        """
+        H.265 Profile.
+        """
+        return pulumi.get(self, "profile")
+
+    @_builtins.property
+    @pulumi.getter(name="qvbrQualityLevel")
+    def qvbr_quality_level(self) -> Optional[_builtins.int]:
+        """
+        Controls the target quality for the video encode. Applies only when the rate control mode is QVBR. Set values for the QVBR quality level field and Max bitrate field that suit your most important viewing devices. Recommended values are:
+        - Primary screen: Quality level: 8 to 10. Max bitrate: 4M
+        - PC or tablet: Quality level: 7. Max bitrate: 1.5M to 3M
+        - Smartphone: Quality level: 6. Max bitrate: 1M to 1.5M
+        """
+        return pulumi.get(self, "qvbr_quality_level")
+
+    @_builtins.property
+    @pulumi.getter(name="rateControlMode")
+    def rate_control_mode(self) -> Optional[_builtins.str]:
+        """
+        Rate control mode.
+
+        QVBR: Quality will match the specified quality level except when it is constrained by the
+        maximum bitrate.  Recommended if you or your viewers pay for bandwidth.
+
+        CBR: Quality varies, depending on the video complexity. Recommended only if you distribute
+        your assets to devices that cannot handle variable bitrates.
+
+        Multiplex: This rate control mode is only supported (and is required) when the video is being
+        delivered to a MediaLive Multiplex in which case the rate control configuration is controlled
+        by the properties within the Multiplex Program.
+        """
+        return pulumi.get(self, "rate_control_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="scanType")
+    def scan_type(self) -> Optional[_builtins.str]:
+        """
+        Sets the scan type of the output to progressive or top-field-first interlaced.
+        """
+        return pulumi.get(self, "scan_type")
+
+    @_builtins.property
+    @pulumi.getter(name="sceneChangeDetect")
+    def scene_change_detect(self) -> Optional[_builtins.str]:
+        """
+        Scene change detection.
+        """
+        return pulumi.get(self, "scene_change_detect")
+
+    @_builtins.property
+    @pulumi.getter
+    def slices(self) -> Optional[_builtins.int]:
+        """
+        Number of slices per picture. Must be less than or equal to the number of macroblock rows for progressive pictures, and less than or equal to half the number of macroblock rows for interlaced pictures.
+        This field is optional; when no value is specified the encoder will choose the number of slices based on encode resolution.
+        """
+        return pulumi.get(self, "slices")
+
+    @_builtins.property
+    @pulumi.getter(name="subgopLength")
+    def subgop_length(self) -> Optional[_builtins.str]:
+        """
+        Sets the number of B-frames in each sub-GOP.
+        FIXED: Use the value in Num B-frames.
+        DYNAMIC: Optimizes the number of B-frames in each sub-GOP to improve visual quality.
+        Must be FIXED if resolution is greater than 1080p or when using tiled hevc encoding.
+        """
+        return pulumi.get(self, "subgop_length")
+
+    @_builtins.property
+    @pulumi.getter
+    def tier(self) -> Optional[_builtins.str]:
+        """
+        H.265 Tier.
+        """
+        return pulumi.get(self, "tier")
+
+    @_builtins.property
+    @pulumi.getter(name="tileHeight")
+    def tile_height(self) -> Optional[_builtins.int]:
+        """
+        Set this field to set up the picture as a tile. You must also set tileWidth.
+        The tile height must result in 22 or fewer rows in the frame. The tile width
+        must result in 20 or fewer columns in the frame. And finally, the product of the
+        column count and row count must be 64 of less.
+        If the tile width and height are specified, MediaLive will override the video
+        codec slices field with a value that MediaLive calculates
+        """
+        return pulumi.get(self, "tile_height")
+
+    @_builtins.property
+    @pulumi.getter(name="tilePadding")
+    def tile_padding(self) -> Optional[_builtins.str]:
+        """
+        Set to "padded" to force MediaLive to add padding to the frame, to obtain a frame that is a whole multiple of the tile size.
+        If you are setting up the picture as a tile, you must enter "padded".
+        In all other configurations, you typically enter "none".
+        """
+        return pulumi.get(self, "tile_padding")
+
+    @_builtins.property
+    @pulumi.getter(name="tileWidth")
+    def tile_width(self) -> Optional[_builtins.int]:
+        """
+        Set this field to set up the picture as a tile. See tileHeight for more information.
+        """
+        return pulumi.get(self, "tile_width")
+
+    @_builtins.property
+    @pulumi.getter(name="timecodeBurninSettings")
+    def timecode_burnin_settings(self) -> Optional['outputs.ChannelTimecodeBurninSettings']:
+        """
+        Timecode burn-in settings
+        """
+        return pulumi.get(self, "timecode_burnin_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="timecodeInsertion")
+    def timecode_insertion(self) -> Optional[_builtins.str]:
+        """
+        Determines how timecodes should be inserted into the video elementary stream.
+        - 'disabled': Do not include timecodes
+        - 'picTimingSei': Pass through picture timing SEI messages from the source specified in Timecode Config
+        """
+        return pulumi.get(self, "timecode_insertion")
+
+    @_builtins.property
+    @pulumi.getter(name="treeblockSize")
+    def treeblock_size(self) -> Optional[_builtins.str]:
+        """
+        Select the tree block size used for encoding. If you enter "auto", the encoder will pick the best size. If you are setting up the picture as a tile, you must set this to 32x32. In all other configurations, you typically enter "auto".
+        """
+        return pulumi.get(self, "treeblock_size")
+
+
+@pulumi.output_type
+class ChannelHdr10Settings(dict):
+    """
+    Hdr10 Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "maxCll":
+            suggest = "max_cll"
+        elif key == "maxFall":
+            suggest = "max_fall"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelHdr10Settings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelHdr10Settings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelHdr10Settings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 max_cll: Optional[_builtins.int] = None,
+                 max_fall: Optional[_builtins.int] = None):
+        """
+        Hdr10 Settings
+
+        :param _builtins.int max_cll: Maximum Content Light Level
+               An integer metadata value defining the maximum light level, in nits,
+               of any single pixel within an encoded HDR video stream or file.
+        :param _builtins.int max_fall: Maximum Frame Average Light Level
+               An integer metadata value defining the maximum average light level, in nits,
+               for any single frame within an encoded HDR video stream or file.
+        """
+        if max_cll is not None:
+            pulumi.set(__self__, "max_cll", max_cll)
+        if max_fall is not None:
+            pulumi.set(__self__, "max_fall", max_fall)
+
+    @_builtins.property
+    @pulumi.getter(name="maxCll")
+    def max_cll(self) -> Optional[_builtins.int]:
+        """
+        Maximum Content Light Level
+        An integer metadata value defining the maximum light level, in nits,
+        of any single pixel within an encoded HDR video stream or file.
+        """
+        return pulumi.get(self, "max_cll")
+
+    @_builtins.property
+    @pulumi.getter(name="maxFall")
+    def max_fall(self) -> Optional[_builtins.int]:
+        """
+        Maximum Frame Average Light Level
+        An integer metadata value defining the maximum average light level, in nits,
+        for any single frame within an encoded HDR video stream or file.
+        """
+        return pulumi.get(self, "max_fall")
+
+
+@pulumi.output_type
+class ChannelHlg2020Settings(dict):
+    """
+    Hlg2020 Settings
+    """
+    def __init__(__self__):
+        """
+        Hlg2020 Settings
+        """
+        pass
+
+
+@pulumi.output_type
+class ChannelHlsAkamaiSettings(dict):
+    """
+    Hls Akamai Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "connectionRetryInterval":
+            suggest = "connection_retry_interval"
+        elif key == "filecacheDuration":
+            suggest = "filecache_duration"
+        elif key == "httpTransferMode":
+            suggest = "http_transfer_mode"
+        elif key == "numRetries":
+            suggest = "num_retries"
+        elif key == "restartDelay":
+            suggest = "restart_delay"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelHlsAkamaiSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelHlsAkamaiSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelHlsAkamaiSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 connection_retry_interval: Optional[_builtins.int] = None,
+                 filecache_duration: Optional[_builtins.int] = None,
+                 http_transfer_mode: Optional[_builtins.str] = None,
+                 num_retries: Optional[_builtins.int] = None,
+                 restart_delay: Optional[_builtins.int] = None,
+                 salt: Optional[_builtins.str] = None,
+                 token: Optional[_builtins.str] = None):
+        """
+        Hls Akamai Settings
+
+        :param _builtins.int connection_retry_interval: Number of seconds to wait before retrying connection to the CDN if the connection is lost.
+        :param _builtins.int filecache_duration: Size in seconds of file cache for streaming outputs.
+        :param _builtins.str http_transfer_mode: Specify whether or not to use chunked transfer encoding to Akamai. User should contact Akamai to enable this feature.
+        :param _builtins.int num_retries: Number of retry attempts that will be made before the Live Event is put into an error state. Applies only if the CDN destination URI begins with "s3" or "mediastore". For other URIs, the value is always 3.
+        :param _builtins.int restart_delay: If a streaming output fails, number of seconds to wait until a restart is initiated. A value of 0 means never restart.
+        :param _builtins.str salt: Salt for authenticated Akamai.
+        :param _builtins.str token: Token parameter for authenticated akamai. If not specified, _gda_ is used.
+        """
+        if connection_retry_interval is not None:
+            pulumi.set(__self__, "connection_retry_interval", connection_retry_interval)
+        if filecache_duration is not None:
+            pulumi.set(__self__, "filecache_duration", filecache_duration)
+        if http_transfer_mode is not None:
+            pulumi.set(__self__, "http_transfer_mode", http_transfer_mode)
+        if num_retries is not None:
+            pulumi.set(__self__, "num_retries", num_retries)
+        if restart_delay is not None:
+            pulumi.set(__self__, "restart_delay", restart_delay)
+        if salt is not None:
+            pulumi.set(__self__, "salt", salt)
+        if token is not None:
+            pulumi.set(__self__, "token", token)
+
+    @_builtins.property
+    @pulumi.getter(name="connectionRetryInterval")
+    def connection_retry_interval(self) -> Optional[_builtins.int]:
+        """
+        Number of seconds to wait before retrying connection to the CDN if the connection is lost.
+        """
+        return pulumi.get(self, "connection_retry_interval")
+
+    @_builtins.property
+    @pulumi.getter(name="filecacheDuration")
+    def filecache_duration(self) -> Optional[_builtins.int]:
+        """
+        Size in seconds of file cache for streaming outputs.
+        """
+        return pulumi.get(self, "filecache_duration")
+
+    @_builtins.property
+    @pulumi.getter(name="httpTransferMode")
+    def http_transfer_mode(self) -> Optional[_builtins.str]:
+        """
+        Specify whether or not to use chunked transfer encoding to Akamai. User should contact Akamai to enable this feature.
+        """
+        return pulumi.get(self, "http_transfer_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="numRetries")
+    def num_retries(self) -> Optional[_builtins.int]:
+        """
+        Number of retry attempts that will be made before the Live Event is put into an error state. Applies only if the CDN destination URI begins with "s3" or "mediastore". For other URIs, the value is always 3.
+        """
+        return pulumi.get(self, "num_retries")
+
+    @_builtins.property
+    @pulumi.getter(name="restartDelay")
+    def restart_delay(self) -> Optional[_builtins.int]:
+        """
+        If a streaming output fails, number of seconds to wait until a restart is initiated. A value of 0 means never restart.
+        """
+        return pulumi.get(self, "restart_delay")
+
+    @_builtins.property
+    @pulumi.getter
+    def salt(self) -> Optional[_builtins.str]:
+        """
+        Salt for authenticated Akamai.
+        """
+        return pulumi.get(self, "salt")
+
+    @_builtins.property
+    @pulumi.getter
+    def token(self) -> Optional[_builtins.str]:
+        """
+        Token parameter for authenticated akamai. If not specified, _gda_ is used.
+        """
+        return pulumi.get(self, "token")
+
+
+@pulumi.output_type
+class ChannelHlsBasicPutSettings(dict):
+    """
+    Hls Basic Put Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "connectionRetryInterval":
+            suggest = "connection_retry_interval"
+        elif key == "filecacheDuration":
+            suggest = "filecache_duration"
+        elif key == "numRetries":
+            suggest = "num_retries"
+        elif key == "restartDelay":
+            suggest = "restart_delay"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelHlsBasicPutSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelHlsBasicPutSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelHlsBasicPutSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 connection_retry_interval: Optional[_builtins.int] = None,
+                 filecache_duration: Optional[_builtins.int] = None,
+                 num_retries: Optional[_builtins.int] = None,
+                 restart_delay: Optional[_builtins.int] = None):
+        """
+        Hls Basic Put Settings
+
+        :param _builtins.int connection_retry_interval: Number of seconds to wait before retrying connection to the CDN if the connection is lost.
+        :param _builtins.int filecache_duration: Size in seconds of file cache for streaming outputs.
+        :param _builtins.int num_retries: Number of retry attempts that will be made before the Live Event is put into an error state. Applies only if the CDN destination URI begins with "s3" or "mediastore". For other URIs, the value is always 3.
+        :param _builtins.int restart_delay: If a streaming output fails, number of seconds to wait until a restart is initiated. A value of 0 means never restart.
+        """
+        if connection_retry_interval is not None:
+            pulumi.set(__self__, "connection_retry_interval", connection_retry_interval)
+        if filecache_duration is not None:
+            pulumi.set(__self__, "filecache_duration", filecache_duration)
+        if num_retries is not None:
+            pulumi.set(__self__, "num_retries", num_retries)
+        if restart_delay is not None:
+            pulumi.set(__self__, "restart_delay", restart_delay)
+
+    @_builtins.property
+    @pulumi.getter(name="connectionRetryInterval")
+    def connection_retry_interval(self) -> Optional[_builtins.int]:
+        """
+        Number of seconds to wait before retrying connection to the CDN if the connection is lost.
+        """
+        return pulumi.get(self, "connection_retry_interval")
+
+    @_builtins.property
+    @pulumi.getter(name="filecacheDuration")
+    def filecache_duration(self) -> Optional[_builtins.int]:
+        """
+        Size in seconds of file cache for streaming outputs.
+        """
+        return pulumi.get(self, "filecache_duration")
+
+    @_builtins.property
+    @pulumi.getter(name="numRetries")
+    def num_retries(self) -> Optional[_builtins.int]:
+        """
+        Number of retry attempts that will be made before the Live Event is put into an error state. Applies only if the CDN destination URI begins with "s3" or "mediastore". For other URIs, the value is always 3.
+        """
+        return pulumi.get(self, "num_retries")
+
+    @_builtins.property
+    @pulumi.getter(name="restartDelay")
+    def restart_delay(self) -> Optional[_builtins.int]:
+        """
+        If a streaming output fails, number of seconds to wait until a restart is initiated. A value of 0 means never restart.
+        """
+        return pulumi.get(self, "restart_delay")
+
+
+@pulumi.output_type
+class ChannelHlsCdnSettings(dict):
+    """
+    Hls Cdn Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "hlsAkamaiSettings":
+            suggest = "hls_akamai_settings"
+        elif key == "hlsBasicPutSettings":
+            suggest = "hls_basic_put_settings"
+        elif key == "hlsMediaStoreSettings":
+            suggest = "hls_media_store_settings"
+        elif key == "hlsS3Settings":
+            suggest = "hls_s3_settings"
+        elif key == "hlsWebdavSettings":
+            suggest = "hls_webdav_settings"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelHlsCdnSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelHlsCdnSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelHlsCdnSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 hls_akamai_settings: Optional['outputs.ChannelHlsAkamaiSettings'] = None,
+                 hls_basic_put_settings: Optional['outputs.ChannelHlsBasicPutSettings'] = None,
+                 hls_media_store_settings: Optional['outputs.ChannelHlsMediaStoreSettings'] = None,
+                 hls_s3_settings: Optional['outputs.ChannelHlsS3Settings'] = None,
+                 hls_webdav_settings: Optional['outputs.ChannelHlsWebdavSettings'] = None):
+        """
+        Hls Cdn Settings
+
+        :param 'ChannelHlsAkamaiSettings' hls_akamai_settings: Hls Akamai Settings
+        :param 'ChannelHlsBasicPutSettings' hls_basic_put_settings: Hls Basic Put Settings
+        :param 'ChannelHlsMediaStoreSettings' hls_media_store_settings: Hls Media Store Settings
+        :param 'ChannelHlsS3Settings' hls_s3_settings: Hls S3 Settings
+        :param 'ChannelHlsWebdavSettings' hls_webdav_settings: Hls Webdav Settings
+        """
+        if hls_akamai_settings is not None:
+            pulumi.set(__self__, "hls_akamai_settings", hls_akamai_settings)
+        if hls_basic_put_settings is not None:
+            pulumi.set(__self__, "hls_basic_put_settings", hls_basic_put_settings)
+        if hls_media_store_settings is not None:
+            pulumi.set(__self__, "hls_media_store_settings", hls_media_store_settings)
+        if hls_s3_settings is not None:
+            pulumi.set(__self__, "hls_s3_settings", hls_s3_settings)
+        if hls_webdav_settings is not None:
+            pulumi.set(__self__, "hls_webdav_settings", hls_webdav_settings)
+
+    @_builtins.property
+    @pulumi.getter(name="hlsAkamaiSettings")
+    def hls_akamai_settings(self) -> Optional['outputs.ChannelHlsAkamaiSettings']:
+        """
+        Hls Akamai Settings
+        """
+        return pulumi.get(self, "hls_akamai_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="hlsBasicPutSettings")
+    def hls_basic_put_settings(self) -> Optional['outputs.ChannelHlsBasicPutSettings']:
+        """
+        Hls Basic Put Settings
+        """
+        return pulumi.get(self, "hls_basic_put_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="hlsMediaStoreSettings")
+    def hls_media_store_settings(self) -> Optional['outputs.ChannelHlsMediaStoreSettings']:
+        """
+        Hls Media Store Settings
+        """
+        return pulumi.get(self, "hls_media_store_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="hlsS3Settings")
+    def hls_s3_settings(self) -> Optional['outputs.ChannelHlsS3Settings']:
+        """
+        Hls S3 Settings
+        """
+        return pulumi.get(self, "hls_s3_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="hlsWebdavSettings")
+    def hls_webdav_settings(self) -> Optional['outputs.ChannelHlsWebdavSettings']:
+        """
+        Hls Webdav Settings
+        """
+        return pulumi.get(self, "hls_webdav_settings")
+
+
+@pulumi.output_type
+class ChannelHlsGroupSettings(dict):
+    """
+    Hls Group Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "adMarkers":
+            suggest = "ad_markers"
+        elif key == "baseUrlContent":
+            suggest = "base_url_content"
+        elif key == "baseUrlContent1":
+            suggest = "base_url_content1"
+        elif key == "baseUrlManifest":
+            suggest = "base_url_manifest"
+        elif key == "baseUrlManifest1":
+            suggest = "base_url_manifest1"
+        elif key == "captionLanguageMappings":
+            suggest = "caption_language_mappings"
+        elif key == "captionLanguageSetting":
+            suggest = "caption_language_setting"
+        elif key == "clientCache":
+            suggest = "client_cache"
+        elif key == "codecSpecification":
+            suggest = "codec_specification"
+        elif key == "constantIv":
+            suggest = "constant_iv"
+        elif key == "directoryStructure":
+            suggest = "directory_structure"
+        elif key == "discontinuityTags":
+            suggest = "discontinuity_tags"
+        elif key == "encryptionType":
+            suggest = "encryption_type"
+        elif key == "hlsCdnSettings":
+            suggest = "hls_cdn_settings"
+        elif key == "hlsId3SegmentTagging":
+            suggest = "hls_id3_segment_tagging"
+        elif key == "iFrameOnlyPlaylists":
+            suggest = "i_frame_only_playlists"
+        elif key == "incompleteSegmentBehavior":
+            suggest = "incomplete_segment_behavior"
+        elif key == "indexNSegments":
+            suggest = "index_n_segments"
+        elif key == "inputLossAction":
+            suggest = "input_loss_action"
+        elif key == "ivInManifest":
+            suggest = "iv_in_manifest"
+        elif key == "ivSource":
+            suggest = "iv_source"
+        elif key == "keepSegments":
+            suggest = "keep_segments"
+        elif key == "keyFormat":
+            suggest = "key_format"
+        elif key == "keyFormatVersions":
+            suggest = "key_format_versions"
+        elif key == "keyProviderSettings":
+            suggest = "key_provider_settings"
+        elif key == "manifestCompression":
+            suggest = "manifest_compression"
+        elif key == "manifestDurationFormat":
+            suggest = "manifest_duration_format"
+        elif key == "minSegmentLength":
+            suggest = "min_segment_length"
+        elif key == "outputSelection":
+            suggest = "output_selection"
+        elif key == "programDateTime":
+            suggest = "program_date_time"
+        elif key == "programDateTimeClock":
+            suggest = "program_date_time_clock"
+        elif key == "programDateTimePeriod":
+            suggest = "program_date_time_period"
+        elif key == "redundantManifest":
+            suggest = "redundant_manifest"
+        elif key == "segmentLength":
+            suggest = "segment_length"
+        elif key == "segmentationMode":
+            suggest = "segmentation_mode"
+        elif key == "segmentsPerSubdirectory":
+            suggest = "segments_per_subdirectory"
+        elif key == "streamInfResolution":
+            suggest = "stream_inf_resolution"
+        elif key == "timedMetadataId3Frame":
+            suggest = "timed_metadata_id3_frame"
+        elif key == "timedMetadataId3Period":
+            suggest = "timed_metadata_id3_period"
+        elif key == "timestampDeltaMilliseconds":
+            suggest = "timestamp_delta_milliseconds"
+        elif key == "tsFileMode":
+            suggest = "ts_file_mode"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelHlsGroupSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelHlsGroupSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelHlsGroupSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 ad_markers: Optional[Sequence[_builtins.str]] = None,
+                 base_url_content: Optional[_builtins.str] = None,
+                 base_url_content1: Optional[_builtins.str] = None,
+                 base_url_manifest: Optional[_builtins.str] = None,
+                 base_url_manifest1: Optional[_builtins.str] = None,
+                 caption_language_mappings: Optional[Sequence['outputs.ChannelCaptionLanguageMapping']] = None,
+                 caption_language_setting: Optional[_builtins.str] = None,
+                 client_cache: Optional[_builtins.str] = None,
+                 codec_specification: Optional[_builtins.str] = None,
+                 constant_iv: Optional[_builtins.str] = None,
+                 destination: Optional['outputs.ChannelOutputLocationRef'] = None,
+                 directory_structure: Optional[_builtins.str] = None,
+                 discontinuity_tags: Optional[_builtins.str] = None,
+                 encryption_type: Optional[_builtins.str] = None,
+                 hls_cdn_settings: Optional['outputs.ChannelHlsCdnSettings'] = None,
+                 hls_id3_segment_tagging: Optional[_builtins.str] = None,
+                 i_frame_only_playlists: Optional[_builtins.str] = None,
+                 incomplete_segment_behavior: Optional[_builtins.str] = None,
+                 index_n_segments: Optional[_builtins.int] = None,
+                 input_loss_action: Optional[_builtins.str] = None,
+                 iv_in_manifest: Optional[_builtins.str] = None,
+                 iv_source: Optional[_builtins.str] = None,
+                 keep_segments: Optional[_builtins.int] = None,
+                 key_format: Optional[_builtins.str] = None,
+                 key_format_versions: Optional[_builtins.str] = None,
+                 key_provider_settings: Optional['outputs.ChannelKeyProviderSettings'] = None,
+                 manifest_compression: Optional[_builtins.str] = None,
+                 manifest_duration_format: Optional[_builtins.str] = None,
+                 min_segment_length: Optional[_builtins.int] = None,
+                 mode: Optional[_builtins.str] = None,
+                 output_selection: Optional[_builtins.str] = None,
+                 program_date_time: Optional[_builtins.str] = None,
+                 program_date_time_clock: Optional[_builtins.str] = None,
+                 program_date_time_period: Optional[_builtins.int] = None,
+                 redundant_manifest: Optional[_builtins.str] = None,
+                 segment_length: Optional[_builtins.int] = None,
+                 segmentation_mode: Optional[_builtins.str] = None,
+                 segments_per_subdirectory: Optional[_builtins.int] = None,
+                 stream_inf_resolution: Optional[_builtins.str] = None,
+                 timed_metadata_id3_frame: Optional[_builtins.str] = None,
+                 timed_metadata_id3_period: Optional[_builtins.int] = None,
+                 timestamp_delta_milliseconds: Optional[_builtins.int] = None,
+                 ts_file_mode: Optional[_builtins.str] = None):
+        """
+        Hls Group Settings
+
+        :param Sequence[_builtins.str] ad_markers: Choose one or more ad marker types to pass SCTE35 signals through to this group of Apple HLS outputs.
+        :param _builtins.str base_url_content: A partial URI prefix that will be prepended to each output in the media .m3u8 file. Can be used if base manifest is delivered from a different URL than the main .m3u8 file.
+        :param _builtins.str base_url_content1: Optional. One value per output group.
+               
+               This field is required only if you are completing Base URL content A, and the downstream system has notified you that the media files for pipeline 1 of all outputs are in a location different from the media files for pipeline 0.
+        :param _builtins.str base_url_manifest: A partial URI prefix that will be prepended to each output in the media .m3u8 file. Can be used if base manifest is delivered from a different URL than the main .m3u8 file.
+        :param _builtins.str base_url_manifest1: Optional. One value per output group.
+               
+               Complete this field only if you are completing Base URL manifest A, and the downstream system has notified you that the child manifest files for pipeline 1 of all outputs are in a location different from the child manifest files for pipeline 0.
+        :param Sequence['ChannelCaptionLanguageMapping'] caption_language_mappings: Mapping of up to 4 caption channels to caption languages.  Is only meaningful if captionLanguageSetting is set to "insert".
+        :param _builtins.str caption_language_setting: Applies only to 608 Embedded output captions.
+               insert: Include CLOSED-CAPTIONS lines in the manifest. Specify at least one language in the CC1 Language Code field. One CLOSED-CAPTION line is added for each Language Code you specify. Make sure to specify the languages in the order in which they appear in the original source (if the source is embedded format) or the order of the caption selectors (if the source is other than embedded). Otherwise, languages in the manifest will not match up properly with the output captions.
+               none: Include CLOSED-CAPTIONS=NONE line in the manifest.
+               omit: Omit any CLOSED-CAPTIONS line from the manifest.
+        :param _builtins.str client_cache: When set to "disabled", sets the #EXT-X-ALLOW-CACHE:no tag in the manifest, which prevents clients from saving media segments for later replay.
+        :param _builtins.str codec_specification: Specification to use (RFC-6381 or the default RFC-4281) during m3u8 playlist generation.
+        :param _builtins.str constant_iv: For use with encryptionType. This is a 128-bit, 16-byte hex value represented by a 32-character text string. If ivSource is set to "explicit" then this parameter is required and is used as the IV for encryption.
+        :param 'ChannelOutputLocationRef' destination: A directory or HTTP destination for the HLS segments, manifest files, and encryption keys (if enabled).
+        :param _builtins.str directory_structure: Place segments in subdirectories.
+        :param _builtins.str discontinuity_tags: Specifies whether to insert EXT-X-DISCONTINUITY tags in the HLS child manifests for this output group.
+               Typically, choose Insert because these tags are required in the manifest (according to the HLS specification) and serve an important purpose.
+               Choose Never Insert only if the downstream system is doing real-time failover (without using the MediaLive automatic failover feature) and only if that downstream system has advised you to exclude the tags.
+        :param _builtins.str encryption_type: Encrypts the segments with the given encryption scheme.  Exclude this parameter if no encryption is desired.
+        :param 'ChannelHlsCdnSettings' hls_cdn_settings: Parameters that control interactions with the CDN.
+        :param _builtins.str hls_id3_segment_tagging: State of HLS ID3 Segment Tagging
+        :param _builtins.str i_frame_only_playlists: DISABLED: Do not create an I-frame-only manifest, but do create the master and media manifests (according to the Output Selection field).
+               
+               STANDARD: Create an I-frame-only manifest for each output that contains video, as well as the other manifests (according to the Output Selection field). The I-frame manifest contains a #EXT-X-I-FRAMES-ONLY tag to indicate it is I-frame only, and one or more #EXT-X-BYTERANGE entries identifying the I-frame position. For example, #EXT-X-BYTERANGE:160364@1461888"
+        :param _builtins.str incomplete_segment_behavior: Specifies whether to include the final (incomplete) segment in the media output when the pipeline stops producing output because of a channel stop, a channel pause or a loss of input to the pipeline.
+               Auto means that MediaLive decides whether to include the final segment, depending on the channel class and the types of output groups.
+               Suppress means to never include the incomplete segment. We recommend you choose Auto and let MediaLive control the behavior.
+        :param _builtins.int index_n_segments: Applies only if Mode field is LIVE.
+               
+               Specifies the maximum number of segments in the media manifest file. After this maximum, older segments are removed from the media manifest. This number must be smaller than the number in the Keep Segments field.
+        :param _builtins.str input_loss_action: Parameter that control output group behavior on input loss.
+        :param _builtins.str iv_in_manifest: For use with encryptionType. The IV (Initialization Vector) is a 128-bit number used in conjunction with the key for encrypting blocks. If set to "include", IV is listed in the manifest, otherwise the IV is not in the manifest.
+        :param _builtins.str iv_source: For use with encryptionType. The IV (Initialization Vector) is a 128-bit number used in conjunction with the key for encrypting blocks. If this setting is "followsSegmentNumber", it will cause the IV to change every segment (to match the segment number). If this is set to "explicit", you must enter a constantIv value.
+        :param _builtins.int keep_segments: Applies only if Mode field is LIVE.
+               
+               Specifies the number of media segments to retain in the destination directory. This number should be bigger than indexNSegments (Num segments). We recommend (value = (2 x indexNsegments) + 1).
+               
+               If this "keep segments" number is too low, the following might happen: the player is still reading a media manifest file that lists this segment, but that segment has been removed from the destination directory (as directed by indexNSegments). This situation would result in a 404 HTTP error on the player.
+        :param _builtins.str key_format: The value specifies how the key is represented in the resource identified by the URI.  If parameter is absent, an implicit value of "identity" is used.  A reverse DNS string can also be given.
+        :param _builtins.str key_format_versions: Either a single positive integer version value or a slash delimited list of version values (1/2/3).
+        :param 'ChannelKeyProviderSettings' key_provider_settings: The key provider settings.
+        :param _builtins.str manifest_compression: When set to gzip, compresses HLS playlist.
+        :param _builtins.str manifest_duration_format: Indicates whether the output manifest should use floating point or integer values for segment duration.
+        :param _builtins.int min_segment_length: Minimum length of MPEG-2 Transport Stream segments in seconds. When set, minimum segment length is enforced by looking ahead and back within the specified range for a nearby avail and extending the segment size if needed.
+        :param _builtins.str mode: If "vod", all segments are indexed and kept permanently in the destination and manifest. If "live", only the number segments specified in keepSegments and indexNSegments are kept; newer segments replace older segments, which may prevent players from rewinding all the way to the beginning of the event.
+               
+               VOD mode uses HLS EXT-X-PLAYLIST-TYPE of EVENT while the channel is running, converting it to a "VOD" type manifest on completion of the stream.
+        :param _builtins.str output_selection: MANIFESTS_AND_SEGMENTS: Generates manifests (master manifest, if applicable, and media manifests) for this output group.
+               
+               VARIANT_MANIFESTS_AND_SEGMENTS: Generates media manifests for this output group, but not a master manifest.
+               
+               SEGMENTS_ONLY: Does not generate any manifests for this output group.
+        :param _builtins.str program_date_time: Includes or excludes EXT-X-PROGRAM-DATE-TIME tag in .m3u8 manifest files. The value is calculated using the program date time clock.
+        :param _builtins.str program_date_time_clock: Specifies the algorithm used to drive the HLS EXT-X-PROGRAM-DATE-TIME clock. Options include:
+               
+               INITIALIZE_FROM_OUTPUT_TIMECODE: The PDT clock is initialized as a function of the first output timecode, then incremented by the EXTINF duration of each encoded segment.
+               
+               SYSTEM_CLOCK: The PDT clock is initialized as a function of the UTC wall clock, then incremented by the EXTINF duration of each encoded segment. If the PDT clock diverges from the wall clock by more than 500ms, it is resynchronized to the wall clock.
+        :param _builtins.int program_date_time_period: Period of insertion of EXT-X-PROGRAM-DATE-TIME entry, in seconds.
+        :param _builtins.str redundant_manifest: ENABLED: The master manifest (.m3u8 file) for each pipeline includes information about both pipelines: first its own media files, then the media files of the other pipeline. This feature allows playout device that support stale manifest detection to switch from one manifest to the other, when the current manifest seems to be stale. There are still two destinations and two master manifests, but both master manifests reference the media files from both pipelines.
+               
+               DISABLED: The master manifest (.m3u8 file) for each pipeline includes information about its own pipeline only.
+               
+               For an HLS output group with MediaPackage as the destination, the DISABLED behavior is always followed. MediaPackage regenerates the manifests it serves to players so a redundant manifest from MediaLive is irrelevant.
+        :param _builtins.int segment_length: Length of MPEG-2 Transport Stream segments to create in seconds. Note that segments will end on the next keyframe after this duration, so actual segment length may be longer.
+        :param _builtins.str segmentation_mode: useInputSegmentation has been deprecated. The configured segment size is always used.
+        :param _builtins.int segments_per_subdirectory: Number of segments to write to a subdirectory before starting a new one. directoryStructure must be subdirectoryPerStream for this setting to have an effect.
+        :param _builtins.str stream_inf_resolution: Include or exclude RESOLUTION attribute for video in EXT-X-STREAM-INF tag of variant manifest.
+        :param _builtins.str timed_metadata_id3_frame: Indicates ID3 frame that has the timecode.
+        :param _builtins.int timed_metadata_id3_period: Timed Metadata interval in seconds.
+        :param _builtins.int timestamp_delta_milliseconds: Provides an extra millisecond delta offset to fine tune the timestamps.
+        :param _builtins.str ts_file_mode: SEGMENTED_FILES: Emit the program as segments - multiple .ts media files.
+               
+               SINGLE_FILE: Applies only if Mode field is VOD. Emit the program as a single .ts media file. The media manifest includes #EXT-X-BYTERANGE tags to index segments for playback. A typical use for this value is when sending the output to AWS Elemental MediaConvert, which can accept only a single media file. Playback while the channel is running is not guaranteed due to HTTP server caching.
+        """
+        if ad_markers is not None:
+            pulumi.set(__self__, "ad_markers", ad_markers)
+        if base_url_content is not None:
+            pulumi.set(__self__, "base_url_content", base_url_content)
+        if base_url_content1 is not None:
+            pulumi.set(__self__, "base_url_content1", base_url_content1)
+        if base_url_manifest is not None:
+            pulumi.set(__self__, "base_url_manifest", base_url_manifest)
+        if base_url_manifest1 is not None:
+            pulumi.set(__self__, "base_url_manifest1", base_url_manifest1)
+        if caption_language_mappings is not None:
+            pulumi.set(__self__, "caption_language_mappings", caption_language_mappings)
+        if caption_language_setting is not None:
+            pulumi.set(__self__, "caption_language_setting", caption_language_setting)
+        if client_cache is not None:
+            pulumi.set(__self__, "client_cache", client_cache)
+        if codec_specification is not None:
+            pulumi.set(__self__, "codec_specification", codec_specification)
+        if constant_iv is not None:
+            pulumi.set(__self__, "constant_iv", constant_iv)
+        if destination is not None:
+            pulumi.set(__self__, "destination", destination)
+        if directory_structure is not None:
+            pulumi.set(__self__, "directory_structure", directory_structure)
+        if discontinuity_tags is not None:
+            pulumi.set(__self__, "discontinuity_tags", discontinuity_tags)
+        if encryption_type is not None:
+            pulumi.set(__self__, "encryption_type", encryption_type)
+        if hls_cdn_settings is not None:
+            pulumi.set(__self__, "hls_cdn_settings", hls_cdn_settings)
+        if hls_id3_segment_tagging is not None:
+            pulumi.set(__self__, "hls_id3_segment_tagging", hls_id3_segment_tagging)
+        if i_frame_only_playlists is not None:
+            pulumi.set(__self__, "i_frame_only_playlists", i_frame_only_playlists)
+        if incomplete_segment_behavior is not None:
+            pulumi.set(__self__, "incomplete_segment_behavior", incomplete_segment_behavior)
+        if index_n_segments is not None:
+            pulumi.set(__self__, "index_n_segments", index_n_segments)
+        if input_loss_action is not None:
+            pulumi.set(__self__, "input_loss_action", input_loss_action)
+        if iv_in_manifest is not None:
+            pulumi.set(__self__, "iv_in_manifest", iv_in_manifest)
+        if iv_source is not None:
+            pulumi.set(__self__, "iv_source", iv_source)
+        if keep_segments is not None:
+            pulumi.set(__self__, "keep_segments", keep_segments)
+        if key_format is not None:
+            pulumi.set(__self__, "key_format", key_format)
+        if key_format_versions is not None:
+            pulumi.set(__self__, "key_format_versions", key_format_versions)
+        if key_provider_settings is not None:
+            pulumi.set(__self__, "key_provider_settings", key_provider_settings)
+        if manifest_compression is not None:
+            pulumi.set(__self__, "manifest_compression", manifest_compression)
+        if manifest_duration_format is not None:
+            pulumi.set(__self__, "manifest_duration_format", manifest_duration_format)
+        if min_segment_length is not None:
+            pulumi.set(__self__, "min_segment_length", min_segment_length)
+        if mode is not None:
+            pulumi.set(__self__, "mode", mode)
+        if output_selection is not None:
+            pulumi.set(__self__, "output_selection", output_selection)
+        if program_date_time is not None:
+            pulumi.set(__self__, "program_date_time", program_date_time)
+        if program_date_time_clock is not None:
+            pulumi.set(__self__, "program_date_time_clock", program_date_time_clock)
+        if program_date_time_period is not None:
+            pulumi.set(__self__, "program_date_time_period", program_date_time_period)
+        if redundant_manifest is not None:
+            pulumi.set(__self__, "redundant_manifest", redundant_manifest)
+        if segment_length is not None:
+            pulumi.set(__self__, "segment_length", segment_length)
+        if segmentation_mode is not None:
+            pulumi.set(__self__, "segmentation_mode", segmentation_mode)
+        if segments_per_subdirectory is not None:
+            pulumi.set(__self__, "segments_per_subdirectory", segments_per_subdirectory)
+        if stream_inf_resolution is not None:
+            pulumi.set(__self__, "stream_inf_resolution", stream_inf_resolution)
+        if timed_metadata_id3_frame is not None:
+            pulumi.set(__self__, "timed_metadata_id3_frame", timed_metadata_id3_frame)
+        if timed_metadata_id3_period is not None:
+            pulumi.set(__self__, "timed_metadata_id3_period", timed_metadata_id3_period)
+        if timestamp_delta_milliseconds is not None:
+            pulumi.set(__self__, "timestamp_delta_milliseconds", timestamp_delta_milliseconds)
+        if ts_file_mode is not None:
+            pulumi.set(__self__, "ts_file_mode", ts_file_mode)
+
+    @_builtins.property
+    @pulumi.getter(name="adMarkers")
+    def ad_markers(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Choose one or more ad marker types to pass SCTE35 signals through to this group of Apple HLS outputs.
+        """
+        return pulumi.get(self, "ad_markers")
+
+    @_builtins.property
+    @pulumi.getter(name="baseUrlContent")
+    def base_url_content(self) -> Optional[_builtins.str]:
+        """
+        A partial URI prefix that will be prepended to each output in the media .m3u8 file. Can be used if base manifest is delivered from a different URL than the main .m3u8 file.
+        """
+        return pulumi.get(self, "base_url_content")
+
+    @_builtins.property
+    @pulumi.getter(name="baseUrlContent1")
+    def base_url_content1(self) -> Optional[_builtins.str]:
+        """
+        Optional. One value per output group.
+
+        This field is required only if you are completing Base URL content A, and the downstream system has notified you that the media files for pipeline 1 of all outputs are in a location different from the media files for pipeline 0.
+        """
+        return pulumi.get(self, "base_url_content1")
+
+    @_builtins.property
+    @pulumi.getter(name="baseUrlManifest")
+    def base_url_manifest(self) -> Optional[_builtins.str]:
+        """
+        A partial URI prefix that will be prepended to each output in the media .m3u8 file. Can be used if base manifest is delivered from a different URL than the main .m3u8 file.
+        """
+        return pulumi.get(self, "base_url_manifest")
+
+    @_builtins.property
+    @pulumi.getter(name="baseUrlManifest1")
+    def base_url_manifest1(self) -> Optional[_builtins.str]:
+        """
+        Optional. One value per output group.
+
+        Complete this field only if you are completing Base URL manifest A, and the downstream system has notified you that the child manifest files for pipeline 1 of all outputs are in a location different from the child manifest files for pipeline 0.
+        """
+        return pulumi.get(self, "base_url_manifest1")
+
+    @_builtins.property
+    @pulumi.getter(name="captionLanguageMappings")
+    def caption_language_mappings(self) -> Optional[Sequence['outputs.ChannelCaptionLanguageMapping']]:
+        """
+        Mapping of up to 4 caption channels to caption languages.  Is only meaningful if captionLanguageSetting is set to "insert".
+        """
+        return pulumi.get(self, "caption_language_mappings")
+
+    @_builtins.property
+    @pulumi.getter(name="captionLanguageSetting")
+    def caption_language_setting(self) -> Optional[_builtins.str]:
+        """
+        Applies only to 608 Embedded output captions.
+        insert: Include CLOSED-CAPTIONS lines in the manifest. Specify at least one language in the CC1 Language Code field. One CLOSED-CAPTION line is added for each Language Code you specify. Make sure to specify the languages in the order in which they appear in the original source (if the source is embedded format) or the order of the caption selectors (if the source is other than embedded). Otherwise, languages in the manifest will not match up properly with the output captions.
+        none: Include CLOSED-CAPTIONS=NONE line in the manifest.
+        omit: Omit any CLOSED-CAPTIONS line from the manifest.
+        """
+        return pulumi.get(self, "caption_language_setting")
+
+    @_builtins.property
+    @pulumi.getter(name="clientCache")
+    def client_cache(self) -> Optional[_builtins.str]:
+        """
+        When set to "disabled", sets the #EXT-X-ALLOW-CACHE:no tag in the manifest, which prevents clients from saving media segments for later replay.
+        """
+        return pulumi.get(self, "client_cache")
+
+    @_builtins.property
+    @pulumi.getter(name="codecSpecification")
+    def codec_specification(self) -> Optional[_builtins.str]:
+        """
+        Specification to use (RFC-6381 or the default RFC-4281) during m3u8 playlist generation.
+        """
+        return pulumi.get(self, "codec_specification")
+
+    @_builtins.property
+    @pulumi.getter(name="constantIv")
+    def constant_iv(self) -> Optional[_builtins.str]:
+        """
+        For use with encryptionType. This is a 128-bit, 16-byte hex value represented by a 32-character text string. If ivSource is set to "explicit" then this parameter is required and is used as the IV for encryption.
+        """
+        return pulumi.get(self, "constant_iv")
+
+    @_builtins.property
+    @pulumi.getter
+    def destination(self) -> Optional['outputs.ChannelOutputLocationRef']:
+        """
+        A directory or HTTP destination for the HLS segments, manifest files, and encryption keys (if enabled).
+        """
+        return pulumi.get(self, "destination")
+
+    @_builtins.property
+    @pulumi.getter(name="directoryStructure")
+    def directory_structure(self) -> Optional[_builtins.str]:
+        """
+        Place segments in subdirectories.
+        """
+        return pulumi.get(self, "directory_structure")
+
+    @_builtins.property
+    @pulumi.getter(name="discontinuityTags")
+    def discontinuity_tags(self) -> Optional[_builtins.str]:
+        """
+        Specifies whether to insert EXT-X-DISCONTINUITY tags in the HLS child manifests for this output group.
+        Typically, choose Insert because these tags are required in the manifest (according to the HLS specification) and serve an important purpose.
+        Choose Never Insert only if the downstream system is doing real-time failover (without using the MediaLive automatic failover feature) and only if that downstream system has advised you to exclude the tags.
+        """
+        return pulumi.get(self, "discontinuity_tags")
+
+    @_builtins.property
+    @pulumi.getter(name="encryptionType")
+    def encryption_type(self) -> Optional[_builtins.str]:
+        """
+        Encrypts the segments with the given encryption scheme.  Exclude this parameter if no encryption is desired.
+        """
+        return pulumi.get(self, "encryption_type")
+
+    @_builtins.property
+    @pulumi.getter(name="hlsCdnSettings")
+    def hls_cdn_settings(self) -> Optional['outputs.ChannelHlsCdnSettings']:
+        """
+        Parameters that control interactions with the CDN.
+        """
+        return pulumi.get(self, "hls_cdn_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="hlsId3SegmentTagging")
+    def hls_id3_segment_tagging(self) -> Optional[_builtins.str]:
+        """
+        State of HLS ID3 Segment Tagging
+        """
+        return pulumi.get(self, "hls_id3_segment_tagging")
+
+    @_builtins.property
+    @pulumi.getter(name="iFrameOnlyPlaylists")
+    def i_frame_only_playlists(self) -> Optional[_builtins.str]:
+        """
+        DISABLED: Do not create an I-frame-only manifest, but do create the master and media manifests (according to the Output Selection field).
+
+        STANDARD: Create an I-frame-only manifest for each output that contains video, as well as the other manifests (according to the Output Selection field). The I-frame manifest contains a #EXT-X-I-FRAMES-ONLY tag to indicate it is I-frame only, and one or more #EXT-X-BYTERANGE entries identifying the I-frame position. For example, #EXT-X-BYTERANGE:160364@1461888"
+        """
+        return pulumi.get(self, "i_frame_only_playlists")
+
+    @_builtins.property
+    @pulumi.getter(name="incompleteSegmentBehavior")
+    def incomplete_segment_behavior(self) -> Optional[_builtins.str]:
+        """
+        Specifies whether to include the final (incomplete) segment in the media output when the pipeline stops producing output because of a channel stop, a channel pause or a loss of input to the pipeline.
+        Auto means that MediaLive decides whether to include the final segment, depending on the channel class and the types of output groups.
+        Suppress means to never include the incomplete segment. We recommend you choose Auto and let MediaLive control the behavior.
+        """
+        return pulumi.get(self, "incomplete_segment_behavior")
+
+    @_builtins.property
+    @pulumi.getter(name="indexNSegments")
+    def index_n_segments(self) -> Optional[_builtins.int]:
+        """
+        Applies only if Mode field is LIVE.
+
+        Specifies the maximum number of segments in the media manifest file. After this maximum, older segments are removed from the media manifest. This number must be smaller than the number in the Keep Segments field.
+        """
+        return pulumi.get(self, "index_n_segments")
+
+    @_builtins.property
+    @pulumi.getter(name="inputLossAction")
+    def input_loss_action(self) -> Optional[_builtins.str]:
+        """
+        Parameter that control output group behavior on input loss.
+        """
+        return pulumi.get(self, "input_loss_action")
+
+    @_builtins.property
+    @pulumi.getter(name="ivInManifest")
+    def iv_in_manifest(self) -> Optional[_builtins.str]:
+        """
+        For use with encryptionType. The IV (Initialization Vector) is a 128-bit number used in conjunction with the key for encrypting blocks. If set to "include", IV is listed in the manifest, otherwise the IV is not in the manifest.
+        """
+        return pulumi.get(self, "iv_in_manifest")
+
+    @_builtins.property
+    @pulumi.getter(name="ivSource")
+    def iv_source(self) -> Optional[_builtins.str]:
+        """
+        For use with encryptionType. The IV (Initialization Vector) is a 128-bit number used in conjunction with the key for encrypting blocks. If this setting is "followsSegmentNumber", it will cause the IV to change every segment (to match the segment number). If this is set to "explicit", you must enter a constantIv value.
+        """
+        return pulumi.get(self, "iv_source")
+
+    @_builtins.property
+    @pulumi.getter(name="keepSegments")
+    def keep_segments(self) -> Optional[_builtins.int]:
+        """
+        Applies only if Mode field is LIVE.
+
+        Specifies the number of media segments to retain in the destination directory. This number should be bigger than indexNSegments (Num segments). We recommend (value = (2 x indexNsegments) + 1).
+
+        If this "keep segments" number is too low, the following might happen: the player is still reading a media manifest file that lists this segment, but that segment has been removed from the destination directory (as directed by indexNSegments). This situation would result in a 404 HTTP error on the player.
+        """
+        return pulumi.get(self, "keep_segments")
+
+    @_builtins.property
+    @pulumi.getter(name="keyFormat")
+    def key_format(self) -> Optional[_builtins.str]:
+        """
+        The value specifies how the key is represented in the resource identified by the URI.  If parameter is absent, an implicit value of "identity" is used.  A reverse DNS string can also be given.
+        """
+        return pulumi.get(self, "key_format")
+
+    @_builtins.property
+    @pulumi.getter(name="keyFormatVersions")
+    def key_format_versions(self) -> Optional[_builtins.str]:
+        """
+        Either a single positive integer version value or a slash delimited list of version values (1/2/3).
+        """
+        return pulumi.get(self, "key_format_versions")
+
+    @_builtins.property
+    @pulumi.getter(name="keyProviderSettings")
+    def key_provider_settings(self) -> Optional['outputs.ChannelKeyProviderSettings']:
+        """
+        The key provider settings.
+        """
+        return pulumi.get(self, "key_provider_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="manifestCompression")
+    def manifest_compression(self) -> Optional[_builtins.str]:
+        """
+        When set to gzip, compresses HLS playlist.
+        """
+        return pulumi.get(self, "manifest_compression")
+
+    @_builtins.property
+    @pulumi.getter(name="manifestDurationFormat")
+    def manifest_duration_format(self) -> Optional[_builtins.str]:
+        """
+        Indicates whether the output manifest should use floating point or integer values for segment duration.
+        """
+        return pulumi.get(self, "manifest_duration_format")
+
+    @_builtins.property
+    @pulumi.getter(name="minSegmentLength")
+    def min_segment_length(self) -> Optional[_builtins.int]:
+        """
+        Minimum length of MPEG-2 Transport Stream segments in seconds. When set, minimum segment length is enforced by looking ahead and back within the specified range for a nearby avail and extending the segment size if needed.
+        """
+        return pulumi.get(self, "min_segment_length")
+
+    @_builtins.property
+    @pulumi.getter
+    def mode(self) -> Optional[_builtins.str]:
+        """
+        If "vod", all segments are indexed and kept permanently in the destination and manifest. If "live", only the number segments specified in keepSegments and indexNSegments are kept; newer segments replace older segments, which may prevent players from rewinding all the way to the beginning of the event.
+
+        VOD mode uses HLS EXT-X-PLAYLIST-TYPE of EVENT while the channel is running, converting it to a "VOD" type manifest on completion of the stream.
+        """
+        return pulumi.get(self, "mode")
+
+    @_builtins.property
+    @pulumi.getter(name="outputSelection")
+    def output_selection(self) -> Optional[_builtins.str]:
+        """
+        MANIFESTS_AND_SEGMENTS: Generates manifests (master manifest, if applicable, and media manifests) for this output group.
+
+        VARIANT_MANIFESTS_AND_SEGMENTS: Generates media manifests for this output group, but not a master manifest.
+
+        SEGMENTS_ONLY: Does not generate any manifests for this output group.
+        """
+        return pulumi.get(self, "output_selection")
+
+    @_builtins.property
+    @pulumi.getter(name="programDateTime")
+    def program_date_time(self) -> Optional[_builtins.str]:
+        """
+        Includes or excludes EXT-X-PROGRAM-DATE-TIME tag in .m3u8 manifest files. The value is calculated using the program date time clock.
+        """
+        return pulumi.get(self, "program_date_time")
+
+    @_builtins.property
+    @pulumi.getter(name="programDateTimeClock")
+    def program_date_time_clock(self) -> Optional[_builtins.str]:
+        """
+        Specifies the algorithm used to drive the HLS EXT-X-PROGRAM-DATE-TIME clock. Options include:
+
+        INITIALIZE_FROM_OUTPUT_TIMECODE: The PDT clock is initialized as a function of the first output timecode, then incremented by the EXTINF duration of each encoded segment.
+
+        SYSTEM_CLOCK: The PDT clock is initialized as a function of the UTC wall clock, then incremented by the EXTINF duration of each encoded segment. If the PDT clock diverges from the wall clock by more than 500ms, it is resynchronized to the wall clock.
+        """
+        return pulumi.get(self, "program_date_time_clock")
+
+    @_builtins.property
+    @pulumi.getter(name="programDateTimePeriod")
+    def program_date_time_period(self) -> Optional[_builtins.int]:
+        """
+        Period of insertion of EXT-X-PROGRAM-DATE-TIME entry, in seconds.
+        """
+        return pulumi.get(self, "program_date_time_period")
+
+    @_builtins.property
+    @pulumi.getter(name="redundantManifest")
+    def redundant_manifest(self) -> Optional[_builtins.str]:
+        """
+        ENABLED: The master manifest (.m3u8 file) for each pipeline includes information about both pipelines: first its own media files, then the media files of the other pipeline. This feature allows playout device that support stale manifest detection to switch from one manifest to the other, when the current manifest seems to be stale. There are still two destinations and two master manifests, but both master manifests reference the media files from both pipelines.
+
+        DISABLED: The master manifest (.m3u8 file) for each pipeline includes information about its own pipeline only.
+
+        For an HLS output group with MediaPackage as the destination, the DISABLED behavior is always followed. MediaPackage regenerates the manifests it serves to players so a redundant manifest from MediaLive is irrelevant.
+        """
+        return pulumi.get(self, "redundant_manifest")
+
+    @_builtins.property
+    @pulumi.getter(name="segmentLength")
+    def segment_length(self) -> Optional[_builtins.int]:
+        """
+        Length of MPEG-2 Transport Stream segments to create in seconds. Note that segments will end on the next keyframe after this duration, so actual segment length may be longer.
+        """
+        return pulumi.get(self, "segment_length")
+
+    @_builtins.property
+    @pulumi.getter(name="segmentationMode")
+    def segmentation_mode(self) -> Optional[_builtins.str]:
+        """
+        useInputSegmentation has been deprecated. The configured segment size is always used.
+        """
+        return pulumi.get(self, "segmentation_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="segmentsPerSubdirectory")
+    def segments_per_subdirectory(self) -> Optional[_builtins.int]:
+        """
+        Number of segments to write to a subdirectory before starting a new one. directoryStructure must be subdirectoryPerStream for this setting to have an effect.
+        """
+        return pulumi.get(self, "segments_per_subdirectory")
+
+    @_builtins.property
+    @pulumi.getter(name="streamInfResolution")
+    def stream_inf_resolution(self) -> Optional[_builtins.str]:
+        """
+        Include or exclude RESOLUTION attribute for video in EXT-X-STREAM-INF tag of variant manifest.
+        """
+        return pulumi.get(self, "stream_inf_resolution")
+
+    @_builtins.property
+    @pulumi.getter(name="timedMetadataId3Frame")
+    def timed_metadata_id3_frame(self) -> Optional[_builtins.str]:
+        """
+        Indicates ID3 frame that has the timecode.
+        """
+        return pulumi.get(self, "timed_metadata_id3_frame")
+
+    @_builtins.property
+    @pulumi.getter(name="timedMetadataId3Period")
+    def timed_metadata_id3_period(self) -> Optional[_builtins.int]:
+        """
+        Timed Metadata interval in seconds.
+        """
+        return pulumi.get(self, "timed_metadata_id3_period")
+
+    @_builtins.property
+    @pulumi.getter(name="timestampDeltaMilliseconds")
+    def timestamp_delta_milliseconds(self) -> Optional[_builtins.int]:
+        """
+        Provides an extra millisecond delta offset to fine tune the timestamps.
+        """
+        return pulumi.get(self, "timestamp_delta_milliseconds")
+
+    @_builtins.property
+    @pulumi.getter(name="tsFileMode")
+    def ts_file_mode(self) -> Optional[_builtins.str]:
+        """
+        SEGMENTED_FILES: Emit the program as segments - multiple .ts media files.
+
+        SINGLE_FILE: Applies only if Mode field is VOD. Emit the program as a single .ts media file. The media manifest includes #EXT-X-BYTERANGE tags to index segments for playback. A typical use for this value is when sending the output to AWS Elemental MediaConvert, which can accept only a single media file. Playback while the channel is running is not guaranteed due to HTTP server caching.
+        """
+        return pulumi.get(self, "ts_file_mode")
+
+
+@pulumi.output_type
+class ChannelHlsInputSettings(dict):
+    """
+    Hls Input Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "bufferSegments":
+            suggest = "buffer_segments"
+        elif key == "retryInterval":
+            suggest = "retry_interval"
+        elif key == "scte35Source":
+            suggest = "scte35_source"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelHlsInputSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelHlsInputSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelHlsInputSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 bandwidth: Optional[_builtins.int] = None,
+                 buffer_segments: Optional[_builtins.int] = None,
+                 retries: Optional[_builtins.int] = None,
+                 retry_interval: Optional[_builtins.int] = None,
+                 scte35_source: Optional[_builtins.str] = None):
+        """
+        Hls Input Settings
+
+        :param _builtins.int bandwidth: When specified the HLS stream with the m3u8 BANDWIDTH that most closely matches this value will be chosen, otherwise the highest bandwidth stream in the m3u8 will be chosen.  The bitrate is specified in bits per second, as in an HLS manifest.
+        :param _builtins.int buffer_segments: When specified, reading of the HLS input will begin this many buffer segments from the end (most recently written segment).  When not specified, the HLS input will begin with the first segment specified in the m3u8.
+        :param _builtins.int retries: The number of consecutive times that attempts to read a manifest or segment must fail before the input is considered unavailable.
+        :param _builtins.int retry_interval: The number of seconds between retries when an attempt to read a manifest or segment fails.
+        :param _builtins.str scte35_source: Identifies the source for the SCTE-35 messages that MediaLive will ingest. Messages can be ingested from the content segments (in the stream) or from tags in the playlist (the HLS manifest). MediaLive ignores SCTE-35 information in the source that is not selected.
+        """
+        if bandwidth is not None:
+            pulumi.set(__self__, "bandwidth", bandwidth)
+        if buffer_segments is not None:
+            pulumi.set(__self__, "buffer_segments", buffer_segments)
+        if retries is not None:
+            pulumi.set(__self__, "retries", retries)
+        if retry_interval is not None:
+            pulumi.set(__self__, "retry_interval", retry_interval)
+        if scte35_source is not None:
+            pulumi.set(__self__, "scte35_source", scte35_source)
+
+    @_builtins.property
+    @pulumi.getter
+    def bandwidth(self) -> Optional[_builtins.int]:
+        """
+        When specified the HLS stream with the m3u8 BANDWIDTH that most closely matches this value will be chosen, otherwise the highest bandwidth stream in the m3u8 will be chosen.  The bitrate is specified in bits per second, as in an HLS manifest.
+        """
+        return pulumi.get(self, "bandwidth")
+
+    @_builtins.property
+    @pulumi.getter(name="bufferSegments")
+    def buffer_segments(self) -> Optional[_builtins.int]:
+        """
+        When specified, reading of the HLS input will begin this many buffer segments from the end (most recently written segment).  When not specified, the HLS input will begin with the first segment specified in the m3u8.
+        """
+        return pulumi.get(self, "buffer_segments")
+
+    @_builtins.property
+    @pulumi.getter
+    def retries(self) -> Optional[_builtins.int]:
+        """
+        The number of consecutive times that attempts to read a manifest or segment must fail before the input is considered unavailable.
+        """
+        return pulumi.get(self, "retries")
+
+    @_builtins.property
+    @pulumi.getter(name="retryInterval")
+    def retry_interval(self) -> Optional[_builtins.int]:
+        """
+        The number of seconds between retries when an attempt to read a manifest or segment fails.
+        """
+        return pulumi.get(self, "retry_interval")
+
+    @_builtins.property
+    @pulumi.getter(name="scte35Source")
+    def scte35_source(self) -> Optional[_builtins.str]:
+        """
+        Identifies the source for the SCTE-35 messages that MediaLive will ingest. Messages can be ingested from the content segments (in the stream) or from tags in the playlist (the HLS manifest). MediaLive ignores SCTE-35 information in the source that is not selected.
+        """
+        return pulumi.get(self, "scte35_source")
+
+
+@pulumi.output_type
+class ChannelHlsMediaStoreSettings(dict):
+    """
+    Hls Media Store Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "connectionRetryInterval":
+            suggest = "connection_retry_interval"
+        elif key == "filecacheDuration":
+            suggest = "filecache_duration"
+        elif key == "mediaStoreStorageClass":
+            suggest = "media_store_storage_class"
+        elif key == "numRetries":
+            suggest = "num_retries"
+        elif key == "restartDelay":
+            suggest = "restart_delay"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelHlsMediaStoreSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelHlsMediaStoreSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelHlsMediaStoreSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 connection_retry_interval: Optional[_builtins.int] = None,
+                 filecache_duration: Optional[_builtins.int] = None,
+                 media_store_storage_class: Optional[_builtins.str] = None,
+                 num_retries: Optional[_builtins.int] = None,
+                 restart_delay: Optional[_builtins.int] = None):
+        """
+        Hls Media Store Settings
+
+        :param _builtins.int connection_retry_interval: Number of seconds to wait before retrying connection to the CDN if the connection is lost.
+        :param _builtins.int filecache_duration: Size in seconds of file cache for streaming outputs.
+        :param _builtins.str media_store_storage_class: When set to temporal, output files are stored in non-persistent memory for faster reading and writing.
+        :param _builtins.int num_retries: Number of retry attempts that will be made before the Live Event is put into an error state. Applies only if the CDN destination URI begins with "s3" or "mediastore". For other URIs, the value is always 3.
+        :param _builtins.int restart_delay: If a streaming output fails, number of seconds to wait until a restart is initiated. A value of 0 means never restart.
+        """
+        if connection_retry_interval is not None:
+            pulumi.set(__self__, "connection_retry_interval", connection_retry_interval)
+        if filecache_duration is not None:
+            pulumi.set(__self__, "filecache_duration", filecache_duration)
+        if media_store_storage_class is not None:
+            pulumi.set(__self__, "media_store_storage_class", media_store_storage_class)
+        if num_retries is not None:
+            pulumi.set(__self__, "num_retries", num_retries)
+        if restart_delay is not None:
+            pulumi.set(__self__, "restart_delay", restart_delay)
+
+    @_builtins.property
+    @pulumi.getter(name="connectionRetryInterval")
+    def connection_retry_interval(self) -> Optional[_builtins.int]:
+        """
+        Number of seconds to wait before retrying connection to the CDN if the connection is lost.
+        """
+        return pulumi.get(self, "connection_retry_interval")
+
+    @_builtins.property
+    @pulumi.getter(name="filecacheDuration")
+    def filecache_duration(self) -> Optional[_builtins.int]:
+        """
+        Size in seconds of file cache for streaming outputs.
+        """
+        return pulumi.get(self, "filecache_duration")
+
+    @_builtins.property
+    @pulumi.getter(name="mediaStoreStorageClass")
+    def media_store_storage_class(self) -> Optional[_builtins.str]:
+        """
+        When set to temporal, output files are stored in non-persistent memory for faster reading and writing.
+        """
+        return pulumi.get(self, "media_store_storage_class")
+
+    @_builtins.property
+    @pulumi.getter(name="numRetries")
+    def num_retries(self) -> Optional[_builtins.int]:
+        """
+        Number of retry attempts that will be made before the Live Event is put into an error state. Applies only if the CDN destination URI begins with "s3" or "mediastore". For other URIs, the value is always 3.
+        """
+        return pulumi.get(self, "num_retries")
+
+    @_builtins.property
+    @pulumi.getter(name="restartDelay")
+    def restart_delay(self) -> Optional[_builtins.int]:
+        """
+        If a streaming output fails, number of seconds to wait until a restart is initiated. A value of 0 means never restart.
+        """
+        return pulumi.get(self, "restart_delay")
+
+
+@pulumi.output_type
+class ChannelHlsOutputSettings(dict):
+    """
+    Hls Output Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "h265PackagingType":
+            suggest = "h265_packaging_type"
+        elif key == "hlsSettings":
+            suggest = "hls_settings"
+        elif key == "nameModifier":
+            suggest = "name_modifier"
+        elif key == "segmentModifier":
+            suggest = "segment_modifier"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelHlsOutputSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelHlsOutputSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelHlsOutputSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 h265_packaging_type: Optional[_builtins.str] = None,
+                 hls_settings: Optional['outputs.ChannelHlsSettings'] = None,
+                 name_modifier: Optional[_builtins.str] = None,
+                 segment_modifier: Optional[_builtins.str] = None):
+        """
+        Hls Output Settings
+
+        :param _builtins.str h265_packaging_type: Only applicable when this output is referencing an H.265 video description.
+               Specifies whether MP4 segments should be packaged as HEV1 or HVC1.
+        :param 'ChannelHlsSettings' hls_settings: Settings regarding the underlying stream. These settings are different for audio-only outputs.
+        :param _builtins.str name_modifier: String concatenated to the end of the destination filename. Accepts \\"Format Identifiers\\":#formatIdentifierParameters.
+        :param _builtins.str segment_modifier: String concatenated to end of segment filenames.
+        """
+        if h265_packaging_type is not None:
+            pulumi.set(__self__, "h265_packaging_type", h265_packaging_type)
+        if hls_settings is not None:
+            pulumi.set(__self__, "hls_settings", hls_settings)
+        if name_modifier is not None:
+            pulumi.set(__self__, "name_modifier", name_modifier)
+        if segment_modifier is not None:
+            pulumi.set(__self__, "segment_modifier", segment_modifier)
+
+    @_builtins.property
+    @pulumi.getter(name="h265PackagingType")
+    def h265_packaging_type(self) -> Optional[_builtins.str]:
+        """
+        Only applicable when this output is referencing an H.265 video description.
+        Specifies whether MP4 segments should be packaged as HEV1 or HVC1.
+        """
+        return pulumi.get(self, "h265_packaging_type")
+
+    @_builtins.property
+    @pulumi.getter(name="hlsSettings")
+    def hls_settings(self) -> Optional['outputs.ChannelHlsSettings']:
+        """
+        Settings regarding the underlying stream. These settings are different for audio-only outputs.
+        """
+        return pulumi.get(self, "hls_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="nameModifier")
+    def name_modifier(self) -> Optional[_builtins.str]:
+        """
+        String concatenated to the end of the destination filename. Accepts \\"Format Identifiers\\":#formatIdentifierParameters.
+        """
+        return pulumi.get(self, "name_modifier")
+
+    @_builtins.property
+    @pulumi.getter(name="segmentModifier")
+    def segment_modifier(self) -> Optional[_builtins.str]:
+        """
+        String concatenated to end of segment filenames.
+        """
+        return pulumi.get(self, "segment_modifier")
+
+
+@pulumi.output_type
+class ChannelHlsS3Settings(dict):
+    """
+    Hls S3 Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "cannedAcl":
+            suggest = "canned_acl"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelHlsS3Settings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelHlsS3Settings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelHlsS3Settings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 canned_acl: Optional[_builtins.str] = None):
+        """
+        Hls S3 Settings
+
+        :param _builtins.str canned_acl: Specify the canned ACL to apply to each S3 request. Defaults to none.
+        """
+        if canned_acl is not None:
+            pulumi.set(__self__, "canned_acl", canned_acl)
+
+    @_builtins.property
+    @pulumi.getter(name="cannedAcl")
+    def canned_acl(self) -> Optional[_builtins.str]:
+        """
+        Specify the canned ACL to apply to each S3 request. Defaults to none.
+        """
+        return pulumi.get(self, "canned_acl")
+
+
+@pulumi.output_type
+class ChannelHlsSettings(dict):
+    """
+    Hls Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "audioOnlyHlsSettings":
+            suggest = "audio_only_hls_settings"
+        elif key == "fmp4HlsSettings":
+            suggest = "fmp4_hls_settings"
+        elif key == "frameCaptureHlsSettings":
+            suggest = "frame_capture_hls_settings"
+        elif key == "standardHlsSettings":
+            suggest = "standard_hls_settings"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelHlsSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelHlsSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelHlsSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 audio_only_hls_settings: Optional['outputs.ChannelAudioOnlyHlsSettings'] = None,
+                 fmp4_hls_settings: Optional['outputs.ChannelFmp4HlsSettings'] = None,
+                 frame_capture_hls_settings: Optional['outputs.ChannelFrameCaptureHlsSettings'] = None,
+                 standard_hls_settings: Optional['outputs.ChannelStandardHlsSettings'] = None):
+        """
+        Hls Settings
+
+        :param 'ChannelAudioOnlyHlsSettings' audio_only_hls_settings: Audio Only Hls Settings
+        :param 'ChannelFmp4HlsSettings' fmp4_hls_settings: Fmp4 Hls Settings
+        :param 'ChannelFrameCaptureHlsSettings' frame_capture_hls_settings: Frame Capture Hls Settings
+        :param 'ChannelStandardHlsSettings' standard_hls_settings: Standard Hls Settings
+        """
+        if audio_only_hls_settings is not None:
+            pulumi.set(__self__, "audio_only_hls_settings", audio_only_hls_settings)
+        if fmp4_hls_settings is not None:
+            pulumi.set(__self__, "fmp4_hls_settings", fmp4_hls_settings)
+        if frame_capture_hls_settings is not None:
+            pulumi.set(__self__, "frame_capture_hls_settings", frame_capture_hls_settings)
+        if standard_hls_settings is not None:
+            pulumi.set(__self__, "standard_hls_settings", standard_hls_settings)
+
+    @_builtins.property
+    @pulumi.getter(name="audioOnlyHlsSettings")
+    def audio_only_hls_settings(self) -> Optional['outputs.ChannelAudioOnlyHlsSettings']:
+        """
+        Audio Only Hls Settings
+        """
+        return pulumi.get(self, "audio_only_hls_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="fmp4HlsSettings")
+    def fmp4_hls_settings(self) -> Optional['outputs.ChannelFmp4HlsSettings']:
+        """
+        Fmp4 Hls Settings
+        """
+        return pulumi.get(self, "fmp4_hls_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="frameCaptureHlsSettings")
+    def frame_capture_hls_settings(self) -> Optional['outputs.ChannelFrameCaptureHlsSettings']:
+        """
+        Frame Capture Hls Settings
+        """
+        return pulumi.get(self, "frame_capture_hls_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="standardHlsSettings")
+    def standard_hls_settings(self) -> Optional['outputs.ChannelStandardHlsSettings']:
+        """
+        Standard Hls Settings
+        """
+        return pulumi.get(self, "standard_hls_settings")
+
+
+@pulumi.output_type
+class ChannelHlsWebdavSettings(dict):
+    """
+    Hls Webdav Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "connectionRetryInterval":
+            suggest = "connection_retry_interval"
+        elif key == "filecacheDuration":
+            suggest = "filecache_duration"
+        elif key == "httpTransferMode":
+            suggest = "http_transfer_mode"
+        elif key == "numRetries":
+            suggest = "num_retries"
+        elif key == "restartDelay":
+            suggest = "restart_delay"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelHlsWebdavSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelHlsWebdavSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelHlsWebdavSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 connection_retry_interval: Optional[_builtins.int] = None,
+                 filecache_duration: Optional[_builtins.int] = None,
+                 http_transfer_mode: Optional[_builtins.str] = None,
+                 num_retries: Optional[_builtins.int] = None,
+                 restart_delay: Optional[_builtins.int] = None):
+        """
+        Hls Webdav Settings
+
+        :param _builtins.int connection_retry_interval: Number of seconds to wait before retrying connection to the CDN if the connection is lost.
+        :param _builtins.int filecache_duration: Size in seconds of file cache for streaming outputs.
+        :param _builtins.str http_transfer_mode: Specify whether or not to use chunked transfer encoding to WebDAV.
+        :param _builtins.int num_retries: Number of retry attempts that will be made before the Live Event is put into an error state. Applies only if the CDN destination URI begins with "s3" or "mediastore". For other URIs, the value is always 3.
+        :param _builtins.int restart_delay: If a streaming output fails, number of seconds to wait until a restart is initiated. A value of 0 means never restart.
+        """
+        if connection_retry_interval is not None:
+            pulumi.set(__self__, "connection_retry_interval", connection_retry_interval)
+        if filecache_duration is not None:
+            pulumi.set(__self__, "filecache_duration", filecache_duration)
+        if http_transfer_mode is not None:
+            pulumi.set(__self__, "http_transfer_mode", http_transfer_mode)
+        if num_retries is not None:
+            pulumi.set(__self__, "num_retries", num_retries)
+        if restart_delay is not None:
+            pulumi.set(__self__, "restart_delay", restart_delay)
+
+    @_builtins.property
+    @pulumi.getter(name="connectionRetryInterval")
+    def connection_retry_interval(self) -> Optional[_builtins.int]:
+        """
+        Number of seconds to wait before retrying connection to the CDN if the connection is lost.
+        """
+        return pulumi.get(self, "connection_retry_interval")
+
+    @_builtins.property
+    @pulumi.getter(name="filecacheDuration")
+    def filecache_duration(self) -> Optional[_builtins.int]:
+        """
+        Size in seconds of file cache for streaming outputs.
+        """
+        return pulumi.get(self, "filecache_duration")
+
+    @_builtins.property
+    @pulumi.getter(name="httpTransferMode")
+    def http_transfer_mode(self) -> Optional[_builtins.str]:
+        """
+        Specify whether or not to use chunked transfer encoding to WebDAV.
+        """
+        return pulumi.get(self, "http_transfer_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="numRetries")
+    def num_retries(self) -> Optional[_builtins.int]:
+        """
+        Number of retry attempts that will be made before the Live Event is put into an error state. Applies only if the CDN destination URI begins with "s3" or "mediastore". For other URIs, the value is always 3.
+        """
+        return pulumi.get(self, "num_retries")
+
+    @_builtins.property
+    @pulumi.getter(name="restartDelay")
+    def restart_delay(self) -> Optional[_builtins.int]:
+        """
+        If a streaming output fails, number of seconds to wait until a restart is initiated. A value of 0 means never restart.
+        """
+        return pulumi.get(self, "restart_delay")
+
+
+@pulumi.output_type
+class ChannelHtmlMotionGraphicsSettings(dict):
+    """
+    Html Motion Graphics Settings
+    """
+    def __init__(__self__):
+        """
+        Html Motion Graphics Settings
+        """
+        pass
+
+
+@pulumi.output_type
+class ChannelInferenceSettings(dict):
+    """
+    Configures Elemental Inference features in a channel.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "audioFeedInputs":
+            suggest = "audio_feed_inputs"
+        elif key == "enrichmentMethods":
+            suggest = "enrichment_methods"
+        elif key == "feedArn":
+            suggest = "feed_arn"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelInferenceSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelInferenceSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelInferenceSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 audio_feed_inputs: Optional[Sequence['outputs.ChannelAudioFeedInput']] = None,
+                 enrichment_methods: Optional[Sequence[_builtins.str]] = None,
+                 feed_arn: Optional[_builtins.str] = None):
+        """
+        Configures Elemental Inference features in a channel.
+
+        :param Sequence['ChannelAudioFeedInput'] audio_feed_inputs: A list of audio feed inputs that map audio selectors in the channel to feed inputs on the associated Elemental Inference feed.
+        :param Sequence[_builtins.str] enrichment_methods: The set of Contextual Metadata Enrichment methods enabled for this channel. Each method represents a specific way the channel will use the inference feed to augment its output with contextual metadata. An empty array (or omitting the field) disables enrichment. Order is not significant; duplicate values are not permitted.
+        :param _builtins.str feed_arn: The ARN of the feed resource that is associated with this channel. The feed is a resource in the Elemental Inference service.
+        """
+        if audio_feed_inputs is not None:
+            pulumi.set(__self__, "audio_feed_inputs", audio_feed_inputs)
+        if enrichment_methods is not None:
+            pulumi.set(__self__, "enrichment_methods", enrichment_methods)
+        if feed_arn is not None:
+            pulumi.set(__self__, "feed_arn", feed_arn)
+
+    @_builtins.property
+    @pulumi.getter(name="audioFeedInputs")
+    def audio_feed_inputs(self) -> Optional[Sequence['outputs.ChannelAudioFeedInput']]:
+        """
+        A list of audio feed inputs that map audio selectors in the channel to feed inputs on the associated Elemental Inference feed.
+        """
+        return pulumi.get(self, "audio_feed_inputs")
+
+    @_builtins.property
+    @pulumi.getter(name="enrichmentMethods")
+    def enrichment_methods(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        The set of Contextual Metadata Enrichment methods enabled for this channel. Each method represents a specific way the channel will use the inference feed to augment its output with contextual metadata. An empty array (or omitting the field) disables enrichment. Order is not significant; duplicate values are not permitted.
+        """
+        return pulumi.get(self, "enrichment_methods")
+
+    @_builtins.property
+    @pulumi.getter(name="feedArn")
+    def feed_arn(self) -> Optional[_builtins.str]:
+        """
+        The ARN of the feed resource that is associated with this channel. The feed is a resource in the Elemental Inference service.
+        """
+        return pulumi.get(self, "feed_arn")
+
+
+@pulumi.output_type
+class ChannelInputAttachment(dict):
+    """
+    Placeholder documentation for InputAttachment
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "automaticInputFailoverSettings":
+            suggest = "automatic_input_failover_settings"
+        elif key == "inputAttachmentName":
+            suggest = "input_attachment_name"
+        elif key == "inputId":
+            suggest = "input_id"
+        elif key == "inputSettings":
+            suggest = "input_settings"
+        elif key == "logicalInterfaceNames":
+            suggest = "logical_interface_names"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelInputAttachment. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelInputAttachment.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelInputAttachment.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 automatic_input_failover_settings: Optional['outputs.ChannelAutomaticInputFailoverSettings'] = None,
+                 input_attachment_name: Optional[_builtins.str] = None,
+                 input_id: Optional[_builtins.str] = None,
+                 input_settings: Optional['outputs.ChannelInputSettings'] = None,
+                 logical_interface_names: Optional[Sequence[_builtins.str]] = None):
+        """
+        Placeholder documentation for InputAttachment
+
+        :param 'ChannelAutomaticInputFailoverSettings' automatic_input_failover_settings: User-specified settings for defining what the conditions are for declaring the input unhealthy and failing over to a different input.
+        :param _builtins.str input_attachment_name: User-specified name for the attachment. This is required if the user wants to use this input in an input switch action.
+        :param _builtins.str input_id: The ID of the input
+        :param 'ChannelInputSettings' input_settings: Settings of an input (caption selector, etc.)
+        :param Sequence[_builtins.str] logical_interface_names: Optional assignment of an input to a logical interface on the Node. Only applies to on premises channels.
+        """
+        if automatic_input_failover_settings is not None:
+            pulumi.set(__self__, "automatic_input_failover_settings", automatic_input_failover_settings)
+        if input_attachment_name is not None:
+            pulumi.set(__self__, "input_attachment_name", input_attachment_name)
+        if input_id is not None:
+            pulumi.set(__self__, "input_id", input_id)
+        if input_settings is not None:
+            pulumi.set(__self__, "input_settings", input_settings)
+        if logical_interface_names is not None:
+            pulumi.set(__self__, "logical_interface_names", logical_interface_names)
+
+    @_builtins.property
+    @pulumi.getter(name="automaticInputFailoverSettings")
+    def automatic_input_failover_settings(self) -> Optional['outputs.ChannelAutomaticInputFailoverSettings']:
+        """
+        User-specified settings for defining what the conditions are for declaring the input unhealthy and failing over to a different input.
+        """
+        return pulumi.get(self, "automatic_input_failover_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="inputAttachmentName")
+    def input_attachment_name(self) -> Optional[_builtins.str]:
+        """
+        User-specified name for the attachment. This is required if the user wants to use this input in an input switch action.
+        """
+        return pulumi.get(self, "input_attachment_name")
+
+    @_builtins.property
+    @pulumi.getter(name="inputId")
+    def input_id(self) -> Optional[_builtins.str]:
+        """
+        The ID of the input
+        """
+        return pulumi.get(self, "input_id")
+
+    @_builtins.property
+    @pulumi.getter(name="inputSettings")
+    def input_settings(self) -> Optional['outputs.ChannelInputSettings']:
+        """
+        Settings of an input (caption selector, etc.)
+        """
+        return pulumi.get(self, "input_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="logicalInterfaceNames")
+    def logical_interface_names(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Optional assignment of an input to a logical interface on the Node. Only applies to on premises channels.
+        """
+        return pulumi.get(self, "logical_interface_names")
+
+
+@pulumi.output_type
+class ChannelInputChannelLevel(dict):
+    """
+    Input Channel Level
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "inputChannel":
+            suggest = "input_channel"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelInputChannelLevel. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelInputChannelLevel.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelInputChannelLevel.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 gain: Optional[_builtins.int] = None,
+                 input_channel: Optional[_builtins.int] = None):
+        """
+        Input Channel Level
+
+        :param _builtins.int gain: Remixing value. Units are in dB and acceptable values are within the range from -60 (mute) and 6 dB.
+        :param _builtins.int input_channel: The index of the input channel used as a source.
+        """
+        if gain is not None:
+            pulumi.set(__self__, "gain", gain)
+        if input_channel is not None:
+            pulumi.set(__self__, "input_channel", input_channel)
+
+    @_builtins.property
+    @pulumi.getter
+    def gain(self) -> Optional[_builtins.int]:
+        """
+        Remixing value. Units are in dB and acceptable values are within the range from -60 (mute) and 6 dB.
+        """
+        return pulumi.get(self, "gain")
+
+    @_builtins.property
+    @pulumi.getter(name="inputChannel")
+    def input_channel(self) -> Optional[_builtins.int]:
+        """
+        The index of the input channel used as a source.
+        """
+        return pulumi.get(self, "input_channel")
+
+
+@pulumi.output_type
+class ChannelInputLocation(dict):
+    """
+    Input Location
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "passwordParam":
+            suggest = "password_param"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelInputLocation. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelInputLocation.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelInputLocation.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 password_param: Optional[_builtins.str] = None,
+                 uri: Optional[_builtins.str] = None,
+                 username: Optional[_builtins.str] = None):
+        """
+        Input Location
+
+        :param _builtins.str password_param: key used to extract the password from EC2 Parameter store
+        :param _builtins.str uri: Uniform Resource Identifier - This should be a path to a file accessible to the Live system (eg. a http:// URI) depending on the output type. For example, a RTMP destination should have a uri simliar to: "rtmp://fmsserver/live".
+        :param _builtins.str username: Documentation update needed
+        """
+        if password_param is not None:
+            pulumi.set(__self__, "password_param", password_param)
+        if uri is not None:
+            pulumi.set(__self__, "uri", uri)
+        if username is not None:
+            pulumi.set(__self__, "username", username)
+
+    @_builtins.property
+    @pulumi.getter(name="passwordParam")
+    def password_param(self) -> Optional[_builtins.str]:
+        """
+        key used to extract the password from EC2 Parameter store
+        """
+        return pulumi.get(self, "password_param")
+
+    @_builtins.property
+    @pulumi.getter
+    def uri(self) -> Optional[_builtins.str]:
+        """
+        Uniform Resource Identifier - This should be a path to a file accessible to the Live system (eg. a http:// URI) depending on the output type. For example, a RTMP destination should have a uri simliar to: "rtmp://fmsserver/live".
+        """
+        return pulumi.get(self, "uri")
+
+    @_builtins.property
+    @pulumi.getter
+    def username(self) -> Optional[_builtins.str]:
+        """
+        Documentation update needed
+        """
+        return pulumi.get(self, "username")
+
+
+@pulumi.output_type
+class ChannelInputLossBehavior(dict):
+    """
+    Input Loss Behavior
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "blackFrameMsec":
+            suggest = "black_frame_msec"
+        elif key == "inputLossImageColor":
+            suggest = "input_loss_image_color"
+        elif key == "inputLossImageSlate":
+            suggest = "input_loss_image_slate"
+        elif key == "inputLossImageType":
+            suggest = "input_loss_image_type"
+        elif key == "repeatFrameMsec":
+            suggest = "repeat_frame_msec"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelInputLossBehavior. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelInputLossBehavior.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelInputLossBehavior.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 black_frame_msec: Optional[_builtins.int] = None,
+                 input_loss_image_color: Optional[_builtins.str] = None,
+                 input_loss_image_slate: Optional['outputs.ChannelInputLocation'] = None,
+                 input_loss_image_type: Optional[_builtins.str] = None,
+                 repeat_frame_msec: Optional[_builtins.int] = None):
+        """
+        Input Loss Behavior
+
+        :param _builtins.int black_frame_msec: Documentation update needed
+        :param _builtins.str input_loss_image_color: When input loss image type is "color" this field specifies the color to use. Value: 6 hex characters representing the values of RGB.
+        :param 'ChannelInputLocation' input_loss_image_slate: When input loss image type is "slate" these fields specify the parameters for accessing the slate.
+        :param _builtins.str input_loss_image_type: Indicates whether to substitute a solid color or a slate into the output after input loss exceeds blackFrameMsec.
+        :param _builtins.int repeat_frame_msec: Documentation update needed
+        """
+        if black_frame_msec is not None:
+            pulumi.set(__self__, "black_frame_msec", black_frame_msec)
+        if input_loss_image_color is not None:
+            pulumi.set(__self__, "input_loss_image_color", input_loss_image_color)
+        if input_loss_image_slate is not None:
+            pulumi.set(__self__, "input_loss_image_slate", input_loss_image_slate)
+        if input_loss_image_type is not None:
+            pulumi.set(__self__, "input_loss_image_type", input_loss_image_type)
+        if repeat_frame_msec is not None:
+            pulumi.set(__self__, "repeat_frame_msec", repeat_frame_msec)
+
+    @_builtins.property
+    @pulumi.getter(name="blackFrameMsec")
+    def black_frame_msec(self) -> Optional[_builtins.int]:
+        """
+        Documentation update needed
+        """
+        return pulumi.get(self, "black_frame_msec")
+
+    @_builtins.property
+    @pulumi.getter(name="inputLossImageColor")
+    def input_loss_image_color(self) -> Optional[_builtins.str]:
+        """
+        When input loss image type is "color" this field specifies the color to use. Value: 6 hex characters representing the values of RGB.
+        """
+        return pulumi.get(self, "input_loss_image_color")
+
+    @_builtins.property
+    @pulumi.getter(name="inputLossImageSlate")
+    def input_loss_image_slate(self) -> Optional['outputs.ChannelInputLocation']:
+        """
+        When input loss image type is "slate" these fields specify the parameters for accessing the slate.
+        """
+        return pulumi.get(self, "input_loss_image_slate")
+
+    @_builtins.property
+    @pulumi.getter(name="inputLossImageType")
+    def input_loss_image_type(self) -> Optional[_builtins.str]:
+        """
+        Indicates whether to substitute a solid color or a slate into the output after input loss exceeds blackFrameMsec.
+        """
+        return pulumi.get(self, "input_loss_image_type")
+
+    @_builtins.property
+    @pulumi.getter(name="repeatFrameMsec")
+    def repeat_frame_msec(self) -> Optional[_builtins.int]:
+        """
+        Documentation update needed
+        """
+        return pulumi.get(self, "repeat_frame_msec")
+
+
+@pulumi.output_type
+class ChannelInputLossFailoverSettings(dict):
+    """
+    MediaLive will perform a failover if content is not detected in this input for the specified period.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "inputLossThresholdMsec":
+            suggest = "input_loss_threshold_msec"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelInputLossFailoverSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelInputLossFailoverSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelInputLossFailoverSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 input_loss_threshold_msec: Optional[_builtins.int] = None):
+        """
+        MediaLive will perform a failover if content is not detected in this input for the specified period.
+
+        :param _builtins.int input_loss_threshold_msec: The amount of time (in milliseconds) that no input is detected. After that time, an input failover will occur.
+        """
+        if input_loss_threshold_msec is not None:
+            pulumi.set(__self__, "input_loss_threshold_msec", input_loss_threshold_msec)
+
+    @_builtins.property
+    @pulumi.getter(name="inputLossThresholdMsec")
+    def input_loss_threshold_msec(self) -> Optional[_builtins.int]:
+        """
+        The amount of time (in milliseconds) that no input is detected. After that time, an input failover will occur.
+        """
+        return pulumi.get(self, "input_loss_threshold_msec")
+
+
+@pulumi.output_type
+class ChannelInputSettings(dict):
+    """
+    Live Event input parameters. There can be multiple inputs in a single Live Event.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "audioSelectors":
+            suggest = "audio_selectors"
+        elif key == "captionSelectors":
+            suggest = "caption_selectors"
+        elif key == "deblockFilter":
+            suggest = "deblock_filter"
+        elif key == "denoiseFilter":
+            suggest = "denoise_filter"
+        elif key == "filterStrength":
+            suggest = "filter_strength"
+        elif key == "inputFilter":
+            suggest = "input_filter"
+        elif key == "networkInputSettings":
+            suggest = "network_input_settings"
+        elif key == "scte35Pid":
+            suggest = "scte35_pid"
+        elif key == "smpte2038DataPreference":
+            suggest = "smpte2038_data_preference"
+        elif key == "sourceEndBehavior":
+            suggest = "source_end_behavior"
+        elif key == "videoSelector":
+            suggest = "video_selector"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelInputSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelInputSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelInputSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 audio_selectors: Optional[Sequence['outputs.ChannelAudioSelector']] = None,
+                 caption_selectors: Optional[Sequence['outputs.ChannelCaptionSelector']] = None,
+                 deblock_filter: Optional[_builtins.str] = None,
+                 denoise_filter: Optional[_builtins.str] = None,
+                 filter_strength: Optional[_builtins.int] = None,
+                 input_filter: Optional[_builtins.str] = None,
+                 network_input_settings: Optional['outputs.ChannelNetworkInputSettings'] = None,
+                 scte35_pid: Optional[_builtins.int] = None,
+                 smpte2038_data_preference: Optional[_builtins.str] = None,
+                 source_end_behavior: Optional[_builtins.str] = None,
+                 video_selector: Optional['outputs.ChannelVideoSelector'] = None):
+        """
+        Live Event input parameters. There can be multiple inputs in a single Live Event.
+
+        :param Sequence['ChannelAudioSelector'] audio_selectors: Used to select the audio stream to decode for inputs that have multiple available.
+        :param Sequence['ChannelCaptionSelector'] caption_selectors: Used to select the caption input to use for inputs that have multiple available.
+        :param _builtins.str deblock_filter: Enable or disable the deblock filter when filtering.
+        :param _builtins.str denoise_filter: Enable or disable the denoise filter when filtering.
+        :param _builtins.int filter_strength: Adjusts the magnitude of filtering from 1 (minimal) to 5 (strongest).
+        :param _builtins.str input_filter: Turns on the filter for this input. MPEG-2 inputs have the deblocking filter enabled by default.
+               1) auto - filtering will be applied depending on input type/quality
+               2) disabled - no filtering will be applied to the input
+               3) forced - filtering will be applied regardless of input type
+        :param 'ChannelNetworkInputSettings' network_input_settings: Input settings.
+        :param _builtins.int scte35_pid: PID from which to read SCTE-35 messages. If left undefined, EML will select the first SCTE-35 PID found in the input.
+        :param _builtins.str smpte2038_data_preference: Specifies whether to extract applicable ancillary data from a SMPTE-2038 source in this input. Applicable data types are captions, timecode, AFD, and SCTE-104 messages.
+               - PREFER: Extract from SMPTE-2038 if present in this input, otherwise extract from another source (if any).
+               - IGNORE: Never extract any ancillary data from SMPTE-2038.
+        :param _builtins.str source_end_behavior: Loop input if it is a file. This allows a file input to be streamed indefinitely.
+        :param 'ChannelVideoSelector' video_selector: Informs which video elementary stream to decode for input types that have multiple available.
+        """
+        if audio_selectors is not None:
+            pulumi.set(__self__, "audio_selectors", audio_selectors)
+        if caption_selectors is not None:
+            pulumi.set(__self__, "caption_selectors", caption_selectors)
+        if deblock_filter is not None:
+            pulumi.set(__self__, "deblock_filter", deblock_filter)
+        if denoise_filter is not None:
+            pulumi.set(__self__, "denoise_filter", denoise_filter)
+        if filter_strength is not None:
+            pulumi.set(__self__, "filter_strength", filter_strength)
+        if input_filter is not None:
+            pulumi.set(__self__, "input_filter", input_filter)
+        if network_input_settings is not None:
+            pulumi.set(__self__, "network_input_settings", network_input_settings)
+        if scte35_pid is not None:
+            pulumi.set(__self__, "scte35_pid", scte35_pid)
+        if smpte2038_data_preference is not None:
+            pulumi.set(__self__, "smpte2038_data_preference", smpte2038_data_preference)
+        if source_end_behavior is not None:
+            pulumi.set(__self__, "source_end_behavior", source_end_behavior)
+        if video_selector is not None:
+            pulumi.set(__self__, "video_selector", video_selector)
+
+    @_builtins.property
+    @pulumi.getter(name="audioSelectors")
+    def audio_selectors(self) -> Optional[Sequence['outputs.ChannelAudioSelector']]:
+        """
+        Used to select the audio stream to decode for inputs that have multiple available.
+        """
+        return pulumi.get(self, "audio_selectors")
+
+    @_builtins.property
+    @pulumi.getter(name="captionSelectors")
+    def caption_selectors(self) -> Optional[Sequence['outputs.ChannelCaptionSelector']]:
+        """
+        Used to select the caption input to use for inputs that have multiple available.
+        """
+        return pulumi.get(self, "caption_selectors")
+
+    @_builtins.property
+    @pulumi.getter(name="deblockFilter")
+    def deblock_filter(self) -> Optional[_builtins.str]:
+        """
+        Enable or disable the deblock filter when filtering.
+        """
+        return pulumi.get(self, "deblock_filter")
+
+    @_builtins.property
+    @pulumi.getter(name="denoiseFilter")
+    def denoise_filter(self) -> Optional[_builtins.str]:
+        """
+        Enable or disable the denoise filter when filtering.
+        """
+        return pulumi.get(self, "denoise_filter")
+
+    @_builtins.property
+    @pulumi.getter(name="filterStrength")
+    def filter_strength(self) -> Optional[_builtins.int]:
+        """
+        Adjusts the magnitude of filtering from 1 (minimal) to 5 (strongest).
+        """
+        return pulumi.get(self, "filter_strength")
+
+    @_builtins.property
+    @pulumi.getter(name="inputFilter")
+    def input_filter(self) -> Optional[_builtins.str]:
+        """
+        Turns on the filter for this input. MPEG-2 inputs have the deblocking filter enabled by default.
+        1) auto - filtering will be applied depending on input type/quality
+        2) disabled - no filtering will be applied to the input
+        3) forced - filtering will be applied regardless of input type
+        """
+        return pulumi.get(self, "input_filter")
+
+    @_builtins.property
+    @pulumi.getter(name="networkInputSettings")
+    def network_input_settings(self) -> Optional['outputs.ChannelNetworkInputSettings']:
+        """
+        Input settings.
+        """
+        return pulumi.get(self, "network_input_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="scte35Pid")
+    def scte35_pid(self) -> Optional[_builtins.int]:
+        """
+        PID from which to read SCTE-35 messages. If left undefined, EML will select the first SCTE-35 PID found in the input.
+        """
+        return pulumi.get(self, "scte35_pid")
+
+    @_builtins.property
+    @pulumi.getter(name="smpte2038DataPreference")
+    def smpte2038_data_preference(self) -> Optional[_builtins.str]:
+        """
+        Specifies whether to extract applicable ancillary data from a SMPTE-2038 source in this input. Applicable data types are captions, timecode, AFD, and SCTE-104 messages.
+        - PREFER: Extract from SMPTE-2038 if present in this input, otherwise extract from another source (if any).
+        - IGNORE: Never extract any ancillary data from SMPTE-2038.
+        """
+        return pulumi.get(self, "smpte2038_data_preference")
+
+    @_builtins.property
+    @pulumi.getter(name="sourceEndBehavior")
+    def source_end_behavior(self) -> Optional[_builtins.str]:
+        """
+        Loop input if it is a file. This allows a file input to be streamed indefinitely.
+        """
+        return pulumi.get(self, "source_end_behavior")
+
+    @_builtins.property
+    @pulumi.getter(name="videoSelector")
+    def video_selector(self) -> Optional['outputs.ChannelVideoSelector']:
+        """
+        Informs which video elementary stream to decode for input types that have multiple available.
+        """
+        return pulumi.get(self, "video_selector")
+
+
+@pulumi.output_type
+class ChannelInputSpecification(dict):
+    """
+    Placeholder documentation for InputSpecification
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "maximumBitrate":
+            suggest = "maximum_bitrate"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelInputSpecification. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelInputSpecification.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelInputSpecification.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 codec: Optional[_builtins.str] = None,
+                 maximum_bitrate: Optional[_builtins.str] = None,
+                 resolution: Optional[_builtins.str] = None):
+        """
+        Placeholder documentation for InputSpecification
+
+        :param _builtins.str codec: Input codec
+        :param _builtins.str maximum_bitrate: Maximum input bitrate, categorized coarsely
+        :param _builtins.str resolution: Input resolution, categorized coarsely
+        """
+        if codec is not None:
+            pulumi.set(__self__, "codec", codec)
+        if maximum_bitrate is not None:
+            pulumi.set(__self__, "maximum_bitrate", maximum_bitrate)
+        if resolution is not None:
+            pulumi.set(__self__, "resolution", resolution)
+
+    @_builtins.property
+    @pulumi.getter
+    def codec(self) -> Optional[_builtins.str]:
+        """
+        Input codec
+        """
+        return pulumi.get(self, "codec")
+
+    @_builtins.property
+    @pulumi.getter(name="maximumBitrate")
+    def maximum_bitrate(self) -> Optional[_builtins.str]:
+        """
+        Maximum input bitrate, categorized coarsely
+        """
+        return pulumi.get(self, "maximum_bitrate")
+
+    @_builtins.property
+    @pulumi.getter
+    def resolution(self) -> Optional[_builtins.str]:
+        """
+        Input resolution, categorized coarsely
+        """
+        return pulumi.get(self, "resolution")
+
+
+@pulumi.output_type
+class ChannelJpegXsInputSpecification(dict):
+    """
+    Specification of the JPEG XS input for this channel. Use instead of InputSpecification when the input codec is JPEG XS.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "maximumBitrate":
+            suggest = "maximum_bitrate"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelJpegXsInputSpecification. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelJpegXsInputSpecification.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelJpegXsInputSpecification.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 codec: Optional[_builtins.str] = None,
+                 maximum_bitrate: Optional[_builtins.str] = None,
+                 resolution: Optional[_builtins.str] = None):
+        """
+        Specification of the JPEG XS input for this channel. Use instead of InputSpecification when the input codec is JPEG XS.
+
+        :param _builtins.str codec: Input codec. Must be JPEGXS.
+        :param _builtins.str maximum_bitrate: Maximum JPEG XS input bitrate
+        :param _builtins.str resolution: Maximum JPEG XS input resolution
+        """
+        if codec is not None:
+            pulumi.set(__self__, "codec", codec)
+        if maximum_bitrate is not None:
+            pulumi.set(__self__, "maximum_bitrate", maximum_bitrate)
+        if resolution is not None:
+            pulumi.set(__self__, "resolution", resolution)
+
+    @_builtins.property
+    @pulumi.getter
+    def codec(self) -> Optional[_builtins.str]:
+        """
+        Input codec. Must be JPEGXS.
+        """
+        return pulumi.get(self, "codec")
+
+    @_builtins.property
+    @pulumi.getter(name="maximumBitrate")
+    def maximum_bitrate(self) -> Optional[_builtins.str]:
+        """
+        Maximum JPEG XS input bitrate
+        """
+        return pulumi.get(self, "maximum_bitrate")
+
+    @_builtins.property
+    @pulumi.getter
+    def resolution(self) -> Optional[_builtins.str]:
+        """
+        Maximum JPEG XS input resolution
+        """
+        return pulumi.get(self, "resolution")
+
+
+@pulumi.output_type
+class ChannelKeyProviderSettings(dict):
+    """
+    Key Provider Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "staticKeySettings":
+            suggest = "static_key_settings"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelKeyProviderSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelKeyProviderSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelKeyProviderSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 static_key_settings: Optional['outputs.ChannelStaticKeySettings'] = None):
+        """
+        Key Provider Settings
+
+        :param 'ChannelStaticKeySettings' static_key_settings: Static Key Settings
+        """
+        if static_key_settings is not None:
+            pulumi.set(__self__, "static_key_settings", static_key_settings)
+
+    @_builtins.property
+    @pulumi.getter(name="staticKeySettings")
+    def static_key_settings(self) -> Optional['outputs.ChannelStaticKeySettings']:
+        """
+        Static Key Settings
+        """
+        return pulumi.get(self, "static_key_settings")
+
+
+@pulumi.output_type
+class ChannelLinkedChannelSettings(dict):
+    """
+    Configuration for linked channel relationships
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "followerChannelSettings":
+            suggest = "follower_channel_settings"
+        elif key == "primaryChannelSettings":
+            suggest = "primary_channel_settings"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelLinkedChannelSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelLinkedChannelSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelLinkedChannelSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 follower_channel_settings: Optional['outputs.ChannelFollowerChannelSettings'] = None,
+                 primary_channel_settings: Optional['outputs.ChannelPrimaryChannelSettings'] = None):
+        """
+        Configuration for linked channel relationships
+
+        :param 'ChannelFollowerChannelSettings' follower_channel_settings: Settings for a follower channel in a linked pair
+        :param 'ChannelPrimaryChannelSettings' primary_channel_settings: Settings for a primary (leader) channel in a linked pair
+        """
+        if follower_channel_settings is not None:
+            pulumi.set(__self__, "follower_channel_settings", follower_channel_settings)
+        if primary_channel_settings is not None:
+            pulumi.set(__self__, "primary_channel_settings", primary_channel_settings)
+
+    @_builtins.property
+    @pulumi.getter(name="followerChannelSettings")
+    def follower_channel_settings(self) -> Optional['outputs.ChannelFollowerChannelSettings']:
+        """
+        Settings for a follower channel in a linked pair
+        """
+        return pulumi.get(self, "follower_channel_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="primaryChannelSettings")
+    def primary_channel_settings(self) -> Optional['outputs.ChannelPrimaryChannelSettings']:
+        """
+        Settings for a primary (leader) channel in a linked pair
+        """
+        return pulumi.get(self, "primary_channel_settings")
+
+
+@pulumi.output_type
+class ChannelM2tsSettings(dict):
+    """
+    M2ts Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "absentInputAudioBehavior":
+            suggest = "absent_input_audio_behavior"
+        elif key == "aribCaptionsPid":
+            suggest = "arib_captions_pid"
+        elif key == "aribCaptionsPidControl":
+            suggest = "arib_captions_pid_control"
+        elif key == "audioBufferModel":
+            suggest = "audio_buffer_model"
+        elif key == "audioFramesPerPes":
+            suggest = "audio_frames_per_pes"
+        elif key == "audioPids":
+            suggest = "audio_pids"
+        elif key == "audioStreamType":
+            suggest = "audio_stream_type"
+        elif key == "bufferModel":
+            suggest = "buffer_model"
+        elif key == "ccDescriptor":
+            suggest = "cc_descriptor"
+        elif key == "dvbNitSettings":
+            suggest = "dvb_nit_settings"
+        elif key == "dvbSdtSettings":
+            suggest = "dvb_sdt_settings"
+        elif key == "dvbSubPids":
+            suggest = "dvb_sub_pids"
+        elif key == "dvbTdtSettings":
+            suggest = "dvb_tdt_settings"
+        elif key == "dvbTeletextPid":
+            suggest = "dvb_teletext_pid"
+        elif key == "ebpAudioInterval":
+            suggest = "ebp_audio_interval"
+        elif key == "ebpLookaheadMs":
+            suggest = "ebp_lookahead_ms"
+        elif key == "ebpPlacement":
+            suggest = "ebp_placement"
+        elif key == "ecmPid":
+            suggest = "ecm_pid"
+        elif key == "esRateInPes":
+            suggest = "es_rate_in_pes"
+        elif key == "etvPlatformPid":
+            suggest = "etv_platform_pid"
+        elif key == "etvSignalPid":
+            suggest = "etv_signal_pid"
+        elif key == "fragmentTime":
+            suggest = "fragment_time"
+        elif key == "klvDataPids":
+            suggest = "klv_data_pids"
+        elif key == "nielsenId3Behavior":
+            suggest = "nielsen_id3_behavior"
+        elif key == "nullPacketBitrate":
+            suggest = "null_packet_bitrate"
+        elif key == "patInterval":
+            suggest = "pat_interval"
+        elif key == "pcrControl":
+            suggest = "pcr_control"
+        elif key == "pcrPeriod":
+            suggest = "pcr_period"
+        elif key == "pcrPid":
+            suggest = "pcr_pid"
+        elif key == "pmtInterval":
+            suggest = "pmt_interval"
+        elif key == "pmtPid":
+            suggest = "pmt_pid"
+        elif key == "programNum":
+            suggest = "program_num"
+        elif key == "rateMode":
+            suggest = "rate_mode"
+        elif key == "scte27Pids":
+            suggest = "scte27_pids"
+        elif key == "scte35Control":
+            suggest = "scte35_control"
+        elif key == "scte35Pid":
+            suggest = "scte35_pid"
+        elif key == "scte35PrerollPullupMilliseconds":
+            suggest = "scte35_preroll_pullup_milliseconds"
+        elif key == "segmentationMarkers":
+            suggest = "segmentation_markers"
+        elif key == "segmentationStyle":
+            suggest = "segmentation_style"
+        elif key == "segmentationTime":
+            suggest = "segmentation_time"
+        elif key == "timedMetadataBehavior":
+            suggest = "timed_metadata_behavior"
+        elif key == "timedMetadataPid":
+            suggest = "timed_metadata_pid"
+        elif key == "transportStreamId":
+            suggest = "transport_stream_id"
+        elif key == "videoPid":
+            suggest = "video_pid"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelM2tsSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelM2tsSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelM2tsSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 absent_input_audio_behavior: Optional[_builtins.str] = None,
+                 arib: Optional[_builtins.str] = None,
+                 arib_captions_pid: Optional[_builtins.str] = None,
+                 arib_captions_pid_control: Optional[_builtins.str] = None,
+                 audio_buffer_model: Optional[_builtins.str] = None,
+                 audio_frames_per_pes: Optional[_builtins.int] = None,
+                 audio_pids: Optional[_builtins.str] = None,
+                 audio_stream_type: Optional[_builtins.str] = None,
+                 bitrate: Optional[_builtins.int] = None,
+                 buffer_model: Optional[_builtins.str] = None,
+                 cc_descriptor: Optional[_builtins.str] = None,
+                 dvb_nit_settings: Optional['outputs.ChannelDvbNitSettings'] = None,
+                 dvb_sdt_settings: Optional['outputs.ChannelDvbSdtSettings'] = None,
+                 dvb_sub_pids: Optional[_builtins.str] = None,
+                 dvb_tdt_settings: Optional['outputs.ChannelDvbTdtSettings'] = None,
+                 dvb_teletext_pid: Optional[_builtins.str] = None,
+                 ebif: Optional[_builtins.str] = None,
+                 ebp_audio_interval: Optional[_builtins.str] = None,
+                 ebp_lookahead_ms: Optional[_builtins.int] = None,
+                 ebp_placement: Optional[_builtins.str] = None,
+                 ecm_pid: Optional[_builtins.str] = None,
+                 es_rate_in_pes: Optional[_builtins.str] = None,
+                 etv_platform_pid: Optional[_builtins.str] = None,
+                 etv_signal_pid: Optional[_builtins.str] = None,
+                 fragment_time: Optional[_builtins.float] = None,
+                 klv: Optional[_builtins.str] = None,
+                 klv_data_pids: Optional[_builtins.str] = None,
+                 nielsen_id3_behavior: Optional[_builtins.str] = None,
+                 null_packet_bitrate: Optional[_builtins.float] = None,
+                 pat_interval: Optional[_builtins.int] = None,
+                 pcr_control: Optional[_builtins.str] = None,
+                 pcr_period: Optional[_builtins.int] = None,
+                 pcr_pid: Optional[_builtins.str] = None,
+                 pmt_interval: Optional[_builtins.int] = None,
+                 pmt_pid: Optional[_builtins.str] = None,
+                 program_num: Optional[_builtins.int] = None,
+                 rate_mode: Optional[_builtins.str] = None,
+                 scte27_pids: Optional[_builtins.str] = None,
+                 scte35_control: Optional[_builtins.str] = None,
+                 scte35_pid: Optional[_builtins.str] = None,
+                 scte35_preroll_pullup_milliseconds: Optional[_builtins.float] = None,
+                 segmentation_markers: Optional[_builtins.str] = None,
+                 segmentation_style: Optional[_builtins.str] = None,
+                 segmentation_time: Optional[_builtins.float] = None,
+                 timed_metadata_behavior: Optional[_builtins.str] = None,
+                 timed_metadata_pid: Optional[_builtins.str] = None,
+                 transport_stream_id: Optional[_builtins.int] = None,
+                 video_pid: Optional[_builtins.str] = None):
+        """
+        M2ts Settings
+
+        :param _builtins.str absent_input_audio_behavior: When set to drop, output audio streams will be removed from the program if the selected input audio stream is removed from the input. This allows the output audio configuration to dynamically change based on input configuration. If this is set to encodeSilence, all output audio streams will output encoded silence when not connected to an active input stream.
+        :param _builtins.str arib: When set to enabled, uses ARIB-compliant field muxing and removes video descriptor.
+        :param _builtins.str arib_captions_pid: Packet Identifier (PID) for ARIB Captions in the transport stream. Can be entered as a decimal or hexadecimal value.  Valid values are 32 (or 0x20)..8182 (or 0x1ff6).
+        :param _builtins.str arib_captions_pid_control: If set to auto, pid number used for ARIB Captions will be auto-selected from unused pids.  If set to useConfigured, ARIB Captions will be on the configured pid number.
+        :param _builtins.str audio_buffer_model: When set to dvb, uses DVB buffer model for Dolby Digital audio.  When set to atsc, the ATSC model is used.
+        :param _builtins.int audio_frames_per_pes: The number of audio frames to insert for each PES packet.
+        :param _builtins.str audio_pids: Packet Identifier (PID) of the elementary audio stream(s) in the transport stream. Multiple values are accepted, and can be entered in ranges and/or by comma separation. Can be entered as decimal or hexadecimal values. Each PID specified must be in the range of 32 (or 0x20)..8182 (or 0x1ff6).
+        :param _builtins.str audio_stream_type: When set to atsc, uses stream type = 0x81 for AC3 and stream type = 0x87 for EAC3. When set to dvb, uses stream type = 0x06.
+        :param _builtins.int bitrate: The output bitrate of the transport stream in bits per second. Setting to 0 lets the muxer automatically determine the appropriate bitrate.
+        :param _builtins.str buffer_model: Controls the timing accuracy for output network traffic. Leave as MULTIPLEX to ensure accurate network packet timing. Or set to NONE, which might result in lower latency but will result in more variability in output network packet timing. This variability might cause interruptions, jitter, or bursty behavior in your playback or receiving devices.
+        :param _builtins.str cc_descriptor: When set to enabled, generates captionServiceDescriptor in PMT.
+        :param 'ChannelDvbNitSettings' dvb_nit_settings: Inserts DVB Network Information Table (NIT) at the specified table repetition interval.
+        :param 'ChannelDvbSdtSettings' dvb_sdt_settings: Inserts DVB Service Description Table (SDT) at the specified table repetition interval.
+        :param _builtins.str dvb_sub_pids: Packet Identifier (PID) for input source DVB Subtitle data to this output. Multiple values are accepted, and can be entered in ranges and/or by comma separation. Can be entered as decimal or hexadecimal values.  Each PID specified must be in the range of 32 (or 0x20)..8182 (or 0x1ff6).
+        :param 'ChannelDvbTdtSettings' dvb_tdt_settings: Inserts DVB Time and Date Table (TDT) at the specified table repetition interval.
+        :param _builtins.str dvb_teletext_pid: Packet Identifier (PID) for input source DVB Teletext data to this output. Can be entered as a decimal or hexadecimal value.  Valid values are 32 (or 0x20)..8182 (or 0x1ff6).
+        :param _builtins.str ebif: If set to passthrough, passes any EBIF data from the input source to this output.
+        :param _builtins.str ebp_audio_interval: When videoAndFixedIntervals is selected, audio EBP markers will be added to partitions 3 and 4. The interval between these additional markers will be fixed, and will be slightly shorter than the video EBP marker interval. Only available when EBP Cablelabs segmentation markers are selected.  Partitions 1 and 2 will always follow the video interval.
+        :param _builtins.int ebp_lookahead_ms: When set, enforces that Encoder Boundary Points do not come within the specified time interval of each other by looking ahead at input video. If another EBP is going to come in within the specified time interval, the current EBP is not emitted, and the segment is "stretched" to the next marker.  The lookahead value does not add latency to the system. The Live Event must be configured elsewhere to create sufficient latency to make the lookahead accurate.
+        :param _builtins.str ebp_placement: Controls placement of EBP on Audio PIDs. If set to videoAndAudioPids, EBP markers will be placed on the video PID and all audio PIDs.  If set to videoPid, EBP markers will be placed on only the video PID.
+        :param _builtins.str ecm_pid: This field is unused and deprecated.
+        :param _builtins.str es_rate_in_pes: Include or exclude the ES Rate field in the PES header.
+        :param _builtins.str etv_platform_pid: Packet Identifier (PID) for input source ETV Platform data to this output. Can be entered as a decimal or hexadecimal value.  Valid values are 32 (or 0x20)..8182 (or 0x1ff6).
+        :param _builtins.str etv_signal_pid: Packet Identifier (PID) for input source ETV Signal data to this output. Can be entered as a decimal or hexadecimal value.  Valid values are 32 (or 0x20)..8182 (or 0x1ff6).
+        :param _builtins.float fragment_time: The length in seconds of each fragment. Only used with EBP markers.
+        :param _builtins.str klv: If set to passthrough, passes any KLV data from the input source to this output.
+        :param _builtins.str klv_data_pids: Packet Identifier (PID) for input source KLV data to this output. Multiple values are accepted, and can be entered in ranges and/or by comma separation. Can be entered as decimal or hexadecimal values.  Each PID specified must be in the range of 32 (or 0x20)..8182 (or 0x1ff6).
+        :param _builtins.str nielsen_id3_behavior: If set to passthrough, Nielsen inaudible tones for media tracking will be detected in the input audio and an equivalent ID3 tag will be inserted in the output.
+        :param _builtins.float null_packet_bitrate: Value in bits per second of extra null packets to insert into the transport stream. This can be used if a downstream encryption system requires periodic null packets.
+        :param _builtins.int pat_interval: The number of milliseconds between instances of this table in the output transport stream.  Valid values are 0, 10..1000.
+        :param _builtins.str pcr_control: When set to pcrEveryPesPacket, a Program Clock Reference value is inserted for every Packetized Elementary Stream (PES) header. This parameter is effective only when the PCR PID is the same as the video or audio elementary stream.
+        :param _builtins.int pcr_period: Maximum time in milliseconds between Program Clock Reference (PCRs) inserted into the transport stream.
+        :param _builtins.str pcr_pid: Packet Identifier (PID) of the Program Clock Reference (PCR) in the transport stream. When no value is given, the encoder will assign the same value as the Video PID. Can be entered as a decimal or hexadecimal value.  Valid values are 32 (or 0x20)..8182 (or 0x1ff6).
+        :param _builtins.int pmt_interval: The number of milliseconds between instances of this table in the output transport stream. Valid values are 0, 10..1000.
+        :param _builtins.str pmt_pid: Packet Identifier (PID) for the Program Map Table (PMT) in the transport stream. Can be entered as a decimal or hexadecimal value. Valid values are 32 (or 0x20)..8182 (or 0x1ff6).
+        :param _builtins.int program_num: The value of the program number field in the Program Map Table.
+        :param _builtins.str rate_mode: When vbr, does not insert null packets into transport stream to fill specified bitrate. The bitrate setting acts as the maximum bitrate when vbr is set.
+        :param _builtins.str scte27_pids: Packet Identifier (PID) for input source SCTE-27 data to this output. Multiple values are accepted, and can be entered in ranges and/or by comma separation. Can be entered as decimal or hexadecimal values.  Each PID specified must be in the range of 32 (or 0x20)..8182 (or 0x1ff6).
+        :param _builtins.str scte35_control: Optionally pass SCTE-35 signals from the input source to this output.
+        :param _builtins.str scte35_pid: Packet Identifier (PID) of the SCTE-35 stream in the transport stream. Can be entered as a decimal or hexadecimal value.  Valid values are 32 (or 0x20)..8182 (or 0x1ff6).
+        :param _builtins.float scte35_preroll_pullup_milliseconds: Defines the amount SCTE-35 preroll will be increased (in milliseconds) on the output. Preroll is the amount of time between the presence of a SCTE-35 indication in a transport stream and the PTS of the video frame it references. Zero means don't add pullup (it doesn't mean set the preroll to zero). Negative pullup is not supported, which means that you can't make the preroll shorter. Be aware that latency in the output will increase by the pullup amount.
+        :param _builtins.str segmentation_markers: Inserts segmentation markers at each segmentationTime period. raiSegstart sets the Random Access Indicator bit in the adaptation field. raiAdapt sets the RAI bit and adds the current timecode in the private data bytes. psiSegstart inserts PAT and PMT tables at the start of segments. ebp adds Encoder Boundary Point information to the adaptation field as per OpenCable specification OC-SP-EBP-I01-130118. ebpLegacy adds Encoder Boundary Point information to the adaptation field using a legacy proprietary format.
+        :param _builtins.str segmentation_style: The segmentation style parameter controls how segmentation markers are inserted into the transport stream. With avails, it is possible that segments may be truncated, which can influence where future segmentation markers are inserted.
+               
+               When a segmentation style of "resetCadence" is selected and a segment is truncated due to an avail, we will reset the segmentation cadence. This means the subsequent segment will have a duration of $segmentationTime seconds.
+               
+               When a segmentation style of "maintainCadence" is selected and a segment is truncated due to an avail, we will not reset the segmentation cadence. This means the subsequent segment will likely be truncated as well. However, all segments after that will have a duration of $segmentationTime seconds. Note that EBP lookahead is a slight exception to this rule.
+        :param _builtins.float segmentation_time: The length in seconds of each segment. Required unless markers is set to _none_.
+        :param _builtins.str timed_metadata_behavior: When set to passthrough, timed metadata will be passed through from input to output.
+        :param _builtins.str timed_metadata_pid: Packet Identifier (PID) of the timed metadata stream in the transport stream. Can be entered as a decimal or hexadecimal value.  Valid values are 32 (or 0x20)..8182 (or 0x1ff6).
+        :param _builtins.int transport_stream_id: The value of the transport stream ID field in the Program Map Table.
+        :param _builtins.str video_pid: Packet Identifier (PID) of the elementary video stream in the transport stream. Can be entered as a decimal or hexadecimal value.  Valid values are 32 (or 0x20)..8182 (or 0x1ff6).
+        """
+        if absent_input_audio_behavior is not None:
+            pulumi.set(__self__, "absent_input_audio_behavior", absent_input_audio_behavior)
+        if arib is not None:
+            pulumi.set(__self__, "arib", arib)
+        if arib_captions_pid is not None:
+            pulumi.set(__self__, "arib_captions_pid", arib_captions_pid)
+        if arib_captions_pid_control is not None:
+            pulumi.set(__self__, "arib_captions_pid_control", arib_captions_pid_control)
+        if audio_buffer_model is not None:
+            pulumi.set(__self__, "audio_buffer_model", audio_buffer_model)
+        if audio_frames_per_pes is not None:
+            pulumi.set(__self__, "audio_frames_per_pes", audio_frames_per_pes)
+        if audio_pids is not None:
+            pulumi.set(__self__, "audio_pids", audio_pids)
+        if audio_stream_type is not None:
+            pulumi.set(__self__, "audio_stream_type", audio_stream_type)
+        if bitrate is not None:
+            pulumi.set(__self__, "bitrate", bitrate)
+        if buffer_model is not None:
+            pulumi.set(__self__, "buffer_model", buffer_model)
+        if cc_descriptor is not None:
+            pulumi.set(__self__, "cc_descriptor", cc_descriptor)
+        if dvb_nit_settings is not None:
+            pulumi.set(__self__, "dvb_nit_settings", dvb_nit_settings)
+        if dvb_sdt_settings is not None:
+            pulumi.set(__self__, "dvb_sdt_settings", dvb_sdt_settings)
+        if dvb_sub_pids is not None:
+            pulumi.set(__self__, "dvb_sub_pids", dvb_sub_pids)
+        if dvb_tdt_settings is not None:
+            pulumi.set(__self__, "dvb_tdt_settings", dvb_tdt_settings)
+        if dvb_teletext_pid is not None:
+            pulumi.set(__self__, "dvb_teletext_pid", dvb_teletext_pid)
+        if ebif is not None:
+            pulumi.set(__self__, "ebif", ebif)
+        if ebp_audio_interval is not None:
+            pulumi.set(__self__, "ebp_audio_interval", ebp_audio_interval)
+        if ebp_lookahead_ms is not None:
+            pulumi.set(__self__, "ebp_lookahead_ms", ebp_lookahead_ms)
+        if ebp_placement is not None:
+            pulumi.set(__self__, "ebp_placement", ebp_placement)
+        if ecm_pid is not None:
+            pulumi.set(__self__, "ecm_pid", ecm_pid)
+        if es_rate_in_pes is not None:
+            pulumi.set(__self__, "es_rate_in_pes", es_rate_in_pes)
+        if etv_platform_pid is not None:
+            pulumi.set(__self__, "etv_platform_pid", etv_platform_pid)
+        if etv_signal_pid is not None:
+            pulumi.set(__self__, "etv_signal_pid", etv_signal_pid)
+        if fragment_time is not None:
+            pulumi.set(__self__, "fragment_time", fragment_time)
+        if klv is not None:
+            pulumi.set(__self__, "klv", klv)
+        if klv_data_pids is not None:
+            pulumi.set(__self__, "klv_data_pids", klv_data_pids)
+        if nielsen_id3_behavior is not None:
+            pulumi.set(__self__, "nielsen_id3_behavior", nielsen_id3_behavior)
+        if null_packet_bitrate is not None:
+            pulumi.set(__self__, "null_packet_bitrate", null_packet_bitrate)
+        if pat_interval is not None:
+            pulumi.set(__self__, "pat_interval", pat_interval)
+        if pcr_control is not None:
+            pulumi.set(__self__, "pcr_control", pcr_control)
+        if pcr_period is not None:
+            pulumi.set(__self__, "pcr_period", pcr_period)
+        if pcr_pid is not None:
+            pulumi.set(__self__, "pcr_pid", pcr_pid)
+        if pmt_interval is not None:
+            pulumi.set(__self__, "pmt_interval", pmt_interval)
+        if pmt_pid is not None:
+            pulumi.set(__self__, "pmt_pid", pmt_pid)
+        if program_num is not None:
+            pulumi.set(__self__, "program_num", program_num)
+        if rate_mode is not None:
+            pulumi.set(__self__, "rate_mode", rate_mode)
+        if scte27_pids is not None:
+            pulumi.set(__self__, "scte27_pids", scte27_pids)
+        if scte35_control is not None:
+            pulumi.set(__self__, "scte35_control", scte35_control)
+        if scte35_pid is not None:
+            pulumi.set(__self__, "scte35_pid", scte35_pid)
+        if scte35_preroll_pullup_milliseconds is not None:
+            pulumi.set(__self__, "scte35_preroll_pullup_milliseconds", scte35_preroll_pullup_milliseconds)
+        if segmentation_markers is not None:
+            pulumi.set(__self__, "segmentation_markers", segmentation_markers)
+        if segmentation_style is not None:
+            pulumi.set(__self__, "segmentation_style", segmentation_style)
+        if segmentation_time is not None:
+            pulumi.set(__self__, "segmentation_time", segmentation_time)
+        if timed_metadata_behavior is not None:
+            pulumi.set(__self__, "timed_metadata_behavior", timed_metadata_behavior)
+        if timed_metadata_pid is not None:
+            pulumi.set(__self__, "timed_metadata_pid", timed_metadata_pid)
+        if transport_stream_id is not None:
+            pulumi.set(__self__, "transport_stream_id", transport_stream_id)
+        if video_pid is not None:
+            pulumi.set(__self__, "video_pid", video_pid)
+
+    @_builtins.property
+    @pulumi.getter(name="absentInputAudioBehavior")
+    def absent_input_audio_behavior(self) -> Optional[_builtins.str]:
+        """
+        When set to drop, output audio streams will be removed from the program if the selected input audio stream is removed from the input. This allows the output audio configuration to dynamically change based on input configuration. If this is set to encodeSilence, all output audio streams will output encoded silence when not connected to an active input stream.
+        """
+        return pulumi.get(self, "absent_input_audio_behavior")
+
+    @_builtins.property
+    @pulumi.getter
+    def arib(self) -> Optional[_builtins.str]:
+        """
+        When set to enabled, uses ARIB-compliant field muxing and removes video descriptor.
+        """
+        return pulumi.get(self, "arib")
+
+    @_builtins.property
+    @pulumi.getter(name="aribCaptionsPid")
+    def arib_captions_pid(self) -> Optional[_builtins.str]:
+        """
+        Packet Identifier (PID) for ARIB Captions in the transport stream. Can be entered as a decimal or hexadecimal value.  Valid values are 32 (or 0x20)..8182 (or 0x1ff6).
+        """
+        return pulumi.get(self, "arib_captions_pid")
+
+    @_builtins.property
+    @pulumi.getter(name="aribCaptionsPidControl")
+    def arib_captions_pid_control(self) -> Optional[_builtins.str]:
+        """
+        If set to auto, pid number used for ARIB Captions will be auto-selected from unused pids.  If set to useConfigured, ARIB Captions will be on the configured pid number.
+        """
+        return pulumi.get(self, "arib_captions_pid_control")
+
+    @_builtins.property
+    @pulumi.getter(name="audioBufferModel")
+    def audio_buffer_model(self) -> Optional[_builtins.str]:
+        """
+        When set to dvb, uses DVB buffer model for Dolby Digital audio.  When set to atsc, the ATSC model is used.
+        """
+        return pulumi.get(self, "audio_buffer_model")
+
+    @_builtins.property
+    @pulumi.getter(name="audioFramesPerPes")
+    def audio_frames_per_pes(self) -> Optional[_builtins.int]:
+        """
+        The number of audio frames to insert for each PES packet.
+        """
+        return pulumi.get(self, "audio_frames_per_pes")
+
+    @_builtins.property
+    @pulumi.getter(name="audioPids")
+    def audio_pids(self) -> Optional[_builtins.str]:
+        """
+        Packet Identifier (PID) of the elementary audio stream(s) in the transport stream. Multiple values are accepted, and can be entered in ranges and/or by comma separation. Can be entered as decimal or hexadecimal values. Each PID specified must be in the range of 32 (or 0x20)..8182 (or 0x1ff6).
+        """
+        return pulumi.get(self, "audio_pids")
+
+    @_builtins.property
+    @pulumi.getter(name="audioStreamType")
+    def audio_stream_type(self) -> Optional[_builtins.str]:
+        """
+        When set to atsc, uses stream type = 0x81 for AC3 and stream type = 0x87 for EAC3. When set to dvb, uses stream type = 0x06.
+        """
+        return pulumi.get(self, "audio_stream_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def bitrate(self) -> Optional[_builtins.int]:
+        """
+        The output bitrate of the transport stream in bits per second. Setting to 0 lets the muxer automatically determine the appropriate bitrate.
+        """
+        return pulumi.get(self, "bitrate")
+
+    @_builtins.property
+    @pulumi.getter(name="bufferModel")
+    def buffer_model(self) -> Optional[_builtins.str]:
+        """
+        Controls the timing accuracy for output network traffic. Leave as MULTIPLEX to ensure accurate network packet timing. Or set to NONE, which might result in lower latency but will result in more variability in output network packet timing. This variability might cause interruptions, jitter, or bursty behavior in your playback or receiving devices.
+        """
+        return pulumi.get(self, "buffer_model")
+
+    @_builtins.property
+    @pulumi.getter(name="ccDescriptor")
+    def cc_descriptor(self) -> Optional[_builtins.str]:
+        """
+        When set to enabled, generates captionServiceDescriptor in PMT.
+        """
+        return pulumi.get(self, "cc_descriptor")
+
+    @_builtins.property
+    @pulumi.getter(name="dvbNitSettings")
+    def dvb_nit_settings(self) -> Optional['outputs.ChannelDvbNitSettings']:
+        """
+        Inserts DVB Network Information Table (NIT) at the specified table repetition interval.
+        """
+        return pulumi.get(self, "dvb_nit_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="dvbSdtSettings")
+    def dvb_sdt_settings(self) -> Optional['outputs.ChannelDvbSdtSettings']:
+        """
+        Inserts DVB Service Description Table (SDT) at the specified table repetition interval.
+        """
+        return pulumi.get(self, "dvb_sdt_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="dvbSubPids")
+    def dvb_sub_pids(self) -> Optional[_builtins.str]:
+        """
+        Packet Identifier (PID) for input source DVB Subtitle data to this output. Multiple values are accepted, and can be entered in ranges and/or by comma separation. Can be entered as decimal or hexadecimal values.  Each PID specified must be in the range of 32 (or 0x20)..8182 (or 0x1ff6).
+        """
+        return pulumi.get(self, "dvb_sub_pids")
+
+    @_builtins.property
+    @pulumi.getter(name="dvbTdtSettings")
+    def dvb_tdt_settings(self) -> Optional['outputs.ChannelDvbTdtSettings']:
+        """
+        Inserts DVB Time and Date Table (TDT) at the specified table repetition interval.
+        """
+        return pulumi.get(self, "dvb_tdt_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="dvbTeletextPid")
+    def dvb_teletext_pid(self) -> Optional[_builtins.str]:
+        """
+        Packet Identifier (PID) for input source DVB Teletext data to this output. Can be entered as a decimal or hexadecimal value.  Valid values are 32 (or 0x20)..8182 (or 0x1ff6).
+        """
+        return pulumi.get(self, "dvb_teletext_pid")
+
+    @_builtins.property
+    @pulumi.getter
+    def ebif(self) -> Optional[_builtins.str]:
+        """
+        If set to passthrough, passes any EBIF data from the input source to this output.
+        """
+        return pulumi.get(self, "ebif")
+
+    @_builtins.property
+    @pulumi.getter(name="ebpAudioInterval")
+    def ebp_audio_interval(self) -> Optional[_builtins.str]:
+        """
+        When videoAndFixedIntervals is selected, audio EBP markers will be added to partitions 3 and 4. The interval between these additional markers will be fixed, and will be slightly shorter than the video EBP marker interval. Only available when EBP Cablelabs segmentation markers are selected.  Partitions 1 and 2 will always follow the video interval.
+        """
+        return pulumi.get(self, "ebp_audio_interval")
+
+    @_builtins.property
+    @pulumi.getter(name="ebpLookaheadMs")
+    def ebp_lookahead_ms(self) -> Optional[_builtins.int]:
+        """
+        When set, enforces that Encoder Boundary Points do not come within the specified time interval of each other by looking ahead at input video. If another EBP is going to come in within the specified time interval, the current EBP is not emitted, and the segment is "stretched" to the next marker.  The lookahead value does not add latency to the system. The Live Event must be configured elsewhere to create sufficient latency to make the lookahead accurate.
+        """
+        return pulumi.get(self, "ebp_lookahead_ms")
+
+    @_builtins.property
+    @pulumi.getter(name="ebpPlacement")
+    def ebp_placement(self) -> Optional[_builtins.str]:
+        """
+        Controls placement of EBP on Audio PIDs. If set to videoAndAudioPids, EBP markers will be placed on the video PID and all audio PIDs.  If set to videoPid, EBP markers will be placed on only the video PID.
+        """
+        return pulumi.get(self, "ebp_placement")
+
+    @_builtins.property
+    @pulumi.getter(name="ecmPid")
+    def ecm_pid(self) -> Optional[_builtins.str]:
+        """
+        This field is unused and deprecated.
+        """
+        return pulumi.get(self, "ecm_pid")
+
+    @_builtins.property
+    @pulumi.getter(name="esRateInPes")
+    def es_rate_in_pes(self) -> Optional[_builtins.str]:
+        """
+        Include or exclude the ES Rate field in the PES header.
+        """
+        return pulumi.get(self, "es_rate_in_pes")
+
+    @_builtins.property
+    @pulumi.getter(name="etvPlatformPid")
+    def etv_platform_pid(self) -> Optional[_builtins.str]:
+        """
+        Packet Identifier (PID) for input source ETV Platform data to this output. Can be entered as a decimal or hexadecimal value.  Valid values are 32 (or 0x20)..8182 (or 0x1ff6).
+        """
+        return pulumi.get(self, "etv_platform_pid")
+
+    @_builtins.property
+    @pulumi.getter(name="etvSignalPid")
+    def etv_signal_pid(self) -> Optional[_builtins.str]:
+        """
+        Packet Identifier (PID) for input source ETV Signal data to this output. Can be entered as a decimal or hexadecimal value.  Valid values are 32 (or 0x20)..8182 (or 0x1ff6).
+        """
+        return pulumi.get(self, "etv_signal_pid")
+
+    @_builtins.property
+    @pulumi.getter(name="fragmentTime")
+    def fragment_time(self) -> Optional[_builtins.float]:
+        """
+        The length in seconds of each fragment. Only used with EBP markers.
+        """
+        return pulumi.get(self, "fragment_time")
+
+    @_builtins.property
+    @pulumi.getter
+    def klv(self) -> Optional[_builtins.str]:
+        """
+        If set to passthrough, passes any KLV data from the input source to this output.
+        """
+        return pulumi.get(self, "klv")
+
+    @_builtins.property
+    @pulumi.getter(name="klvDataPids")
+    def klv_data_pids(self) -> Optional[_builtins.str]:
+        """
+        Packet Identifier (PID) for input source KLV data to this output. Multiple values are accepted, and can be entered in ranges and/or by comma separation. Can be entered as decimal or hexadecimal values.  Each PID specified must be in the range of 32 (or 0x20)..8182 (or 0x1ff6).
+        """
+        return pulumi.get(self, "klv_data_pids")
+
+    @_builtins.property
+    @pulumi.getter(name="nielsenId3Behavior")
+    def nielsen_id3_behavior(self) -> Optional[_builtins.str]:
+        """
+        If set to passthrough, Nielsen inaudible tones for media tracking will be detected in the input audio and an equivalent ID3 tag will be inserted in the output.
+        """
+        return pulumi.get(self, "nielsen_id3_behavior")
+
+    @_builtins.property
+    @pulumi.getter(name="nullPacketBitrate")
+    def null_packet_bitrate(self) -> Optional[_builtins.float]:
+        """
+        Value in bits per second of extra null packets to insert into the transport stream. This can be used if a downstream encryption system requires periodic null packets.
+        """
+        return pulumi.get(self, "null_packet_bitrate")
+
+    @_builtins.property
+    @pulumi.getter(name="patInterval")
+    def pat_interval(self) -> Optional[_builtins.int]:
+        """
+        The number of milliseconds between instances of this table in the output transport stream.  Valid values are 0, 10..1000.
+        """
+        return pulumi.get(self, "pat_interval")
+
+    @_builtins.property
+    @pulumi.getter(name="pcrControl")
+    def pcr_control(self) -> Optional[_builtins.str]:
+        """
+        When set to pcrEveryPesPacket, a Program Clock Reference value is inserted for every Packetized Elementary Stream (PES) header. This parameter is effective only when the PCR PID is the same as the video or audio elementary stream.
+        """
+        return pulumi.get(self, "pcr_control")
+
+    @_builtins.property
+    @pulumi.getter(name="pcrPeriod")
+    def pcr_period(self) -> Optional[_builtins.int]:
+        """
+        Maximum time in milliseconds between Program Clock Reference (PCRs) inserted into the transport stream.
+        """
+        return pulumi.get(self, "pcr_period")
+
+    @_builtins.property
+    @pulumi.getter(name="pcrPid")
+    def pcr_pid(self) -> Optional[_builtins.str]:
+        """
+        Packet Identifier (PID) of the Program Clock Reference (PCR) in the transport stream. When no value is given, the encoder will assign the same value as the Video PID. Can be entered as a decimal or hexadecimal value.  Valid values are 32 (or 0x20)..8182 (or 0x1ff6).
+        """
+        return pulumi.get(self, "pcr_pid")
+
+    @_builtins.property
+    @pulumi.getter(name="pmtInterval")
+    def pmt_interval(self) -> Optional[_builtins.int]:
+        """
+        The number of milliseconds between instances of this table in the output transport stream. Valid values are 0, 10..1000.
+        """
+        return pulumi.get(self, "pmt_interval")
+
+    @_builtins.property
+    @pulumi.getter(name="pmtPid")
+    def pmt_pid(self) -> Optional[_builtins.str]:
+        """
+        Packet Identifier (PID) for the Program Map Table (PMT) in the transport stream. Can be entered as a decimal or hexadecimal value. Valid values are 32 (or 0x20)..8182 (or 0x1ff6).
+        """
+        return pulumi.get(self, "pmt_pid")
+
+    @_builtins.property
+    @pulumi.getter(name="programNum")
+    def program_num(self) -> Optional[_builtins.int]:
+        """
+        The value of the program number field in the Program Map Table.
+        """
+        return pulumi.get(self, "program_num")
+
+    @_builtins.property
+    @pulumi.getter(name="rateMode")
+    def rate_mode(self) -> Optional[_builtins.str]:
+        """
+        When vbr, does not insert null packets into transport stream to fill specified bitrate. The bitrate setting acts as the maximum bitrate when vbr is set.
+        """
+        return pulumi.get(self, "rate_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="scte27Pids")
+    def scte27_pids(self) -> Optional[_builtins.str]:
+        """
+        Packet Identifier (PID) for input source SCTE-27 data to this output. Multiple values are accepted, and can be entered in ranges and/or by comma separation. Can be entered as decimal or hexadecimal values.  Each PID specified must be in the range of 32 (or 0x20)..8182 (or 0x1ff6).
+        """
+        return pulumi.get(self, "scte27_pids")
+
+    @_builtins.property
+    @pulumi.getter(name="scte35Control")
+    def scte35_control(self) -> Optional[_builtins.str]:
+        """
+        Optionally pass SCTE-35 signals from the input source to this output.
+        """
+        return pulumi.get(self, "scte35_control")
+
+    @_builtins.property
+    @pulumi.getter(name="scte35Pid")
+    def scte35_pid(self) -> Optional[_builtins.str]:
+        """
+        Packet Identifier (PID) of the SCTE-35 stream in the transport stream. Can be entered as a decimal or hexadecimal value.  Valid values are 32 (or 0x20)..8182 (or 0x1ff6).
+        """
+        return pulumi.get(self, "scte35_pid")
+
+    @_builtins.property
+    @pulumi.getter(name="scte35PrerollPullupMilliseconds")
+    def scte35_preroll_pullup_milliseconds(self) -> Optional[_builtins.float]:
+        """
+        Defines the amount SCTE-35 preroll will be increased (in milliseconds) on the output. Preroll is the amount of time between the presence of a SCTE-35 indication in a transport stream and the PTS of the video frame it references. Zero means don't add pullup (it doesn't mean set the preroll to zero). Negative pullup is not supported, which means that you can't make the preroll shorter. Be aware that latency in the output will increase by the pullup amount.
+        """
+        return pulumi.get(self, "scte35_preroll_pullup_milliseconds")
+
+    @_builtins.property
+    @pulumi.getter(name="segmentationMarkers")
+    def segmentation_markers(self) -> Optional[_builtins.str]:
+        """
+        Inserts segmentation markers at each segmentationTime period. raiSegstart sets the Random Access Indicator bit in the adaptation field. raiAdapt sets the RAI bit and adds the current timecode in the private data bytes. psiSegstart inserts PAT and PMT tables at the start of segments. ebp adds Encoder Boundary Point information to the adaptation field as per OpenCable specification OC-SP-EBP-I01-130118. ebpLegacy adds Encoder Boundary Point information to the adaptation field using a legacy proprietary format.
+        """
+        return pulumi.get(self, "segmentation_markers")
+
+    @_builtins.property
+    @pulumi.getter(name="segmentationStyle")
+    def segmentation_style(self) -> Optional[_builtins.str]:
+        """
+        The segmentation style parameter controls how segmentation markers are inserted into the transport stream. With avails, it is possible that segments may be truncated, which can influence where future segmentation markers are inserted.
+
+        When a segmentation style of "resetCadence" is selected and a segment is truncated due to an avail, we will reset the segmentation cadence. This means the subsequent segment will have a duration of $segmentationTime seconds.
+
+        When a segmentation style of "maintainCadence" is selected and a segment is truncated due to an avail, we will not reset the segmentation cadence. This means the subsequent segment will likely be truncated as well. However, all segments after that will have a duration of $segmentationTime seconds. Note that EBP lookahead is a slight exception to this rule.
+        """
+        return pulumi.get(self, "segmentation_style")
+
+    @_builtins.property
+    @pulumi.getter(name="segmentationTime")
+    def segmentation_time(self) -> Optional[_builtins.float]:
+        """
+        The length in seconds of each segment. Required unless markers is set to _none_.
+        """
+        return pulumi.get(self, "segmentation_time")
+
+    @_builtins.property
+    @pulumi.getter(name="timedMetadataBehavior")
+    def timed_metadata_behavior(self) -> Optional[_builtins.str]:
+        """
+        When set to passthrough, timed metadata will be passed through from input to output.
+        """
+        return pulumi.get(self, "timed_metadata_behavior")
+
+    @_builtins.property
+    @pulumi.getter(name="timedMetadataPid")
+    def timed_metadata_pid(self) -> Optional[_builtins.str]:
+        """
+        Packet Identifier (PID) of the timed metadata stream in the transport stream. Can be entered as a decimal or hexadecimal value.  Valid values are 32 (or 0x20)..8182 (or 0x1ff6).
+        """
+        return pulumi.get(self, "timed_metadata_pid")
+
+    @_builtins.property
+    @pulumi.getter(name="transportStreamId")
+    def transport_stream_id(self) -> Optional[_builtins.int]:
+        """
+        The value of the transport stream ID field in the Program Map Table.
+        """
+        return pulumi.get(self, "transport_stream_id")
+
+    @_builtins.property
+    @pulumi.getter(name="videoPid")
+    def video_pid(self) -> Optional[_builtins.str]:
+        """
+        Packet Identifier (PID) of the elementary video stream in the transport stream. Can be entered as a decimal or hexadecimal value.  Valid values are 32 (or 0x20)..8182 (or 0x1ff6).
+        """
+        return pulumi.get(self, "video_pid")
+
+
+@pulumi.output_type
+class ChannelM3u8Settings(dict):
+    """
+    Settings information for the .m3u8 container
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "audioFramesPerPes":
+            suggest = "audio_frames_per_pes"
+        elif key == "audioPids":
+            suggest = "audio_pids"
+        elif key == "ecmPid":
+            suggest = "ecm_pid"
+        elif key == "klvBehavior":
+            suggest = "klv_behavior"
+        elif key == "klvDataPids":
+            suggest = "klv_data_pids"
+        elif key == "nielsenId3Behavior":
+            suggest = "nielsen_id3_behavior"
+        elif key == "patInterval":
+            suggest = "pat_interval"
+        elif key == "pcrControl":
+            suggest = "pcr_control"
+        elif key == "pcrPeriod":
+            suggest = "pcr_period"
+        elif key == "pcrPid":
+            suggest = "pcr_pid"
+        elif key == "pmtInterval":
+            suggest = "pmt_interval"
+        elif key == "pmtPid":
+            suggest = "pmt_pid"
+        elif key == "programNum":
+            suggest = "program_num"
+        elif key == "scte35Behavior":
+            suggest = "scte35_behavior"
+        elif key == "scte35Pid":
+            suggest = "scte35_pid"
+        elif key == "timedMetadataBehavior":
+            suggest = "timed_metadata_behavior"
+        elif key == "timedMetadataPid":
+            suggest = "timed_metadata_pid"
+        elif key == "transportStreamId":
+            suggest = "transport_stream_id"
+        elif key == "videoPid":
+            suggest = "video_pid"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelM3u8Settings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelM3u8Settings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelM3u8Settings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 audio_frames_per_pes: Optional[_builtins.int] = None,
+                 audio_pids: Optional[_builtins.str] = None,
+                 ecm_pid: Optional[_builtins.str] = None,
+                 klv_behavior: Optional[_builtins.str] = None,
+                 klv_data_pids: Optional[_builtins.str] = None,
+                 nielsen_id3_behavior: Optional[_builtins.str] = None,
+                 pat_interval: Optional[_builtins.int] = None,
+                 pcr_control: Optional[_builtins.str] = None,
+                 pcr_period: Optional[_builtins.int] = None,
+                 pcr_pid: Optional[_builtins.str] = None,
+                 pmt_interval: Optional[_builtins.int] = None,
+                 pmt_pid: Optional[_builtins.str] = None,
+                 program_num: Optional[_builtins.int] = None,
+                 scte35_behavior: Optional[_builtins.str] = None,
+                 scte35_pid: Optional[_builtins.str] = None,
+                 timed_metadata_behavior: Optional[_builtins.str] = None,
+                 timed_metadata_pid: Optional[_builtins.str] = None,
+                 transport_stream_id: Optional[_builtins.int] = None,
+                 video_pid: Optional[_builtins.str] = None):
+        """
+        Settings information for the .m3u8 container
+
+        :param _builtins.int audio_frames_per_pes: The number of audio frames to insert for each PES packet.
+        :param _builtins.str audio_pids: Packet Identifier (PID) of the elementary audio stream(s) in the transport stream. Multiple values are accepted, and can be entered in ranges and/or by comma separation. Can be entered as decimal or hexadecimal values.
+        :param _builtins.str ecm_pid: This parameter is unused and deprecated.
+        :param _builtins.str klv_behavior: If set to passthrough, passes any KLV data from the input source to this output.
+        :param _builtins.str klv_data_pids: Packet Identifier (PID) for input source KLV data to this output. Multiple values are accepted, and can be entered in ranges and/or by comma separation. Can be entered as decimal or hexadecimal values.  Each PID specified must be in the range of 32 (or 0x20)..8182 (or 0x1ff6).
+        :param _builtins.str nielsen_id3_behavior: If set to passthrough, Nielsen inaudible tones for media tracking will be detected in the input audio and an equivalent ID3 tag will be inserted in the output.
+        :param _builtins.int pat_interval: The number of milliseconds between instances of this table in the output transport stream. A value of \\"0\\" writes out the PMT once per segment file.
+        :param _builtins.str pcr_control: When set to pcrEveryPesPacket, a Program Clock Reference value is inserted for every Packetized Elementary Stream (PES) header. This parameter is effective only when the PCR PID is the same as the video or audio elementary stream.
+        :param _builtins.int pcr_period: Maximum time in milliseconds between Program Clock References (PCRs) inserted into the transport stream.
+        :param _builtins.str pcr_pid: Packet Identifier (PID) of the Program Clock Reference (PCR) in the transport stream. When no value is given, the encoder will assign the same value as the Video PID. Can be entered as a decimal or hexadecimal value.
+        :param _builtins.int pmt_interval: The number of milliseconds between instances of this table in the output transport stream. A value of \\"0\\" writes out the PMT once per segment file.
+        :param _builtins.str pmt_pid: Packet Identifier (PID) for the Program Map Table (PMT) in the transport stream. Can be entered as a decimal or hexadecimal value.
+        :param _builtins.int program_num: The value of the program number field in the Program Map Table.
+        :param _builtins.str scte35_behavior: If set to passthrough, passes any SCTE-35 signals from the input source to this output.
+        :param _builtins.str scte35_pid: Packet Identifier (PID) of the SCTE-35 stream in the transport stream. Can be entered as a decimal or hexadecimal value.
+        :param _builtins.str timed_metadata_behavior: Set to PASSTHROUGH to enable ID3 metadata insertion. To include metadata, you configure other parameters in the output group or individual outputs, or you add an ID3 action to the channel schedule.
+        :param _builtins.str timed_metadata_pid: Packet Identifier (PID) of the timed metadata stream in the transport stream. Can be entered as a decimal or hexadecimal value.  Valid values are 32 (or 0x20)..8182 (or 0x1ff6).
+        :param _builtins.int transport_stream_id: The value of the transport stream ID field in the Program Map Table.
+        :param _builtins.str video_pid: Packet Identifier (PID) of the elementary video stream in the transport stream. Can be entered as a decimal or hexadecimal value.
+        """
+        if audio_frames_per_pes is not None:
+            pulumi.set(__self__, "audio_frames_per_pes", audio_frames_per_pes)
+        if audio_pids is not None:
+            pulumi.set(__self__, "audio_pids", audio_pids)
+        if ecm_pid is not None:
+            pulumi.set(__self__, "ecm_pid", ecm_pid)
+        if klv_behavior is not None:
+            pulumi.set(__self__, "klv_behavior", klv_behavior)
+        if klv_data_pids is not None:
+            pulumi.set(__self__, "klv_data_pids", klv_data_pids)
+        if nielsen_id3_behavior is not None:
+            pulumi.set(__self__, "nielsen_id3_behavior", nielsen_id3_behavior)
+        if pat_interval is not None:
+            pulumi.set(__self__, "pat_interval", pat_interval)
+        if pcr_control is not None:
+            pulumi.set(__self__, "pcr_control", pcr_control)
+        if pcr_period is not None:
+            pulumi.set(__self__, "pcr_period", pcr_period)
+        if pcr_pid is not None:
+            pulumi.set(__self__, "pcr_pid", pcr_pid)
+        if pmt_interval is not None:
+            pulumi.set(__self__, "pmt_interval", pmt_interval)
+        if pmt_pid is not None:
+            pulumi.set(__self__, "pmt_pid", pmt_pid)
+        if program_num is not None:
+            pulumi.set(__self__, "program_num", program_num)
+        if scte35_behavior is not None:
+            pulumi.set(__self__, "scte35_behavior", scte35_behavior)
+        if scte35_pid is not None:
+            pulumi.set(__self__, "scte35_pid", scte35_pid)
+        if timed_metadata_behavior is not None:
+            pulumi.set(__self__, "timed_metadata_behavior", timed_metadata_behavior)
+        if timed_metadata_pid is not None:
+            pulumi.set(__self__, "timed_metadata_pid", timed_metadata_pid)
+        if transport_stream_id is not None:
+            pulumi.set(__self__, "transport_stream_id", transport_stream_id)
+        if video_pid is not None:
+            pulumi.set(__self__, "video_pid", video_pid)
+
+    @_builtins.property
+    @pulumi.getter(name="audioFramesPerPes")
+    def audio_frames_per_pes(self) -> Optional[_builtins.int]:
+        """
+        The number of audio frames to insert for each PES packet.
+        """
+        return pulumi.get(self, "audio_frames_per_pes")
+
+    @_builtins.property
+    @pulumi.getter(name="audioPids")
+    def audio_pids(self) -> Optional[_builtins.str]:
+        """
+        Packet Identifier (PID) of the elementary audio stream(s) in the transport stream. Multiple values are accepted, and can be entered in ranges and/or by comma separation. Can be entered as decimal or hexadecimal values.
+        """
+        return pulumi.get(self, "audio_pids")
+
+    @_builtins.property
+    @pulumi.getter(name="ecmPid")
+    def ecm_pid(self) -> Optional[_builtins.str]:
+        """
+        This parameter is unused and deprecated.
+        """
+        return pulumi.get(self, "ecm_pid")
+
+    @_builtins.property
+    @pulumi.getter(name="klvBehavior")
+    def klv_behavior(self) -> Optional[_builtins.str]:
+        """
+        If set to passthrough, passes any KLV data from the input source to this output.
+        """
+        return pulumi.get(self, "klv_behavior")
+
+    @_builtins.property
+    @pulumi.getter(name="klvDataPids")
+    def klv_data_pids(self) -> Optional[_builtins.str]:
+        """
+        Packet Identifier (PID) for input source KLV data to this output. Multiple values are accepted, and can be entered in ranges and/or by comma separation. Can be entered as decimal or hexadecimal values.  Each PID specified must be in the range of 32 (or 0x20)..8182 (or 0x1ff6).
+        """
+        return pulumi.get(self, "klv_data_pids")
+
+    @_builtins.property
+    @pulumi.getter(name="nielsenId3Behavior")
+    def nielsen_id3_behavior(self) -> Optional[_builtins.str]:
+        """
+        If set to passthrough, Nielsen inaudible tones for media tracking will be detected in the input audio and an equivalent ID3 tag will be inserted in the output.
+        """
+        return pulumi.get(self, "nielsen_id3_behavior")
+
+    @_builtins.property
+    @pulumi.getter(name="patInterval")
+    def pat_interval(self) -> Optional[_builtins.int]:
+        """
+        The number of milliseconds between instances of this table in the output transport stream. A value of \\"0\\" writes out the PMT once per segment file.
+        """
+        return pulumi.get(self, "pat_interval")
+
+    @_builtins.property
+    @pulumi.getter(name="pcrControl")
+    def pcr_control(self) -> Optional[_builtins.str]:
+        """
+        When set to pcrEveryPesPacket, a Program Clock Reference value is inserted for every Packetized Elementary Stream (PES) header. This parameter is effective only when the PCR PID is the same as the video or audio elementary stream.
+        """
+        return pulumi.get(self, "pcr_control")
+
+    @_builtins.property
+    @pulumi.getter(name="pcrPeriod")
+    def pcr_period(self) -> Optional[_builtins.int]:
+        """
+        Maximum time in milliseconds between Program Clock References (PCRs) inserted into the transport stream.
+        """
+        return pulumi.get(self, "pcr_period")
+
+    @_builtins.property
+    @pulumi.getter(name="pcrPid")
+    def pcr_pid(self) -> Optional[_builtins.str]:
+        """
+        Packet Identifier (PID) of the Program Clock Reference (PCR) in the transport stream. When no value is given, the encoder will assign the same value as the Video PID. Can be entered as a decimal or hexadecimal value.
+        """
+        return pulumi.get(self, "pcr_pid")
+
+    @_builtins.property
+    @pulumi.getter(name="pmtInterval")
+    def pmt_interval(self) -> Optional[_builtins.int]:
+        """
+        The number of milliseconds between instances of this table in the output transport stream. A value of \\"0\\" writes out the PMT once per segment file.
+        """
+        return pulumi.get(self, "pmt_interval")
+
+    @_builtins.property
+    @pulumi.getter(name="pmtPid")
+    def pmt_pid(self) -> Optional[_builtins.str]:
+        """
+        Packet Identifier (PID) for the Program Map Table (PMT) in the transport stream. Can be entered as a decimal or hexadecimal value.
+        """
+        return pulumi.get(self, "pmt_pid")
+
+    @_builtins.property
+    @pulumi.getter(name="programNum")
+    def program_num(self) -> Optional[_builtins.int]:
+        """
+        The value of the program number field in the Program Map Table.
+        """
+        return pulumi.get(self, "program_num")
+
+    @_builtins.property
+    @pulumi.getter(name="scte35Behavior")
+    def scte35_behavior(self) -> Optional[_builtins.str]:
+        """
+        If set to passthrough, passes any SCTE-35 signals from the input source to this output.
+        """
+        return pulumi.get(self, "scte35_behavior")
+
+    @_builtins.property
+    @pulumi.getter(name="scte35Pid")
+    def scte35_pid(self) -> Optional[_builtins.str]:
+        """
+        Packet Identifier (PID) of the SCTE-35 stream in the transport stream. Can be entered as a decimal or hexadecimal value.
+        """
+        return pulumi.get(self, "scte35_pid")
+
+    @_builtins.property
+    @pulumi.getter(name="timedMetadataBehavior")
+    def timed_metadata_behavior(self) -> Optional[_builtins.str]:
+        """
+        Set to PASSTHROUGH to enable ID3 metadata insertion. To include metadata, you configure other parameters in the output group or individual outputs, or you add an ID3 action to the channel schedule.
+        """
+        return pulumi.get(self, "timed_metadata_behavior")
+
+    @_builtins.property
+    @pulumi.getter(name="timedMetadataPid")
+    def timed_metadata_pid(self) -> Optional[_builtins.str]:
+        """
+        Packet Identifier (PID) of the timed metadata stream in the transport stream. Can be entered as a decimal or hexadecimal value.  Valid values are 32 (or 0x20)..8182 (or 0x1ff6).
+        """
+        return pulumi.get(self, "timed_metadata_pid")
+
+    @_builtins.property
+    @pulumi.getter(name="transportStreamId")
+    def transport_stream_id(self) -> Optional[_builtins.int]:
+        """
+        The value of the transport stream ID field in the Program Map Table.
+        """
+        return pulumi.get(self, "transport_stream_id")
+
+    @_builtins.property
+    @pulumi.getter(name="videoPid")
+    def video_pid(self) -> Optional[_builtins.str]:
+        """
+        Packet Identifier (PID) of the elementary video stream in the transport stream. Can be entered as a decimal or hexadecimal value.
+        """
+        return pulumi.get(self, "video_pid")
+
+
+@pulumi.output_type
+class ChannelMaintenanceCreateSettings(dict):
+    """
+    Placeholder documentation for MaintenanceCreateSettings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "maintenanceDay":
+            suggest = "maintenance_day"
+        elif key == "maintenanceDeadline":
+            suggest = "maintenance_deadline"
+        elif key == "maintenanceScheduledDate":
+            suggest = "maintenance_scheduled_date"
+        elif key == "maintenanceStartTime":
+            suggest = "maintenance_start_time"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelMaintenanceCreateSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelMaintenanceCreateSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelMaintenanceCreateSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 maintenance_day: Optional[_builtins.str] = None,
+                 maintenance_deadline: Optional[_builtins.str] = None,
+                 maintenance_scheduled_date: Optional[_builtins.str] = None,
+                 maintenance_start_time: Optional[_builtins.str] = None):
+        """
+        Placeholder documentation for MaintenanceCreateSettings
+
+        :param _builtins.str maintenance_day: The currently selected maintenance day.
+        :param _builtins.str maintenance_deadline: Maintenance is required by the displayed date and time. Date and time is in ISO.
+        :param _builtins.str maintenance_scheduled_date: The currently scheduled maintenance date and time. Date and time is in ISO.
+        :param _builtins.str maintenance_start_time: The currently selected maintenance start time. Time is in UTC.
+        """
+        if maintenance_day is not None:
+            pulumi.set(__self__, "maintenance_day", maintenance_day)
+        if maintenance_deadline is not None:
+            pulumi.set(__self__, "maintenance_deadline", maintenance_deadline)
+        if maintenance_scheduled_date is not None:
+            pulumi.set(__self__, "maintenance_scheduled_date", maintenance_scheduled_date)
+        if maintenance_start_time is not None:
+            pulumi.set(__self__, "maintenance_start_time", maintenance_start_time)
+
+    @_builtins.property
+    @pulumi.getter(name="maintenanceDay")
+    def maintenance_day(self) -> Optional[_builtins.str]:
+        """
+        The currently selected maintenance day.
+        """
+        return pulumi.get(self, "maintenance_day")
+
+    @_builtins.property
+    @pulumi.getter(name="maintenanceDeadline")
+    def maintenance_deadline(self) -> Optional[_builtins.str]:
+        """
+        Maintenance is required by the displayed date and time. Date and time is in ISO.
+        """
+        return pulumi.get(self, "maintenance_deadline")
+
+    @_builtins.property
+    @pulumi.getter(name="maintenanceScheduledDate")
+    def maintenance_scheduled_date(self) -> Optional[_builtins.str]:
+        """
+        The currently scheduled maintenance date and time. Date and time is in ISO.
+        """
+        return pulumi.get(self, "maintenance_scheduled_date")
+
+    @_builtins.property
+    @pulumi.getter(name="maintenanceStartTime")
+    def maintenance_start_time(self) -> Optional[_builtins.str]:
+        """
+        The currently selected maintenance start time. Time is in UTC.
+        """
+        return pulumi.get(self, "maintenance_start_time")
+
+
+@pulumi.output_type
+class ChannelMediaConnectRouterContainerSettings(dict):
+    """
+    Media Connect Router Container Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "m2tsSettings":
+            suggest = "m2ts_settings"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelMediaConnectRouterContainerSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelMediaConnectRouterContainerSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelMediaConnectRouterContainerSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 m2ts_settings: Optional['outputs.ChannelM2tsSettings'] = None):
+        """
+        Media Connect Router Container Settings
+
+        :param 'ChannelM2tsSettings' m2ts_settings: M2ts Settings
+        """
+        if m2ts_settings is not None:
+            pulumi.set(__self__, "m2ts_settings", m2ts_settings)
+
+    @_builtins.property
+    @pulumi.getter(name="m2tsSettings")
+    def m2ts_settings(self) -> Optional['outputs.ChannelM2tsSettings']:
+        """
+        M2ts Settings
+        """
+        return pulumi.get(self, "m2ts_settings")
+
+
+@pulumi.output_type
+class ChannelMediaConnectRouterGroupSettings(dict):
+    """
+    Media Connect Router Group Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "availabilityZones":
+            suggest = "availability_zones"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelMediaConnectRouterGroupSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelMediaConnectRouterGroupSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelMediaConnectRouterGroupSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 availability_zones: Optional[Sequence[_builtins.str]] = None):
+        """
+        Media Connect Router Group Settings
+
+        :param Sequence[_builtins.str] availability_zones: The names of the Availability Zones in which to write output to MediaConnect Router.
+        """
+        if availability_zones is not None:
+            pulumi.set(__self__, "availability_zones", availability_zones)
+
+    @_builtins.property
+    @pulumi.getter(name="availabilityZones")
+    def availability_zones(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        The names of the Availability Zones in which to write output to MediaConnect Router.
+        """
+        return pulumi.get(self, "availability_zones")
+
+
+@pulumi.output_type
+class ChannelMediaConnectRouterOutputConnectionMap(dict):
+    """
+    Map of MediaLive pipeline IDs to the ARNs of the MediaConnect Router Inputs to which this Output is connected.
+    """
+    def __init__(__self__, *,
+                 pipeline0: Optional[_builtins.str] = None,
+                 pipeline1: Optional[_builtins.str] = None):
+        """
+        Map of MediaLive pipeline IDs to the ARNs of the MediaConnect Router Inputs to which this Output is connected.
+
+        :param _builtins.str pipeline0: The ARN of the MediaConnect Router Input connected to pipeline 0.
+        :param _builtins.str pipeline1: The ARN of the MediaConnect Router Input connected to pipeline 1.
+        """
+        if pipeline0 is not None:
+            pulumi.set(__self__, "pipeline0", pipeline0)
+        if pipeline1 is not None:
+            pulumi.set(__self__, "pipeline1", pipeline1)
+
+    @_builtins.property
+    @pulumi.getter
+    def pipeline0(self) -> Optional[_builtins.str]:
+        """
+        The ARN of the MediaConnect Router Input connected to pipeline 0.
+        """
+        return pulumi.get(self, "pipeline0")
+
+    @_builtins.property
+    @pulumi.getter
+    def pipeline1(self) -> Optional[_builtins.str]:
+        """
+        The ARN of the MediaConnect Router Input connected to pipeline 1.
+        """
+        return pulumi.get(self, "pipeline1")
+
+
+@pulumi.output_type
+class ChannelMediaConnectRouterOutputDestinationSettings(dict):
+    """
+    MediaConnect Router Output Destination Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "encryptionType":
+            suggest = "encryption_type"
+        elif key == "secretArn":
+            suggest = "secret_arn"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelMediaConnectRouterOutputDestinationSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelMediaConnectRouterOutputDestinationSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelMediaConnectRouterOutputDestinationSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 encryption_type: Optional[_builtins.str] = None,
+                 secret_arn: Optional[_builtins.str] = None):
+        """
+        MediaConnect Router Output Destination Settings
+
+        :param _builtins.str encryption_type: Encryption configuration for MediaConnect router. When using SECRETS_MANAGER encryption, you must provide the ARN of the secret used to encrypt data in transit. When using AUTOMATIC encryption, a service-managed secret will be used instead.
+        :param _builtins.str secret_arn: ARN of the secret used to encrypt this input. Used only with the SECRETS_MANAGER encryption type.
+        """
+        if encryption_type is not None:
+            pulumi.set(__self__, "encryption_type", encryption_type)
+        if secret_arn is not None:
+            pulumi.set(__self__, "secret_arn", secret_arn)
+
+    @_builtins.property
+    @pulumi.getter(name="encryptionType")
+    def encryption_type(self) -> Optional[_builtins.str]:
+        """
+        Encryption configuration for MediaConnect router. When using SECRETS_MANAGER encryption, you must provide the ARN of the secret used to encrypt data in transit. When using AUTOMATIC encryption, a service-managed secret will be used instead.
+        """
+        return pulumi.get(self, "encryption_type")
+
+    @_builtins.property
+    @pulumi.getter(name="secretArn")
+    def secret_arn(self) -> Optional[_builtins.str]:
+        """
+        ARN of the secret used to encrypt this input. Used only with the SECRETS_MANAGER encryption type.
+        """
+        return pulumi.get(self, "secret_arn")
+
+
+@pulumi.output_type
+class ChannelMediaConnectRouterOutputSettings(dict):
+    """
+    Media Connect Router Output Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "connectedRouterInputs":
+            suggest = "connected_router_inputs"
+        elif key == "containerSettings":
+            suggest = "container_settings"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelMediaConnectRouterOutputSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelMediaConnectRouterOutputSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelMediaConnectRouterOutputSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 connected_router_inputs: Optional['outputs.ChannelMediaConnectRouterOutputConnectionMap'] = None,
+                 container_settings: Optional['outputs.ChannelMediaConnectRouterContainerSettings'] = None,
+                 destination: Optional['outputs.ChannelOutputLocationRef'] = None):
+        """
+        Media Connect Router Output Settings
+
+        :param 'ChannelMediaConnectRouterOutputConnectionMap' connected_router_inputs: This parameter is deprecated and unused.
+        :param 'ChannelMediaConnectRouterContainerSettings' container_settings: Media Connect Router Container Settings
+        :param 'ChannelOutputLocationRef' destination: Destination for this MediaConnect Router Output. The referenced OutputDestination must have MediaConnect Router settings configured.
+        """
+        if connected_router_inputs is not None:
+            pulumi.set(__self__, "connected_router_inputs", connected_router_inputs)
+        if container_settings is not None:
+            pulumi.set(__self__, "container_settings", container_settings)
+        if destination is not None:
+            pulumi.set(__self__, "destination", destination)
+
+    @_builtins.property
+    @pulumi.getter(name="connectedRouterInputs")
+    def connected_router_inputs(self) -> Optional['outputs.ChannelMediaConnectRouterOutputConnectionMap']:
+        """
+        This parameter is deprecated and unused.
+        """
+        return pulumi.get(self, "connected_router_inputs")
+
+    @_builtins.property
+    @pulumi.getter(name="containerSettings")
+    def container_settings(self) -> Optional['outputs.ChannelMediaConnectRouterContainerSettings']:
+        """
+        Media Connect Router Container Settings
+        """
+        return pulumi.get(self, "container_settings")
+
+    @_builtins.property
+    @pulumi.getter
+    def destination(self) -> Optional['outputs.ChannelOutputLocationRef']:
+        """
+        Destination for this MediaConnect Router Output. The referenced OutputDestination must have MediaConnect Router settings configured.
+        """
+        return pulumi.get(self, "destination")
+
+
+@pulumi.output_type
+class ChannelMediaPackageAdditionalDestinations(dict):
+    """
+    Additional output destinations for a CMAF Ingest output group
+    """
+    def __init__(__self__, *,
+                 destination: Optional['outputs.ChannelOutputLocationRef'] = None):
+        """
+        Additional output destinations for a CMAF Ingest output group
+
+        :param 'ChannelOutputLocationRef' destination: The destination location
+        """
+        if destination is not None:
+            pulumi.set(__self__, "destination", destination)
+
+    @_builtins.property
+    @pulumi.getter
+    def destination(self) -> Optional['outputs.ChannelOutputLocationRef']:
+        """
+        The destination location
+        """
+        return pulumi.get(self, "destination")
+
+
+@pulumi.output_type
+class ChannelMediaPackageGroupSettings(dict):
+    """
+    Media Package Group Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "mediapackageV2GroupSettings":
+            suggest = "mediapackage_v2_group_settings"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelMediaPackageGroupSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelMediaPackageGroupSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelMediaPackageGroupSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 destination: Optional['outputs.ChannelOutputLocationRef'] = None,
+                 mediapackage_v2_group_settings: Optional['outputs.ChannelMediaPackageV2GroupSettings'] = None):
+        """
+        Media Package Group Settings
+
+        :param 'ChannelOutputLocationRef' destination: MediaPackage channel destination.
+        :param 'ChannelMediaPackageV2GroupSettings' mediapackage_v2_group_settings: Parameters that apply only if the destination parameter (for the output group) specifies a channelGroup and channelName. Use of these two paramters indicates that the output group is for MediaPackage V2 (CMAF Ingest).
+        """
+        if destination is not None:
+            pulumi.set(__self__, "destination", destination)
+        if mediapackage_v2_group_settings is not None:
+            pulumi.set(__self__, "mediapackage_v2_group_settings", mediapackage_v2_group_settings)
+
+    @_builtins.property
+    @pulumi.getter
+    def destination(self) -> Optional['outputs.ChannelOutputLocationRef']:
+        """
+        MediaPackage channel destination.
+        """
+        return pulumi.get(self, "destination")
+
+    @_builtins.property
+    @pulumi.getter(name="mediapackageV2GroupSettings")
+    def mediapackage_v2_group_settings(self) -> Optional['outputs.ChannelMediaPackageV2GroupSettings']:
+        """
+        Parameters that apply only if the destination parameter (for the output group) specifies a channelGroup and channelName. Use of these two paramters indicates that the output group is for MediaPackage V2 (CMAF Ingest).
+        """
+        return pulumi.get(self, "mediapackage_v2_group_settings")
+
+
+@pulumi.output_type
+class ChannelMediaPackageOutputDestinationSettings(dict):
+    """
+    MediaPackage Output Destination Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "channelEndpointId":
+            suggest = "channel_endpoint_id"
+        elif key == "channelGroup":
+            suggest = "channel_group"
+        elif key == "channelId":
+            suggest = "channel_id"
+        elif key == "channelName":
+            suggest = "channel_name"
+        elif key == "mediaPackageRegionName":
+            suggest = "media_package_region_name"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelMediaPackageOutputDestinationSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelMediaPackageOutputDestinationSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelMediaPackageOutputDestinationSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 channel_endpoint_id: Optional[_builtins.str] = None,
+                 channel_group: Optional[_builtins.str] = None,
+                 channel_id: Optional[_builtins.str] = None,
+                 channel_name: Optional[_builtins.str] = None,
+                 media_package_region_name: Optional[_builtins.str] = None):
+        """
+        MediaPackage Output Destination Settings
+
+        :param _builtins.str channel_endpoint_id: Endpoint 1 or 2 of the channel in MediaPackageV2. Only use if you are sending CMAF Ingest output to a CMAF ingest endpoint on a MediaPackage channel that uses MediaPackage v2.
+        :param _builtins.str channel_group: Name of the channel group in MediaPackageV2. Only use if you are sending CMAF Ingest output to a CMAF ingest endpoint on a MediaPackage channel that uses MediaPackage v2.
+        :param _builtins.str channel_id: ID of the channel in MediaPackage that is the destination for this output group. You do not need to specify the individual inputs in MediaPackage; MediaLive will handle the connection of the two MediaLive pipelines to the two MediaPackage inputs. The MediaPackage channel and MediaLive channel must be in the same region.
+        :param _builtins.str channel_name: Name of the channel in MediaPackageV2. Only use if you are sending CMAF Ingest output to a CMAF ingest endpoint on a MediaPackage channel that uses MediaPackage v2.
+        :param _builtins.str media_package_region_name: Region the channel group and channel are located in for MediaPackageV2. Only use if you are sending CMAF Ingest output to a CMAF ingest endpoint on a MediaPackage channel that uses MediaPackage v2.
+        """
+        if channel_endpoint_id is not None:
+            pulumi.set(__self__, "channel_endpoint_id", channel_endpoint_id)
+        if channel_group is not None:
+            pulumi.set(__self__, "channel_group", channel_group)
+        if channel_id is not None:
+            pulumi.set(__self__, "channel_id", channel_id)
+        if channel_name is not None:
+            pulumi.set(__self__, "channel_name", channel_name)
+        if media_package_region_name is not None:
+            pulumi.set(__self__, "media_package_region_name", media_package_region_name)
+
+    @_builtins.property
+    @pulumi.getter(name="channelEndpointId")
+    def channel_endpoint_id(self) -> Optional[_builtins.str]:
+        """
+        Endpoint 1 or 2 of the channel in MediaPackageV2. Only use if you are sending CMAF Ingest output to a CMAF ingest endpoint on a MediaPackage channel that uses MediaPackage v2.
+        """
+        return pulumi.get(self, "channel_endpoint_id")
+
+    @_builtins.property
+    @pulumi.getter(name="channelGroup")
+    def channel_group(self) -> Optional[_builtins.str]:
+        """
+        Name of the channel group in MediaPackageV2. Only use if you are sending CMAF Ingest output to a CMAF ingest endpoint on a MediaPackage channel that uses MediaPackage v2.
+        """
+        return pulumi.get(self, "channel_group")
+
+    @_builtins.property
+    @pulumi.getter(name="channelId")
+    def channel_id(self) -> Optional[_builtins.str]:
+        """
+        ID of the channel in MediaPackage that is the destination for this output group. You do not need to specify the individual inputs in MediaPackage; MediaLive will handle the connection of the two MediaLive pipelines to the two MediaPackage inputs. The MediaPackage channel and MediaLive channel must be in the same region.
+        """
+        return pulumi.get(self, "channel_id")
+
+    @_builtins.property
+    @pulumi.getter(name="channelName")
+    def channel_name(self) -> Optional[_builtins.str]:
+        """
+        Name of the channel in MediaPackageV2. Only use if you are sending CMAF Ingest output to a CMAF ingest endpoint on a MediaPackage channel that uses MediaPackage v2.
+        """
+        return pulumi.get(self, "channel_name")
+
+    @_builtins.property
+    @pulumi.getter(name="mediaPackageRegionName")
+    def media_package_region_name(self) -> Optional[_builtins.str]:
+        """
+        Region the channel group and channel are located in for MediaPackageV2. Only use if you are sending CMAF Ingest output to a CMAF ingest endpoint on a MediaPackage channel that uses MediaPackage v2.
+        """
+        return pulumi.get(self, "media_package_region_name")
+
+
+@pulumi.output_type
+class ChannelMediaPackageOutputSettings(dict):
+    """
+    Media Package Output Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "mediaPackageV2DestinationSettings":
+            suggest = "media_package_v2_destination_settings"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelMediaPackageOutputSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelMediaPackageOutputSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelMediaPackageOutputSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 media_package_v2_destination_settings: Optional['outputs.ChannelMediaPackageV2DestinationSettings'] = None):
+        """
+        Media Package Output Settings
+
+        :param 'ChannelMediaPackageV2DestinationSettings' media_package_v2_destination_settings: Optional settings for MediaPackage V2 destinations
+        """
+        if media_package_v2_destination_settings is not None:
+            pulumi.set(__self__, "media_package_v2_destination_settings", media_package_v2_destination_settings)
+
+    @_builtins.property
+    @pulumi.getter(name="mediaPackageV2DestinationSettings")
+    def media_package_v2_destination_settings(self) -> Optional['outputs.ChannelMediaPackageV2DestinationSettings']:
+        """
+        Optional settings for MediaPackage V2 destinations
+        """
+        return pulumi.get(self, "media_package_v2_destination_settings")
+
+
+@pulumi.output_type
+class ChannelMediaPackageV2AbWatermarkerIrdetoSettings(dict):
+    """
+    A/B Watermarker settings for MediaPackage V2 output groups.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalDestinationsAlternateDestinations":
+            suggest = "additional_destinations_alternate_destinations"
+        elif key == "alternateDestination":
+            suggest = "alternate_destination"
+        elif key == "customProfile":
+            suggest = "custom_profile"
+        elif key == "operatorId":
+            suggest = "operator_id"
+        elif key == "polyPeriod":
+            suggest = "poly_period"
+        elif key == "vmaskProfile":
+            suggest = "vmask_profile"
+        elif key == "watermarkIdLength":
+            suggest = "watermark_id_length"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelMediaPackageV2AbWatermarkerIrdetoSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelMediaPackageV2AbWatermarkerIrdetoSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelMediaPackageV2AbWatermarkerIrdetoSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_destinations_alternate_destinations: Optional[Sequence['outputs.ChannelOutputLocationRef']] = None,
+                 alternate_destination: Optional['outputs.ChannelOutputLocationRef'] = None,
+                 custom_profile: Optional['outputs.ChannelAbWatermarkingCustomProfile'] = None,
+                 license: Optional[_builtins.str] = None,
+                 operator_id: Optional[_builtins.int] = None,
+                 poly_period: Optional[_builtins.int] = None,
+                 profile: Optional[_builtins.str] = None,
+                 vmask_profile: Optional['outputs.ChannelAbWatermarkingVmaskProfile'] = None,
+                 watermark_id_length: Optional[_builtins.str] = None):
+        """
+        A/B Watermarker settings for MediaPackage V2 output groups.
+
+        :param Sequence['ChannelOutputLocationRef'] additional_destinations_alternate_destinations: The "B" pipeline renditions for the additional destinations.
+        :param 'ChannelOutputLocationRef' alternate_destination: The "B" pipeline renditions for the main destination.
+        :param 'ChannelAbWatermarkingCustomProfile' custom_profile: The vendor-provided custom profile values.
+        :param _builtins.str license: The name of the Secrets Manager secret containing the license file.
+        :param _builtins.int operator_id: The vendor-provided Operator ID.
+        :param _builtins.int poly_period: The number of segments per watermarking bit. The total duration of the watermarking bit
+               should be the LCM (least common multiple) of all segments sizes emitted by the downstream packager.
+        :param _builtins.str profile: The vendor-provided profile choice.
+        :param 'ChannelAbWatermarkingVmaskProfile' vmask_profile: The vendor-provided visibility mask profile values. Used when Profile is VMASK. Vmask provides content-adaptive embedding that masks out frame areas where the watermark may become visible.
+        :param _builtins.str watermark_id_length: The number of bits that compose the watermarking identifier to be embedded.
+        """
+        if additional_destinations_alternate_destinations is not None:
+            pulumi.set(__self__, "additional_destinations_alternate_destinations", additional_destinations_alternate_destinations)
+        if alternate_destination is not None:
+            pulumi.set(__self__, "alternate_destination", alternate_destination)
+        if custom_profile is not None:
+            pulumi.set(__self__, "custom_profile", custom_profile)
+        if license is not None:
+            pulumi.set(__self__, "license", license)
+        if operator_id is not None:
+            pulumi.set(__self__, "operator_id", operator_id)
+        if poly_period is not None:
+            pulumi.set(__self__, "poly_period", poly_period)
+        if profile is not None:
+            pulumi.set(__self__, "profile", profile)
+        if vmask_profile is not None:
+            pulumi.set(__self__, "vmask_profile", vmask_profile)
+        if watermark_id_length is not None:
+            pulumi.set(__self__, "watermark_id_length", watermark_id_length)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalDestinationsAlternateDestinations")
+    def additional_destinations_alternate_destinations(self) -> Optional[Sequence['outputs.ChannelOutputLocationRef']]:
+        """
+        The "B" pipeline renditions for the additional destinations.
+        """
+        return pulumi.get(self, "additional_destinations_alternate_destinations")
+
+    @_builtins.property
+    @pulumi.getter(name="alternateDestination")
+    def alternate_destination(self) -> Optional['outputs.ChannelOutputLocationRef']:
+        """
+        The "B" pipeline renditions for the main destination.
+        """
+        return pulumi.get(self, "alternate_destination")
+
+    @_builtins.property
+    @pulumi.getter(name="customProfile")
+    def custom_profile(self) -> Optional['outputs.ChannelAbWatermarkingCustomProfile']:
+        """
+        The vendor-provided custom profile values.
+        """
+        return pulumi.get(self, "custom_profile")
+
+    @_builtins.property
+    @pulumi.getter
+    def license(self) -> Optional[_builtins.str]:
+        """
+        The name of the Secrets Manager secret containing the license file.
+        """
+        return pulumi.get(self, "license")
+
+    @_builtins.property
+    @pulumi.getter(name="operatorId")
+    def operator_id(self) -> Optional[_builtins.int]:
+        """
+        The vendor-provided Operator ID.
+        """
+        return pulumi.get(self, "operator_id")
+
+    @_builtins.property
+    @pulumi.getter(name="polyPeriod")
+    def poly_period(self) -> Optional[_builtins.int]:
+        """
+        The number of segments per watermarking bit. The total duration of the watermarking bit
+        should be the LCM (least common multiple) of all segments sizes emitted by the downstream packager.
+        """
+        return pulumi.get(self, "poly_period")
+
+    @_builtins.property
+    @pulumi.getter
+    def profile(self) -> Optional[_builtins.str]:
+        """
+        The vendor-provided profile choice.
+        """
+        return pulumi.get(self, "profile")
+
+    @_builtins.property
+    @pulumi.getter(name="vmaskProfile")
+    def vmask_profile(self) -> Optional['outputs.ChannelAbWatermarkingVmaskProfile']:
+        """
+        The vendor-provided visibility mask profile values. Used when Profile is VMASK. Vmask provides content-adaptive embedding that masks out frame areas where the watermark may become visible.
+        """
+        return pulumi.get(self, "vmask_profile")
+
+    @_builtins.property
+    @pulumi.getter(name="watermarkIdLength")
+    def watermark_id_length(self) -> Optional[_builtins.str]:
+        """
+        The number of bits that compose the watermarking identifier to be embedded.
+        """
+        return pulumi.get(self, "watermark_id_length")
+
+
+@pulumi.output_type
+class ChannelMediaPackageV2DestinationSettings(dict):
+    """
+    Media Package V2 Destination Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "audioGroupId":
+            suggest = "audio_group_id"
+        elif key == "audioRenditionSets":
+            suggest = "audio_rendition_sets"
+        elif key == "hlsAutoSelect":
+            suggest = "hls_auto_select"
+        elif key == "hlsDefault":
+            suggest = "hls_default"
+        elif key == "outputUsage":
+            suggest = "output_usage"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelMediaPackageV2DestinationSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelMediaPackageV2DestinationSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelMediaPackageV2DestinationSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 audio_group_id: Optional[_builtins.str] = None,
+                 audio_rendition_sets: Optional[_builtins.str] = None,
+                 hls_auto_select: Optional[_builtins.str] = None,
+                 hls_default: Optional[_builtins.str] = None,
+                 output_usage: Optional[Sequence[_builtins.str]] = None):
+        """
+        Media Package V2 Destination Settings
+
+        :param _builtins.str audio_group_id: Applies only to an output that contains audio. If you want to put several audio encodes into one audio rendition group, decide on a name (ID) for the group. Then in every audio output that you want to belong to that group, enter that ID in this field. Note that this information is part of the HLS specification (not the CMAF specification), but if you include it then MediaPackage will include it in the manifest it creates for the video player.
+        :param _builtins.str audio_rendition_sets: Applies only to an output that contains video, and only if you want to associate one or more audio groups to this video. In this field you assign the groups that you create (in the Group ID fields in the various audio outputs). Enter one group ID, or enter a comma-separated list of group IDs. Note that this information is part of the HLS specification (not the CMAF specification), but if you include it then MediaPackage will include it in the manifest it creates for the video player.
+        :param _builtins.str hls_auto_select: Specifies whether MediaPackage should set this output as the auto-select rendition in the HLS manifest. YES means this must be the auto-select. NO means this should never be the auto-select. OMIT means MediaPackage decides what to set on this rendition.
+               When you consider all the renditions, follow these guidelines. You can set zero or one renditions to YES. You can set zero or more renditions to NO, but you can't set all renditions to NO. You can set zero, some, or all to OMIT.
+        :param _builtins.str hls_default: Specifies whether MediaPackage should set this output as the default rendition in the HLS manifest. YES means this must be the default. NO means this should never be the default. OMIT means MediaPackage decides what to set on this rendition.
+               When you consider all the renditions, follow these guidelines. You can set zero or one renditions to YES. You can set zero or more renditions to NO, but you can't set all renditions to NO. You can set zero, some, or all to OMIT.
+        :param Sequence[_builtins.str] output_usage: List of usage tags declaring how this MediaPackage V2 output is used. Currently these are all multiview-related (multiviewPrimaryView, multiviewSecondaryView, multiviewEqualSizeView) and enable multiview validations and augmentations to help ensure proper multiview configuration and compatibility with MediaPackage. Leave empty (the default) if this output has no multiview role. If any video-carrying MediaPackage V2 output in an output group specifies a multiview value, every video-carrying MediaPackage V2 output in the group must also specify a multiview value; place standalone video outputs in a separate output group.
+        """
+        if audio_group_id is not None:
+            pulumi.set(__self__, "audio_group_id", audio_group_id)
+        if audio_rendition_sets is not None:
+            pulumi.set(__self__, "audio_rendition_sets", audio_rendition_sets)
+        if hls_auto_select is not None:
+            pulumi.set(__self__, "hls_auto_select", hls_auto_select)
+        if hls_default is not None:
+            pulumi.set(__self__, "hls_default", hls_default)
+        if output_usage is not None:
+            pulumi.set(__self__, "output_usage", output_usage)
+
+    @_builtins.property
+    @pulumi.getter(name="audioGroupId")
+    def audio_group_id(self) -> Optional[_builtins.str]:
+        """
+        Applies only to an output that contains audio. If you want to put several audio encodes into one audio rendition group, decide on a name (ID) for the group. Then in every audio output that you want to belong to that group, enter that ID in this field. Note that this information is part of the HLS specification (not the CMAF specification), but if you include it then MediaPackage will include it in the manifest it creates for the video player.
+        """
+        return pulumi.get(self, "audio_group_id")
+
+    @_builtins.property
+    @pulumi.getter(name="audioRenditionSets")
+    def audio_rendition_sets(self) -> Optional[_builtins.str]:
+        """
+        Applies only to an output that contains video, and only if you want to associate one or more audio groups to this video. In this field you assign the groups that you create (in the Group ID fields in the various audio outputs). Enter one group ID, or enter a comma-separated list of group IDs. Note that this information is part of the HLS specification (not the CMAF specification), but if you include it then MediaPackage will include it in the manifest it creates for the video player.
+        """
+        return pulumi.get(self, "audio_rendition_sets")
+
+    @_builtins.property
+    @pulumi.getter(name="hlsAutoSelect")
+    def hls_auto_select(self) -> Optional[_builtins.str]:
+        """
+        Specifies whether MediaPackage should set this output as the auto-select rendition in the HLS manifest. YES means this must be the auto-select. NO means this should never be the auto-select. OMIT means MediaPackage decides what to set on this rendition.
+        When you consider all the renditions, follow these guidelines. You can set zero or one renditions to YES. You can set zero or more renditions to NO, but you can't set all renditions to NO. You can set zero, some, or all to OMIT.
+        """
+        return pulumi.get(self, "hls_auto_select")
+
+    @_builtins.property
+    @pulumi.getter(name="hlsDefault")
+    def hls_default(self) -> Optional[_builtins.str]:
+        """
+        Specifies whether MediaPackage should set this output as the default rendition in the HLS manifest. YES means this must be the default. NO means this should never be the default. OMIT means MediaPackage decides what to set on this rendition.
+        When you consider all the renditions, follow these guidelines. You can set zero or one renditions to YES. You can set zero or more renditions to NO, but you can't set all renditions to NO. You can set zero, some, or all to OMIT.
+        """
+        return pulumi.get(self, "hls_default")
+
+    @_builtins.property
+    @pulumi.getter(name="outputUsage")
+    def output_usage(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        List of usage tags declaring how this MediaPackage V2 output is used. Currently these are all multiview-related (multiviewPrimaryView, multiviewSecondaryView, multiviewEqualSizeView) and enable multiview validations and augmentations to help ensure proper multiview configuration and compatibility with MediaPackage. Leave empty (the default) if this output has no multiview role. If any video-carrying MediaPackage V2 output in an output group specifies a multiview value, every video-carrying MediaPackage V2 output in the group must also specify a multiview value; place standalone video outputs in a separate output group.
+        """
+        return pulumi.get(self, "output_usage")
+
+
+@pulumi.output_type
+class ChannelMediaPackageV2GroupSettings(dict):
+    """
+    Media Package V2 Group Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalDestinations":
+            suggest = "additional_destinations"
+        elif key == "captionLanguageMappings":
+            suggest = "caption_language_mappings"
+        elif key == "captionLanguageSetting":
+            suggest = "caption_language_setting"
+        elif key == "id3Behavior":
+            suggest = "id3_behavior"
+        elif key == "klvBehavior":
+            suggest = "klv_behavior"
+        elif key == "nielsenId3Behavior":
+            suggest = "nielsen_id3_behavior"
+        elif key == "scte35Type":
+            suggest = "scte35_type"
+        elif key == "segmentLength":
+            suggest = "segment_length"
+        elif key == "segmentLengthUnits":
+            suggest = "segment_length_units"
+        elif key == "timedMetadataId3Frame":
+            suggest = "timed_metadata_id3_frame"
+        elif key == "timedMetadataId3Period":
+            suggest = "timed_metadata_id3_period"
+        elif key == "timedMetadataPassthrough":
+            suggest = "timed_metadata_passthrough"
+        elif key == "watermarkingSettings":
+            suggest = "watermarking_settings"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelMediaPackageV2GroupSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelMediaPackageV2GroupSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelMediaPackageV2GroupSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_destinations: Optional[Sequence['outputs.ChannelMediaPackageAdditionalDestinations']] = None,
+                 caption_language_mappings: Optional[Sequence['outputs.ChannelCaptionLanguageMapping']] = None,
+                 caption_language_setting: Optional[_builtins.str] = None,
+                 id3_behavior: Optional[_builtins.str] = None,
+                 klv_behavior: Optional[_builtins.str] = None,
+                 nielsen_id3_behavior: Optional[_builtins.str] = None,
+                 scte35_type: Optional[_builtins.str] = None,
+                 segment_length: Optional[_builtins.int] = None,
+                 segment_length_units: Optional[_builtins.str] = None,
+                 timed_metadata_id3_frame: Optional[_builtins.str] = None,
+                 timed_metadata_id3_period: Optional[_builtins.int] = None,
+                 timed_metadata_passthrough: Optional[_builtins.str] = None,
+                 watermarking_settings: Optional['outputs.ChannelMediaPackageV2WatermarkingSettings'] = None):
+        """
+        Media Package V2 Group Settings
+
+        :param Sequence['ChannelMediaPackageAdditionalDestinations'] additional_destinations: Optional an array of additional destinational HTTP destinations for the OutputGroup outputs
+        :param Sequence['ChannelCaptionLanguageMapping'] caption_language_mappings: Mapping of up to 4 caption channels to caption languages.
+        :param _builtins.str caption_language_setting: Applies only to 608 Embedded output captions. Controls the CLOSED-CAPTIONS signaling that MediaPackage v2 writes into the HLS manifest it delivers.
+               AUTO: The default. If CaptionLanguageMappings is non-empty, the HLS manifest includes a CLOSED-CAPTIONS line for each mapped caption channel. If CaptionLanguageMappings is empty, the HLS manifest omits any CLOSED-CAPTIONS line.
+               NONE: The HLS manifest carries CLOSED-CAPTIONS=NONE on each EXT-X-STREAM-INF tag, which signals to players that the stream has no closed captions. MediaLive rejects NONE combined with a non-empty CaptionLanguageMappings.
+        :param _builtins.str id3_behavior: Set to ENABLED to enable ID3 metadata insertion. To include metadata, you configure other parameters in the output group, or you add an ID3 action to the channel schedule.
+        :param _builtins.str klv_behavior: If set to passthrough, passes any KLV data from the input source to this output.
+        :param _builtins.str nielsen_id3_behavior: If set to passthrough, Nielsen inaudible tones for media tracking will be detected in the input audio and an equivalent ID3 tag will be inserted in the output.
+        :param _builtins.str scte35_type: SCTE-35 insertion type. Option "none" indicates that a SCTE-35 marker will not be inserted, nor will an IDR be inserted at the SCTE-35 cue point, nor will the segment be segmented. Option "scte35WithoutIdr" indicates that a SCTE-35 marker will be inserted to indicate the cue point, but MediaLive will not insert an IDR on that frame nor will it introduce a new segment boundary there if it wasn't already going to be one (this option is required for use with downstream multiview bitstream stitching workflows). Option "scte35WithoutSegmentation" indicates that a SCTE-35 marker will be inserted to indicate the cue point, and an IDR will be inserted on that frame so that a downstream re-packager might split the segment there, but MediaLive itself will not introduce a new segment boundary there.
+        :param _builtins.int segment_length: The nominal duration of segments. The units are specified in SegmentLengthUnits. The segments will end on the next keyframe after the specified duration, so the actual segment length might be longer, and it might be a fraction of the units.
+        :param _builtins.str segment_length_units: Time unit for segment length parameter.
+        :param _builtins.str timed_metadata_id3_frame: Set to none if you don't want to insert a timecode in the output. Otherwise choose the frame type for the timecode.
+        :param _builtins.int timed_metadata_id3_period: If you set up to insert a timecode in the output, specify the frequency for the frame, in seconds.
+        :param _builtins.str timed_metadata_passthrough: Set to enabled to pass through ID3 metadata from the input sources.
+        :param 'ChannelMediaPackageV2WatermarkingSettings' watermarking_settings: Specifies the type of watermarking technology to use.
+        """
+        if additional_destinations is not None:
+            pulumi.set(__self__, "additional_destinations", additional_destinations)
+        if caption_language_mappings is not None:
+            pulumi.set(__self__, "caption_language_mappings", caption_language_mappings)
+        if caption_language_setting is not None:
+            pulumi.set(__self__, "caption_language_setting", caption_language_setting)
+        if id3_behavior is not None:
+            pulumi.set(__self__, "id3_behavior", id3_behavior)
+        if klv_behavior is not None:
+            pulumi.set(__self__, "klv_behavior", klv_behavior)
+        if nielsen_id3_behavior is not None:
+            pulumi.set(__self__, "nielsen_id3_behavior", nielsen_id3_behavior)
+        if scte35_type is not None:
+            pulumi.set(__self__, "scte35_type", scte35_type)
+        if segment_length is not None:
+            pulumi.set(__self__, "segment_length", segment_length)
+        if segment_length_units is not None:
+            pulumi.set(__self__, "segment_length_units", segment_length_units)
+        if timed_metadata_id3_frame is not None:
+            pulumi.set(__self__, "timed_metadata_id3_frame", timed_metadata_id3_frame)
+        if timed_metadata_id3_period is not None:
+            pulumi.set(__self__, "timed_metadata_id3_period", timed_metadata_id3_period)
+        if timed_metadata_passthrough is not None:
+            pulumi.set(__self__, "timed_metadata_passthrough", timed_metadata_passthrough)
+        if watermarking_settings is not None:
+            pulumi.set(__self__, "watermarking_settings", watermarking_settings)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalDestinations")
+    def additional_destinations(self) -> Optional[Sequence['outputs.ChannelMediaPackageAdditionalDestinations']]:
+        """
+        Optional an array of additional destinational HTTP destinations for the OutputGroup outputs
+        """
+        return pulumi.get(self, "additional_destinations")
+
+    @_builtins.property
+    @pulumi.getter(name="captionLanguageMappings")
+    def caption_language_mappings(self) -> Optional[Sequence['outputs.ChannelCaptionLanguageMapping']]:
+        """
+        Mapping of up to 4 caption channels to caption languages.
+        """
+        return pulumi.get(self, "caption_language_mappings")
+
+    @_builtins.property
+    @pulumi.getter(name="captionLanguageSetting")
+    def caption_language_setting(self) -> Optional[_builtins.str]:
+        """
+        Applies only to 608 Embedded output captions. Controls the CLOSED-CAPTIONS signaling that MediaPackage v2 writes into the HLS manifest it delivers.
+        AUTO: The default. If CaptionLanguageMappings is non-empty, the HLS manifest includes a CLOSED-CAPTIONS line for each mapped caption channel. If CaptionLanguageMappings is empty, the HLS manifest omits any CLOSED-CAPTIONS line.
+        NONE: The HLS manifest carries CLOSED-CAPTIONS=NONE on each EXT-X-STREAM-INF tag, which signals to players that the stream has no closed captions. MediaLive rejects NONE combined with a non-empty CaptionLanguageMappings.
+        """
+        return pulumi.get(self, "caption_language_setting")
+
+    @_builtins.property
+    @pulumi.getter(name="id3Behavior")
+    def id3_behavior(self) -> Optional[_builtins.str]:
+        """
+        Set to ENABLED to enable ID3 metadata insertion. To include metadata, you configure other parameters in the output group, or you add an ID3 action to the channel schedule.
+        """
+        return pulumi.get(self, "id3_behavior")
+
+    @_builtins.property
+    @pulumi.getter(name="klvBehavior")
+    def klv_behavior(self) -> Optional[_builtins.str]:
+        """
+        If set to passthrough, passes any KLV data from the input source to this output.
+        """
+        return pulumi.get(self, "klv_behavior")
+
+    @_builtins.property
+    @pulumi.getter(name="nielsenId3Behavior")
+    def nielsen_id3_behavior(self) -> Optional[_builtins.str]:
+        """
+        If set to passthrough, Nielsen inaudible tones for media tracking will be detected in the input audio and an equivalent ID3 tag will be inserted in the output.
+        """
+        return pulumi.get(self, "nielsen_id3_behavior")
+
+    @_builtins.property
+    @pulumi.getter(name="scte35Type")
+    def scte35_type(self) -> Optional[_builtins.str]:
+        """
+        SCTE-35 insertion type. Option "none" indicates that a SCTE-35 marker will not be inserted, nor will an IDR be inserted at the SCTE-35 cue point, nor will the segment be segmented. Option "scte35WithoutIdr" indicates that a SCTE-35 marker will be inserted to indicate the cue point, but MediaLive will not insert an IDR on that frame nor will it introduce a new segment boundary there if it wasn't already going to be one (this option is required for use with downstream multiview bitstream stitching workflows). Option "scte35WithoutSegmentation" indicates that a SCTE-35 marker will be inserted to indicate the cue point, and an IDR will be inserted on that frame so that a downstream re-packager might split the segment there, but MediaLive itself will not introduce a new segment boundary there.
+        """
+        return pulumi.get(self, "scte35_type")
+
+    @_builtins.property
+    @pulumi.getter(name="segmentLength")
+    def segment_length(self) -> Optional[_builtins.int]:
+        """
+        The nominal duration of segments. The units are specified in SegmentLengthUnits. The segments will end on the next keyframe after the specified duration, so the actual segment length might be longer, and it might be a fraction of the units.
+        """
+        return pulumi.get(self, "segment_length")
+
+    @_builtins.property
+    @pulumi.getter(name="segmentLengthUnits")
+    def segment_length_units(self) -> Optional[_builtins.str]:
+        """
+        Time unit for segment length parameter.
+        """
+        return pulumi.get(self, "segment_length_units")
+
+    @_builtins.property
+    @pulumi.getter(name="timedMetadataId3Frame")
+    def timed_metadata_id3_frame(self) -> Optional[_builtins.str]:
+        """
+        Set to none if you don't want to insert a timecode in the output. Otherwise choose the frame type for the timecode.
+        """
+        return pulumi.get(self, "timed_metadata_id3_frame")
+
+    @_builtins.property
+    @pulumi.getter(name="timedMetadataId3Period")
+    def timed_metadata_id3_period(self) -> Optional[_builtins.int]:
+        """
+        If you set up to insert a timecode in the output, specify the frequency for the frame, in seconds.
+        """
+        return pulumi.get(self, "timed_metadata_id3_period")
+
+    @_builtins.property
+    @pulumi.getter(name="timedMetadataPassthrough")
+    def timed_metadata_passthrough(self) -> Optional[_builtins.str]:
+        """
+        Set to enabled to pass through ID3 metadata from the input sources.
+        """
+        return pulumi.get(self, "timed_metadata_passthrough")
+
+    @_builtins.property
+    @pulumi.getter(name="watermarkingSettings")
+    def watermarking_settings(self) -> Optional['outputs.ChannelMediaPackageV2WatermarkingSettings']:
+        """
+        Specifies the type of watermarking technology to use.
+        """
+        return pulumi.get(self, "watermarking_settings")
+
+
+@pulumi.output_type
+class ChannelMediaPackageV2WatermarkingSettings(dict):
+    """
+    A/B Watermarker settings for MediaPackage V2 output groups.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "mediaPackageV2AbWatermarkerIrdetoSettings":
+            suggest = "media_package_v2_ab_watermarker_irdeto_settings"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelMediaPackageV2WatermarkingSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelMediaPackageV2WatermarkingSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelMediaPackageV2WatermarkingSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 media_package_v2_ab_watermarker_irdeto_settings: Optional['outputs.ChannelMediaPackageV2AbWatermarkerIrdetoSettings'] = None):
+        """
+        A/B Watermarker settings for MediaPackage V2 output groups.
+
+        :param 'ChannelMediaPackageV2AbWatermarkerIrdetoSettings' media_package_v2_ab_watermarker_irdeto_settings: A/B Watermarker settings for MediaPackage V2 output groups.
+        """
+        if media_package_v2_ab_watermarker_irdeto_settings is not None:
+            pulumi.set(__self__, "media_package_v2_ab_watermarker_irdeto_settings", media_package_v2_ab_watermarker_irdeto_settings)
+
+    @_builtins.property
+    @pulumi.getter(name="mediaPackageV2AbWatermarkerIrdetoSettings")
+    def media_package_v2_ab_watermarker_irdeto_settings(self) -> Optional['outputs.ChannelMediaPackageV2AbWatermarkerIrdetoSettings']:
+        """
+        A/B Watermarker settings for MediaPackage V2 output groups.
+        """
+        return pulumi.get(self, "media_package_v2_ab_watermarker_irdeto_settings")
+
+
+@pulumi.output_type
+class ChannelMotionGraphicsConfiguration(dict):
+    """
+    Motion Graphics Configuration
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "motionGraphicsInsertion":
+            suggest = "motion_graphics_insertion"
+        elif key == "motionGraphicsOverlays":
+            suggest = "motion_graphics_overlays"
+        elif key == "motionGraphicsSettings":
+            suggest = "motion_graphics_settings"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelMotionGraphicsConfiguration. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelMotionGraphicsConfiguration.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelMotionGraphicsConfiguration.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 motion_graphics_insertion: Optional[_builtins.str] = None,
+                 motion_graphics_overlays: Optional[Sequence['outputs.ChannelMotionGraphicsOverlay']] = None,
+                 motion_graphics_settings: Optional['outputs.ChannelMotionGraphicsSettings'] = None):
+        """
+        Motion Graphics Configuration
+
+        :param _builtins.str motion_graphics_insertion: Motion Graphics Insertion
+        :param Sequence['ChannelMotionGraphicsOverlay'] motion_graphics_overlays: Named overlays composited onto specific video descriptions (for example smart-crop renditions). Each overlay is driven independently by schedule actions that reference it by name, alongside the regular full-frame overlay.
+        :param 'ChannelMotionGraphicsSettings' motion_graphics_settings: Motion Graphics Settings
+        """
+        if motion_graphics_insertion is not None:
+            pulumi.set(__self__, "motion_graphics_insertion", motion_graphics_insertion)
+        if motion_graphics_overlays is not None:
+            pulumi.set(__self__, "motion_graphics_overlays", motion_graphics_overlays)
+        if motion_graphics_settings is not None:
+            pulumi.set(__self__, "motion_graphics_settings", motion_graphics_settings)
+
+    @_builtins.property
+    @pulumi.getter(name="motionGraphicsInsertion")
+    def motion_graphics_insertion(self) -> Optional[_builtins.str]:
+        """
+        Motion Graphics Insertion
+        """
+        return pulumi.get(self, "motion_graphics_insertion")
+
+    @_builtins.property
+    @pulumi.getter(name="motionGraphicsOverlays")
+    def motion_graphics_overlays(self) -> Optional[Sequence['outputs.ChannelMotionGraphicsOverlay']]:
+        """
+        Named overlays composited onto specific video descriptions (for example smart-crop renditions). Each overlay is driven independently by schedule actions that reference it by name, alongside the regular full-frame overlay.
+        """
+        return pulumi.get(self, "motion_graphics_overlays")
+
+    @_builtins.property
+    @pulumi.getter(name="motionGraphicsSettings")
+    def motion_graphics_settings(self) -> Optional['outputs.ChannelMotionGraphicsSettings']:
+        """
+        Motion Graphics Settings
+        """
+        return pulumi.get(self, "motion_graphics_settings")
+
+
+@pulumi.output_type
+class ChannelMotionGraphicsOverlay(dict):
+    """
+    A named motion graphics overlay composited onto one or more named video descriptions (for example a smart-crop rendition). An activate action references an overlay by name to give it its own HTML content; a deactivate action clears every overlay.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "videoDescriptionNames":
+            suggest = "video_description_names"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelMotionGraphicsOverlay. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelMotionGraphicsOverlay.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelMotionGraphicsOverlay.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 name: Optional[_builtins.str] = None,
+                 video_description_names: Optional[Sequence[_builtins.str]] = None):
+        """
+        A named motion graphics overlay composited onto one or more named video descriptions (for example a smart-crop rendition). An activate action references an overlay by name to give it its own HTML content; a deactivate action clears every overlay.
+
+        :param _builtins.str name: A name for this overlay, unique within MotionGraphicsOverlays. Schedule action overlays reference it by name.
+        :param Sequence[_builtins.str] video_description_names: The names of the video descriptions this overlay is composited onto.
+        """
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if video_description_names is not None:
+            pulumi.set(__self__, "video_description_names", video_description_names)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        A name for this overlay, unique within MotionGraphicsOverlays. Schedule action overlays reference it by name.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="videoDescriptionNames")
+    def video_description_names(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        The names of the video descriptions this overlay is composited onto.
+        """
+        return pulumi.get(self, "video_description_names")
+
+
+@pulumi.output_type
+class ChannelMotionGraphicsSettings(dict):
+    """
+    Motion Graphics Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "htmlMotionGraphicsSettings":
+            suggest = "html_motion_graphics_settings"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelMotionGraphicsSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelMotionGraphicsSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelMotionGraphicsSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 html_motion_graphics_settings: Optional['outputs.ChannelHtmlMotionGraphicsSettings'] = None):
+        """
+        Motion Graphics Settings
+
+        :param 'ChannelHtmlMotionGraphicsSettings' html_motion_graphics_settings: Html Motion Graphics Settings
+        """
+        if html_motion_graphics_settings is not None:
+            pulumi.set(__self__, "html_motion_graphics_settings", html_motion_graphics_settings)
+
+    @_builtins.property
+    @pulumi.getter(name="htmlMotionGraphicsSettings")
+    def html_motion_graphics_settings(self) -> Optional['outputs.ChannelHtmlMotionGraphicsSettings']:
+        """
+        Html Motion Graphics Settings
+        """
+        return pulumi.get(self, "html_motion_graphics_settings")
+
+
+@pulumi.output_type
+class ChannelMp2Settings(dict):
+    """
+    Mp2 Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "codingMode":
+            suggest = "coding_mode"
+        elif key == "sampleRate":
+            suggest = "sample_rate"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelMp2Settings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelMp2Settings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelMp2Settings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 bitrate: Optional[_builtins.float] = None,
+                 coding_mode: Optional[_builtins.str] = None,
+                 sample_rate: Optional[_builtins.float] = None):
+        """
+        Mp2 Settings
+
+        :param _builtins.float bitrate: Average bitrate in bits/second.
+        :param _builtins.str coding_mode: The MPEG2 Audio coding mode.  Valid values are codingMode10 (for mono) or codingMode20 (for stereo).
+        :param _builtins.float sample_rate: Sample rate in Hz.
+        """
+        if bitrate is not None:
+            pulumi.set(__self__, "bitrate", bitrate)
+        if coding_mode is not None:
+            pulumi.set(__self__, "coding_mode", coding_mode)
+        if sample_rate is not None:
+            pulumi.set(__self__, "sample_rate", sample_rate)
+
+    @_builtins.property
+    @pulumi.getter
+    def bitrate(self) -> Optional[_builtins.float]:
+        """
+        Average bitrate in bits/second.
+        """
+        return pulumi.get(self, "bitrate")
+
+    @_builtins.property
+    @pulumi.getter(name="codingMode")
+    def coding_mode(self) -> Optional[_builtins.str]:
+        """
+        The MPEG2 Audio coding mode.  Valid values are codingMode10 (for mono) or codingMode20 (for stereo).
+        """
+        return pulumi.get(self, "coding_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="sampleRate")
+    def sample_rate(self) -> Optional[_builtins.float]:
+        """
+        Sample rate in Hz.
+        """
+        return pulumi.get(self, "sample_rate")
+
+
+@pulumi.output_type
+class ChannelMpeg2FilterSettings(dict):
+    """
+    Mpeg2 Filter Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "temporalFilterSettings":
+            suggest = "temporal_filter_settings"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelMpeg2FilterSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelMpeg2FilterSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelMpeg2FilterSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 temporal_filter_settings: Optional['outputs.ChannelTemporalFilterSettings'] = None):
+        """
+        Mpeg2 Filter Settings
+
+        :param 'ChannelTemporalFilterSettings' temporal_filter_settings: Temporal Filter Settings
+        """
+        if temporal_filter_settings is not None:
+            pulumi.set(__self__, "temporal_filter_settings", temporal_filter_settings)
+
+    @_builtins.property
+    @pulumi.getter(name="temporalFilterSettings")
+    def temporal_filter_settings(self) -> Optional['outputs.ChannelTemporalFilterSettings']:
+        """
+        Temporal Filter Settings
+        """
+        return pulumi.get(self, "temporal_filter_settings")
+
+
+@pulumi.output_type
+class ChannelMpeg2Settings(dict):
+    """
+    Mpeg2 Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "adaptiveQuantization":
+            suggest = "adaptive_quantization"
+        elif key == "afdSignaling":
+            suggest = "afd_signaling"
+        elif key == "colorMetadata":
+            suggest = "color_metadata"
+        elif key == "colorSpace":
+            suggest = "color_space"
+        elif key == "displayAspectRatio":
+            suggest = "display_aspect_ratio"
+        elif key == "filterSettings":
+            suggest = "filter_settings"
+        elif key == "fixedAfd":
+            suggest = "fixed_afd"
+        elif key == "framerateDenominator":
+            suggest = "framerate_denominator"
+        elif key == "framerateNumerator":
+            suggest = "framerate_numerator"
+        elif key == "gopClosedCadence":
+            suggest = "gop_closed_cadence"
+        elif key == "gopNumBFrames":
+            suggest = "gop_num_b_frames"
+        elif key == "gopSize":
+            suggest = "gop_size"
+        elif key == "gopSizeUnits":
+            suggest = "gop_size_units"
+        elif key == "scanType":
+            suggest = "scan_type"
+        elif key == "subgopLength":
+            suggest = "subgop_length"
+        elif key == "timecodeBurninSettings":
+            suggest = "timecode_burnin_settings"
+        elif key == "timecodeInsertion":
+            suggest = "timecode_insertion"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelMpeg2Settings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelMpeg2Settings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelMpeg2Settings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 adaptive_quantization: Optional[_builtins.str] = None,
+                 afd_signaling: Optional[_builtins.str] = None,
+                 color_metadata: Optional[_builtins.str] = None,
+                 color_space: Optional[_builtins.str] = None,
+                 display_aspect_ratio: Optional[_builtins.str] = None,
+                 filter_settings: Optional['outputs.ChannelMpeg2FilterSettings'] = None,
+                 fixed_afd: Optional[_builtins.str] = None,
+                 framerate_denominator: Optional[_builtins.int] = None,
+                 framerate_numerator: Optional[_builtins.int] = None,
+                 gop_closed_cadence: Optional[_builtins.int] = None,
+                 gop_num_b_frames: Optional[_builtins.int] = None,
+                 gop_size: Optional[_builtins.float] = None,
+                 gop_size_units: Optional[_builtins.str] = None,
+                 scan_type: Optional[_builtins.str] = None,
+                 subgop_length: Optional[_builtins.str] = None,
+                 timecode_burnin_settings: Optional['outputs.ChannelTimecodeBurninSettings'] = None,
+                 timecode_insertion: Optional[_builtins.str] = None):
+        """
+        Mpeg2 Settings
+
+        :param _builtins.str adaptive_quantization: Choose Off to disable adaptive quantization. Or choose another value to enable the quantizer and set its strength. The strengths are: Auto, Off, Low, Medium, High. When you enable this field, MediaLive allows intra-frame quantizers to vary, which might improve visual quality.
+        :param _builtins.str afd_signaling: Indicates the AFD values that MediaLive will write into the video encode. If you do not know what AFD signaling is, or if your downstream system has not given you guidance, choose AUTO.
+               AUTO: MediaLive will try to preserve the input AFD value (in cases where multiple AFD values are valid).
+               FIXED: MediaLive will use the value you specify in fixedAFD.
+        :param _builtins.str color_metadata: Specifies whether to include the color space metadata. The metadata describes the color space that applies to the video (the colorSpace field). We recommend that you insert the metadata.
+        :param _builtins.str color_space: Choose the type of color space conversion to apply to the output. For detailed information on setting up both the input and the output to obtain the desired color space in the output, see the section on \\"MediaLive Features - Video - color space\\" in the MediaLive User Guide.
+               PASSTHROUGH: Keep the color space of the input content - do not convert it.
+               AUTO:Convert all content that is SD to rec 601, and convert all content that is HD to rec 709.
+        :param _builtins.str display_aspect_ratio: Sets the pixel aspect ratio for the encode.
+        :param 'ChannelMpeg2FilterSettings' filter_settings: Optionally specify a noise reduction filter, which can improve quality of compressed content. If you do not choose a filter, no filter will be applied.
+               TEMPORAL: This filter is useful for both source content that is noisy (when it has excessive digital artifacts) and source content that is clean.
+               When the content is noisy, the filter cleans up the source content before the encoding phase, with these two effects: First, it improves the output video quality because the content has been cleaned up. Secondly, it decreases the bandwidth because MediaLive does not waste bits on encoding noise.
+               When the content is reasonably clean, the filter tends to decrease the bitrate.
+        :param _builtins.str fixed_afd: Complete this field only when afdSignaling is set to FIXED. Enter the AFD value (4 bits) to write on all frames of the video encode.
+        :param _builtins.int framerate_denominator: description": "The framerate denominator. For example, 1001. The framerate is the numerator divided by the denominator. For example, 24000 / 1001 = 23.976 FPS.
+        :param _builtins.int framerate_numerator: The framerate numerator. For example, 24000. The framerate is the numerator divided by the denominator. For example, 24000 / 1001 = 23.976 FPS.
+        :param _builtins.int gop_closed_cadence: MPEG2: default is open GOP.
+        :param _builtins.int gop_num_b_frames: Relates to the GOP structure. The number of B-frames between reference frames. If you do not know what a B-frame is, use the default.
+        :param _builtins.float gop_size: Relates to the GOP structure. The GOP size (keyframe interval) in the units specified in gopSizeUnits. If you do not know what GOP is, use the default.
+               If gopSizeUnits is frames, then the gopSize must be an integer and must be greater than or equal to 1.
+               If gopSizeUnits is seconds, the gopSize must be greater than 0, but does not need to be an integer.
+        :param _builtins.str gop_size_units: Relates to the GOP structure. Specifies whether the gopSize is specified in frames or seconds. If you do not plan to change the default gopSize, leave the default. If you specify SECONDS, MediaLive will internally convert the gop size to a frame count.
+        :param _builtins.str scan_type: Set the scan type of the output to PROGRESSIVE or INTERLACED (top field first).
+        :param _builtins.str subgop_length: Relates to the GOP structure. If you do not know what GOP is, use the default.
+               FIXED: Set the number of B-frames in each sub-GOP to the value in gopNumBFrames.
+               DYNAMIC: Let MediaLive optimize the number of B-frames in each sub-GOP, to improve visual quality.
+        :param 'ChannelTimecodeBurninSettings' timecode_burnin_settings: Timecode burn-in settings
+        :param _builtins.str timecode_insertion: Determines how MediaLive inserts timecodes in the output video. For detailed information about setting up the input and the output for a timecode, see the section on \\"MediaLive Features - Timecode configuration\\" in the MediaLive User Guide.
+               DISABLED: do not include timecodes.
+               GOP_TIMECODE: Include timecode metadata in the GOP header.
+        """
+        if adaptive_quantization is not None:
+            pulumi.set(__self__, "adaptive_quantization", adaptive_quantization)
+        if afd_signaling is not None:
+            pulumi.set(__self__, "afd_signaling", afd_signaling)
+        if color_metadata is not None:
+            pulumi.set(__self__, "color_metadata", color_metadata)
+        if color_space is not None:
+            pulumi.set(__self__, "color_space", color_space)
+        if display_aspect_ratio is not None:
+            pulumi.set(__self__, "display_aspect_ratio", display_aspect_ratio)
+        if filter_settings is not None:
+            pulumi.set(__self__, "filter_settings", filter_settings)
+        if fixed_afd is not None:
+            pulumi.set(__self__, "fixed_afd", fixed_afd)
+        if framerate_denominator is not None:
+            pulumi.set(__self__, "framerate_denominator", framerate_denominator)
+        if framerate_numerator is not None:
+            pulumi.set(__self__, "framerate_numerator", framerate_numerator)
+        if gop_closed_cadence is not None:
+            pulumi.set(__self__, "gop_closed_cadence", gop_closed_cadence)
+        if gop_num_b_frames is not None:
+            pulumi.set(__self__, "gop_num_b_frames", gop_num_b_frames)
+        if gop_size is not None:
+            pulumi.set(__self__, "gop_size", gop_size)
+        if gop_size_units is not None:
+            pulumi.set(__self__, "gop_size_units", gop_size_units)
+        if scan_type is not None:
+            pulumi.set(__self__, "scan_type", scan_type)
+        if subgop_length is not None:
+            pulumi.set(__self__, "subgop_length", subgop_length)
+        if timecode_burnin_settings is not None:
+            pulumi.set(__self__, "timecode_burnin_settings", timecode_burnin_settings)
+        if timecode_insertion is not None:
+            pulumi.set(__self__, "timecode_insertion", timecode_insertion)
+
+    @_builtins.property
+    @pulumi.getter(name="adaptiveQuantization")
+    def adaptive_quantization(self) -> Optional[_builtins.str]:
+        """
+        Choose Off to disable adaptive quantization. Or choose another value to enable the quantizer and set its strength. The strengths are: Auto, Off, Low, Medium, High. When you enable this field, MediaLive allows intra-frame quantizers to vary, which might improve visual quality.
+        """
+        return pulumi.get(self, "adaptive_quantization")
+
+    @_builtins.property
+    @pulumi.getter(name="afdSignaling")
+    def afd_signaling(self) -> Optional[_builtins.str]:
+        """
+        Indicates the AFD values that MediaLive will write into the video encode. If you do not know what AFD signaling is, or if your downstream system has not given you guidance, choose AUTO.
+        AUTO: MediaLive will try to preserve the input AFD value (in cases where multiple AFD values are valid).
+        FIXED: MediaLive will use the value you specify in fixedAFD.
+        """
+        return pulumi.get(self, "afd_signaling")
+
+    @_builtins.property
+    @pulumi.getter(name="colorMetadata")
+    def color_metadata(self) -> Optional[_builtins.str]:
+        """
+        Specifies whether to include the color space metadata. The metadata describes the color space that applies to the video (the colorSpace field). We recommend that you insert the metadata.
+        """
+        return pulumi.get(self, "color_metadata")
+
+    @_builtins.property
+    @pulumi.getter(name="colorSpace")
+    def color_space(self) -> Optional[_builtins.str]:
+        """
+        Choose the type of color space conversion to apply to the output. For detailed information on setting up both the input and the output to obtain the desired color space in the output, see the section on \\"MediaLive Features - Video - color space\\" in the MediaLive User Guide.
+        PASSTHROUGH: Keep the color space of the input content - do not convert it.
+        AUTO:Convert all content that is SD to rec 601, and convert all content that is HD to rec 709.
+        """
+        return pulumi.get(self, "color_space")
+
+    @_builtins.property
+    @pulumi.getter(name="displayAspectRatio")
+    def display_aspect_ratio(self) -> Optional[_builtins.str]:
+        """
+        Sets the pixel aspect ratio for the encode.
+        """
+        return pulumi.get(self, "display_aspect_ratio")
+
+    @_builtins.property
+    @pulumi.getter(name="filterSettings")
+    def filter_settings(self) -> Optional['outputs.ChannelMpeg2FilterSettings']:
+        """
+        Optionally specify a noise reduction filter, which can improve quality of compressed content. If you do not choose a filter, no filter will be applied.
+        TEMPORAL: This filter is useful for both source content that is noisy (when it has excessive digital artifacts) and source content that is clean.
+        When the content is noisy, the filter cleans up the source content before the encoding phase, with these two effects: First, it improves the output video quality because the content has been cleaned up. Secondly, it decreases the bandwidth because MediaLive does not waste bits on encoding noise.
+        When the content is reasonably clean, the filter tends to decrease the bitrate.
+        """
+        return pulumi.get(self, "filter_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="fixedAfd")
+    def fixed_afd(self) -> Optional[_builtins.str]:
+        """
+        Complete this field only when afdSignaling is set to FIXED. Enter the AFD value (4 bits) to write on all frames of the video encode.
+        """
+        return pulumi.get(self, "fixed_afd")
+
+    @_builtins.property
+    @pulumi.getter(name="framerateDenominator")
+    def framerate_denominator(self) -> Optional[_builtins.int]:
+        """
+        description": "The framerate denominator. For example, 1001. The framerate is the numerator divided by the denominator. For example, 24000 / 1001 = 23.976 FPS.
+        """
+        return pulumi.get(self, "framerate_denominator")
+
+    @_builtins.property
+    @pulumi.getter(name="framerateNumerator")
+    def framerate_numerator(self) -> Optional[_builtins.int]:
+        """
+        The framerate numerator. For example, 24000. The framerate is the numerator divided by the denominator. For example, 24000 / 1001 = 23.976 FPS.
+        """
+        return pulumi.get(self, "framerate_numerator")
+
+    @_builtins.property
+    @pulumi.getter(name="gopClosedCadence")
+    def gop_closed_cadence(self) -> Optional[_builtins.int]:
+        """
+        MPEG2: default is open GOP.
+        """
+        return pulumi.get(self, "gop_closed_cadence")
+
+    @_builtins.property
+    @pulumi.getter(name="gopNumBFrames")
+    def gop_num_b_frames(self) -> Optional[_builtins.int]:
+        """
+        Relates to the GOP structure. The number of B-frames between reference frames. If you do not know what a B-frame is, use the default.
+        """
+        return pulumi.get(self, "gop_num_b_frames")
+
+    @_builtins.property
+    @pulumi.getter(name="gopSize")
+    def gop_size(self) -> Optional[_builtins.float]:
+        """
+        Relates to the GOP structure. The GOP size (keyframe interval) in the units specified in gopSizeUnits. If you do not know what GOP is, use the default.
+        If gopSizeUnits is frames, then the gopSize must be an integer and must be greater than or equal to 1.
+        If gopSizeUnits is seconds, the gopSize must be greater than 0, but does not need to be an integer.
+        """
+        return pulumi.get(self, "gop_size")
+
+    @_builtins.property
+    @pulumi.getter(name="gopSizeUnits")
+    def gop_size_units(self) -> Optional[_builtins.str]:
+        """
+        Relates to the GOP structure. Specifies whether the gopSize is specified in frames or seconds. If you do not plan to change the default gopSize, leave the default. If you specify SECONDS, MediaLive will internally convert the gop size to a frame count.
+        """
+        return pulumi.get(self, "gop_size_units")
+
+    @_builtins.property
+    @pulumi.getter(name="scanType")
+    def scan_type(self) -> Optional[_builtins.str]:
+        """
+        Set the scan type of the output to PROGRESSIVE or INTERLACED (top field first).
+        """
+        return pulumi.get(self, "scan_type")
+
+    @_builtins.property
+    @pulumi.getter(name="subgopLength")
+    def subgop_length(self) -> Optional[_builtins.str]:
+        """
+        Relates to the GOP structure. If you do not know what GOP is, use the default.
+        FIXED: Set the number of B-frames in each sub-GOP to the value in gopNumBFrames.
+        DYNAMIC: Let MediaLive optimize the number of B-frames in each sub-GOP, to improve visual quality.
+        """
+        return pulumi.get(self, "subgop_length")
+
+    @_builtins.property
+    @pulumi.getter(name="timecodeBurninSettings")
+    def timecode_burnin_settings(self) -> Optional['outputs.ChannelTimecodeBurninSettings']:
+        """
+        Timecode burn-in settings
+        """
+        return pulumi.get(self, "timecode_burnin_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="timecodeInsertion")
+    def timecode_insertion(self) -> Optional[_builtins.str]:
+        """
+        Determines how MediaLive inserts timecodes in the output video. For detailed information about setting up the input and the output for a timecode, see the section on \\"MediaLive Features - Timecode configuration\\" in the MediaLive User Guide.
+        DISABLED: do not include timecodes.
+        GOP_TIMECODE: Include timecode metadata in the GOP header.
+        """
+        return pulumi.get(self, "timecode_insertion")
+
+
+@pulumi.output_type
+class ChannelMsSmoothGroupSettings(dict):
+    """
+    Ms Smooth Group Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "acquisitionPointId":
+            suggest = "acquisition_point_id"
+        elif key == "audioOnlyTimecodeControl":
+            suggest = "audio_only_timecode_control"
+        elif key == "certificateMode":
+            suggest = "certificate_mode"
+        elif key == "connectionRetryInterval":
+            suggest = "connection_retry_interval"
+        elif key == "eventId":
+            suggest = "event_id"
+        elif key == "eventIdMode":
+            suggest = "event_id_mode"
+        elif key == "eventStopBehavior":
+            suggest = "event_stop_behavior"
+        elif key == "filecacheDuration":
+            suggest = "filecache_duration"
+        elif key == "fragmentLength":
+            suggest = "fragment_length"
+        elif key == "inputLossAction":
+            suggest = "input_loss_action"
+        elif key == "numRetries":
+            suggest = "num_retries"
+        elif key == "restartDelay":
+            suggest = "restart_delay"
+        elif key == "segmentationMode":
+            suggest = "segmentation_mode"
+        elif key == "sendDelayMs":
+            suggest = "send_delay_ms"
+        elif key == "sparseTrackType":
+            suggest = "sparse_track_type"
+        elif key == "streamManifestBehavior":
+            suggest = "stream_manifest_behavior"
+        elif key == "timestampOffset":
+            suggest = "timestamp_offset"
+        elif key == "timestampOffsetMode":
+            suggest = "timestamp_offset_mode"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelMsSmoothGroupSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelMsSmoothGroupSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelMsSmoothGroupSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 acquisition_point_id: Optional[_builtins.str] = None,
+                 audio_only_timecode_control: Optional[_builtins.str] = None,
+                 certificate_mode: Optional[_builtins.str] = None,
+                 connection_retry_interval: Optional[_builtins.int] = None,
+                 destination: Optional['outputs.ChannelOutputLocationRef'] = None,
+                 event_id: Optional[_builtins.str] = None,
+                 event_id_mode: Optional[_builtins.str] = None,
+                 event_stop_behavior: Optional[_builtins.str] = None,
+                 filecache_duration: Optional[_builtins.int] = None,
+                 fragment_length: Optional[_builtins.int] = None,
+                 input_loss_action: Optional[_builtins.str] = None,
+                 num_retries: Optional[_builtins.int] = None,
+                 restart_delay: Optional[_builtins.int] = None,
+                 segmentation_mode: Optional[_builtins.str] = None,
+                 send_delay_ms: Optional[_builtins.int] = None,
+                 sparse_track_type: Optional[_builtins.str] = None,
+                 stream_manifest_behavior: Optional[_builtins.str] = None,
+                 timestamp_offset: Optional[_builtins.str] = None,
+                 timestamp_offset_mode: Optional[_builtins.str] = None):
+        """
+        Ms Smooth Group Settings
+
+        :param _builtins.str acquisition_point_id: The ID to include in each message in the sparse track. Ignored if sparseTrackType is NONE.
+        :param _builtins.str audio_only_timecode_control: If set to passthrough for an audio-only MS Smooth output, the fragment absolute time will be set to the current timecode. This option does not write timecodes to the audio elementary stream.
+        :param _builtins.str certificate_mode: If set to verifyAuthenticity, verify the https certificate chain to a trusted Certificate Authority (CA).  This will cause https outputs to self-signed certificates to fail.
+        :param _builtins.int connection_retry_interval: Number of seconds to wait before retrying connection to the IIS server if the connection is lost. Content will be cached during this time and the cache will be be delivered to the IIS server once the connection is re-established.
+        :param 'ChannelOutputLocationRef' destination: Smooth Streaming publish point on an IIS server. Elemental Live acts as a "Push" encoder to IIS.
+        :param _builtins.str event_id: MS Smooth event ID to be sent to the IIS server.
+               
+               Should only be specified if eventIdMode is set to useConfigured.
+        :param _builtins.str event_id_mode: Specifies whether or not to send an event ID to the IIS server. If no event ID is sent and the same Live Event is used without changing the publishing point, clients might see cached video from the previous run.
+               
+               Options:
+               - "useConfigured" - use the value provided in eventId
+               - "useTimestamp" - generate and send an event ID based on the current timestamp
+               - "noEventId" - do not send an event ID to the IIS server.
+        :param _builtins.str event_stop_behavior: When set to sendEos, send EOS signal to IIS server when stopping the event
+        :param _builtins.int filecache_duration: Size in seconds of file cache for streaming outputs.
+        :param _builtins.int fragment_length: Length of mp4 fragments to generate (in seconds). Fragment length must be compatible with GOP size and framerate.
+        :param _builtins.str input_loss_action: Parameter that control output group behavior on input loss.
+        :param _builtins.int num_retries: Number of retry attempts.
+        :param _builtins.int restart_delay: Number of seconds before initiating a restart due to output failure, due to exhausting the numRetries on one segment, or exceeding filecacheDuration.
+        :param _builtins.str segmentation_mode: useInputSegmentation has been deprecated. The configured segment size is always used.
+        :param _builtins.int send_delay_ms: Number of milliseconds to delay the output from the second pipeline.
+        :param _builtins.str sparse_track_type: Identifies the type of data to place in the sparse track:
+               - SCTE35: Insert SCTE-35 messages from the source content. With each message, insert an IDR frame to start a new segment.
+               - SCTE35_WITHOUT_SEGMENTATION: Insert SCTE-35 messages from the source content. With each message, insert an IDR frame but don't start a new segment.
+               - NONE: Don't generate a sparse track for any outputs in this output group.
+        :param _builtins.str stream_manifest_behavior: When set to send, send stream manifest so publishing point doesn't start until all streams start.
+        :param _builtins.str timestamp_offset: Timestamp offset for the event.  Only used if timestampOffsetMode is set to useConfiguredOffset.
+        :param _builtins.str timestamp_offset_mode: Type of timestamp date offset to use.
+               - useEventStartDate: Use the date the event was started as the offset
+               - useConfiguredOffset: Use an explicitly configured date as the offset
+        """
+        if acquisition_point_id is not None:
+            pulumi.set(__self__, "acquisition_point_id", acquisition_point_id)
+        if audio_only_timecode_control is not None:
+            pulumi.set(__self__, "audio_only_timecode_control", audio_only_timecode_control)
+        if certificate_mode is not None:
+            pulumi.set(__self__, "certificate_mode", certificate_mode)
+        if connection_retry_interval is not None:
+            pulumi.set(__self__, "connection_retry_interval", connection_retry_interval)
+        if destination is not None:
+            pulumi.set(__self__, "destination", destination)
+        if event_id is not None:
+            pulumi.set(__self__, "event_id", event_id)
+        if event_id_mode is not None:
+            pulumi.set(__self__, "event_id_mode", event_id_mode)
+        if event_stop_behavior is not None:
+            pulumi.set(__self__, "event_stop_behavior", event_stop_behavior)
+        if filecache_duration is not None:
+            pulumi.set(__self__, "filecache_duration", filecache_duration)
+        if fragment_length is not None:
+            pulumi.set(__self__, "fragment_length", fragment_length)
+        if input_loss_action is not None:
+            pulumi.set(__self__, "input_loss_action", input_loss_action)
+        if num_retries is not None:
+            pulumi.set(__self__, "num_retries", num_retries)
+        if restart_delay is not None:
+            pulumi.set(__self__, "restart_delay", restart_delay)
+        if segmentation_mode is not None:
+            pulumi.set(__self__, "segmentation_mode", segmentation_mode)
+        if send_delay_ms is not None:
+            pulumi.set(__self__, "send_delay_ms", send_delay_ms)
+        if sparse_track_type is not None:
+            pulumi.set(__self__, "sparse_track_type", sparse_track_type)
+        if stream_manifest_behavior is not None:
+            pulumi.set(__self__, "stream_manifest_behavior", stream_manifest_behavior)
+        if timestamp_offset is not None:
+            pulumi.set(__self__, "timestamp_offset", timestamp_offset)
+        if timestamp_offset_mode is not None:
+            pulumi.set(__self__, "timestamp_offset_mode", timestamp_offset_mode)
+
+    @_builtins.property
+    @pulumi.getter(name="acquisitionPointId")
+    def acquisition_point_id(self) -> Optional[_builtins.str]:
+        """
+        The ID to include in each message in the sparse track. Ignored if sparseTrackType is NONE.
+        """
+        return pulumi.get(self, "acquisition_point_id")
+
+    @_builtins.property
+    @pulumi.getter(name="audioOnlyTimecodeControl")
+    def audio_only_timecode_control(self) -> Optional[_builtins.str]:
+        """
+        If set to passthrough for an audio-only MS Smooth output, the fragment absolute time will be set to the current timecode. This option does not write timecodes to the audio elementary stream.
+        """
+        return pulumi.get(self, "audio_only_timecode_control")
+
+    @_builtins.property
+    @pulumi.getter(name="certificateMode")
+    def certificate_mode(self) -> Optional[_builtins.str]:
+        """
+        If set to verifyAuthenticity, verify the https certificate chain to a trusted Certificate Authority (CA).  This will cause https outputs to self-signed certificates to fail.
+        """
+        return pulumi.get(self, "certificate_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="connectionRetryInterval")
+    def connection_retry_interval(self) -> Optional[_builtins.int]:
+        """
+        Number of seconds to wait before retrying connection to the IIS server if the connection is lost. Content will be cached during this time and the cache will be be delivered to the IIS server once the connection is re-established.
+        """
+        return pulumi.get(self, "connection_retry_interval")
+
+    @_builtins.property
+    @pulumi.getter
+    def destination(self) -> Optional['outputs.ChannelOutputLocationRef']:
+        """
+        Smooth Streaming publish point on an IIS server. Elemental Live acts as a "Push" encoder to IIS.
+        """
+        return pulumi.get(self, "destination")
+
+    @_builtins.property
+    @pulumi.getter(name="eventId")
+    def event_id(self) -> Optional[_builtins.str]:
+        """
+        MS Smooth event ID to be sent to the IIS server.
+
+        Should only be specified if eventIdMode is set to useConfigured.
+        """
+        return pulumi.get(self, "event_id")
+
+    @_builtins.property
+    @pulumi.getter(name="eventIdMode")
+    def event_id_mode(self) -> Optional[_builtins.str]:
+        """
+        Specifies whether or not to send an event ID to the IIS server. If no event ID is sent and the same Live Event is used without changing the publishing point, clients might see cached video from the previous run.
+
+        Options:
+        - "useConfigured" - use the value provided in eventId
+        - "useTimestamp" - generate and send an event ID based on the current timestamp
+        - "noEventId" - do not send an event ID to the IIS server.
+        """
+        return pulumi.get(self, "event_id_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="eventStopBehavior")
+    def event_stop_behavior(self) -> Optional[_builtins.str]:
+        """
+        When set to sendEos, send EOS signal to IIS server when stopping the event
+        """
+        return pulumi.get(self, "event_stop_behavior")
+
+    @_builtins.property
+    @pulumi.getter(name="filecacheDuration")
+    def filecache_duration(self) -> Optional[_builtins.int]:
+        """
+        Size in seconds of file cache for streaming outputs.
+        """
+        return pulumi.get(self, "filecache_duration")
+
+    @_builtins.property
+    @pulumi.getter(name="fragmentLength")
+    def fragment_length(self) -> Optional[_builtins.int]:
+        """
+        Length of mp4 fragments to generate (in seconds). Fragment length must be compatible with GOP size and framerate.
+        """
+        return pulumi.get(self, "fragment_length")
+
+    @_builtins.property
+    @pulumi.getter(name="inputLossAction")
+    def input_loss_action(self) -> Optional[_builtins.str]:
+        """
+        Parameter that control output group behavior on input loss.
+        """
+        return pulumi.get(self, "input_loss_action")
+
+    @_builtins.property
+    @pulumi.getter(name="numRetries")
+    def num_retries(self) -> Optional[_builtins.int]:
+        """
+        Number of retry attempts.
+        """
+        return pulumi.get(self, "num_retries")
+
+    @_builtins.property
+    @pulumi.getter(name="restartDelay")
+    def restart_delay(self) -> Optional[_builtins.int]:
+        """
+        Number of seconds before initiating a restart due to output failure, due to exhausting the numRetries on one segment, or exceeding filecacheDuration.
+        """
+        return pulumi.get(self, "restart_delay")
+
+    @_builtins.property
+    @pulumi.getter(name="segmentationMode")
+    def segmentation_mode(self) -> Optional[_builtins.str]:
+        """
+        useInputSegmentation has been deprecated. The configured segment size is always used.
+        """
+        return pulumi.get(self, "segmentation_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="sendDelayMs")
+    def send_delay_ms(self) -> Optional[_builtins.int]:
+        """
+        Number of milliseconds to delay the output from the second pipeline.
+        """
+        return pulumi.get(self, "send_delay_ms")
+
+    @_builtins.property
+    @pulumi.getter(name="sparseTrackType")
+    def sparse_track_type(self) -> Optional[_builtins.str]:
+        """
+        Identifies the type of data to place in the sparse track:
+        - SCTE35: Insert SCTE-35 messages from the source content. With each message, insert an IDR frame to start a new segment.
+        - SCTE35_WITHOUT_SEGMENTATION: Insert SCTE-35 messages from the source content. With each message, insert an IDR frame but don't start a new segment.
+        - NONE: Don't generate a sparse track for any outputs in this output group.
+        """
+        return pulumi.get(self, "sparse_track_type")
+
+    @_builtins.property
+    @pulumi.getter(name="streamManifestBehavior")
+    def stream_manifest_behavior(self) -> Optional[_builtins.str]:
+        """
+        When set to send, send stream manifest so publishing point doesn't start until all streams start.
+        """
+        return pulumi.get(self, "stream_manifest_behavior")
+
+    @_builtins.property
+    @pulumi.getter(name="timestampOffset")
+    def timestamp_offset(self) -> Optional[_builtins.str]:
+        """
+        Timestamp offset for the event.  Only used if timestampOffsetMode is set to useConfiguredOffset.
+        """
+        return pulumi.get(self, "timestamp_offset")
+
+    @_builtins.property
+    @pulumi.getter(name="timestampOffsetMode")
+    def timestamp_offset_mode(self) -> Optional[_builtins.str]:
+        """
+        Type of timestamp date offset to use.
+        - useEventStartDate: Use the date the event was started as the offset
+        - useConfiguredOffset: Use an explicitly configured date as the offset
+        """
+        return pulumi.get(self, "timestamp_offset_mode")
+
+
+@pulumi.output_type
+class ChannelMsSmoothOutputSettings(dict):
+    """
+    Ms Smooth Output Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "h265PackagingType":
+            suggest = "h265_packaging_type"
+        elif key == "nameModifier":
+            suggest = "name_modifier"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelMsSmoothOutputSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelMsSmoothOutputSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelMsSmoothOutputSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 h265_packaging_type: Optional[_builtins.str] = None,
+                 name_modifier: Optional[_builtins.str] = None):
+        """
+        Ms Smooth Output Settings
+
+        :param _builtins.str h265_packaging_type: Only applicable when this output is referencing an H.265 video description.
+               Specifies whether MP4 segments should be packaged as HEV1 or HVC1.
+        :param _builtins.str name_modifier: String concatenated to the end of the destination filename.  Required for multiple outputs of the same type.
+        """
+        if h265_packaging_type is not None:
+            pulumi.set(__self__, "h265_packaging_type", h265_packaging_type)
+        if name_modifier is not None:
+            pulumi.set(__self__, "name_modifier", name_modifier)
+
+    @_builtins.property
+    @pulumi.getter(name="h265PackagingType")
+    def h265_packaging_type(self) -> Optional[_builtins.str]:
+        """
+        Only applicable when this output is referencing an H.265 video description.
+        Specifies whether MP4 segments should be packaged as HEV1 or HVC1.
+        """
+        return pulumi.get(self, "h265_packaging_type")
+
+    @_builtins.property
+    @pulumi.getter(name="nameModifier")
+    def name_modifier(self) -> Optional[_builtins.str]:
+        """
+        String concatenated to the end of the destination filename.  Required for multiple outputs of the same type.
+        """
+        return pulumi.get(self, "name_modifier")
+
+
+@pulumi.output_type
+class ChannelMulticastInputSettings(dict):
+    """
+    Multicast-specific input settings.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "sourceIpAddress":
+            suggest = "source_ip_address"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelMulticastInputSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelMulticastInputSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelMulticastInputSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 source_ip_address: Optional[_builtins.str] = None):
+        """
+        Multicast-specific input settings.
+
+        :param _builtins.str source_ip_address: Optionally, a source ip address to filter by for Source-specific Multicast (SSM)
+        """
+        if source_ip_address is not None:
+            pulumi.set(__self__, "source_ip_address", source_ip_address)
+
+    @_builtins.property
+    @pulumi.getter(name="sourceIpAddress")
+    def source_ip_address(self) -> Optional[_builtins.str]:
+        """
+        Optionally, a source ip address to filter by for Source-specific Multicast (SSM)
+        """
+        return pulumi.get(self, "source_ip_address")
+
+
+@pulumi.output_type
+class ChannelMultiplexContainerSettings(dict):
+    """
+    Multiplex Container Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "multiplexM2tsSettings":
+            suggest = "multiplex_m2ts_settings"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelMultiplexContainerSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelMultiplexContainerSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelMultiplexContainerSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 multiplex_m2ts_settings: Optional['outputs.ChannelMultiplexM2tsSettings'] = None):
+        """
+        Multiplex Container Settings
+
+        :param 'ChannelMultiplexM2tsSettings' multiplex_m2ts_settings: Multiplex M2ts Settings
+        """
+        if multiplex_m2ts_settings is not None:
+            pulumi.set(__self__, "multiplex_m2ts_settings", multiplex_m2ts_settings)
+
+    @_builtins.property
+    @pulumi.getter(name="multiplexM2tsSettings")
+    def multiplex_m2ts_settings(self) -> Optional['outputs.ChannelMultiplexM2tsSettings']:
+        """
+        Multiplex M2ts Settings
+        """
+        return pulumi.get(self, "multiplex_m2ts_settings")
+
+
+@pulumi.output_type
+class ChannelMultiplexGroupSettings(dict):
+    """
+    Multiplex Group Settings
+    """
+    def __init__(__self__):
+        """
+        Multiplex Group Settings
+        """
+        pass
+
+
+@pulumi.output_type
+class ChannelMultiplexM2tsSettings(dict):
+    """
+    Multiplex M2ts Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "absentInputAudioBehavior":
+            suggest = "absent_input_audio_behavior"
+        elif key == "audioBufferModel":
+            suggest = "audio_buffer_model"
+        elif key == "audioFramesPerPes":
+            suggest = "audio_frames_per_pes"
+        elif key == "audioStreamType":
+            suggest = "audio_stream_type"
+        elif key == "ccDescriptor":
+            suggest = "cc_descriptor"
+        elif key == "esRateInPes":
+            suggest = "es_rate_in_pes"
+        elif key == "nielsenId3Behavior":
+            suggest = "nielsen_id3_behavior"
+        elif key == "pcrControl":
+            suggest = "pcr_control"
+        elif key == "pcrPeriod":
+            suggest = "pcr_period"
+        elif key == "scte35Control":
+            suggest = "scte35_control"
+        elif key == "scte35PrerollPullupMilliseconds":
+            suggest = "scte35_preroll_pullup_milliseconds"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelMultiplexM2tsSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelMultiplexM2tsSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelMultiplexM2tsSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 absent_input_audio_behavior: Optional[_builtins.str] = None,
+                 arib: Optional[_builtins.str] = None,
+                 audio_buffer_model: Optional[_builtins.str] = None,
+                 audio_frames_per_pes: Optional[_builtins.int] = None,
+                 audio_stream_type: Optional[_builtins.str] = None,
+                 cc_descriptor: Optional[_builtins.str] = None,
+                 ebif: Optional[_builtins.str] = None,
+                 es_rate_in_pes: Optional[_builtins.str] = None,
+                 klv: Optional[_builtins.str] = None,
+                 nielsen_id3_behavior: Optional[_builtins.str] = None,
+                 pcr_control: Optional[_builtins.str] = None,
+                 pcr_period: Optional[_builtins.int] = None,
+                 scte35_control: Optional[_builtins.str] = None,
+                 scte35_preroll_pullup_milliseconds: Optional[_builtins.float] = None):
+        """
+        Multiplex M2ts Settings
+
+        :param _builtins.str absent_input_audio_behavior: When set to drop, output audio streams will be removed from the program if the selected input audio stream is removed from the input. This allows the output audio configuration to dynamically change based on input configuration. If this is set to encodeSilence, all output audio streams will output encoded silence when not connected to an active input stream.
+        :param _builtins.str arib: When set to enabled, uses ARIB-compliant field muxing and removes video descriptor.
+        :param _builtins.str audio_buffer_model: When set to dvb, uses DVB buffer model for Dolby Digital audio.  When set to atsc, the ATSC model is used.
+        :param _builtins.int audio_frames_per_pes: The number of audio frames to insert for each PES packet.
+        :param _builtins.str audio_stream_type: When set to atsc, uses stream type = 0x81 for AC3 and stream type = 0x87 for EAC3. When set to dvb, uses stream type = 0x06.
+        :param _builtins.str cc_descriptor: When set to enabled, generates captionServiceDescriptor in PMT.
+        :param _builtins.str ebif: If set to passthrough, passes any EBIF data from the input source to this output.
+        :param _builtins.str es_rate_in_pes: Include or exclude the ES Rate field in the PES header.
+        :param _builtins.str klv: If set to passthrough, passes any KLV data from the input source to this output.
+        :param _builtins.str nielsen_id3_behavior: If set to passthrough, Nielsen inaudible tones for media tracking will be detected in the input audio and an equivalent ID3 tag will be inserted in the output.
+        :param _builtins.str pcr_control: When set to pcrEveryPesPacket, a Program Clock Reference value is inserted for every Packetized Elementary Stream (PES) header. This parameter is effective only when the PCR PID is the same as the video or audio elementary stream.
+        :param _builtins.int pcr_period: Maximum time in milliseconds between Program Clock Reference (PCRs) inserted into the transport stream.
+        :param _builtins.str scte35_control: Optionally pass SCTE-35 signals from the input source to this output.
+        :param _builtins.float scte35_preroll_pullup_milliseconds: Defines the amount SCTE-35 preroll will be increased (in milliseconds) on the output. Preroll is the amount of time between the presence of a SCTE-35 indication in a transport stream and the PTS of the video frame it references. Zero means don't add pullup (it doesn't mean set the preroll to zero). Negative pullup is not supported, which means that you can't make the preroll shorter. Be aware that latency in the output will increase by the pullup amount.
+        """
+        if absent_input_audio_behavior is not None:
+            pulumi.set(__self__, "absent_input_audio_behavior", absent_input_audio_behavior)
+        if arib is not None:
+            pulumi.set(__self__, "arib", arib)
+        if audio_buffer_model is not None:
+            pulumi.set(__self__, "audio_buffer_model", audio_buffer_model)
+        if audio_frames_per_pes is not None:
+            pulumi.set(__self__, "audio_frames_per_pes", audio_frames_per_pes)
+        if audio_stream_type is not None:
+            pulumi.set(__self__, "audio_stream_type", audio_stream_type)
+        if cc_descriptor is not None:
+            pulumi.set(__self__, "cc_descriptor", cc_descriptor)
+        if ebif is not None:
+            pulumi.set(__self__, "ebif", ebif)
+        if es_rate_in_pes is not None:
+            pulumi.set(__self__, "es_rate_in_pes", es_rate_in_pes)
+        if klv is not None:
+            pulumi.set(__self__, "klv", klv)
+        if nielsen_id3_behavior is not None:
+            pulumi.set(__self__, "nielsen_id3_behavior", nielsen_id3_behavior)
+        if pcr_control is not None:
+            pulumi.set(__self__, "pcr_control", pcr_control)
+        if pcr_period is not None:
+            pulumi.set(__self__, "pcr_period", pcr_period)
+        if scte35_control is not None:
+            pulumi.set(__self__, "scte35_control", scte35_control)
+        if scte35_preroll_pullup_milliseconds is not None:
+            pulumi.set(__self__, "scte35_preroll_pullup_milliseconds", scte35_preroll_pullup_milliseconds)
+
+    @_builtins.property
+    @pulumi.getter(name="absentInputAudioBehavior")
+    def absent_input_audio_behavior(self) -> Optional[_builtins.str]:
+        """
+        When set to drop, output audio streams will be removed from the program if the selected input audio stream is removed from the input. This allows the output audio configuration to dynamically change based on input configuration. If this is set to encodeSilence, all output audio streams will output encoded silence when not connected to an active input stream.
+        """
+        return pulumi.get(self, "absent_input_audio_behavior")
+
+    @_builtins.property
+    @pulumi.getter
+    def arib(self) -> Optional[_builtins.str]:
+        """
+        When set to enabled, uses ARIB-compliant field muxing and removes video descriptor.
+        """
+        return pulumi.get(self, "arib")
+
+    @_builtins.property
+    @pulumi.getter(name="audioBufferModel")
+    def audio_buffer_model(self) -> Optional[_builtins.str]:
+        """
+        When set to dvb, uses DVB buffer model for Dolby Digital audio.  When set to atsc, the ATSC model is used.
+        """
+        return pulumi.get(self, "audio_buffer_model")
+
+    @_builtins.property
+    @pulumi.getter(name="audioFramesPerPes")
+    def audio_frames_per_pes(self) -> Optional[_builtins.int]:
+        """
+        The number of audio frames to insert for each PES packet.
+        """
+        return pulumi.get(self, "audio_frames_per_pes")
+
+    @_builtins.property
+    @pulumi.getter(name="audioStreamType")
+    def audio_stream_type(self) -> Optional[_builtins.str]:
+        """
+        When set to atsc, uses stream type = 0x81 for AC3 and stream type = 0x87 for EAC3. When set to dvb, uses stream type = 0x06.
+        """
+        return pulumi.get(self, "audio_stream_type")
+
+    @_builtins.property
+    @pulumi.getter(name="ccDescriptor")
+    def cc_descriptor(self) -> Optional[_builtins.str]:
+        """
+        When set to enabled, generates captionServiceDescriptor in PMT.
+        """
+        return pulumi.get(self, "cc_descriptor")
+
+    @_builtins.property
+    @pulumi.getter
+    def ebif(self) -> Optional[_builtins.str]:
+        """
+        If set to passthrough, passes any EBIF data from the input source to this output.
+        """
+        return pulumi.get(self, "ebif")
+
+    @_builtins.property
+    @pulumi.getter(name="esRateInPes")
+    def es_rate_in_pes(self) -> Optional[_builtins.str]:
+        """
+        Include or exclude the ES Rate field in the PES header.
+        """
+        return pulumi.get(self, "es_rate_in_pes")
+
+    @_builtins.property
+    @pulumi.getter
+    def klv(self) -> Optional[_builtins.str]:
+        """
+        If set to passthrough, passes any KLV data from the input source to this output.
+        """
+        return pulumi.get(self, "klv")
+
+    @_builtins.property
+    @pulumi.getter(name="nielsenId3Behavior")
+    def nielsen_id3_behavior(self) -> Optional[_builtins.str]:
+        """
+        If set to passthrough, Nielsen inaudible tones for media tracking will be detected in the input audio and an equivalent ID3 tag will be inserted in the output.
+        """
+        return pulumi.get(self, "nielsen_id3_behavior")
+
+    @_builtins.property
+    @pulumi.getter(name="pcrControl")
+    def pcr_control(self) -> Optional[_builtins.str]:
+        """
+        When set to pcrEveryPesPacket, a Program Clock Reference value is inserted for every Packetized Elementary Stream (PES) header. This parameter is effective only when the PCR PID is the same as the video or audio elementary stream.
+        """
+        return pulumi.get(self, "pcr_control")
+
+    @_builtins.property
+    @pulumi.getter(name="pcrPeriod")
+    def pcr_period(self) -> Optional[_builtins.int]:
+        """
+        Maximum time in milliseconds between Program Clock Reference (PCRs) inserted into the transport stream.
+        """
+        return pulumi.get(self, "pcr_period")
+
+    @_builtins.property
+    @pulumi.getter(name="scte35Control")
+    def scte35_control(self) -> Optional[_builtins.str]:
+        """
+        Optionally pass SCTE-35 signals from the input source to this output.
+        """
+        return pulumi.get(self, "scte35_control")
+
+    @_builtins.property
+    @pulumi.getter(name="scte35PrerollPullupMilliseconds")
+    def scte35_preroll_pullup_milliseconds(self) -> Optional[_builtins.float]:
+        """
+        Defines the amount SCTE-35 preroll will be increased (in milliseconds) on the output. Preroll is the amount of time between the presence of a SCTE-35 indication in a transport stream and the PTS of the video frame it references. Zero means don't add pullup (it doesn't mean set the preroll to zero). Negative pullup is not supported, which means that you can't make the preroll shorter. Be aware that latency in the output will increase by the pullup amount.
+        """
+        return pulumi.get(self, "scte35_preroll_pullup_milliseconds")
+
+
+@pulumi.output_type
+class ChannelMultiplexOutputSettings(dict):
+    """
+    Multiplex Output Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "containerSettings":
+            suggest = "container_settings"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelMultiplexOutputSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelMultiplexOutputSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelMultiplexOutputSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 container_settings: Optional['outputs.ChannelMultiplexContainerSettings'] = None,
+                 destination: Optional['outputs.ChannelOutputLocationRef'] = None):
+        """
+        Multiplex Output Settings
+
+        :param 'ChannelMultiplexContainerSettings' container_settings: Multiplex Container Settings
+        :param 'ChannelOutputLocationRef' destination: Destination is a Multiplex.
+        """
+        if container_settings is not None:
+            pulumi.set(__self__, "container_settings", container_settings)
+        if destination is not None:
+            pulumi.set(__self__, "destination", destination)
+
+    @_builtins.property
+    @pulumi.getter(name="containerSettings")
+    def container_settings(self) -> Optional['outputs.ChannelMultiplexContainerSettings']:
+        """
+        Multiplex Container Settings
+        """
+        return pulumi.get(self, "container_settings")
+
+    @_builtins.property
+    @pulumi.getter
+    def destination(self) -> Optional['outputs.ChannelOutputLocationRef']:
+        """
+        Destination is a Multiplex.
+        """
+        return pulumi.get(self, "destination")
+
+
+@pulumi.output_type
+class ChannelMultiplexProgramChannelDestinationSettings(dict):
+    """
+    Multiplex Program Input Destination Settings for outputting a Channel to a Multiplex
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "multiplexId":
+            suggest = "multiplex_id"
+        elif key == "programName":
+            suggest = "program_name"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelMultiplexProgramChannelDestinationSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelMultiplexProgramChannelDestinationSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelMultiplexProgramChannelDestinationSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 multiplex_id: Optional[_builtins.str] = None,
+                 program_name: Optional[_builtins.str] = None):
+        """
+        Multiplex Program Input Destination Settings for outputting a Channel to a Multiplex
+
+        :param _builtins.str multiplex_id: The ID of the Multiplex that the encoder is providing output to. You do not need to specify the individual inputs to the Multiplex; MediaLive will handle the connection of the two MediaLive pipelines to the two Multiplex instances.
+               The Multiplex must be in the same region as the Channel.
+        :param _builtins.str program_name: The program name of the Multiplex program that the encoder is providing output to.
+        """
+        if multiplex_id is not None:
+            pulumi.set(__self__, "multiplex_id", multiplex_id)
+        if program_name is not None:
+            pulumi.set(__self__, "program_name", program_name)
+
+    @_builtins.property
+    @pulumi.getter(name="multiplexId")
+    def multiplex_id(self) -> Optional[_builtins.str]:
+        """
+        The ID of the Multiplex that the encoder is providing output to. You do not need to specify the individual inputs to the Multiplex; MediaLive will handle the connection of the two MediaLive pipelines to the two Multiplex instances.
+        The Multiplex must be in the same region as the Channel.
+        """
+        return pulumi.get(self, "multiplex_id")
+
+    @_builtins.property
+    @pulumi.getter(name="programName")
+    def program_name(self) -> Optional[_builtins.str]:
+        """
+        The program name of the Multiplex program that the encoder is providing output to.
+        """
+        return pulumi.get(self, "program_name")
+
+
+@pulumi.output_type
+class ChannelNetworkInputSettings(dict):
+    """
+    Network source to transcode. Must be accessible to the Elemental Live node that is running the live event through a network connection.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "hlsInputSettings":
+            suggest = "hls_input_settings"
+        elif key == "multicastInputSettings":
+            suggest = "multicast_input_settings"
+        elif key == "serverValidation":
+            suggest = "server_validation"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelNetworkInputSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelNetworkInputSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelNetworkInputSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 hls_input_settings: Optional['outputs.ChannelHlsInputSettings'] = None,
+                 multicast_input_settings: Optional['outputs.ChannelMulticastInputSettings'] = None,
+                 server_validation: Optional[_builtins.str] = None):
+        """
+        Network source to transcode. Must be accessible to the Elemental Live node that is running the live event through a network connection.
+
+        :param 'ChannelHlsInputSettings' hls_input_settings: Specifies HLS input settings when the uri is for a HLS manifest.
+        :param 'ChannelMulticastInputSettings' multicast_input_settings: Specifies multicast input settings when the uri is for a multicast event.
+        :param _builtins.str server_validation: Check HTTPS server certificates. When set to checkCryptographyOnly, cryptography in the certificate will be checked, but not the server's name. Certain subdomains (notably S3 buckets that use dots in the bucket name) do not strictly match the corresponding certificate's wildcard pattern and would otherwise cause the event to error. This setting is ignored for protocols that do not use https.
+        """
+        if hls_input_settings is not None:
+            pulumi.set(__self__, "hls_input_settings", hls_input_settings)
+        if multicast_input_settings is not None:
+            pulumi.set(__self__, "multicast_input_settings", multicast_input_settings)
+        if server_validation is not None:
+            pulumi.set(__self__, "server_validation", server_validation)
+
+    @_builtins.property
+    @pulumi.getter(name="hlsInputSettings")
+    def hls_input_settings(self) -> Optional['outputs.ChannelHlsInputSettings']:
+        """
+        Specifies HLS input settings when the uri is for a HLS manifest.
+        """
+        return pulumi.get(self, "hls_input_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="multicastInputSettings")
+    def multicast_input_settings(self) -> Optional['outputs.ChannelMulticastInputSettings']:
+        """
+        Specifies multicast input settings when the uri is for a multicast event.
+        """
+        return pulumi.get(self, "multicast_input_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="serverValidation")
+    def server_validation(self) -> Optional[_builtins.str]:
+        """
+        Check HTTPS server certificates. When set to checkCryptographyOnly, cryptography in the certificate will be checked, but not the server's name. Certain subdomains (notably S3 buckets that use dots in the bucket name) do not strictly match the corresponding certificate's wildcard pattern and would otherwise cause the event to error. This setting is ignored for protocols that do not use https.
+        """
+        return pulumi.get(self, "server_validation")
+
+
+@pulumi.output_type
+class ChannelNielsenCbet(dict):
+    """
+    Nielsen CBET
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "cbetCheckDigitString":
+            suggest = "cbet_check_digit_string"
+        elif key == "cbetStepaside":
+            suggest = "cbet_stepaside"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelNielsenCbet. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelNielsenCbet.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelNielsenCbet.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 cbet_check_digit_string: Optional[_builtins.str] = None,
+                 cbet_stepaside: Optional[_builtins.str] = None,
+                 csid: Optional[_builtins.str] = None):
+        """
+        Nielsen CBET
+
+        :param _builtins.str cbet_check_digit_string: Enter the CBET check digits to use in the watermark.
+        :param _builtins.str cbet_stepaside: Determines the method of CBET insertion mode when prior encoding is detected on the same layer.
+        :param _builtins.str csid: Enter the CBET Source ID (CSID) to use in the watermark
+        """
+        if cbet_check_digit_string is not None:
+            pulumi.set(__self__, "cbet_check_digit_string", cbet_check_digit_string)
+        if cbet_stepaside is not None:
+            pulumi.set(__self__, "cbet_stepaside", cbet_stepaside)
+        if csid is not None:
+            pulumi.set(__self__, "csid", csid)
+
+    @_builtins.property
+    @pulumi.getter(name="cbetCheckDigitString")
+    def cbet_check_digit_string(self) -> Optional[_builtins.str]:
+        """
+        Enter the CBET check digits to use in the watermark.
+        """
+        return pulumi.get(self, "cbet_check_digit_string")
+
+    @_builtins.property
+    @pulumi.getter(name="cbetStepaside")
+    def cbet_stepaside(self) -> Optional[_builtins.str]:
+        """
+        Determines the method of CBET insertion mode when prior encoding is detected on the same layer.
+        """
+        return pulumi.get(self, "cbet_stepaside")
+
+    @_builtins.property
+    @pulumi.getter
+    def csid(self) -> Optional[_builtins.str]:
+        """
+        Enter the CBET Source ID (CSID) to use in the watermark
+        """
+        return pulumi.get(self, "csid")
+
+
+@pulumi.output_type
+class ChannelNielsenConfiguration(dict):
+    """
+    Nielsen Configuration
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "distributorId":
+            suggest = "distributor_id"
+        elif key == "nielsenPcmToId3Tagging":
+            suggest = "nielsen_pcm_to_id3_tagging"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelNielsenConfiguration. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelNielsenConfiguration.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelNielsenConfiguration.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 distributor_id: Optional[_builtins.str] = None,
+                 nielsen_pcm_to_id3_tagging: Optional[_builtins.str] = None):
+        """
+        Nielsen Configuration
+
+        :param _builtins.str distributor_id: Enter the Distributor ID assigned to your organization by Nielsen.
+        :param _builtins.str nielsen_pcm_to_id3_tagging: Enables Nielsen PCM to ID3 tagging
+        """
+        if distributor_id is not None:
+            pulumi.set(__self__, "distributor_id", distributor_id)
+        if nielsen_pcm_to_id3_tagging is not None:
+            pulumi.set(__self__, "nielsen_pcm_to_id3_tagging", nielsen_pcm_to_id3_tagging)
+
+    @_builtins.property
+    @pulumi.getter(name="distributorId")
+    def distributor_id(self) -> Optional[_builtins.str]:
+        """
+        Enter the Distributor ID assigned to your organization by Nielsen.
+        """
+        return pulumi.get(self, "distributor_id")
+
+    @_builtins.property
+    @pulumi.getter(name="nielsenPcmToId3Tagging")
+    def nielsen_pcm_to_id3_tagging(self) -> Optional[_builtins.str]:
+        """
+        Enables Nielsen PCM to ID3 tagging
+        """
+        return pulumi.get(self, "nielsen_pcm_to_id3_tagging")
+
+
+@pulumi.output_type
+class ChannelNielsenNaesIiNw(dict):
+    """
+    Nielsen Naes Ii Nw
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "checkDigitString":
+            suggest = "check_digit_string"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelNielsenNaesIiNw. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelNielsenNaesIiNw.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelNielsenNaesIiNw.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 check_digit_string: Optional[_builtins.str] = None,
+                 sid: Optional[_builtins.float] = None,
+                 timezone: Optional[_builtins.str] = None):
+        """
+        Nielsen Naes Ii Nw
+
+        :param _builtins.str check_digit_string: Enter the check digit string for the watermark
+        :param _builtins.float sid: Enter the Nielsen Source ID (SID) to include in the watermark
+        :param _builtins.str timezone: Choose the timezone for the time stamps in the watermark. If not provided,
+               the timestamps will be in Coordinated Universal Time (UTC)
+        """
+        if check_digit_string is not None:
+            pulumi.set(__self__, "check_digit_string", check_digit_string)
+        if sid is not None:
+            pulumi.set(__self__, "sid", sid)
+        if timezone is not None:
+            pulumi.set(__self__, "timezone", timezone)
+
+    @_builtins.property
+    @pulumi.getter(name="checkDigitString")
+    def check_digit_string(self) -> Optional[_builtins.str]:
+        """
+        Enter the check digit string for the watermark
+        """
+        return pulumi.get(self, "check_digit_string")
+
+    @_builtins.property
+    @pulumi.getter
+    def sid(self) -> Optional[_builtins.float]:
+        """
+        Enter the Nielsen Source ID (SID) to include in the watermark
+        """
+        return pulumi.get(self, "sid")
+
+    @_builtins.property
+    @pulumi.getter
+    def timezone(self) -> Optional[_builtins.str]:
+        """
+        Choose the timezone for the time stamps in the watermark. If not provided,
+        the timestamps will be in Coordinated Universal Time (UTC)
+        """
+        return pulumi.get(self, "timezone")
+
+
+@pulumi.output_type
+class ChannelNielsenNwOnly(dict):
+    """
+    Nielsen Nw Only
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "checkDigitString":
+            suggest = "check_digit_string"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelNielsenNwOnly. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelNielsenNwOnly.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelNielsenNwOnly.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 check_digit_string: Optional[_builtins.str] = None,
+                 sid: Optional[_builtins.float] = None,
+                 timezone: Optional[_builtins.str] = None):
+        """
+        Nielsen Nw Only
+
+        :param _builtins.str check_digit_string: Enter the check digit string for the watermark
+        :param _builtins.float sid: Enter the Nielsen Source ID (SID) to include in the watermark
+        :param _builtins.str timezone: Choose the timezone for the time stamps in the watermark. If not provided,
+               the timestamps will be in Coordinated Universal Time (UTC)
+        """
+        if check_digit_string is not None:
+            pulumi.set(__self__, "check_digit_string", check_digit_string)
+        if sid is not None:
+            pulumi.set(__self__, "sid", sid)
+        if timezone is not None:
+            pulumi.set(__self__, "timezone", timezone)
+
+    @_builtins.property
+    @pulumi.getter(name="checkDigitString")
+    def check_digit_string(self) -> Optional[_builtins.str]:
+        """
+        Enter the check digit string for the watermark
+        """
+        return pulumi.get(self, "check_digit_string")
+
+    @_builtins.property
+    @pulumi.getter
+    def sid(self) -> Optional[_builtins.float]:
+        """
+        Enter the Nielsen Source ID (SID) to include in the watermark
+        """
+        return pulumi.get(self, "sid")
+
+    @_builtins.property
+    @pulumi.getter
+    def timezone(self) -> Optional[_builtins.str]:
+        """
+        Choose the timezone for the time stamps in the watermark. If not provided,
+        the timestamps will be in Coordinated Universal Time (UTC)
+        """
+        return pulumi.get(self, "timezone")
+
+
+@pulumi.output_type
+class ChannelNielsenWatermarksSettings(dict):
+    """
+    Nielsen Watermarks Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "nielsenCbetSettings":
+            suggest = "nielsen_cbet_settings"
+        elif key == "nielsenDistributionType":
+            suggest = "nielsen_distribution_type"
+        elif key == "nielsenNaesIiNwSettings":
+            suggest = "nielsen_naes_ii_nw_settings"
+        elif key == "nielsenNwOnlySettings":
+            suggest = "nielsen_nw_only_settings"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelNielsenWatermarksSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelNielsenWatermarksSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelNielsenWatermarksSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 nielsen_cbet_settings: Optional['outputs.ChannelNielsenCbet'] = None,
+                 nielsen_distribution_type: Optional[_builtins.str] = None,
+                 nielsen_naes_ii_nw_settings: Optional['outputs.ChannelNielsenNaesIiNw'] = None,
+                 nielsen_nw_only_settings: Optional['outputs.ChannelNielsenNwOnly'] = None):
+        """
+        Nielsen Watermarks Settings
+
+        :param 'ChannelNielsenCbet' nielsen_cbet_settings: Complete these fields only if you want to insert watermarks of type Nielsen CBET
+        :param _builtins.str nielsen_distribution_type: Choose the distribution types that you want to assign to the watermarks:
+               - PROGRAM_CONTENT
+               - FINAL_DISTRIBUTOR
+        :param 'ChannelNielsenNaesIiNw' nielsen_naes_ii_nw_settings: Complete these fields only if you want to insert watermarks of type Nielsen NAES II (N2) and Nielsen NAES VI (NW).
+        :param 'ChannelNielsenNwOnly' nielsen_nw_only_settings: Complete these fields only if you want to insert watermarks of type Nielsen NAES VI (NW) only,
+               without inserting NAES II (N2) watermarks.
+        """
+        if nielsen_cbet_settings is not None:
+            pulumi.set(__self__, "nielsen_cbet_settings", nielsen_cbet_settings)
+        if nielsen_distribution_type is not None:
+            pulumi.set(__self__, "nielsen_distribution_type", nielsen_distribution_type)
+        if nielsen_naes_ii_nw_settings is not None:
+            pulumi.set(__self__, "nielsen_naes_ii_nw_settings", nielsen_naes_ii_nw_settings)
+        if nielsen_nw_only_settings is not None:
+            pulumi.set(__self__, "nielsen_nw_only_settings", nielsen_nw_only_settings)
+
+    @_builtins.property
+    @pulumi.getter(name="nielsenCbetSettings")
+    def nielsen_cbet_settings(self) -> Optional['outputs.ChannelNielsenCbet']:
+        """
+        Complete these fields only if you want to insert watermarks of type Nielsen CBET
+        """
+        return pulumi.get(self, "nielsen_cbet_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="nielsenDistributionType")
+    def nielsen_distribution_type(self) -> Optional[_builtins.str]:
+        """
+        Choose the distribution types that you want to assign to the watermarks:
+        - PROGRAM_CONTENT
+        - FINAL_DISTRIBUTOR
+        """
+        return pulumi.get(self, "nielsen_distribution_type")
+
+    @_builtins.property
+    @pulumi.getter(name="nielsenNaesIiNwSettings")
+    def nielsen_naes_ii_nw_settings(self) -> Optional['outputs.ChannelNielsenNaesIiNw']:
+        """
+        Complete these fields only if you want to insert watermarks of type Nielsen NAES II (N2) and Nielsen NAES VI (NW).
+        """
+        return pulumi.get(self, "nielsen_naes_ii_nw_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="nielsenNwOnlySettings")
+    def nielsen_nw_only_settings(self) -> Optional['outputs.ChannelNielsenNwOnly']:
+        """
+        Complete these fields only if you want to insert watermarks of type Nielsen NAES VI (NW) only,
+        without inserting NAES II (N2) watermarks.
+        """
+        return pulumi.get(self, "nielsen_nw_only_settings")
+
+
+@pulumi.output_type
+class ChannelNoneFilterSettings(dict):
+    """
+    Explicitly disables the video filter. MediaLive never overrides this setting with an automatic filter. This setting has no configurable properties.
+    """
+    def __init__(__self__):
+        """
+        Explicitly disables the video filter. MediaLive never overrides this setting with an automatic filter. This setting has no configurable properties.
+        """
+        pass
+
+
+@pulumi.output_type
+class ChannelOutput(dict):
+    """
+    Output settings. There can be multiple outputs within a group.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "audioDescriptionNames":
+            suggest = "audio_description_names"
+        elif key == "captionDescriptionNames":
+            suggest = "caption_description_names"
+        elif key == "outputName":
+            suggest = "output_name"
+        elif key == "outputSettings":
+            suggest = "output_settings"
+        elif key == "videoDescriptionName":
+            suggest = "video_description_name"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelOutput. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelOutput.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelOutput.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 audio_description_names: Optional[Sequence[_builtins.str]] = None,
+                 caption_description_names: Optional[Sequence[_builtins.str]] = None,
+                 output_name: Optional[_builtins.str] = None,
+                 output_settings: Optional['outputs.ChannelOutputSettings'] = None,
+                 video_description_name: Optional[_builtins.str] = None):
+        """
+        Output settings. There can be multiple outputs within a group.
+
+        :param Sequence[_builtins.str] audio_description_names: The names of the AudioDescriptions used as audio sources for this output.
+        :param Sequence[_builtins.str] caption_description_names: The names of the CaptionDescriptions used as caption sources for this output.
+        :param _builtins.str output_name: The name used to identify an output.
+        :param 'ChannelOutputSettings' output_settings: Output type-specific settings.
+        :param _builtins.str video_description_name: The name of the VideoDescription used as the source for this output.
+        """
+        if audio_description_names is not None:
+            pulumi.set(__self__, "audio_description_names", audio_description_names)
+        if caption_description_names is not None:
+            pulumi.set(__self__, "caption_description_names", caption_description_names)
+        if output_name is not None:
+            pulumi.set(__self__, "output_name", output_name)
+        if output_settings is not None:
+            pulumi.set(__self__, "output_settings", output_settings)
+        if video_description_name is not None:
+            pulumi.set(__self__, "video_description_name", video_description_name)
+
+    @_builtins.property
+    @pulumi.getter(name="audioDescriptionNames")
+    def audio_description_names(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        The names of the AudioDescriptions used as audio sources for this output.
+        """
+        return pulumi.get(self, "audio_description_names")
+
+    @_builtins.property
+    @pulumi.getter(name="captionDescriptionNames")
+    def caption_description_names(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        The names of the CaptionDescriptions used as caption sources for this output.
+        """
+        return pulumi.get(self, "caption_description_names")
+
+    @_builtins.property
+    @pulumi.getter(name="outputName")
+    def output_name(self) -> Optional[_builtins.str]:
+        """
+        The name used to identify an output.
+        """
+        return pulumi.get(self, "output_name")
+
+    @_builtins.property
+    @pulumi.getter(name="outputSettings")
+    def output_settings(self) -> Optional['outputs.ChannelOutputSettings']:
+        """
+        Output type-specific settings.
+        """
+        return pulumi.get(self, "output_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="videoDescriptionName")
+    def video_description_name(self) -> Optional[_builtins.str]:
+        """
+        The name of the VideoDescription used as the source for this output.
+        """
+        return pulumi.get(self, "video_description_name")
+
+
+@pulumi.output_type
+class ChannelOutputDestination(dict):
+    """
+    Placeholder documentation for OutputDestination
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "logicalInterfaceNames":
+            suggest = "logical_interface_names"
+        elif key == "mediaConnectRouterSettings":
+            suggest = "media_connect_router_settings"
+        elif key == "mediaPackageSettings":
+            suggest = "media_package_settings"
+        elif key == "multiplexSettings":
+            suggest = "multiplex_settings"
+        elif key == "srtSettings":
+            suggest = "srt_settings"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelOutputDestination. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelOutputDestination.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelOutputDestination.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 id: Optional[_builtins.str] = None,
+                 logical_interface_names: Optional[Sequence[_builtins.str]] = None,
+                 media_connect_router_settings: Optional[Sequence['outputs.ChannelMediaConnectRouterOutputDestinationSettings']] = None,
+                 media_package_settings: Optional[Sequence['outputs.ChannelMediaPackageOutputDestinationSettings']] = None,
+                 multiplex_settings: Optional['outputs.ChannelMultiplexProgramChannelDestinationSettings'] = None,
+                 settings: Optional[Sequence['outputs.ChannelOutputDestinationSettings']] = None,
+                 srt_settings: Optional[Sequence['outputs.ChannelSrtOutputDestinationSettings']] = None):
+        """
+        Placeholder documentation for OutputDestination
+
+        :param _builtins.str id: User-specified id. This is used in an output group or an output.
+        :param Sequence[_builtins.str] logical_interface_names: Optional assignment of an output to a logical interface on the Node. Only applies to on premises channels.
+        :param Sequence['ChannelMediaConnectRouterOutputDestinationSettings'] media_connect_router_settings: Destination settings for a MediaConnect Router output; one destination for each redundant encoder.
+        :param Sequence['ChannelMediaPackageOutputDestinationSettings'] media_package_settings: Destination settings for a MediaPackage output; one destination for both encoders.
+        :param 'ChannelMultiplexProgramChannelDestinationSettings' multiplex_settings: Destination settings for a Multiplex output; one destination for both encoders.
+        :param Sequence['ChannelOutputDestinationSettings'] settings: Destination settings for a standard output; one destination for each redundant encoder.
+        :param Sequence['ChannelSrtOutputDestinationSettings'] srt_settings: SRT settings for an SRT output; one destination for each redundant encoder.
+        """
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+        if logical_interface_names is not None:
+            pulumi.set(__self__, "logical_interface_names", logical_interface_names)
+        if media_connect_router_settings is not None:
+            pulumi.set(__self__, "media_connect_router_settings", media_connect_router_settings)
+        if media_package_settings is not None:
+            pulumi.set(__self__, "media_package_settings", media_package_settings)
+        if multiplex_settings is not None:
+            pulumi.set(__self__, "multiplex_settings", multiplex_settings)
+        if settings is not None:
+            pulumi.set(__self__, "settings", settings)
+        if srt_settings is not None:
+            pulumi.set(__self__, "srt_settings", srt_settings)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> Optional[_builtins.str]:
+        """
+        User-specified id. This is used in an output group or an output.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="logicalInterfaceNames")
+    def logical_interface_names(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Optional assignment of an output to a logical interface on the Node. Only applies to on premises channels.
+        """
+        return pulumi.get(self, "logical_interface_names")
+
+    @_builtins.property
+    @pulumi.getter(name="mediaConnectRouterSettings")
+    def media_connect_router_settings(self) -> Optional[Sequence['outputs.ChannelMediaConnectRouterOutputDestinationSettings']]:
+        """
+        Destination settings for a MediaConnect Router output; one destination for each redundant encoder.
+        """
+        return pulumi.get(self, "media_connect_router_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="mediaPackageSettings")
+    def media_package_settings(self) -> Optional[Sequence['outputs.ChannelMediaPackageOutputDestinationSettings']]:
+        """
+        Destination settings for a MediaPackage output; one destination for both encoders.
+        """
+        return pulumi.get(self, "media_package_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="multiplexSettings")
+    def multiplex_settings(self) -> Optional['outputs.ChannelMultiplexProgramChannelDestinationSettings']:
+        """
+        Destination settings for a Multiplex output; one destination for both encoders.
+        """
+        return pulumi.get(self, "multiplex_settings")
+
+    @_builtins.property
+    @pulumi.getter
+    def settings(self) -> Optional[Sequence['outputs.ChannelOutputDestinationSettings']]:
+        """
+        Destination settings for a standard output; one destination for each redundant encoder.
+        """
+        return pulumi.get(self, "settings")
+
+    @_builtins.property
+    @pulumi.getter(name="srtSettings")
+    def srt_settings(self) -> Optional[Sequence['outputs.ChannelSrtOutputDestinationSettings']]:
+        """
+        SRT settings for an SRT output; one destination for each redundant encoder.
+        """
+        return pulumi.get(self, "srt_settings")
+
+
+@pulumi.output_type
+class ChannelOutputDestinationSettings(dict):
+    """
+    Placeholder documentation for OutputDestinationSettings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "passwordParam":
+            suggest = "password_param"
+        elif key == "streamName":
+            suggest = "stream_name"
+        elif key == "virtualSourceAddress":
+            suggest = "virtual_source_address"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelOutputDestinationSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelOutputDestinationSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelOutputDestinationSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 password_param: Optional[_builtins.str] = None,
+                 stream_name: Optional[_builtins.str] = None,
+                 url: Optional[_builtins.str] = None,
+                 username: Optional[_builtins.str] = None,
+                 virtual_source_address: Optional[_builtins.str] = None):
+        """
+        Placeholder documentation for OutputDestinationSettings
+
+        :param _builtins.str password_param: key used to extract the password from EC2 Parameter store
+        :param _builtins.str stream_name: Stream name for RTMP destinations (URLs of type rtmp://)
+        :param _builtins.str url: A URL specifying a destination
+        :param _builtins.str username: username for destination
+        :param _builtins.str virtual_source_address: Specifies the source IP address for outbound multicast packets.
+        """
+        if password_param is not None:
+            pulumi.set(__self__, "password_param", password_param)
+        if stream_name is not None:
+            pulumi.set(__self__, "stream_name", stream_name)
+        if url is not None:
+            pulumi.set(__self__, "url", url)
+        if username is not None:
+            pulumi.set(__self__, "username", username)
+        if virtual_source_address is not None:
+            pulumi.set(__self__, "virtual_source_address", virtual_source_address)
+
+    @_builtins.property
+    @pulumi.getter(name="passwordParam")
+    def password_param(self) -> Optional[_builtins.str]:
+        """
+        key used to extract the password from EC2 Parameter store
+        """
+        return pulumi.get(self, "password_param")
+
+    @_builtins.property
+    @pulumi.getter(name="streamName")
+    def stream_name(self) -> Optional[_builtins.str]:
+        """
+        Stream name for RTMP destinations (URLs of type rtmp://)
+        """
+        return pulumi.get(self, "stream_name")
+
+    @_builtins.property
+    @pulumi.getter
+    def url(self) -> Optional[_builtins.str]:
+        """
+        A URL specifying a destination
+        """
+        return pulumi.get(self, "url")
+
+    @_builtins.property
+    @pulumi.getter
+    def username(self) -> Optional[_builtins.str]:
+        """
+        username for destination
+        """
+        return pulumi.get(self, "username")
+
+    @_builtins.property
+    @pulumi.getter(name="virtualSourceAddress")
+    def virtual_source_address(self) -> Optional[_builtins.str]:
+        """
+        Specifies the source IP address for outbound multicast packets.
+        """
+        return pulumi.get(self, "virtual_source_address")
+
+
+@pulumi.output_type
+class ChannelOutputGroup(dict):
+    """
+    Output groups for this Live Event. Output groups contain information about where streams should be distributed.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "outputGroupSettings":
+            suggest = "output_group_settings"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelOutputGroup. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelOutputGroup.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelOutputGroup.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 name: Optional[_builtins.str] = None,
+                 output_group_settings: Optional['outputs.ChannelOutputGroupSettings'] = None,
+                 outputs: Optional[Sequence['outputs.ChannelOutput']] = None):
+        """
+        Output groups for this Live Event. Output groups contain information about where streams should be distributed.
+
+        :param _builtins.str name: Custom output group name optionally defined by the user.
+        :param 'ChannelOutputGroupSettings' output_group_settings: Settings associated with the output group.
+        :param Sequence['ChannelOutput'] outputs: Placeholder documentation for __listOfOutput
+        """
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if output_group_settings is not None:
+            pulumi.set(__self__, "output_group_settings", output_group_settings)
+        if outputs is not None:
+            pulumi.set(__self__, "outputs", outputs)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        Custom output group name optionally defined by the user.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="outputGroupSettings")
+    def output_group_settings(self) -> Optional['outputs.ChannelOutputGroupSettings']:
+        """
+        Settings associated with the output group.
+        """
+        return pulumi.get(self, "output_group_settings")
+
+    @_builtins.property
+    @pulumi.getter
+    def outputs(self) -> Optional[Sequence['outputs.ChannelOutput']]:
+        """
+        Placeholder documentation for __listOfOutput
+        """
+        return pulumi.get(self, "outputs")
+
+
+@pulumi.output_type
+class ChannelOutputGroupSettings(dict):
+    """
+    Output Group Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "archiveGroupSettings":
+            suggest = "archive_group_settings"
+        elif key == "cmafIngestGroupSettings":
+            suggest = "cmaf_ingest_group_settings"
+        elif key == "frameCaptureGroupSettings":
+            suggest = "frame_capture_group_settings"
+        elif key == "hlsGroupSettings":
+            suggest = "hls_group_settings"
+        elif key == "mediaConnectRouterGroupSettings":
+            suggest = "media_connect_router_group_settings"
+        elif key == "mediaPackageGroupSettings":
+            suggest = "media_package_group_settings"
+        elif key == "msSmoothGroupSettings":
+            suggest = "ms_smooth_group_settings"
+        elif key == "multiplexGroupSettings":
+            suggest = "multiplex_group_settings"
+        elif key == "rtmpGroupSettings":
+            suggest = "rtmp_group_settings"
+        elif key == "srtGroupSettings":
+            suggest = "srt_group_settings"
+        elif key == "udpGroupSettings":
+            suggest = "udp_group_settings"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelOutputGroupSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelOutputGroupSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelOutputGroupSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 archive_group_settings: Optional['outputs.ChannelArchiveGroupSettings'] = None,
+                 cmaf_ingest_group_settings: Optional['outputs.ChannelCmafIngestGroupSettings'] = None,
+                 frame_capture_group_settings: Optional['outputs.ChannelFrameCaptureGroupSettings'] = None,
+                 hls_group_settings: Optional['outputs.ChannelHlsGroupSettings'] = None,
+                 media_connect_router_group_settings: Optional['outputs.ChannelMediaConnectRouterGroupSettings'] = None,
+                 media_package_group_settings: Optional['outputs.ChannelMediaPackageGroupSettings'] = None,
+                 ms_smooth_group_settings: Optional['outputs.ChannelMsSmoothGroupSettings'] = None,
+                 multiplex_group_settings: Optional['outputs.ChannelMultiplexGroupSettings'] = None,
+                 rtmp_group_settings: Optional['outputs.ChannelRtmpGroupSettings'] = None,
+                 srt_group_settings: Optional['outputs.ChannelSrtGroupSettings'] = None,
+                 udp_group_settings: Optional['outputs.ChannelUdpGroupSettings'] = None):
+        """
+        Output Group Settings
+
+        :param 'ChannelArchiveGroupSettings' archive_group_settings: Archive Group Settings
+        :param 'ChannelCmafIngestGroupSettings' cmaf_ingest_group_settings: Cmaf Ingest Group Settings
+        :param 'ChannelFrameCaptureGroupSettings' frame_capture_group_settings: Frame Capture Group Settings
+        :param 'ChannelHlsGroupSettings' hls_group_settings: Hls Group Settings
+        :param 'ChannelMediaConnectRouterGroupSettings' media_connect_router_group_settings: Media Connect Router Group Settings
+        :param 'ChannelMediaPackageGroupSettings' media_package_group_settings: Media Package Group Settings
+        :param 'ChannelMsSmoothGroupSettings' ms_smooth_group_settings: Ms Smooth Group Settings
+        :param 'ChannelMultiplexGroupSettings' multiplex_group_settings: Multiplex Group Settings
+        :param 'ChannelRtmpGroupSettings' rtmp_group_settings: Rtmp Group Settings
+        :param 'ChannelSrtGroupSettings' srt_group_settings: Srt Group Settings
+        :param 'ChannelUdpGroupSettings' udp_group_settings: Udp Group Settings
+        """
+        if archive_group_settings is not None:
+            pulumi.set(__self__, "archive_group_settings", archive_group_settings)
+        if cmaf_ingest_group_settings is not None:
+            pulumi.set(__self__, "cmaf_ingest_group_settings", cmaf_ingest_group_settings)
+        if frame_capture_group_settings is not None:
+            pulumi.set(__self__, "frame_capture_group_settings", frame_capture_group_settings)
+        if hls_group_settings is not None:
+            pulumi.set(__self__, "hls_group_settings", hls_group_settings)
+        if media_connect_router_group_settings is not None:
+            pulumi.set(__self__, "media_connect_router_group_settings", media_connect_router_group_settings)
+        if media_package_group_settings is not None:
+            pulumi.set(__self__, "media_package_group_settings", media_package_group_settings)
+        if ms_smooth_group_settings is not None:
+            pulumi.set(__self__, "ms_smooth_group_settings", ms_smooth_group_settings)
+        if multiplex_group_settings is not None:
+            pulumi.set(__self__, "multiplex_group_settings", multiplex_group_settings)
+        if rtmp_group_settings is not None:
+            pulumi.set(__self__, "rtmp_group_settings", rtmp_group_settings)
+        if srt_group_settings is not None:
+            pulumi.set(__self__, "srt_group_settings", srt_group_settings)
+        if udp_group_settings is not None:
+            pulumi.set(__self__, "udp_group_settings", udp_group_settings)
+
+    @_builtins.property
+    @pulumi.getter(name="archiveGroupSettings")
+    def archive_group_settings(self) -> Optional['outputs.ChannelArchiveGroupSettings']:
+        """
+        Archive Group Settings
+        """
+        return pulumi.get(self, "archive_group_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="cmafIngestGroupSettings")
+    def cmaf_ingest_group_settings(self) -> Optional['outputs.ChannelCmafIngestGroupSettings']:
+        """
+        Cmaf Ingest Group Settings
+        """
+        return pulumi.get(self, "cmaf_ingest_group_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="frameCaptureGroupSettings")
+    def frame_capture_group_settings(self) -> Optional['outputs.ChannelFrameCaptureGroupSettings']:
+        """
+        Frame Capture Group Settings
+        """
+        return pulumi.get(self, "frame_capture_group_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="hlsGroupSettings")
+    def hls_group_settings(self) -> Optional['outputs.ChannelHlsGroupSettings']:
+        """
+        Hls Group Settings
+        """
+        return pulumi.get(self, "hls_group_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="mediaConnectRouterGroupSettings")
+    def media_connect_router_group_settings(self) -> Optional['outputs.ChannelMediaConnectRouterGroupSettings']:
+        """
+        Media Connect Router Group Settings
+        """
+        return pulumi.get(self, "media_connect_router_group_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="mediaPackageGroupSettings")
+    def media_package_group_settings(self) -> Optional['outputs.ChannelMediaPackageGroupSettings']:
+        """
+        Media Package Group Settings
+        """
+        return pulumi.get(self, "media_package_group_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="msSmoothGroupSettings")
+    def ms_smooth_group_settings(self) -> Optional['outputs.ChannelMsSmoothGroupSettings']:
+        """
+        Ms Smooth Group Settings
+        """
+        return pulumi.get(self, "ms_smooth_group_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="multiplexGroupSettings")
+    def multiplex_group_settings(self) -> Optional['outputs.ChannelMultiplexGroupSettings']:
+        """
+        Multiplex Group Settings
+        """
+        return pulumi.get(self, "multiplex_group_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="rtmpGroupSettings")
+    def rtmp_group_settings(self) -> Optional['outputs.ChannelRtmpGroupSettings']:
+        """
+        Rtmp Group Settings
+        """
+        return pulumi.get(self, "rtmp_group_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="srtGroupSettings")
+    def srt_group_settings(self) -> Optional['outputs.ChannelSrtGroupSettings']:
+        """
+        Srt Group Settings
+        """
+        return pulumi.get(self, "srt_group_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="udpGroupSettings")
+    def udp_group_settings(self) -> Optional['outputs.ChannelUdpGroupSettings']:
+        """
+        Udp Group Settings
+        """
+        return pulumi.get(self, "udp_group_settings")
+
+
+@pulumi.output_type
+class ChannelOutputLocationRef(dict):
+    """
+    Reference to an OutputDestination ID defined in the channel
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "destinationRefId":
+            suggest = "destination_ref_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelOutputLocationRef. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelOutputLocationRef.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelOutputLocationRef.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 destination_ref_id: Optional[_builtins.str] = None):
+        """
+        Reference to an OutputDestination ID defined in the channel
+
+        :param _builtins.str destination_ref_id: Placeholder documentation for __string
+        """
+        if destination_ref_id is not None:
+            pulumi.set(__self__, "destination_ref_id", destination_ref_id)
+
+    @_builtins.property
+    @pulumi.getter(name="destinationRefId")
+    def destination_ref_id(self) -> Optional[_builtins.str]:
+        """
+        Placeholder documentation for __string
+        """
+        return pulumi.get(self, "destination_ref_id")
+
+
+@pulumi.output_type
+class ChannelOutputLockingSettings(dict):
+    """
+    Output Locking Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "disabledLockingSettings":
+            suggest = "disabled_locking_settings"
+        elif key == "epochLockingSettings":
+            suggest = "epoch_locking_settings"
+        elif key == "pipelineLockingSettings":
+            suggest = "pipeline_locking_settings"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelOutputLockingSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelOutputLockingSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelOutputLockingSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 disabled_locking_settings: Optional['outputs.ChannelDisabledLockingSettings'] = None,
+                 epoch_locking_settings: Optional['outputs.ChannelEpochLockingSettings'] = None,
+                 pipeline_locking_settings: Optional['outputs.ChannelPipelineLockingSettings'] = None):
+        """
+        Output Locking Settings
+
+        :param 'ChannelDisabledLockingSettings' disabled_locking_settings: Disabled Locking Settings
+        :param 'ChannelEpochLockingSettings' epoch_locking_settings: Epoch Locking Settings
+        :param 'ChannelPipelineLockingSettings' pipeline_locking_settings: Pipeline Locking Settings
+        """
+        if disabled_locking_settings is not None:
+            pulumi.set(__self__, "disabled_locking_settings", disabled_locking_settings)
+        if epoch_locking_settings is not None:
+            pulumi.set(__self__, "epoch_locking_settings", epoch_locking_settings)
+        if pipeline_locking_settings is not None:
+            pulumi.set(__self__, "pipeline_locking_settings", pipeline_locking_settings)
+
+    @_builtins.property
+    @pulumi.getter(name="disabledLockingSettings")
+    def disabled_locking_settings(self) -> Optional['outputs.ChannelDisabledLockingSettings']:
+        """
+        Disabled Locking Settings
+        """
+        return pulumi.get(self, "disabled_locking_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="epochLockingSettings")
+    def epoch_locking_settings(self) -> Optional['outputs.ChannelEpochLockingSettings']:
+        """
+        Epoch Locking Settings
+        """
+        return pulumi.get(self, "epoch_locking_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="pipelineLockingSettings")
+    def pipeline_locking_settings(self) -> Optional['outputs.ChannelPipelineLockingSettings']:
+        """
+        Pipeline Locking Settings
+        """
+        return pulumi.get(self, "pipeline_locking_settings")
+
+
+@pulumi.output_type
+class ChannelOutputSettings(dict):
+    """
+    Output Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "archiveOutputSettings":
+            suggest = "archive_output_settings"
+        elif key == "cmafIngestOutputSettings":
+            suggest = "cmaf_ingest_output_settings"
+        elif key == "frameCaptureOutputSettings":
+            suggest = "frame_capture_output_settings"
+        elif key == "hlsOutputSettings":
+            suggest = "hls_output_settings"
+        elif key == "mediaConnectRouterOutputSettings":
+            suggest = "media_connect_router_output_settings"
+        elif key == "mediaPackageOutputSettings":
+            suggest = "media_package_output_settings"
+        elif key == "msSmoothOutputSettings":
+            suggest = "ms_smooth_output_settings"
+        elif key == "multiplexOutputSettings":
+            suggest = "multiplex_output_settings"
+        elif key == "rtmpOutputSettings":
+            suggest = "rtmp_output_settings"
+        elif key == "srtOutputSettings":
+            suggest = "srt_output_settings"
+        elif key == "udpOutputSettings":
+            suggest = "udp_output_settings"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelOutputSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelOutputSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelOutputSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 archive_output_settings: Optional['outputs.ChannelArchiveOutputSettings'] = None,
+                 cmaf_ingest_output_settings: Optional['outputs.ChannelCmafIngestOutputSettings'] = None,
+                 frame_capture_output_settings: Optional['outputs.ChannelFrameCaptureOutputSettings'] = None,
+                 hls_output_settings: Optional['outputs.ChannelHlsOutputSettings'] = None,
+                 media_connect_router_output_settings: Optional['outputs.ChannelMediaConnectRouterOutputSettings'] = None,
+                 media_package_output_settings: Optional['outputs.ChannelMediaPackageOutputSettings'] = None,
+                 ms_smooth_output_settings: Optional['outputs.ChannelMsSmoothOutputSettings'] = None,
+                 multiplex_output_settings: Optional['outputs.ChannelMultiplexOutputSettings'] = None,
+                 rtmp_output_settings: Optional['outputs.ChannelRtmpOutputSettings'] = None,
+                 srt_output_settings: Optional['outputs.ChannelSrtOutputSettings'] = None,
+                 udp_output_settings: Optional['outputs.ChannelUdpOutputSettings'] = None):
+        """
+        Output Settings
+
+        :param 'ChannelArchiveOutputSettings' archive_output_settings: Archive Output Settings
+        :param 'ChannelCmafIngestOutputSettings' cmaf_ingest_output_settings: Cmaf Ingest Output Settings
+        :param 'ChannelFrameCaptureOutputSettings' frame_capture_output_settings: Frame Capture Output Settings
+        :param 'ChannelHlsOutputSettings' hls_output_settings: Hls Output Settings
+        :param 'ChannelMediaConnectRouterOutputSettings' media_connect_router_output_settings: Media Connect Router Output Settings
+        :param 'ChannelMediaPackageOutputSettings' media_package_output_settings: Media Package Output Settings
+        :param 'ChannelMsSmoothOutputSettings' ms_smooth_output_settings: Ms Smooth Output Settings
+        :param 'ChannelMultiplexOutputSettings' multiplex_output_settings: Multiplex Output Settings
+        :param 'ChannelRtmpOutputSettings' rtmp_output_settings: Rtmp Output Settings
+        :param 'ChannelSrtOutputSettings' srt_output_settings: Srt Output Settings
+        :param 'ChannelUdpOutputSettings' udp_output_settings: Udp Output Settings
+        """
+        if archive_output_settings is not None:
+            pulumi.set(__self__, "archive_output_settings", archive_output_settings)
+        if cmaf_ingest_output_settings is not None:
+            pulumi.set(__self__, "cmaf_ingest_output_settings", cmaf_ingest_output_settings)
+        if frame_capture_output_settings is not None:
+            pulumi.set(__self__, "frame_capture_output_settings", frame_capture_output_settings)
+        if hls_output_settings is not None:
+            pulumi.set(__self__, "hls_output_settings", hls_output_settings)
+        if media_connect_router_output_settings is not None:
+            pulumi.set(__self__, "media_connect_router_output_settings", media_connect_router_output_settings)
+        if media_package_output_settings is not None:
+            pulumi.set(__self__, "media_package_output_settings", media_package_output_settings)
+        if ms_smooth_output_settings is not None:
+            pulumi.set(__self__, "ms_smooth_output_settings", ms_smooth_output_settings)
+        if multiplex_output_settings is not None:
+            pulumi.set(__self__, "multiplex_output_settings", multiplex_output_settings)
+        if rtmp_output_settings is not None:
+            pulumi.set(__self__, "rtmp_output_settings", rtmp_output_settings)
+        if srt_output_settings is not None:
+            pulumi.set(__self__, "srt_output_settings", srt_output_settings)
+        if udp_output_settings is not None:
+            pulumi.set(__self__, "udp_output_settings", udp_output_settings)
+
+    @_builtins.property
+    @pulumi.getter(name="archiveOutputSettings")
+    def archive_output_settings(self) -> Optional['outputs.ChannelArchiveOutputSettings']:
+        """
+        Archive Output Settings
+        """
+        return pulumi.get(self, "archive_output_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="cmafIngestOutputSettings")
+    def cmaf_ingest_output_settings(self) -> Optional['outputs.ChannelCmafIngestOutputSettings']:
+        """
+        Cmaf Ingest Output Settings
+        """
+        return pulumi.get(self, "cmaf_ingest_output_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="frameCaptureOutputSettings")
+    def frame_capture_output_settings(self) -> Optional['outputs.ChannelFrameCaptureOutputSettings']:
+        """
+        Frame Capture Output Settings
+        """
+        return pulumi.get(self, "frame_capture_output_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="hlsOutputSettings")
+    def hls_output_settings(self) -> Optional['outputs.ChannelHlsOutputSettings']:
+        """
+        Hls Output Settings
+        """
+        return pulumi.get(self, "hls_output_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="mediaConnectRouterOutputSettings")
+    def media_connect_router_output_settings(self) -> Optional['outputs.ChannelMediaConnectRouterOutputSettings']:
+        """
+        Media Connect Router Output Settings
+        """
+        return pulumi.get(self, "media_connect_router_output_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="mediaPackageOutputSettings")
+    def media_package_output_settings(self) -> Optional['outputs.ChannelMediaPackageOutputSettings']:
+        """
+        Media Package Output Settings
+        """
+        return pulumi.get(self, "media_package_output_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="msSmoothOutputSettings")
+    def ms_smooth_output_settings(self) -> Optional['outputs.ChannelMsSmoothOutputSettings']:
+        """
+        Ms Smooth Output Settings
+        """
+        return pulumi.get(self, "ms_smooth_output_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="multiplexOutputSettings")
+    def multiplex_output_settings(self) -> Optional['outputs.ChannelMultiplexOutputSettings']:
+        """
+        Multiplex Output Settings
+        """
+        return pulumi.get(self, "multiplex_output_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="rtmpOutputSettings")
+    def rtmp_output_settings(self) -> Optional['outputs.ChannelRtmpOutputSettings']:
+        """
+        Rtmp Output Settings
+        """
+        return pulumi.get(self, "rtmp_output_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="srtOutputSettings")
+    def srt_output_settings(self) -> Optional['outputs.ChannelSrtOutputSettings']:
+        """
+        Srt Output Settings
+        """
+        return pulumi.get(self, "srt_output_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="udpOutputSettings")
+    def udp_output_settings(self) -> Optional['outputs.ChannelUdpOutputSettings']:
+        """
+        Udp Output Settings
+        """
+        return pulumi.get(self, "udp_output_settings")
+
+
+@pulumi.output_type
+class ChannelPassThroughSettings(dict):
+    """
+    Pass Through Settings
+    """
+    def __init__(__self__):
+        """
+        Pass Through Settings
+        """
+        pass
+
+
+@pulumi.output_type
+class ChannelPerceptualFilterSettings(dict):
+    """
+    Perceptual Filter Settings
+    """
+    def __init__(__self__, *,
+                 strength: Optional[_builtins.str] = None):
+        """
+        Perceptual Filter Settings
+
+        :param _builtins.str strength: Selects the perceptual noise filter strength. Strength 1 (perceptual lite) is the recommended default and adds
+               approximately 30% of an AVC encode of compute on the highest rendition. Strength 2 adds approximately 60% of an
+               AVC encode of compute and can introduce slight softening on noisy content.
+        """
+        if strength is not None:
+            pulumi.set(__self__, "strength", strength)
+
+    @_builtins.property
+    @pulumi.getter
+    def strength(self) -> Optional[_builtins.str]:
+        """
+        Selects the perceptual noise filter strength. Strength 1 (perceptual lite) is the recommended default and adds
+        approximately 30% of an AVC encode of compute on the highest rendition. Strength 2 adds approximately 60% of an
+        AVC encode of compute and can introduce slight softening on noisy content.
+        """
+        return pulumi.get(self, "strength")
+
+
+@pulumi.output_type
+class ChannelPipelineDetail(dict):
+    """
+    Runtime details of a pipeline when a channel is running.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "activeInputAttachmentName":
+            suggest = "active_input_attachment_name"
+        elif key == "activeInputSwitchActionName":
+            suggest = "active_input_switch_action_name"
+        elif key == "activeMotionGraphicsActionName":
+            suggest = "active_motion_graphics_action_name"
+        elif key == "activeMotionGraphicsUri":
+            suggest = "active_motion_graphics_uri"
+        elif key == "channelEngineVersion":
+            suggest = "channel_engine_version"
+        elif key == "mediaConnectRouterOutputConnectionMap":
+            suggest = "media_connect_router_output_connection_map"
+        elif key == "pipelineId":
+            suggest = "pipeline_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelPipelineDetail. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelPipelineDetail.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelPipelineDetail.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 active_input_attachment_name: Optional[_builtins.str] = None,
+                 active_input_switch_action_name: Optional[_builtins.str] = None,
+                 active_motion_graphics_action_name: Optional[_builtins.str] = None,
+                 active_motion_graphics_uri: Optional[_builtins.str] = None,
+                 channel_engine_version: Optional['outputs.ChannelEngineVersionResponse'] = None,
+                 media_connect_router_output_connection_map: Optional[Mapping[str, _builtins.str]] = None,
+                 pipeline_id: Optional[_builtins.str] = None):
+        """
+        Runtime details of a pipeline when a channel is running.
+
+        :param _builtins.str active_input_attachment_name: The name of the active input attachment currently being ingested by this pipeline.
+        :param _builtins.str active_input_switch_action_name: The name of the input switch schedule action that occurred most recently and that resulted in the switch to the current input attachment for this pipeline.
+        :param _builtins.str active_motion_graphics_action_name: The name of the motion graphics activate action that occurred most recently and that resulted in the current graphics URI for this pipeline.
+        :param _builtins.str active_motion_graphics_uri: The current URI being used for HTML5 motion graphics for this pipeline.
+        :param 'ChannelEngineVersionResponse' channel_engine_version: Current engine version of the encoder for this pipeline.
+        :param Mapping[str, _builtins.str] media_connect_router_output_connection_map: A map of output names to the ARN of the MediaConnect Router Input that this pipeline's output is connected to. Only present for channels with MediaConnect Router outputs.
+        :param _builtins.str pipeline_id: Pipeline ID
+        """
+        if active_input_attachment_name is not None:
+            pulumi.set(__self__, "active_input_attachment_name", active_input_attachment_name)
+        if active_input_switch_action_name is not None:
+            pulumi.set(__self__, "active_input_switch_action_name", active_input_switch_action_name)
+        if active_motion_graphics_action_name is not None:
+            pulumi.set(__self__, "active_motion_graphics_action_name", active_motion_graphics_action_name)
+        if active_motion_graphics_uri is not None:
+            pulumi.set(__self__, "active_motion_graphics_uri", active_motion_graphics_uri)
+        if channel_engine_version is not None:
+            pulumi.set(__self__, "channel_engine_version", channel_engine_version)
+        if media_connect_router_output_connection_map is not None:
+            pulumi.set(__self__, "media_connect_router_output_connection_map", media_connect_router_output_connection_map)
+        if pipeline_id is not None:
+            pulumi.set(__self__, "pipeline_id", pipeline_id)
+
+    @_builtins.property
+    @pulumi.getter(name="activeInputAttachmentName")
+    def active_input_attachment_name(self) -> Optional[_builtins.str]:
+        """
+        The name of the active input attachment currently being ingested by this pipeline.
+        """
+        return pulumi.get(self, "active_input_attachment_name")
+
+    @_builtins.property
+    @pulumi.getter(name="activeInputSwitchActionName")
+    def active_input_switch_action_name(self) -> Optional[_builtins.str]:
+        """
+        The name of the input switch schedule action that occurred most recently and that resulted in the switch to the current input attachment for this pipeline.
+        """
+        return pulumi.get(self, "active_input_switch_action_name")
+
+    @_builtins.property
+    @pulumi.getter(name="activeMotionGraphicsActionName")
+    def active_motion_graphics_action_name(self) -> Optional[_builtins.str]:
+        """
+        The name of the motion graphics activate action that occurred most recently and that resulted in the current graphics URI for this pipeline.
+        """
+        return pulumi.get(self, "active_motion_graphics_action_name")
+
+    @_builtins.property
+    @pulumi.getter(name="activeMotionGraphicsUri")
+    def active_motion_graphics_uri(self) -> Optional[_builtins.str]:
+        """
+        The current URI being used for HTML5 motion graphics for this pipeline.
+        """
+        return pulumi.get(self, "active_motion_graphics_uri")
+
+    @_builtins.property
+    @pulumi.getter(name="channelEngineVersion")
+    def channel_engine_version(self) -> Optional['outputs.ChannelEngineVersionResponse']:
+        """
+        Current engine version of the encoder for this pipeline.
+        """
+        return pulumi.get(self, "channel_engine_version")
+
+    @_builtins.property
+    @pulumi.getter(name="mediaConnectRouterOutputConnectionMap")
+    def media_connect_router_output_connection_map(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        A map of output names to the ARN of the MediaConnect Router Input that this pipeline's output is connected to. Only present for channels with MediaConnect Router outputs.
+        """
+        return pulumi.get(self, "media_connect_router_output_connection_map")
+
+    @_builtins.property
+    @pulumi.getter(name="pipelineId")
+    def pipeline_id(self) -> Optional[_builtins.str]:
+        """
+        Pipeline ID
+        """
+        return pulumi.get(self, "pipeline_id")
+
+
+@pulumi.output_type
+class ChannelPipelineLockingSettings(dict):
+    """
+    Pipeline Locking Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "customEpoch":
+            suggest = "custom_epoch"
+        elif key == "pipelineLockingMethod":
+            suggest = "pipeline_locking_method"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelPipelineLockingSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelPipelineLockingSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelPipelineLockingSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 custom_epoch: Optional[_builtins.str] = None,
+                 pipeline_locking_method: Optional[_builtins.str] = None):
+        """
+        Pipeline Locking Settings
+
+        :param _builtins.str custom_epoch: Optional. Only applies to CMAF Ingest Output Group and MediaPackage V2 Output Group Only. Enter a value here to use a custom epoch, instead of the standard epoch (which started at 1970-01-01T00:00:00 UTC). Specify the start time of the custom epoch, in YYYY-MM-DDTHH:MM:SS in UTC. The time must be 2000-01-01T00:00:00 or later. Always set the MM:SS portion to 00:00.
+        :param _builtins.str pipeline_locking_method: The method to use to lock the video frames in the pipelines. sourceTimecode (default): Use the timecode in the source. videoAlignment: Lock frames that the encoder identifies as having matching content. If videoAlignment is selected, existing timecodes will not be used for any locking decisions.
+        """
+        if custom_epoch is not None:
+            pulumi.set(__self__, "custom_epoch", custom_epoch)
+        if pipeline_locking_method is not None:
+            pulumi.set(__self__, "pipeline_locking_method", pipeline_locking_method)
+
+    @_builtins.property
+    @pulumi.getter(name="customEpoch")
+    def custom_epoch(self) -> Optional[_builtins.str]:
+        """
+        Optional. Only applies to CMAF Ingest Output Group and MediaPackage V2 Output Group Only. Enter a value here to use a custom epoch, instead of the standard epoch (which started at 1970-01-01T00:00:00 UTC). Specify the start time of the custom epoch, in YYYY-MM-DDTHH:MM:SS in UTC. The time must be 2000-01-01T00:00:00 or later. Always set the MM:SS portion to 00:00.
+        """
+        return pulumi.get(self, "custom_epoch")
+
+    @_builtins.property
+    @pulumi.getter(name="pipelineLockingMethod")
+    def pipeline_locking_method(self) -> Optional[_builtins.str]:
+        """
+        The method to use to lock the video frames in the pipelines. sourceTimecode (default): Use the timecode in the source. videoAlignment: Lock frames that the encoder identifies as having matching content. If videoAlignment is selected, existing timecodes will not be used for any locking decisions.
+        """
+        return pulumi.get(self, "pipeline_locking_method")
+
+
+@pulumi.output_type
+class ChannelPrimaryChannelSettings(dict):
+    """
+    Settings for a primary (leader) channel in a linked pair
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "followingChannelArns":
+            suggest = "following_channel_arns"
+        elif key == "linkedChannelType":
+            suggest = "linked_channel_type"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelPrimaryChannelSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelPrimaryChannelSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelPrimaryChannelSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 following_channel_arns: Optional[Sequence[_builtins.str]] = None,
+                 linked_channel_type: Optional[_builtins.str] = None):
+        """
+        Settings for a primary (leader) channel in a linked pair
+
+        :param Sequence[_builtins.str] following_channel_arns: The ARNs of the following channels for this primary channel
+        :param _builtins.str linked_channel_type: Specifies this as a primary channel
+        """
+        if following_channel_arns is not None:
+            pulumi.set(__self__, "following_channel_arns", following_channel_arns)
+        if linked_channel_type is not None:
+            pulumi.set(__self__, "linked_channel_type", linked_channel_type)
+
+    @_builtins.property
+    @pulumi.getter(name="followingChannelArns")
+    def following_channel_arns(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        The ARNs of the following channels for this primary channel
+        """
+        return pulumi.get(self, "following_channel_arns")
+
+    @_builtins.property
+    @pulumi.getter(name="linkedChannelType")
+    def linked_channel_type(self) -> Optional[_builtins.str]:
+        """
+        Specifies this as a primary channel
+        """
+        return pulumi.get(self, "linked_channel_type")
+
+
+@pulumi.output_type
+class ChannelRawSettings(dict):
+    """
+    Raw Settings
+    """
+    def __init__(__self__):
+        """
+        Raw Settings
+        """
+        pass
+
+
+@pulumi.output_type
+class ChannelRec601Settings(dict):
+    """
+    Rec601 Settings
+    """
+    def __init__(__self__):
+        """
+        Rec601 Settings
+        """
+        pass
+
+
+@pulumi.output_type
+class ChannelRec709Settings(dict):
+    """
+    Rec709 Settings
+    """
+    def __init__(__self__):
+        """
+        Rec709 Settings
+        """
+        pass
+
+
+@pulumi.output_type
+class ChannelRemixSettings(dict):
+    """
+    Remix Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "channelMappings":
+            suggest = "channel_mappings"
+        elif key == "channelsIn":
+            suggest = "channels_in"
+        elif key == "channelsOut":
+            suggest = "channels_out"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelRemixSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelRemixSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelRemixSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 channel_mappings: Optional[Sequence['outputs.ChannelAudioChannelMapping']] = None,
+                 channels_in: Optional[_builtins.int] = None,
+                 channels_out: Optional[_builtins.int] = None):
+        """
+        Remix Settings
+
+        :param Sequence['ChannelAudioChannelMapping'] channel_mappings: Mapping of input channels to output channels, with appropriate gain adjustments.
+        :param _builtins.int channels_in: Number of input channels to be used.
+        :param _builtins.int channels_out: Number of output channels to be produced.
+               Valid values: 1, 2, 4, 6, 8
+        """
+        if channel_mappings is not None:
+            pulumi.set(__self__, "channel_mappings", channel_mappings)
+        if channels_in is not None:
+            pulumi.set(__self__, "channels_in", channels_in)
+        if channels_out is not None:
+            pulumi.set(__self__, "channels_out", channels_out)
+
+    @_builtins.property
+    @pulumi.getter(name="channelMappings")
+    def channel_mappings(self) -> Optional[Sequence['outputs.ChannelAudioChannelMapping']]:
+        """
+        Mapping of input channels to output channels, with appropriate gain adjustments.
+        """
+        return pulumi.get(self, "channel_mappings")
+
+    @_builtins.property
+    @pulumi.getter(name="channelsIn")
+    def channels_in(self) -> Optional[_builtins.int]:
+        """
+        Number of input channels to be used.
+        """
+        return pulumi.get(self, "channels_in")
+
+    @_builtins.property
+    @pulumi.getter(name="channelsOut")
+    def channels_out(self) -> Optional[_builtins.int]:
+        """
+        Number of output channels to be produced.
+        Valid values: 1, 2, 4, 6, 8
+        """
+        return pulumi.get(self, "channels_out")
+
+
+@pulumi.output_type
+class ChannelRtmpCaptionInfoDestinationSettings(dict):
+    """
+    Rtmp Caption Info Destination Settings
+    """
+    def __init__(__self__):
+        """
+        Rtmp Caption Info Destination Settings
+        """
+        pass
+
+
+@pulumi.output_type
+class ChannelRtmpGroupSettings(dict):
+    """
+    Rtmp Group Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "adMarkers":
+            suggest = "ad_markers"
+        elif key == "authenticationScheme":
+            suggest = "authentication_scheme"
+        elif key == "cacheFullBehavior":
+            suggest = "cache_full_behavior"
+        elif key == "cacheLength":
+            suggest = "cache_length"
+        elif key == "captionData":
+            suggest = "caption_data"
+        elif key == "includeFillerNalUnits":
+            suggest = "include_filler_nal_units"
+        elif key == "inputLossAction":
+            suggest = "input_loss_action"
+        elif key == "restartDelay":
+            suggest = "restart_delay"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelRtmpGroupSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelRtmpGroupSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelRtmpGroupSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 ad_markers: Optional[Sequence[_builtins.str]] = None,
+                 authentication_scheme: Optional[_builtins.str] = None,
+                 cache_full_behavior: Optional[_builtins.str] = None,
+                 cache_length: Optional[_builtins.int] = None,
+                 caption_data: Optional[_builtins.str] = None,
+                 include_filler_nal_units: Optional[_builtins.str] = None,
+                 input_loss_action: Optional[_builtins.str] = None,
+                 restart_delay: Optional[_builtins.int] = None):
+        """
+        Rtmp Group Settings
+
+        :param Sequence[_builtins.str] ad_markers: Choose the ad marker type for this output group. MediaLive will create a message based on the content of each SCTE-35 message, format it for that marker type, and insert it in the datastream.
+        :param _builtins.str authentication_scheme: Authentication scheme to use when connecting with CDN
+        :param _builtins.str cache_full_behavior: Controls behavior when content cache fills up. If remote origin server stalls the RTMP connection and does not accept content fast enough the 'Media Cache' will fill up. When the cache reaches the duration specified by cacheLength the cache will stop accepting new content. If set to disconnectImmediately, the RTMP output will force a disconnect. Clear the media cache, and reconnect after restartDelay seconds. If set to waitForServer, the RTMP output will wait up to 5 minutes to allow the origin server to begin accepting data again.
+        :param _builtins.int cache_length: Cache length, in seconds, is used to calculate buffer size.
+        :param _builtins.str caption_data: Controls the types of data that passes to onCaptionInfo outputs.  If set to 'all' then 608 and 708 carried DTVCC data will be passed.  If set to 'field1AndField2608' then DTVCC data will be stripped out, but 608 data from both fields will be passed. If set to 'field1608' then only the data carried in 608 from field 1 video will be passed.
+        :param _builtins.str include_filler_nal_units: Applies only when the rate control mode (in the codec settings) is CBR (constant bit rate). Controls whether the RTMP output stream is padded (with FILL NAL units) in order to achieve a constant bit rate that is truly constant. When there is no padding, the bandwidth varies (up to the bitrate value in the codec settings). We recommend that you choose Auto.
+        :param _builtins.str input_loss_action: Controls the behavior of this RTMP group if input becomes unavailable.
+               
+               - emitOutput: Emit a slate until input returns.
+               - pauseOutput: Stop transmitting data until input returns. This does not close the underlying RTMP connection.
+        :param _builtins.int restart_delay: If a streaming output fails, number of seconds to wait until a restart is initiated. A value of 0 means never restart.
+        """
+        if ad_markers is not None:
+            pulumi.set(__self__, "ad_markers", ad_markers)
+        if authentication_scheme is not None:
+            pulumi.set(__self__, "authentication_scheme", authentication_scheme)
+        if cache_full_behavior is not None:
+            pulumi.set(__self__, "cache_full_behavior", cache_full_behavior)
+        if cache_length is not None:
+            pulumi.set(__self__, "cache_length", cache_length)
+        if caption_data is not None:
+            pulumi.set(__self__, "caption_data", caption_data)
+        if include_filler_nal_units is not None:
+            pulumi.set(__self__, "include_filler_nal_units", include_filler_nal_units)
+        if input_loss_action is not None:
+            pulumi.set(__self__, "input_loss_action", input_loss_action)
+        if restart_delay is not None:
+            pulumi.set(__self__, "restart_delay", restart_delay)
+
+    @_builtins.property
+    @pulumi.getter(name="adMarkers")
+    def ad_markers(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Choose the ad marker type for this output group. MediaLive will create a message based on the content of each SCTE-35 message, format it for that marker type, and insert it in the datastream.
+        """
+        return pulumi.get(self, "ad_markers")
+
+    @_builtins.property
+    @pulumi.getter(name="authenticationScheme")
+    def authentication_scheme(self) -> Optional[_builtins.str]:
+        """
+        Authentication scheme to use when connecting with CDN
+        """
+        return pulumi.get(self, "authentication_scheme")
+
+    @_builtins.property
+    @pulumi.getter(name="cacheFullBehavior")
+    def cache_full_behavior(self) -> Optional[_builtins.str]:
+        """
+        Controls behavior when content cache fills up. If remote origin server stalls the RTMP connection and does not accept content fast enough the 'Media Cache' will fill up. When the cache reaches the duration specified by cacheLength the cache will stop accepting new content. If set to disconnectImmediately, the RTMP output will force a disconnect. Clear the media cache, and reconnect after restartDelay seconds. If set to waitForServer, the RTMP output will wait up to 5 minutes to allow the origin server to begin accepting data again.
+        """
+        return pulumi.get(self, "cache_full_behavior")
+
+    @_builtins.property
+    @pulumi.getter(name="cacheLength")
+    def cache_length(self) -> Optional[_builtins.int]:
+        """
+        Cache length, in seconds, is used to calculate buffer size.
+        """
+        return pulumi.get(self, "cache_length")
+
+    @_builtins.property
+    @pulumi.getter(name="captionData")
+    def caption_data(self) -> Optional[_builtins.str]:
+        """
+        Controls the types of data that passes to onCaptionInfo outputs.  If set to 'all' then 608 and 708 carried DTVCC data will be passed.  If set to 'field1AndField2608' then DTVCC data will be stripped out, but 608 data from both fields will be passed. If set to 'field1608' then only the data carried in 608 from field 1 video will be passed.
+        """
+        return pulumi.get(self, "caption_data")
+
+    @_builtins.property
+    @pulumi.getter(name="includeFillerNalUnits")
+    def include_filler_nal_units(self) -> Optional[_builtins.str]:
+        """
+        Applies only when the rate control mode (in the codec settings) is CBR (constant bit rate). Controls whether the RTMP output stream is padded (with FILL NAL units) in order to achieve a constant bit rate that is truly constant. When there is no padding, the bandwidth varies (up to the bitrate value in the codec settings). We recommend that you choose Auto.
+        """
+        return pulumi.get(self, "include_filler_nal_units")
+
+    @_builtins.property
+    @pulumi.getter(name="inputLossAction")
+    def input_loss_action(self) -> Optional[_builtins.str]:
+        """
+        Controls the behavior of this RTMP group if input becomes unavailable.
+
+        - emitOutput: Emit a slate until input returns.
+        - pauseOutput: Stop transmitting data until input returns. This does not close the underlying RTMP connection.
+        """
+        return pulumi.get(self, "input_loss_action")
+
+    @_builtins.property
+    @pulumi.getter(name="restartDelay")
+    def restart_delay(self) -> Optional[_builtins.int]:
+        """
+        If a streaming output fails, number of seconds to wait until a restart is initiated. A value of 0 means never restart.
+        """
+        return pulumi.get(self, "restart_delay")
+
+
+@pulumi.output_type
+class ChannelRtmpOutputSettings(dict):
+    """
+    Rtmp Output Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "certificateMode":
+            suggest = "certificate_mode"
+        elif key == "connectionRetryInterval":
+            suggest = "connection_retry_interval"
+        elif key == "numRetries":
+            suggest = "num_retries"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelRtmpOutputSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelRtmpOutputSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelRtmpOutputSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 certificate_mode: Optional[_builtins.str] = None,
+                 connection_retry_interval: Optional[_builtins.int] = None,
+                 destination: Optional['outputs.ChannelOutputLocationRef'] = None,
+                 num_retries: Optional[_builtins.int] = None):
+        """
+        Rtmp Output Settings
+
+        :param _builtins.str certificate_mode: If set to verifyAuthenticity, verify the tls certificate chain to a trusted Certificate Authority (CA).  This will cause rtmps outputs with self-signed certificates to fail.
+        :param _builtins.int connection_retry_interval: Number of seconds to wait before retrying a connection to the Flash Media server if the connection is lost.
+        :param 'ChannelOutputLocationRef' destination: The RTMP endpoint excluding the stream name (eg. rtmp://host/appname). For connection to Akamai, a username and password must be supplied. URI fields accept format identifiers.
+        :param _builtins.int num_retries: Number of retry attempts.
+        """
+        if certificate_mode is not None:
+            pulumi.set(__self__, "certificate_mode", certificate_mode)
+        if connection_retry_interval is not None:
+            pulumi.set(__self__, "connection_retry_interval", connection_retry_interval)
+        if destination is not None:
+            pulumi.set(__self__, "destination", destination)
+        if num_retries is not None:
+            pulumi.set(__self__, "num_retries", num_retries)
+
+    @_builtins.property
+    @pulumi.getter(name="certificateMode")
+    def certificate_mode(self) -> Optional[_builtins.str]:
+        """
+        If set to verifyAuthenticity, verify the tls certificate chain to a trusted Certificate Authority (CA).  This will cause rtmps outputs with self-signed certificates to fail.
+        """
+        return pulumi.get(self, "certificate_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="connectionRetryInterval")
+    def connection_retry_interval(self) -> Optional[_builtins.int]:
+        """
+        Number of seconds to wait before retrying a connection to the Flash Media server if the connection is lost.
+        """
+        return pulumi.get(self, "connection_retry_interval")
+
+    @_builtins.property
+    @pulumi.getter
+    def destination(self) -> Optional['outputs.ChannelOutputLocationRef']:
+        """
+        The RTMP endpoint excluding the stream name (eg. rtmp://host/appname). For connection to Akamai, a username and password must be supplied. URI fields accept format identifiers.
+        """
+        return pulumi.get(self, "destination")
+
+    @_builtins.property
+    @pulumi.getter(name="numRetries")
+    def num_retries(self) -> Optional[_builtins.int]:
+        """
+        Number of retry attempts.
+        """
+        return pulumi.get(self, "num_retries")
+
+
+@pulumi.output_type
+class ChannelScte20PlusEmbeddedDestinationSettings(dict):
+    """
+    Scte20 Plus Embedded Destination Settings
+    """
+    def __init__(__self__):
+        """
+        Scte20 Plus Embedded Destination Settings
+        """
+        pass
+
+
+@pulumi.output_type
+class ChannelScte20SourceSettings(dict):
+    """
+    Scte20 Source Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "convert608To708":
+            suggest = "convert608_to708"
+        elif key == "source608ChannelNumber":
+            suggest = "source608_channel_number"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelScte20SourceSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelScte20SourceSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelScte20SourceSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 convert608_to708: Optional[_builtins.str] = None,
+                 source608_channel_number: Optional[_builtins.int] = None):
+        """
+        Scte20 Source Settings
+
+        :param _builtins.str convert608_to708: If upconvert, 608 data is both passed through via the "608 compatibility bytes" fields of the 708 wrapper as well as translated into 708. 708 data present in the source content will be discarded.
+        :param _builtins.int source608_channel_number: Specifies the 608/708 channel number within the video track from which to extract captions. Unused for passthrough.
+        """
+        if convert608_to708 is not None:
+            pulumi.set(__self__, "convert608_to708", convert608_to708)
+        if source608_channel_number is not None:
+            pulumi.set(__self__, "source608_channel_number", source608_channel_number)
+
+    @_builtins.property
+    @pulumi.getter(name="convert608To708")
+    def convert608_to708(self) -> Optional[_builtins.str]:
+        """
+        If upconvert, 608 data is both passed through via the "608 compatibility bytes" fields of the 708 wrapper as well as translated into 708. 708 data present in the source content will be discarded.
+        """
+        return pulumi.get(self, "convert608_to708")
+
+    @_builtins.property
+    @pulumi.getter(name="source608ChannelNumber")
+    def source608_channel_number(self) -> Optional[_builtins.int]:
+        """
+        Specifies the 608/708 channel number within the video track from which to extract captions. Unused for passthrough.
+        """
+        return pulumi.get(self, "source608_channel_number")
+
+
+@pulumi.output_type
+class ChannelScte27DestinationSettings(dict):
+    """
+    Scte27 Destination Settings
+    """
+    def __init__(__self__):
+        """
+        Scte27 Destination Settings
+        """
+        pass
+
+
+@pulumi.output_type
+class ChannelScte27SourceSettings(dict):
+    """
+    Scte27 Source Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "ocrLanguage":
+            suggest = "ocr_language"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelScte27SourceSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelScte27SourceSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelScte27SourceSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 ocr_language: Optional[_builtins.str] = None,
+                 pid: Optional[_builtins.int] = None):
+        """
+        Scte27 Source Settings
+
+        :param _builtins.str ocr_language: If you will configure a WebVTT caption description that references this caption selector, use this field to
+               provide the language to consider when translating the image-based source to text.
+        :param _builtins.int pid: The pid field is used in conjunction with the caption selector languageCode field as follows:
+                 - Specify PID and Language: Extracts captions from that PID; the language is "informational".
+                 - Specify PID and omit Language: Extracts the specified PID.
+                 - Omit PID and specify Language: Extracts the specified language, whichever PID that happens to be.
+                 - Omit PID and omit Language: Valid only if source is DVB-Sub that is being passed through; all languages will be passed through.
+        """
+        if ocr_language is not None:
+            pulumi.set(__self__, "ocr_language", ocr_language)
+        if pid is not None:
+            pulumi.set(__self__, "pid", pid)
+
+    @_builtins.property
+    @pulumi.getter(name="ocrLanguage")
+    def ocr_language(self) -> Optional[_builtins.str]:
+        """
+        If you will configure a WebVTT caption description that references this caption selector, use this field to
+        provide the language to consider when translating the image-based source to text.
+        """
+        return pulumi.get(self, "ocr_language")
+
+    @_builtins.property
+    @pulumi.getter
+    def pid(self) -> Optional[_builtins.int]:
+        """
+        The pid field is used in conjunction with the caption selector languageCode field as follows:
+          - Specify PID and Language: Extracts captions from that PID; the language is "informational".
+          - Specify PID and omit Language: Extracts the specified PID.
+          - Omit PID and specify Language: Extracts the specified language, whichever PID that happens to be.
+          - Omit PID and omit Language: Valid only if source is DVB-Sub that is being passed through; all languages will be passed through.
+        """
+        return pulumi.get(self, "pid")
+
+
+@pulumi.output_type
+class ChannelScte35SpliceInsert(dict):
+    """
+    Typical configuration that applies breaks on splice inserts in addition to time signal placement opportunities, breaks, and advertisements.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "adAvailOffset":
+            suggest = "ad_avail_offset"
+        elif key == "noRegionalBlackoutFlag":
+            suggest = "no_regional_blackout_flag"
+        elif key == "webDeliveryAllowedFlag":
+            suggest = "web_delivery_allowed_flag"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelScte35SpliceInsert. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelScte35SpliceInsert.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelScte35SpliceInsert.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 ad_avail_offset: Optional[_builtins.int] = None,
+                 no_regional_blackout_flag: Optional[_builtins.str] = None,
+                 web_delivery_allowed_flag: Optional[_builtins.str] = None):
+        """
+        Typical configuration that applies breaks on splice inserts in addition to time signal placement opportunities, breaks, and advertisements.
+
+        :param _builtins.int ad_avail_offset: When specified, this offset (in milliseconds) is added to the input Ad Avail PTS time. This only applies to embedded SCTE 104/35 messages and does not apply to OOB messages.
+        :param _builtins.str no_regional_blackout_flag: When set to ignore, Segment Descriptors with noRegionalBlackoutFlag set to 0 will no longer trigger blackouts or Ad Avail slates
+        :param _builtins.str web_delivery_allowed_flag: When set to ignore, Segment Descriptors with webDeliveryAllowedFlag set to 0 will no longer trigger blackouts or Ad Avail slates
+        """
+        if ad_avail_offset is not None:
+            pulumi.set(__self__, "ad_avail_offset", ad_avail_offset)
+        if no_regional_blackout_flag is not None:
+            pulumi.set(__self__, "no_regional_blackout_flag", no_regional_blackout_flag)
+        if web_delivery_allowed_flag is not None:
+            pulumi.set(__self__, "web_delivery_allowed_flag", web_delivery_allowed_flag)
+
+    @_builtins.property
+    @pulumi.getter(name="adAvailOffset")
+    def ad_avail_offset(self) -> Optional[_builtins.int]:
+        """
+        When specified, this offset (in milliseconds) is added to the input Ad Avail PTS time. This only applies to embedded SCTE 104/35 messages and does not apply to OOB messages.
+        """
+        return pulumi.get(self, "ad_avail_offset")
+
+    @_builtins.property
+    @pulumi.getter(name="noRegionalBlackoutFlag")
+    def no_regional_blackout_flag(self) -> Optional[_builtins.str]:
+        """
+        When set to ignore, Segment Descriptors with noRegionalBlackoutFlag set to 0 will no longer trigger blackouts or Ad Avail slates
+        """
+        return pulumi.get(self, "no_regional_blackout_flag")
+
+    @_builtins.property
+    @pulumi.getter(name="webDeliveryAllowedFlag")
+    def web_delivery_allowed_flag(self) -> Optional[_builtins.str]:
+        """
+        When set to ignore, Segment Descriptors with webDeliveryAllowedFlag set to 0 will no longer trigger blackouts or Ad Avail slates
+        """
+        return pulumi.get(self, "web_delivery_allowed_flag")
+
+
+@pulumi.output_type
+class ChannelScte35TimeSignalApos(dict):
+    """
+    Atypical configuration that applies segment breaks only on SCTE-35 time signal placement opportunities and breaks.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "adAvailOffset":
+            suggest = "ad_avail_offset"
+        elif key == "noRegionalBlackoutFlag":
+            suggest = "no_regional_blackout_flag"
+        elif key == "webDeliveryAllowedFlag":
+            suggest = "web_delivery_allowed_flag"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelScte35TimeSignalApos. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelScte35TimeSignalApos.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelScte35TimeSignalApos.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 ad_avail_offset: Optional[_builtins.int] = None,
+                 no_regional_blackout_flag: Optional[_builtins.str] = None,
+                 web_delivery_allowed_flag: Optional[_builtins.str] = None):
+        """
+        Atypical configuration that applies segment breaks only on SCTE-35 time signal placement opportunities and breaks.
+
+        :param _builtins.int ad_avail_offset: When specified, this offset (in milliseconds) is added to the input Ad Avail PTS time. This only applies to embedded SCTE 104/35 messages and does not apply to OOB messages.
+        :param _builtins.str no_regional_blackout_flag: When set to ignore, Segment Descriptors with noRegionalBlackoutFlag set to 0 will no longer trigger blackouts or Ad Avail slates
+        :param _builtins.str web_delivery_allowed_flag: When set to ignore, Segment Descriptors with webDeliveryAllowedFlag set to 0 will no longer trigger blackouts or Ad Avail slates
+        """
+        if ad_avail_offset is not None:
+            pulumi.set(__self__, "ad_avail_offset", ad_avail_offset)
+        if no_regional_blackout_flag is not None:
+            pulumi.set(__self__, "no_regional_blackout_flag", no_regional_blackout_flag)
+        if web_delivery_allowed_flag is not None:
+            pulumi.set(__self__, "web_delivery_allowed_flag", web_delivery_allowed_flag)
+
+    @_builtins.property
+    @pulumi.getter(name="adAvailOffset")
+    def ad_avail_offset(self) -> Optional[_builtins.int]:
+        """
+        When specified, this offset (in milliseconds) is added to the input Ad Avail PTS time. This only applies to embedded SCTE 104/35 messages and does not apply to OOB messages.
+        """
+        return pulumi.get(self, "ad_avail_offset")
+
+    @_builtins.property
+    @pulumi.getter(name="noRegionalBlackoutFlag")
+    def no_regional_blackout_flag(self) -> Optional[_builtins.str]:
+        """
+        When set to ignore, Segment Descriptors with noRegionalBlackoutFlag set to 0 will no longer trigger blackouts or Ad Avail slates
+        """
+        return pulumi.get(self, "no_regional_blackout_flag")
+
+    @_builtins.property
+    @pulumi.getter(name="webDeliveryAllowedFlag")
+    def web_delivery_allowed_flag(self) -> Optional[_builtins.str]:
+        """
+        When set to ignore, Segment Descriptors with webDeliveryAllowedFlag set to 0 will no longer trigger blackouts or Ad Avail slates
+        """
+        return pulumi.get(self, "web_delivery_allowed_flag")
+
+
+@pulumi.output_type
+class ChannelSmartSubtitleSourceSettings(dict):
+    """
+    Smart Subtitle Source Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "captionSynchronizationMode":
+            suggest = "caption_synchronization_mode"
+        elif key == "inferenceFeedOutput":
+            suggest = "inference_feed_output"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelSmartSubtitleSourceSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelSmartSubtitleSourceSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelSmartSubtitleSourceSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 caption_synchronization_mode: Optional[_builtins.str] = None,
+                 inference_feed_output: Optional[_builtins.str] = None):
+        """
+        Smart Subtitle Source Settings
+
+        :param _builtins.str caption_synchronization_mode: Controls whether MediaLive delays video to synchronize captions with audio and video output.
+        :param _builtins.str inference_feed_output: The name of the Elemental Inference feed output that supplies subtitle input into this caption selector.
+        """
+        if caption_synchronization_mode is not None:
+            pulumi.set(__self__, "caption_synchronization_mode", caption_synchronization_mode)
+        if inference_feed_output is not None:
+            pulumi.set(__self__, "inference_feed_output", inference_feed_output)
+
+    @_builtins.property
+    @pulumi.getter(name="captionSynchronizationMode")
+    def caption_synchronization_mode(self) -> Optional[_builtins.str]:
+        """
+        Controls whether MediaLive delays video to synchronize captions with audio and video output.
+        """
+        return pulumi.get(self, "caption_synchronization_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="inferenceFeedOutput")
+    def inference_feed_output(self) -> Optional[_builtins.str]:
+        """
+        The name of the Elemental Inference feed output that supplies subtitle input into this caption selector.
+        """
+        return pulumi.get(self, "inference_feed_output")
+
+
+@pulumi.output_type
+class ChannelSmpteTtDestinationSettings(dict):
+    """
+    Smpte Tt Destination Settings
+    """
+    def __init__(__self__):
+        """
+        Smpte Tt Destination Settings
+        """
+        pass
+
+
+@pulumi.output_type
+class ChannelSrtGroupSettings(dict):
+    """
+    Srt Group Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "inputLossAction":
+            suggest = "input_loss_action"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelSrtGroupSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelSrtGroupSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelSrtGroupSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 input_loss_action: Optional[_builtins.str] = None):
+        """
+        Srt Group Settings
+
+        :param _builtins.str input_loss_action: Specifies behavior of last resort when input video is lost, and no more backup inputs are available. When dropTs is selected the entire transport stream will stop being emitted.  When dropProgram is selected the program can be dropped from the transport stream (and replaced with null packets to meet the TS bitrate requirement).  Or, when emitProgram is chosen the transport stream will continue to be produced normally with repeat frames, black frames, or slate frames substituted for the absent input video.
+        """
+        if input_loss_action is not None:
+            pulumi.set(__self__, "input_loss_action", input_loss_action)
+
+    @_builtins.property
+    @pulumi.getter(name="inputLossAction")
+    def input_loss_action(self) -> Optional[_builtins.str]:
+        """
+        Specifies behavior of last resort when input video is lost, and no more backup inputs are available. When dropTs is selected the entire transport stream will stop being emitted.  When dropProgram is selected the program can be dropped from the transport stream (and replaced with null packets to meet the TS bitrate requirement).  Or, when emitProgram is chosen the transport stream will continue to be produced normally with repeat frames, black frames, or slate frames substituted for the absent input video.
+        """
+        return pulumi.get(self, "input_loss_action")
+
+
+@pulumi.output_type
+class ChannelSrtOutputDestinationSettings(dict):
+    """
+    Placeholder documentation for SrtOutputDestinationSettings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "connectionMode":
+            suggest = "connection_mode"
+        elif key == "encryptionPassphraseSecretArn":
+            suggest = "encryption_passphrase_secret_arn"
+        elif key == "listenerPort":
+            suggest = "listener_port"
+        elif key == "streamId":
+            suggest = "stream_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelSrtOutputDestinationSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelSrtOutputDestinationSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelSrtOutputDestinationSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 connection_mode: Optional[_builtins.str] = None,
+                 encryption_passphrase_secret_arn: Optional[_builtins.str] = None,
+                 listener_port: Optional[_builtins.int] = None,
+                 stream_id: Optional[_builtins.str] = None,
+                 url: Optional[_builtins.str] = None):
+        """
+        Placeholder documentation for SrtOutputDestinationSettings
+
+        :param _builtins.str connection_mode: Specifies the mode the output should use for connection establishment. CALLER mode requires URL, LISTENER mode requires port.
+        :param _builtins.str encryption_passphrase_secret_arn: Arn used to extract the password from Secrets Manager
+        :param _builtins.int listener_port: Port number for listener mode connections (required when connectionMode is LISTENER, must not be provided when connectionMode is CALLER).
+        :param _builtins.str stream_id: Stream id for SRT destinations (URLs of type srt://)
+        :param _builtins.str url: A URL specifying a destination
+        """
+        if connection_mode is not None:
+            pulumi.set(__self__, "connection_mode", connection_mode)
+        if encryption_passphrase_secret_arn is not None:
+            pulumi.set(__self__, "encryption_passphrase_secret_arn", encryption_passphrase_secret_arn)
+        if listener_port is not None:
+            pulumi.set(__self__, "listener_port", listener_port)
+        if stream_id is not None:
+            pulumi.set(__self__, "stream_id", stream_id)
+        if url is not None:
+            pulumi.set(__self__, "url", url)
+
+    @_builtins.property
+    @pulumi.getter(name="connectionMode")
+    def connection_mode(self) -> Optional[_builtins.str]:
+        """
+        Specifies the mode the output should use for connection establishment. CALLER mode requires URL, LISTENER mode requires port.
+        """
+        return pulumi.get(self, "connection_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="encryptionPassphraseSecretArn")
+    def encryption_passphrase_secret_arn(self) -> Optional[_builtins.str]:
+        """
+        Arn used to extract the password from Secrets Manager
+        """
+        return pulumi.get(self, "encryption_passphrase_secret_arn")
+
+    @_builtins.property
+    @pulumi.getter(name="listenerPort")
+    def listener_port(self) -> Optional[_builtins.int]:
+        """
+        Port number for listener mode connections (required when connectionMode is LISTENER, must not be provided when connectionMode is CALLER).
+        """
+        return pulumi.get(self, "listener_port")
+
+    @_builtins.property
+    @pulumi.getter(name="streamId")
+    def stream_id(self) -> Optional[_builtins.str]:
+        """
+        Stream id for SRT destinations (URLs of type srt://)
+        """
+        return pulumi.get(self, "stream_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def url(self) -> Optional[_builtins.str]:
+        """
+        A URL specifying a destination
+        """
+        return pulumi.get(self, "url")
+
+
+@pulumi.output_type
+class ChannelSrtOutputSettings(dict):
+    """
+    Srt Output Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "bufferMsec":
+            suggest = "buffer_msec"
+        elif key == "containerSettings":
+            suggest = "container_settings"
+        elif key == "encryptionType":
+            suggest = "encryption_type"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelSrtOutputSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelSrtOutputSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelSrtOutputSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 buffer_msec: Optional[_builtins.int] = None,
+                 container_settings: Optional['outputs.ChannelUdpContainerSettings'] = None,
+                 destination: Optional['outputs.ChannelOutputLocationRef'] = None,
+                 encryption_type: Optional[_builtins.str] = None,
+                 latency: Optional[_builtins.int] = None):
+        """
+        Srt Output Settings
+
+        :param _builtins.int buffer_msec: SRT output buffering in milliseconds. A higher value increases latency through the encoder. But the benefits are that it helps to maintain a constant, low-jitter SRT output, and it accommodates clock recovery, input switching, input disruptions, picture reordering, and so on. Range: 0-10000 milliseconds.
+        :param 'ChannelUdpContainerSettings' container_settings: Udp Container Settings
+        :param 'ChannelOutputLocationRef' destination: Reference to an OutputDestination ID defined in the channel
+        :param _builtins.str encryption_type: The encryption level for the content. Valid values are AES128, AES192, AES256. You and the downstream system should plan how to set this field because the values must not conflict with each other.
+        :param _builtins.int latency: The latency value, in milliseconds, that is proposed during the SRT connection handshake. SRT will choose the maximum of the values proposed by the sender and receiver. On the sender side, latency is the amount of time a packet is held to give it a chance to be delivered successfully. On the receiver side, latency is the amount of time the packet is held before delivering to the application, aiding in packet recovery and matching as closely as possible the packet timing of the sender. Range: 40-16000 milliseconds.
+        """
+        if buffer_msec is not None:
+            pulumi.set(__self__, "buffer_msec", buffer_msec)
+        if container_settings is not None:
+            pulumi.set(__self__, "container_settings", container_settings)
+        if destination is not None:
+            pulumi.set(__self__, "destination", destination)
+        if encryption_type is not None:
+            pulumi.set(__self__, "encryption_type", encryption_type)
+        if latency is not None:
+            pulumi.set(__self__, "latency", latency)
+
+    @_builtins.property
+    @pulumi.getter(name="bufferMsec")
+    def buffer_msec(self) -> Optional[_builtins.int]:
+        """
+        SRT output buffering in milliseconds. A higher value increases latency through the encoder. But the benefits are that it helps to maintain a constant, low-jitter SRT output, and it accommodates clock recovery, input switching, input disruptions, picture reordering, and so on. Range: 0-10000 milliseconds.
+        """
+        return pulumi.get(self, "buffer_msec")
+
+    @_builtins.property
+    @pulumi.getter(name="containerSettings")
+    def container_settings(self) -> Optional['outputs.ChannelUdpContainerSettings']:
+        """
+        Udp Container Settings
+        """
+        return pulumi.get(self, "container_settings")
+
+    @_builtins.property
+    @pulumi.getter
+    def destination(self) -> Optional['outputs.ChannelOutputLocationRef']:
+        """
+        Reference to an OutputDestination ID defined in the channel
+        """
+        return pulumi.get(self, "destination")
+
+    @_builtins.property
+    @pulumi.getter(name="encryptionType")
+    def encryption_type(self) -> Optional[_builtins.str]:
+        """
+        The encryption level for the content. Valid values are AES128, AES192, AES256. You and the downstream system should plan how to set this field because the values must not conflict with each other.
+        """
+        return pulumi.get(self, "encryption_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def latency(self) -> Optional[_builtins.int]:
+        """
+        The latency value, in milliseconds, that is proposed during the SRT connection handshake. SRT will choose the maximum of the values proposed by the sender and receiver. On the sender side, latency is the amount of time a packet is held to give it a chance to be delivered successfully. On the receiver side, latency is the amount of time the packet is held before delivering to the application, aiding in packet recovery and matching as closely as possible the packet timing of the sender. Range: 40-16000 milliseconds.
+        """
+        return pulumi.get(self, "latency")
+
+
+@pulumi.output_type
+class ChannelStandardHlsSettings(dict):
+    """
+    Standard Hls Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "audioRenditionSets":
+            suggest = "audio_rendition_sets"
+        elif key == "m3u8Settings":
+            suggest = "m3u8_settings"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelStandardHlsSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelStandardHlsSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelStandardHlsSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 audio_rendition_sets: Optional[_builtins.str] = None,
+                 m3u8_settings: Optional['outputs.ChannelM3u8Settings'] = None):
+        """
+        Standard Hls Settings
+
+        :param _builtins.str audio_rendition_sets: List all the audio groups that are used with the video output stream. Input all the audio GROUP-IDs that are associated to the video, separate by ','.
+        :param 'ChannelM3u8Settings' m3u8_settings: Settings information for the .m3u8 container
+        """
+        if audio_rendition_sets is not None:
+            pulumi.set(__self__, "audio_rendition_sets", audio_rendition_sets)
+        if m3u8_settings is not None:
+            pulumi.set(__self__, "m3u8_settings", m3u8_settings)
+
+    @_builtins.property
+    @pulumi.getter(name="audioRenditionSets")
+    def audio_rendition_sets(self) -> Optional[_builtins.str]:
+        """
+        List all the audio groups that are used with the video output stream. Input all the audio GROUP-IDs that are associated to the video, separate by ','.
+        """
+        return pulumi.get(self, "audio_rendition_sets")
+
+    @_builtins.property
+    @pulumi.getter(name="m3u8Settings")
+    def m3u8_settings(self) -> Optional['outputs.ChannelM3u8Settings']:
+        """
+        Settings information for the .m3u8 container
+        """
+        return pulumi.get(self, "m3u8_settings")
+
+
+@pulumi.output_type
+class ChannelStaticKeySettings(dict):
+    """
+    Static Key Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "keyProviderServer":
+            suggest = "key_provider_server"
+        elif key == "staticKeyValue":
+            suggest = "static_key_value"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelStaticKeySettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelStaticKeySettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelStaticKeySettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 key_provider_server: Optional['outputs.ChannelInputLocation'] = None,
+                 static_key_value: Optional[_builtins.str] = None):
+        """
+        Static Key Settings
+
+        :param 'ChannelInputLocation' key_provider_server: The URL of the license server used for protecting content.
+        :param _builtins.str static_key_value: Static key value as a 32 character hexadecimal string.
+        """
+        if key_provider_server is not None:
+            pulumi.set(__self__, "key_provider_server", key_provider_server)
+        if static_key_value is not None:
+            pulumi.set(__self__, "static_key_value", static_key_value)
+
+    @_builtins.property
+    @pulumi.getter(name="keyProviderServer")
+    def key_provider_server(self) -> Optional['outputs.ChannelInputLocation']:
+        """
+        The URL of the license server used for protecting content.
+        """
+        return pulumi.get(self, "key_provider_server")
+
+    @_builtins.property
+    @pulumi.getter(name="staticKeyValue")
+    def static_key_value(self) -> Optional[_builtins.str]:
+        """
+        Static key value as a 32 character hexadecimal string.
+        """
+        return pulumi.get(self, "static_key_value")
+
+
+@pulumi.output_type
+class ChannelTeletextDestinationSettings(dict):
+    """
+    Teletext Destination Settings
+    """
+    def __init__(__self__):
+        """
+        Teletext Destination Settings
+        """
+        pass
+
+
+@pulumi.output_type
+class ChannelTeletextSourceSettings(dict):
+    """
+    Teletext Source Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "outputRectangle":
+            suggest = "output_rectangle"
+        elif key == "pageNumber":
+            suggest = "page_number"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelTeletextSourceSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelTeletextSourceSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelTeletextSourceSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 output_rectangle: Optional['outputs.ChannelCaptionRectangle'] = None,
+                 page_number: Optional[_builtins.str] = None):
+        """
+        Teletext Source Settings
+
+        :param 'ChannelCaptionRectangle' output_rectangle: Optionally defines a region where TTML style captions will be displayed
+        :param _builtins.str page_number: Specifies the teletext page number within the data stream from which to extract captions. Range of 0x100 (256) to 0x8FF (2303). Unused for passthrough. Should be specified as a hexadecimal string with no "0x" prefix.
+        """
+        if output_rectangle is not None:
+            pulumi.set(__self__, "output_rectangle", output_rectangle)
+        if page_number is not None:
+            pulumi.set(__self__, "page_number", page_number)
+
+    @_builtins.property
+    @pulumi.getter(name="outputRectangle")
+    def output_rectangle(self) -> Optional['outputs.ChannelCaptionRectangle']:
+        """
+        Optionally defines a region where TTML style captions will be displayed
+        """
+        return pulumi.get(self, "output_rectangle")
+
+    @_builtins.property
+    @pulumi.getter(name="pageNumber")
+    def page_number(self) -> Optional[_builtins.str]:
+        """
+        Specifies the teletext page number within the data stream from which to extract captions. Range of 0x100 (256) to 0x8FF (2303). Unused for passthrough. Should be specified as a hexadecimal string with no "0x" prefix.
+        """
+        return pulumi.get(self, "page_number")
+
+
+@pulumi.output_type
+class ChannelTemporalFilterSettings(dict):
+    """
+    Temporal Filter Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "postFilterSharpening":
+            suggest = "post_filter_sharpening"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelTemporalFilterSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelTemporalFilterSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelTemporalFilterSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 post_filter_sharpening: Optional[_builtins.str] = None,
+                 strength: Optional[_builtins.str] = None):
+        """
+        Temporal Filter Settings
+
+        :param _builtins.str post_filter_sharpening: If you enable this filter, the results are the following:
+               - If the source content is noisy (it contains excessive digital artifacts), the filter cleans up the source.
+               - If the source content is already clean, the filter tends to decrease the bitrate, especially when the rate control mode is QVBR.
+        :param _builtins.str strength: Choose a filter strength. We recommend a strength of 1 or 2. A higher strength might take out good information, resulting in an image that is overly soft.
+        """
+        if post_filter_sharpening is not None:
+            pulumi.set(__self__, "post_filter_sharpening", post_filter_sharpening)
+        if strength is not None:
+            pulumi.set(__self__, "strength", strength)
+
+    @_builtins.property
+    @pulumi.getter(name="postFilterSharpening")
+    def post_filter_sharpening(self) -> Optional[_builtins.str]:
+        """
+        If you enable this filter, the results are the following:
+        - If the source content is noisy (it contains excessive digital artifacts), the filter cleans up the source.
+        - If the source content is already clean, the filter tends to decrease the bitrate, especially when the rate control mode is QVBR.
+        """
+        return pulumi.get(self, "post_filter_sharpening")
+
+    @_builtins.property
+    @pulumi.getter
+    def strength(self) -> Optional[_builtins.str]:
+        """
+        Choose a filter strength. We recommend a strength of 1 or 2. A higher strength might take out good information, resulting in an image that is overly soft.
+        """
+        return pulumi.get(self, "strength")
+
+
+@pulumi.output_type
+class ChannelTextCaptionPositionSettings(dict):
+    """
+    Text Caption Position Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "yPositionPercentage":
+            suggest = "y_position_percentage"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelTextCaptionPositionSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelTextCaptionPositionSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelTextCaptionPositionSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 y_position_percentage: Optional[_builtins.int] = None):
+        """
+        Text Caption Position Settings
+
+        :param _builtins.int y_position_percentage: Specifies the vertical position of the top edge of the caption relative to the top of the output as a percentage. A value of 0 places the caption at the top of the output and 100 at the bottom.
+        """
+        if y_position_percentage is not None:
+            pulumi.set(__self__, "y_position_percentage", y_position_percentage)
+
+    @_builtins.property
+    @pulumi.getter(name="yPositionPercentage")
+    def y_position_percentage(self) -> Optional[_builtins.int]:
+        """
+        Specifies the vertical position of the top edge of the caption relative to the top of the output as a percentage. A value of 0 places the caption at the top of the output and 100 at the bottom.
+        """
+        return pulumi.get(self, "y_position_percentage")
+
+
+@pulumi.output_type
+class ChannelThumbnailConfiguration(dict):
+    """
+    Thumbnail Configuration
+    """
+    def __init__(__self__, *,
+                 state: Optional[_builtins.str] = None):
+        """
+        Thumbnail Configuration
+
+        :param _builtins.str state: Enables the thumbnail feature. The feature generates thumbnails of the incoming video in each pipeline in the channel. AUTO turns the feature on, DISABLE turns the feature off.
+        """
+        if state is not None:
+            pulumi.set(__self__, "state", state)
+
+    @_builtins.property
+    @pulumi.getter
+    def state(self) -> Optional[_builtins.str]:
+        """
+        Enables the thumbnail feature. The feature generates thumbnails of the incoming video in each pipeline in the channel. AUTO turns the feature on, DISABLE turns the feature off.
+        """
+        return pulumi.get(self, "state")
+
+
+@pulumi.output_type
+class ChannelTimecodeBurninSettings(dict):
+    """
+    Timecode Burnin Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "fontSize":
+            suggest = "font_size"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelTimecodeBurninSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelTimecodeBurninSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelTimecodeBurninSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 font_size: Optional[_builtins.str] = None,
+                 position: Optional[_builtins.str] = None,
+                 prefix: Optional[_builtins.str] = None):
+        """
+        Timecode Burnin Settings
+
+        :param _builtins.str font_size: Choose a timecode burn-in font size
+        :param _builtins.str position: Choose a timecode burn-in output position
+        :param _builtins.str prefix: Create a timecode burn-in prefix (optional)
+        """
+        if font_size is not None:
+            pulumi.set(__self__, "font_size", font_size)
+        if position is not None:
+            pulumi.set(__self__, "position", position)
+        if prefix is not None:
+            pulumi.set(__self__, "prefix", prefix)
+
+    @_builtins.property
+    @pulumi.getter(name="fontSize")
+    def font_size(self) -> Optional[_builtins.str]:
+        """
+        Choose a timecode burn-in font size
+        """
+        return pulumi.get(self, "font_size")
+
+    @_builtins.property
+    @pulumi.getter
+    def position(self) -> Optional[_builtins.str]:
+        """
+        Choose a timecode burn-in output position
+        """
+        return pulumi.get(self, "position")
+
+    @_builtins.property
+    @pulumi.getter
+    def prefix(self) -> Optional[_builtins.str]:
+        """
+        Create a timecode burn-in prefix (optional)
+        """
+        return pulumi.get(self, "prefix")
+
+
+@pulumi.output_type
+class ChannelTimecodeConfig(dict):
+    """
+    Timecode Config
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "syncThreshold":
+            suggest = "sync_threshold"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelTimecodeConfig. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelTimecodeConfig.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelTimecodeConfig.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 source: Optional[_builtins.str] = None,
+                 sync_threshold: Optional[_builtins.int] = None):
+        """
+        Timecode Config
+
+        :param _builtins.str source: Identifies the source for the timecode that will be associated with the events outputs.
+               -Embedded (embedded): Initialize the output timecode with timecode from the the source.  If no embedded timecode is detected in the source, the system falls back to using "Start at 0" (zerobased).
+               -System Clock (systemclock): Use the UTC time.
+               -Start at 0 (zerobased): The time of the first frame of the event will be 00:00:00:00.
+        :param _builtins.int sync_threshold: Threshold in frames beyond which output timecode is resynchronized to the input timecode. Discrepancies below this threshold are permitted to avoid unnecessary discontinuities in the output timecode. No timecode sync when this is not specified.
+        """
+        if source is not None:
+            pulumi.set(__self__, "source", source)
+        if sync_threshold is not None:
+            pulumi.set(__self__, "sync_threshold", sync_threshold)
+
+    @_builtins.property
+    @pulumi.getter
+    def source(self) -> Optional[_builtins.str]:
+        """
+        Identifies the source for the timecode that will be associated with the events outputs.
+        -Embedded (embedded): Initialize the output timecode with timecode from the the source.  If no embedded timecode is detected in the source, the system falls back to using "Start at 0" (zerobased).
+        -System Clock (systemclock): Use the UTC time.
+        -Start at 0 (zerobased): The time of the first frame of the event will be 00:00:00:00.
+        """
+        return pulumi.get(self, "source")
+
+    @_builtins.property
+    @pulumi.getter(name="syncThreshold")
+    def sync_threshold(self) -> Optional[_builtins.int]:
+        """
+        Threshold in frames beyond which output timecode is resynchronized to the input timecode. Discrepancies below this threshold are permitted to avoid unnecessary discontinuities in the output timecode. No timecode sync when this is not specified.
+        """
+        return pulumi.get(self, "sync_threshold")
+
+
+@pulumi.output_type
+class ChannelTtmlDestinationSettings(dict):
+    """
+    Ttml Destination Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "styleControl":
+            suggest = "style_control"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelTtmlDestinationSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelTtmlDestinationSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelTtmlDestinationSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 position: Optional['outputs.ChannelTextCaptionPositionSettings'] = None,
+                 style_control: Optional[_builtins.str] = None):
+        """
+        Ttml Destination Settings
+
+        :param 'ChannelTextCaptionPositionSettings' position: Specifies the position of the output captions. Applies only when styleControl is set to manual.
+        :param _builtins.str style_control: This field is not currently supported and will not affect the output styling. Leave the default value.
+        """
+        if position is not None:
+            pulumi.set(__self__, "position", position)
+        if style_control is not None:
+            pulumi.set(__self__, "style_control", style_control)
+
+    @_builtins.property
+    @pulumi.getter
+    def position(self) -> Optional['outputs.ChannelTextCaptionPositionSettings']:
+        """
+        Specifies the position of the output captions. Applies only when styleControl is set to manual.
+        """
+        return pulumi.get(self, "position")
+
+    @_builtins.property
+    @pulumi.getter(name="styleControl")
+    def style_control(self) -> Optional[_builtins.str]:
+        """
+        This field is not currently supported and will not affect the output styling. Leave the default value.
+        """
+        return pulumi.get(self, "style_control")
+
+
+@pulumi.output_type
+class ChannelUdpContainerSettings(dict):
+    """
+    Udp Container Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "m2tsSettings":
+            suggest = "m2ts_settings"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelUdpContainerSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelUdpContainerSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelUdpContainerSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 m2ts_settings: Optional['outputs.ChannelM2tsSettings'] = None):
+        """
+        Udp Container Settings
+
+        :param 'ChannelM2tsSettings' m2ts_settings: M2ts Settings
+        """
+        if m2ts_settings is not None:
+            pulumi.set(__self__, "m2ts_settings", m2ts_settings)
+
+    @_builtins.property
+    @pulumi.getter(name="m2tsSettings")
+    def m2ts_settings(self) -> Optional['outputs.ChannelM2tsSettings']:
+        """
+        M2ts Settings
+        """
+        return pulumi.get(self, "m2ts_settings")
+
+
+@pulumi.output_type
+class ChannelUdpGroupSettings(dict):
+    """
+    Udp Group Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "inputLossAction":
+            suggest = "input_loss_action"
+        elif key == "timedMetadataId3Frame":
+            suggest = "timed_metadata_id3_frame"
+        elif key == "timedMetadataId3Period":
+            suggest = "timed_metadata_id3_period"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelUdpGroupSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelUdpGroupSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelUdpGroupSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 input_loss_action: Optional[_builtins.str] = None,
+                 timed_metadata_id3_frame: Optional[_builtins.str] = None,
+                 timed_metadata_id3_period: Optional[_builtins.int] = None):
+        """
+        Udp Group Settings
+
+        :param _builtins.str input_loss_action: Specifies behavior of last resort when input video is lost, and no more backup inputs are available. When dropTs is selected the entire transport stream will stop being emitted.  When dropProgram is selected the program can be dropped from the transport stream (and replaced with null packets to meet the TS bitrate requirement).  Or, when emitProgram is chosen the transport stream will continue to be produced normally with repeat frames, black frames, or slate frames substituted for the absent input video.
+        :param _builtins.str timed_metadata_id3_frame: Indicates ID3 frame that has the timecode.
+        :param _builtins.int timed_metadata_id3_period: Timed Metadata interval in seconds.
+        """
+        if input_loss_action is not None:
+            pulumi.set(__self__, "input_loss_action", input_loss_action)
+        if timed_metadata_id3_frame is not None:
+            pulumi.set(__self__, "timed_metadata_id3_frame", timed_metadata_id3_frame)
+        if timed_metadata_id3_period is not None:
+            pulumi.set(__self__, "timed_metadata_id3_period", timed_metadata_id3_period)
+
+    @_builtins.property
+    @pulumi.getter(name="inputLossAction")
+    def input_loss_action(self) -> Optional[_builtins.str]:
+        """
+        Specifies behavior of last resort when input video is lost, and no more backup inputs are available. When dropTs is selected the entire transport stream will stop being emitted.  When dropProgram is selected the program can be dropped from the transport stream (and replaced with null packets to meet the TS bitrate requirement).  Or, when emitProgram is chosen the transport stream will continue to be produced normally with repeat frames, black frames, or slate frames substituted for the absent input video.
+        """
+        return pulumi.get(self, "input_loss_action")
+
+    @_builtins.property
+    @pulumi.getter(name="timedMetadataId3Frame")
+    def timed_metadata_id3_frame(self) -> Optional[_builtins.str]:
+        """
+        Indicates ID3 frame that has the timecode.
+        """
+        return pulumi.get(self, "timed_metadata_id3_frame")
+
+    @_builtins.property
+    @pulumi.getter(name="timedMetadataId3Period")
+    def timed_metadata_id3_period(self) -> Optional[_builtins.int]:
+        """
+        Timed Metadata interval in seconds.
+        """
+        return pulumi.get(self, "timed_metadata_id3_period")
+
+
+@pulumi.output_type
+class ChannelUdpOutputSettings(dict):
+    """
+    Udp Output Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "bufferMsec":
+            suggest = "buffer_msec"
+        elif key == "containerSettings":
+            suggest = "container_settings"
+        elif key == "fecOutputSettings":
+            suggest = "fec_output_settings"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelUdpOutputSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelUdpOutputSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelUdpOutputSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 buffer_msec: Optional[_builtins.int] = None,
+                 container_settings: Optional['outputs.ChannelUdpContainerSettings'] = None,
+                 destination: Optional['outputs.ChannelOutputLocationRef'] = None,
+                 fec_output_settings: Optional['outputs.ChannelFecOutputSettings'] = None):
+        """
+        Udp Output Settings
+
+        :param _builtins.int buffer_msec: UDP output buffering in milliseconds. Larger values increase latency through the transcoder but simultaneously assist the transcoder in maintaining a constant, low-jitter UDP/RTP output while accommodating clock recovery, input switching, input disruptions, picture reordering, etc.
+        :param 'ChannelUdpContainerSettings' container_settings: Udp Container Settings
+        :param 'ChannelOutputLocationRef' destination: Destination address and port number for RTP or UDP packets. Can be unicast or multicast RTP or UDP (eg. rtp://239.10.10.10:5001 or udp://10.100.100.100:5002).
+        :param 'ChannelFecOutputSettings' fec_output_settings: Settings for enabling and adjusting Forward Error Correction on UDP outputs.
+        """
+        if buffer_msec is not None:
+            pulumi.set(__self__, "buffer_msec", buffer_msec)
+        if container_settings is not None:
+            pulumi.set(__self__, "container_settings", container_settings)
+        if destination is not None:
+            pulumi.set(__self__, "destination", destination)
+        if fec_output_settings is not None:
+            pulumi.set(__self__, "fec_output_settings", fec_output_settings)
+
+    @_builtins.property
+    @pulumi.getter(name="bufferMsec")
+    def buffer_msec(self) -> Optional[_builtins.int]:
+        """
+        UDP output buffering in milliseconds. Larger values increase latency through the transcoder but simultaneously assist the transcoder in maintaining a constant, low-jitter UDP/RTP output while accommodating clock recovery, input switching, input disruptions, picture reordering, etc.
+        """
+        return pulumi.get(self, "buffer_msec")
+
+    @_builtins.property
+    @pulumi.getter(name="containerSettings")
+    def container_settings(self) -> Optional['outputs.ChannelUdpContainerSettings']:
+        """
+        Udp Container Settings
+        """
+        return pulumi.get(self, "container_settings")
+
+    @_builtins.property
+    @pulumi.getter
+    def destination(self) -> Optional['outputs.ChannelOutputLocationRef']:
+        """
+        Destination address and port number for RTP or UDP packets. Can be unicast or multicast RTP or UDP (eg. rtp://239.10.10.10:5001 or udp://10.100.100.100:5002).
+        """
+        return pulumi.get(self, "destination")
+
+    @_builtins.property
+    @pulumi.getter(name="fecOutputSettings")
+    def fec_output_settings(self) -> Optional['outputs.ChannelFecOutputSettings']:
+        """
+        Settings for enabling and adjusting Forward Error Correction on UDP outputs.
+        """
+        return pulumi.get(self, "fec_output_settings")
+
+
+@pulumi.output_type
+class ChannelVideoBlackFailoverSettings(dict):
+    """
+    Placeholder documentation for VideoBlackFailoverSettings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "blackDetectThreshold":
+            suggest = "black_detect_threshold"
+        elif key == "videoBlackThresholdMsec":
+            suggest = "video_black_threshold_msec"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelVideoBlackFailoverSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelVideoBlackFailoverSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelVideoBlackFailoverSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 black_detect_threshold: Optional[_builtins.float] = None,
+                 video_black_threshold_msec: Optional[_builtins.int] = None):
+        """
+        Placeholder documentation for VideoBlackFailoverSettings
+
+        :param _builtins.float black_detect_threshold: A value used in calculating the threshold below which MediaLive considers a pixel to be 'black'. For the input to be considered black, every pixel in a frame must be below this threshold. The threshold is calculated as a percentage (expressed as a decimal) of white. Therefore .1 means 10% white (or 90% black). Note how the formula works for any color depth. For example, if you set this field to 0.1 in 10-bit color depth: (1023*0.1=102.3), which means a pixel value of 102 or less is 'black'. If you set this field to .1 in an 8-bit color depth: (255*0.1=25.5), which means a pixel value of 25 or less is 'black'. The range is 0.0 to 1.0, with any number of decimal places.
+        :param _builtins.int video_black_threshold_msec: The amount of time (in milliseconds) that the active input must be black before automatic input failover occurs.
+        """
+        if black_detect_threshold is not None:
+            pulumi.set(__self__, "black_detect_threshold", black_detect_threshold)
+        if video_black_threshold_msec is not None:
+            pulumi.set(__self__, "video_black_threshold_msec", video_black_threshold_msec)
+
+    @_builtins.property
+    @pulumi.getter(name="blackDetectThreshold")
+    def black_detect_threshold(self) -> Optional[_builtins.float]:
+        """
+        A value used in calculating the threshold below which MediaLive considers a pixel to be 'black'. For the input to be considered black, every pixel in a frame must be below this threshold. The threshold is calculated as a percentage (expressed as a decimal) of white. Therefore .1 means 10% white (or 90% black). Note how the formula works for any color depth. For example, if you set this field to 0.1 in 10-bit color depth: (1023*0.1=102.3), which means a pixel value of 102 or less is 'black'. If you set this field to .1 in an 8-bit color depth: (255*0.1=25.5), which means a pixel value of 25 or less is 'black'. The range is 0.0 to 1.0, with any number of decimal places.
+        """
+        return pulumi.get(self, "black_detect_threshold")
+
+    @_builtins.property
+    @pulumi.getter(name="videoBlackThresholdMsec")
+    def video_black_threshold_msec(self) -> Optional[_builtins.int]:
+        """
+        The amount of time (in milliseconds) that the active input must be black before automatic input failover occurs.
+        """
+        return pulumi.get(self, "video_black_threshold_msec")
+
+
+@pulumi.output_type
+class ChannelVideoCodecSettings(dict):
+    """
+    Video Codec Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "av1Settings":
+            suggest = "av1_settings"
+        elif key == "frameCaptureSettings":
+            suggest = "frame_capture_settings"
+        elif key == "h264Settings":
+            suggest = "h264_settings"
+        elif key == "h265Settings":
+            suggest = "h265_settings"
+        elif key == "mpeg2Settings":
+            suggest = "mpeg2_settings"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelVideoCodecSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelVideoCodecSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelVideoCodecSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 av1_settings: Optional['outputs.ChannelAv1Settings'] = None,
+                 frame_capture_settings: Optional['outputs.ChannelFrameCaptureSettings'] = None,
+                 h264_settings: Optional['outputs.ChannelH264Settings'] = None,
+                 h265_settings: Optional['outputs.ChannelH265Settings'] = None,
+                 mpeg2_settings: Optional['outputs.ChannelMpeg2Settings'] = None):
+        """
+        Video Codec Settings
+
+        :param 'ChannelAv1Settings' av1_settings: Av1 Settings
+        :param 'ChannelFrameCaptureSettings' frame_capture_settings: Frame Capture Settings
+        :param 'ChannelH264Settings' h264_settings: H264 Settings
+        :param 'ChannelH265Settings' h265_settings: H265 Settings
+        :param 'ChannelMpeg2Settings' mpeg2_settings: Mpeg2 Settings
+        """
+        if av1_settings is not None:
+            pulumi.set(__self__, "av1_settings", av1_settings)
+        if frame_capture_settings is not None:
+            pulumi.set(__self__, "frame_capture_settings", frame_capture_settings)
+        if h264_settings is not None:
+            pulumi.set(__self__, "h264_settings", h264_settings)
+        if h265_settings is not None:
+            pulumi.set(__self__, "h265_settings", h265_settings)
+        if mpeg2_settings is not None:
+            pulumi.set(__self__, "mpeg2_settings", mpeg2_settings)
+
+    @_builtins.property
+    @pulumi.getter(name="av1Settings")
+    def av1_settings(self) -> Optional['outputs.ChannelAv1Settings']:
+        """
+        Av1 Settings
+        """
+        return pulumi.get(self, "av1_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="frameCaptureSettings")
+    def frame_capture_settings(self) -> Optional['outputs.ChannelFrameCaptureSettings']:
+        """
+        Frame Capture Settings
+        """
+        return pulumi.get(self, "frame_capture_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="h264Settings")
+    def h264_settings(self) -> Optional['outputs.ChannelH264Settings']:
+        """
+        H264 Settings
+        """
+        return pulumi.get(self, "h264_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="h265Settings")
+    def h265_settings(self) -> Optional['outputs.ChannelH265Settings']:
+        """
+        H265 Settings
+        """
+        return pulumi.get(self, "h265_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="mpeg2Settings")
+    def mpeg2_settings(self) -> Optional['outputs.ChannelMpeg2Settings']:
+        """
+        Mpeg2 Settings
+        """
+        return pulumi.get(self, "mpeg2_settings")
+
+
+@pulumi.output_type
+class ChannelVideoDescription(dict):
+    """
+    Video settings for this stream.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "codecSettings":
+            suggest = "codec_settings"
+        elif key == "cropRectangle":
+            suggest = "crop_rectangle"
+        elif key == "outputPositionRectangle":
+            suggest = "output_position_rectangle"
+        elif key == "respondToAfd":
+            suggest = "respond_to_afd"
+        elif key == "scalingBehavior":
+            suggest = "scaling_behavior"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelVideoDescription. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelVideoDescription.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelVideoDescription.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 border: Optional[_builtins.int] = None,
+                 codec_settings: Optional['outputs.ChannelVideoCodecSettings'] = None,
+                 crop_rectangle: Optional['outputs.ChannelVideoPositionRectangle'] = None,
+                 height: Optional[_builtins.int] = None,
+                 name: Optional[_builtins.str] = None,
+                 output_position_rectangle: Optional['outputs.ChannelVideoPositionRectangle'] = None,
+                 respond_to_afd: Optional[_builtins.str] = None,
+                 scaling_behavior: Optional[_builtins.str] = None,
+                 sharpness: Optional[_builtins.int] = None,
+                 width: Optional[_builtins.int] = None):
+        """
+        Video settings for this stream.
+
+        :param _builtins.int border: Specifies the number of pixels of black border that will be inserted around the edge
+               of the encoded picture. Must be an even integer from 0 (no border, the default) up
+               to 100. The width and height of the VideoDescription must each be greater than twice
+               this value. Cannot be used together with {@link outputPositionRectangle} -- both
+               govern the position of the encoded content within the output frame.
+        :param 'ChannelVideoCodecSettings' codec_settings: Video codec settings.
+        :param 'ChannelVideoPositionRectangle' crop_rectangle: Region of the input video to crop before scaling. If not specified, the entire input
+               frame is used.
+               
+               Note: Unlike {@link outputPositionRectangle}, the bounds of cropRectangle are validated
+               at ingest time by the encoder/scaler rather than at the API level, because the input
+               resolution is not known until the source is probed. Field-level constraints on (x, y,
+               width, height) defined on {@link VideoPositionRectangle} still apply.
+        :param _builtins.int height: Output video height, in pixels. Must be an even number. For most codecs, you can leave this field and width blank in order to use the height and width (resolution) from the source. Note, however, that leaving blank is not recommended. For the Frame Capture codec, height and width are required.
+        :param _builtins.str name: The name of this VideoDescription. Outputs will use this name to uniquely identify this Description.  Description names should be unique within this Live Event.
+        :param 'ChannelVideoPositionRectangle' output_position_rectangle: Position of the encoded video within the output frame. The area outside the rectangle
+               is filled with black. If not specified, the video fills the entire output frame.
+               When used, both {@link width} and {@link height} of the VideoDescription must be
+               explicitly specified so that the rectangle can be validated against the output frame.
+        :param _builtins.str respond_to_afd: Indicates how MediaLive will respond to the AFD values that might be in the input video. If you do not know what AFD signaling is, or if your downstream system has not given you guidance, choose PASSTHROUGH.
+               RESPOND: MediaLive clips the input video using a formula that uses the AFD values (configured in afdSignaling ), the input display aspect ratio, and the output display aspect ratio. MediaLive also includes the AFD values in the output, unless the codec for this encode is FRAME_CAPTURE.
+               PASSTHROUGH: MediaLive ignores the AFD values and does not clip the video. But MediaLive does include the values in the output.
+               NONE: MediaLive does not clip the input video and does not include the AFD values in the output
+        :param _builtins.str scaling_behavior: STRETCH_TO_OUTPUT configures the output position to stretch the video to the specified output resolution (height and width). This option will override any position value. DEFAULT may insert black boxes (pillar boxes or letter boxes) around the video to provide the specified output resolution.
+        :param _builtins.int sharpness: Changes the strength of the anti-alias filter used for scaling. 0 is the softest setting, 100 is the sharpest. A setting of 50 is recommended for most content.
+        :param _builtins.int width: Output video width, in pixels. Must be an even number. For most codecs, you can leave this field and height blank in order to use the height and width (resolution) from the source. Note, however, that leaving blank is not recommended. For the Frame Capture codec, height and width are required.
+        """
+        if border is not None:
+            pulumi.set(__self__, "border", border)
+        if codec_settings is not None:
+            pulumi.set(__self__, "codec_settings", codec_settings)
+        if crop_rectangle is not None:
+            pulumi.set(__self__, "crop_rectangle", crop_rectangle)
+        if height is not None:
+            pulumi.set(__self__, "height", height)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if output_position_rectangle is not None:
+            pulumi.set(__self__, "output_position_rectangle", output_position_rectangle)
+        if respond_to_afd is not None:
+            pulumi.set(__self__, "respond_to_afd", respond_to_afd)
+        if scaling_behavior is not None:
+            pulumi.set(__self__, "scaling_behavior", scaling_behavior)
+        if sharpness is not None:
+            pulumi.set(__self__, "sharpness", sharpness)
+        if width is not None:
+            pulumi.set(__self__, "width", width)
+
+    @_builtins.property
+    @pulumi.getter
+    def border(self) -> Optional[_builtins.int]:
+        """
+        Specifies the number of pixels of black border that will be inserted around the edge
+        of the encoded picture. Must be an even integer from 0 (no border, the default) up
+        to 100. The width and height of the VideoDescription must each be greater than twice
+        this value. Cannot be used together with {@link outputPositionRectangle} -- both
+        govern the position of the encoded content within the output frame.
+        """
+        return pulumi.get(self, "border")
+
+    @_builtins.property
+    @pulumi.getter(name="codecSettings")
+    def codec_settings(self) -> Optional['outputs.ChannelVideoCodecSettings']:
+        """
+        Video codec settings.
+        """
+        return pulumi.get(self, "codec_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="cropRectangle")
+    def crop_rectangle(self) -> Optional['outputs.ChannelVideoPositionRectangle']:
+        """
+        Region of the input video to crop before scaling. If not specified, the entire input
+        frame is used.
+
+        Note: Unlike {@link outputPositionRectangle}, the bounds of cropRectangle are validated
+        at ingest time by the encoder/scaler rather than at the API level, because the input
+        resolution is not known until the source is probed. Field-level constraints on (x, y,
+        width, height) defined on {@link VideoPositionRectangle} still apply.
+        """
+        return pulumi.get(self, "crop_rectangle")
+
+    @_builtins.property
+    @pulumi.getter
+    def height(self) -> Optional[_builtins.int]:
+        """
+        Output video height, in pixels. Must be an even number. For most codecs, you can leave this field and width blank in order to use the height and width (resolution) from the source. Note, however, that leaving blank is not recommended. For the Frame Capture codec, height and width are required.
+        """
+        return pulumi.get(self, "height")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        The name of this VideoDescription. Outputs will use this name to uniquely identify this Description.  Description names should be unique within this Live Event.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="outputPositionRectangle")
+    def output_position_rectangle(self) -> Optional['outputs.ChannelVideoPositionRectangle']:
+        """
+        Position of the encoded video within the output frame. The area outside the rectangle
+        is filled with black. If not specified, the video fills the entire output frame.
+        When used, both {@link width} and {@link height} of the VideoDescription must be
+        explicitly specified so that the rectangle can be validated against the output frame.
+        """
+        return pulumi.get(self, "output_position_rectangle")
+
+    @_builtins.property
+    @pulumi.getter(name="respondToAfd")
+    def respond_to_afd(self) -> Optional[_builtins.str]:
+        """
+        Indicates how MediaLive will respond to the AFD values that might be in the input video. If you do not know what AFD signaling is, or if your downstream system has not given you guidance, choose PASSTHROUGH.
+        RESPOND: MediaLive clips the input video using a formula that uses the AFD values (configured in afdSignaling ), the input display aspect ratio, and the output display aspect ratio. MediaLive also includes the AFD values in the output, unless the codec for this encode is FRAME_CAPTURE.
+        PASSTHROUGH: MediaLive ignores the AFD values and does not clip the video. But MediaLive does include the values in the output.
+        NONE: MediaLive does not clip the input video and does not include the AFD values in the output
+        """
+        return pulumi.get(self, "respond_to_afd")
+
+    @_builtins.property
+    @pulumi.getter(name="scalingBehavior")
+    def scaling_behavior(self) -> Optional[_builtins.str]:
+        """
+        STRETCH_TO_OUTPUT configures the output position to stretch the video to the specified output resolution (height and width). This option will override any position value. DEFAULT may insert black boxes (pillar boxes or letter boxes) around the video to provide the specified output resolution.
+        """
+        return pulumi.get(self, "scaling_behavior")
+
+    @_builtins.property
+    @pulumi.getter
+    def sharpness(self) -> Optional[_builtins.int]:
+        """
+        Changes the strength of the anti-alias filter used for scaling. 0 is the softest setting, 100 is the sharpest. A setting of 50 is recommended for most content.
+        """
+        return pulumi.get(self, "sharpness")
+
+    @_builtins.property
+    @pulumi.getter
+    def width(self) -> Optional[_builtins.int]:
+        """
+        Output video width, in pixels. Must be an even number. For most codecs, you can leave this field and height blank in order to use the height and width (resolution) from the source. Note, however, that leaving blank is not recommended. For the Frame Capture codec, height and width are required.
+        """
+        return pulumi.get(self, "width")
+
+
+@pulumi.output_type
+class ChannelVideoPositionRectangle(dict):
+    """
+    A rectangle defined by position (x, y) and dimensions (width, height) in pixels.
+    Used for output positioning and input cropping.
+    """
+    def __init__(__self__, *,
+                 height: Optional[_builtins.int] = None,
+                 width: Optional[_builtins.int] = None,
+                 x: Optional[_builtins.int] = None,
+                 y: Optional[_builtins.int] = None):
+        """
+        A rectangle defined by position (x, y) and dimensions (width, height) in pixels.
+        Used for output positioning and input cropping.
+
+        :param _builtins.int height: Height in pixels. Must be an even number.
+        :param _builtins.int width: Width in pixels. Must be an even number.
+        :param _builtins.int x: Left offset in pixels. Must be an even number.
+        :param _builtins.int y: Top offset in pixels. Must be an even number.
+        """
+        if height is not None:
+            pulumi.set(__self__, "height", height)
+        if width is not None:
+            pulumi.set(__self__, "width", width)
+        if x is not None:
+            pulumi.set(__self__, "x", x)
+        if y is not None:
+            pulumi.set(__self__, "y", y)
+
+    @_builtins.property
+    @pulumi.getter
+    def height(self) -> Optional[_builtins.int]:
+        """
+        Height in pixels. Must be an even number.
+        """
+        return pulumi.get(self, "height")
+
+    @_builtins.property
+    @pulumi.getter
+    def width(self) -> Optional[_builtins.int]:
+        """
+        Width in pixels. Must be an even number.
+        """
+        return pulumi.get(self, "width")
+
+    @_builtins.property
+    @pulumi.getter
+    def x(self) -> Optional[_builtins.int]:
+        """
+        Left offset in pixels. Must be an even number.
+        """
+        return pulumi.get(self, "x")
+
+    @_builtins.property
+    @pulumi.getter
+    def y(self) -> Optional[_builtins.int]:
+        """
+        Top offset in pixels. Must be an even number.
+        """
+        return pulumi.get(self, "y")
+
+
+@pulumi.output_type
+class ChannelVideoSelector(dict):
+    """
+    Specifies a particular video stream within an input source. An input may have only a single video selector.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "colorSpace":
+            suggest = "color_space"
+        elif key == "colorSpaceSettings":
+            suggest = "color_space_settings"
+        elif key == "colorSpaceUsage":
+            suggest = "color_space_usage"
+        elif key == "selectorSettings":
+            suggest = "selector_settings"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelVideoSelector. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelVideoSelector.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelVideoSelector.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 color_space: Optional[_builtins.str] = None,
+                 color_space_settings: Optional['outputs.ChannelVideoSelectorColorSpaceSettings'] = None,
+                 color_space_usage: Optional[_builtins.str] = None,
+                 selector_settings: Optional['outputs.ChannelVideoSelectorSettings'] = None):
+        """
+        Specifies a particular video stream within an input source. An input may have only a single video selector.
+
+        :param _builtins.str color_space: Specifies the color space of an input. This setting works in tandem with colorSpaceUsage and a video description's colorSpaceSettingsChoice to determine if any conversion will be performed.
+        :param 'ChannelVideoSelectorColorSpaceSettings' color_space_settings: Color space settings
+        :param _builtins.str color_space_usage: Applies only if colorSpace is a value other than follow. This field controls how the value in the colorSpace field will be used. fallback means that when the input does include color space data, that data will be used, but when the input has no color space data, the value in colorSpace will be used. Choose fallback if your input is sometimes missing color space data, but when it does have color space data, that data is correct. force means to always use the value in colorSpace. Choose force if your input usually has no color space data or might have unreliable color space data.
+        :param 'ChannelVideoSelectorSettings' selector_settings: The video selector settings.
+        """
+        if color_space is not None:
+            pulumi.set(__self__, "color_space", color_space)
+        if color_space_settings is not None:
+            pulumi.set(__self__, "color_space_settings", color_space_settings)
+        if color_space_usage is not None:
+            pulumi.set(__self__, "color_space_usage", color_space_usage)
+        if selector_settings is not None:
+            pulumi.set(__self__, "selector_settings", selector_settings)
+
+    @_builtins.property
+    @pulumi.getter(name="colorSpace")
+    def color_space(self) -> Optional[_builtins.str]:
+        """
+        Specifies the color space of an input. This setting works in tandem with colorSpaceUsage and a video description's colorSpaceSettingsChoice to determine if any conversion will be performed.
+        """
+        return pulumi.get(self, "color_space")
+
+    @_builtins.property
+    @pulumi.getter(name="colorSpaceSettings")
+    def color_space_settings(self) -> Optional['outputs.ChannelVideoSelectorColorSpaceSettings']:
+        """
+        Color space settings
+        """
+        return pulumi.get(self, "color_space_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="colorSpaceUsage")
+    def color_space_usage(self) -> Optional[_builtins.str]:
+        """
+        Applies only if colorSpace is a value other than follow. This field controls how the value in the colorSpace field will be used. fallback means that when the input does include color space data, that data will be used, but when the input has no color space data, the value in colorSpace will be used. Choose fallback if your input is sometimes missing color space data, but when it does have color space data, that data is correct. force means to always use the value in colorSpace. Choose force if your input usually has no color space data or might have unreliable color space data.
+        """
+        return pulumi.get(self, "color_space_usage")
+
+    @_builtins.property
+    @pulumi.getter(name="selectorSettings")
+    def selector_settings(self) -> Optional['outputs.ChannelVideoSelectorSettings']:
+        """
+        The video selector settings.
+        """
+        return pulumi.get(self, "selector_settings")
+
+
+@pulumi.output_type
+class ChannelVideoSelectorColorSpaceSettings(dict):
+    """
+    Video Selector Color Space Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "hdr10Settings":
+            suggest = "hdr10_settings"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelVideoSelectorColorSpaceSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelVideoSelectorColorSpaceSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelVideoSelectorColorSpaceSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 hdr10_settings: Optional['outputs.ChannelHdr10Settings'] = None):
+        """
+        Video Selector Color Space Settings
+
+        :param 'ChannelHdr10Settings' hdr10_settings: Hdr10 Settings
+        """
+        if hdr10_settings is not None:
+            pulumi.set(__self__, "hdr10_settings", hdr10_settings)
+
+    @_builtins.property
+    @pulumi.getter(name="hdr10Settings")
+    def hdr10_settings(self) -> Optional['outputs.ChannelHdr10Settings']:
+        """
+        Hdr10 Settings
+        """
+        return pulumi.get(self, "hdr10_settings")
+
+
+@pulumi.output_type
+class ChannelVideoSelectorPid(dict):
+    """
+    Video Selector Pid
+    """
+    def __init__(__self__, *,
+                 pid: Optional[_builtins.int] = None):
+        """
+        Video Selector Pid
+
+        :param _builtins.int pid: Selects a specific PID from within a video source.
+        """
+        if pid is not None:
+            pulumi.set(__self__, "pid", pid)
+
+    @_builtins.property
+    @pulumi.getter
+    def pid(self) -> Optional[_builtins.int]:
+        """
+        Selects a specific PID from within a video source.
+        """
+        return pulumi.get(self, "pid")
+
+
+@pulumi.output_type
+class ChannelVideoSelectorProgramId(dict):
+    """
+    Video Selector Program Id
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "programId":
+            suggest = "program_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelVideoSelectorProgramId. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelVideoSelectorProgramId.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelVideoSelectorProgramId.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 program_id: Optional[_builtins.int] = None):
+        """
+        Video Selector Program Id
+
+        :param _builtins.int program_id: Selects a specific program from within a multi-program transport stream. If the program doesn't exist, the first program within the transport stream will be selected by default.
+        """
+        if program_id is not None:
+            pulumi.set(__self__, "program_id", program_id)
+
+    @_builtins.property
+    @pulumi.getter(name="programId")
+    def program_id(self) -> Optional[_builtins.int]:
+        """
+        Selects a specific program from within a multi-program transport stream. If the program doesn't exist, the first program within the transport stream will be selected by default.
+        """
+        return pulumi.get(self, "program_id")
+
+
+@pulumi.output_type
+class ChannelVideoSelectorSettings(dict):
+    """
+    Video Selector Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "videoSelectorPid":
+            suggest = "video_selector_pid"
+        elif key == "videoSelectorProgramId":
+            suggest = "video_selector_program_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelVideoSelectorSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelVideoSelectorSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelVideoSelectorSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 video_selector_pid: Optional['outputs.ChannelVideoSelectorPid'] = None,
+                 video_selector_program_id: Optional['outputs.ChannelVideoSelectorProgramId'] = None):
+        """
+        Video Selector Settings
+
+        :param 'ChannelVideoSelectorPid' video_selector_pid: Video Selector Pid
+        :param 'ChannelVideoSelectorProgramId' video_selector_program_id: Video Selector Program Id
+        """
+        if video_selector_pid is not None:
+            pulumi.set(__self__, "video_selector_pid", video_selector_pid)
+        if video_selector_program_id is not None:
+            pulumi.set(__self__, "video_selector_program_id", video_selector_program_id)
+
+    @_builtins.property
+    @pulumi.getter(name="videoSelectorPid")
+    def video_selector_pid(self) -> Optional['outputs.ChannelVideoSelectorPid']:
+        """
+        Video Selector Pid
+        """
+        return pulumi.get(self, "video_selector_pid")
+
+    @_builtins.property
+    @pulumi.getter(name="videoSelectorProgramId")
+    def video_selector_program_id(self) -> Optional['outputs.ChannelVideoSelectorProgramId']:
+        """
+        Video Selector Program Id
+        """
+        return pulumi.get(self, "video_selector_program_id")
+
+
+@pulumi.output_type
+class ChannelVpcOutputSettingsDescription(dict):
+    """
+    The properties for a private VPC Output
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "availabilityZones":
+            suggest = "availability_zones"
+        elif key == "networkInterfaceIds":
+            suggest = "network_interface_ids"
+        elif key == "publicAddressAllocationIds":
+            suggest = "public_address_allocation_ids"
+        elif key == "securityGroupIds":
+            suggest = "security_group_ids"
+        elif key == "subnetIds":
+            suggest = "subnet_ids"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelVpcOutputSettingsDescription. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelVpcOutputSettingsDescription.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelVpcOutputSettingsDescription.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 availability_zones: Optional[Sequence[_builtins.str]] = None,
+                 network_interface_ids: Optional[Sequence[_builtins.str]] = None,
+                 public_address_allocation_ids: Optional[Sequence[_builtins.str]] = None,
+                 security_group_ids: Optional[Sequence[_builtins.str]] = None,
+                 subnet_ids: Optional[Sequence[_builtins.str]] = None):
+        """
+        The properties for a private VPC Output
+
+        :param Sequence[_builtins.str] availability_zones: The Availability Zones where the vpc subnets are located.
+               The first Availability Zone applies to the first subnet in the list of subnets.
+               The second Availability Zone applies to the second subnet.
+        :param Sequence[_builtins.str] network_interface_ids: A list of Elastic Network Interfaces created by MediaLive in the customer's VPC
+        :param Sequence[_builtins.str] security_group_ids: A list of up EC2 VPC security group IDs attached to the Output VPC network interfaces.
+        :param Sequence[_builtins.str] subnet_ids: A list of VPC subnet IDs from the same VPC.
+               If STANDARD channel, subnet IDs must be mapped to two unique availability zones (AZ).
+        """
+        if availability_zones is not None:
+            pulumi.set(__self__, "availability_zones", availability_zones)
+        if network_interface_ids is not None:
+            pulumi.set(__self__, "network_interface_ids", network_interface_ids)
+        if public_address_allocation_ids is not None:
+            pulumi.set(__self__, "public_address_allocation_ids", public_address_allocation_ids)
+        if security_group_ids is not None:
+            pulumi.set(__self__, "security_group_ids", security_group_ids)
+        if subnet_ids is not None:
+            pulumi.set(__self__, "subnet_ids", subnet_ids)
+
+    @_builtins.property
+    @pulumi.getter(name="availabilityZones")
+    def availability_zones(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        The Availability Zones where the vpc subnets are located.
+        The first Availability Zone applies to the first subnet in the list of subnets.
+        The second Availability Zone applies to the second subnet.
+        """
+        return pulumi.get(self, "availability_zones")
+
+    @_builtins.property
+    @pulumi.getter(name="networkInterfaceIds")
+    def network_interface_ids(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        A list of Elastic Network Interfaces created by MediaLive in the customer's VPC
+        """
+        return pulumi.get(self, "network_interface_ids")
+
+    @_builtins.property
+    @pulumi.getter(name="publicAddressAllocationIds")
+    def public_address_allocation_ids(self) -> Optional[Sequence[_builtins.str]]:
+        return pulumi.get(self, "public_address_allocation_ids")
+
+    @_builtins.property
+    @pulumi.getter(name="securityGroupIds")
+    def security_group_ids(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        A list of up EC2 VPC security group IDs attached to the Output VPC network interfaces.
+        """
+        return pulumi.get(self, "security_group_ids")
+
+    @_builtins.property
+    @pulumi.getter(name="subnetIds")
+    def subnet_ids(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        A list of VPC subnet IDs from the same VPC.
+        If STANDARD channel, subnet IDs must be mapped to two unique availability zones (AZ).
+        """
+        return pulumi.get(self, "subnet_ids")
+
+
+@pulumi.output_type
+class ChannelWavSettings(dict):
+    """
+    Wav Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "bitDepth":
+            suggest = "bit_depth"
+        elif key == "codingMode":
+            suggest = "coding_mode"
+        elif key == "sampleRate":
+            suggest = "sample_rate"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelWavSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelWavSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelWavSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 bit_depth: Optional[_builtins.float] = None,
+                 coding_mode: Optional[_builtins.str] = None,
+                 sample_rate: Optional[_builtins.float] = None):
+        """
+        Wav Settings
+
+        :param _builtins.float bit_depth: Bits per sample.
+        :param _builtins.str coding_mode: The audio coding mode for the WAV audio. The mode determines the number of channels in the audio.
+        :param _builtins.float sample_rate: Sample rate in Hz.
+        """
+        if bit_depth is not None:
+            pulumi.set(__self__, "bit_depth", bit_depth)
+        if coding_mode is not None:
+            pulumi.set(__self__, "coding_mode", coding_mode)
+        if sample_rate is not None:
+            pulumi.set(__self__, "sample_rate", sample_rate)
+
+    @_builtins.property
+    @pulumi.getter(name="bitDepth")
+    def bit_depth(self) -> Optional[_builtins.float]:
+        """
+        Bits per sample.
+        """
+        return pulumi.get(self, "bit_depth")
+
+    @_builtins.property
+    @pulumi.getter(name="codingMode")
+    def coding_mode(self) -> Optional[_builtins.str]:
+        """
+        The audio coding mode for the WAV audio. The mode determines the number of channels in the audio.
+        """
+        return pulumi.get(self, "coding_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="sampleRate")
+    def sample_rate(self) -> Optional[_builtins.float]:
+        """
+        Sample rate in Hz.
+        """
+        return pulumi.get(self, "sample_rate")
+
+
+@pulumi.output_type
+class ChannelWebvttDestinationSettings(dict):
+    """
+    Webvtt Destination Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "styleControl":
+            suggest = "style_control"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelWebvttDestinationSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelWebvttDestinationSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelWebvttDestinationSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 position: Optional['outputs.ChannelTextCaptionPositionSettings'] = None,
+                 style_control: Optional[_builtins.str] = None):
+        """
+        Webvtt Destination Settings
+
+        :param 'ChannelTextCaptionPositionSettings' position: Specifies the position of the output captions. Applies only when styleControl is set to manual.
+        :param _builtins.str style_control: Controls whether the color and position of the source captions is passed through to the WebVTT output captions.  PASSTHROUGH - Valid only if the source captions are EMBEDDED or TELETEXT.  NO_STYLE_DATA - Don't pass through the style. The output captions will not contain any font styling information.
+        """
+        if position is not None:
+            pulumi.set(__self__, "position", position)
+        if style_control is not None:
+            pulumi.set(__self__, "style_control", style_control)
+
+    @_builtins.property
+    @pulumi.getter
+    def position(self) -> Optional['outputs.ChannelTextCaptionPositionSettings']:
+        """
+        Specifies the position of the output captions. Applies only when styleControl is set to manual.
+        """
+        return pulumi.get(self, "position")
+
+    @_builtins.property
+    @pulumi.getter(name="styleControl")
+    def style_control(self) -> Optional[_builtins.str]:
+        """
+        Controls whether the color and position of the source captions is passed through to the WebVTT output captions.  PASSTHROUGH - Valid only if the source captions are EMBEDDED or TELETEXT.  NO_STYLE_DATA - Don't pass through the style. The output captions will not contain any font styling information.
+        """
+        return pulumi.get(self, "style_control")
+
+
+@pulumi.output_type
+class ChannelWebvttSourceSettings(dict):
+    """
+    Webvtt Source Settings
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "groupId":
+            suggest = "group_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChannelWebvttSourceSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChannelWebvttSourceSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChannelWebvttSourceSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 group_id: Optional[_builtins.str] = None,
+                 name: Optional[_builtins.str] = None):
+        """
+        Webvtt Source Settings
+
+        :param _builtins.str group_id: Optional. The "GROUP-ID" attribute of the #EXT-X-MEDIA subtitle rendition to use from the HLS source. Specify it together with Name; the pair must exactly match one rendition, otherwise this caption selector produces no captions. If neither GroupId nor Name is specified, MediaLive selects the rendition whose LANGUAGE matches the caption selector's language code (case-insensitive), then the DEFAULT=YES rendition, then the first subtitle rendition listed in the multivariant playlist.
+        :param _builtins.str name: Optional. The "NAME" attribute of the #EXT-X-MEDIA subtitle rendition to use from the HLS source. Specify it together with GroupId; the pair must exactly match one rendition, otherwise this caption selector produces no captions. If neither GroupId nor Name is specified, MediaLive selects the rendition whose LANGUAGE matches the caption selector's language code (case-insensitive), then the DEFAULT=YES rendition, then the first subtitle rendition listed in the multivariant playlist.
+        """
+        if group_id is not None:
+            pulumi.set(__self__, "group_id", group_id)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+
+    @_builtins.property
+    @pulumi.getter(name="groupId")
+    def group_id(self) -> Optional[_builtins.str]:
+        """
+        Optional. The "GROUP-ID" attribute of the #EXT-X-MEDIA subtitle rendition to use from the HLS source. Specify it together with Name; the pair must exactly match one rendition, otherwise this caption selector produces no captions. If neither GroupId nor Name is specified, MediaLive selects the rendition whose LANGUAGE matches the caption selector's language code (case-insensitive), then the DEFAULT=YES rendition, then the first subtitle rendition listed in the multivariant playlist.
+        """
+        return pulumi.get(self, "group_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        Optional. The "NAME" attribute of the #EXT-X-MEDIA subtitle rendition to use from the HLS source. Specify it together with GroupId; the pair must exactly match one rendition, otherwise this caption selector produces no captions. If neither GroupId nor Name is specified, MediaLive selects the rendition whose LANGUAGE matches the caption selector's language code (case-insensitive), then the DEFAULT=YES rendition, then the first subtitle rendition listed in the multivariant playlist.
+        """
+        return pulumi.get(self, "name")
+
 
 @pulumi.output_type
 class ClusterInterfaceMapping(dict):

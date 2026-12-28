@@ -2034,6 +2034,9 @@ class EventSourceMappingSourceAccessConfigurationArgs:
 
 
 class FunctionAcceleratorConfigArgsDict(TypedDict):
+    """
+    The accelerator resource settings for a Lambda execution environment, including the amount of accelerator memory to allocate. To use an accelerator, the function must also have a capacity provider configuration (``CapacityProviderConfig``) for Lambda Managed Instances.
+    """
     accelerator_memory_size: pulumi.Input[_builtins.int]
     """
     The minimum amount of memory (in GB) of each accelerator device exposed to the execution environment. Lambda might allocate more, depending on the accelerator instance types available. Valid values: 3, 6, 12, 16, 24, 48.
@@ -2044,6 +2047,8 @@ class FunctionAcceleratorConfigArgs:
     def __init__(__self__, *,
                  accelerator_memory_size: pulumi.Input[_builtins.int]):
         """
+        The accelerator resource settings for a Lambda execution environment, including the amount of accelerator memory to allocate. To use an accelerator, the function must also have a capacity provider configuration (``CapacityProviderConfig``) for Lambda Managed Instances.
+
         :param pulumi.Input[_builtins.int] accelerator_memory_size: The minimum amount of memory (in GB) of each accelerator device exposed to the execution environment. Lambda might allocate more, depending on the accelerator instance types available. Valid values: 3, 6, 12, 16, 24, 48.
         """
         pulumi.set(__self__, "accelerator_memory_size", accelerator_memory_size)
@@ -2410,7 +2415,7 @@ class FunctionEnvironmentArgs:
 
 class FunctionEphemeralStorageArgsDict(TypedDict):
     """
-    The size of the function's ``/tmp`` directory in MB. The default value is 512, but it can be any whole number between 512 and 10,240 MB.
+    The size of the function's ``/tmp`` directory in MB. The default value is 512, but it can be any whole number between 512 and 10,240 MB. For functions that use ``AcceleratorConfig``, the maximum is 32,768 MB.
     """
     size: pulumi.Input[_builtins.int]
     """
@@ -2422,7 +2427,7 @@ class FunctionEphemeralStorageArgs:
     def __init__(__self__, *,
                  size: pulumi.Input[_builtins.int]):
         """
-        The size of the function's ``/tmp`` directory in MB. The default value is 512, but it can be any whole number between 512 and 10,240 MB.
+        The size of the function's ``/tmp`` directory in MB. The default value is 512, but it can be any whole number between 512 and 10,240 MB. For functions that use ``AcceleratorConfig``, the maximum is 32,768 MB.
 
         :param pulumi.Input[_builtins.int] size: The size of the function's ``/tmp`` directory.
         """
@@ -2756,32 +2761,19 @@ class FunctionLoggingConfigArgs:
 
 class FunctionRuntimeConfigArgsDict(TypedDict):
     runtime_alias: pulumi.Input[_builtins.str]
-    """
-    The name of the runtime alias that controls the function's runtime update cadence (for example, stable or latest).
-    """
     runtime_arn: pulumi.Input[_builtins.str]
-    """
-    The Amazon Resource Name (ARN) of the runtime that the function uses.
-    """
 
 @pulumi.input_type
 class FunctionRuntimeConfigArgs:
     def __init__(__self__, *,
                  runtime_alias: pulumi.Input[_builtins.str],
                  runtime_arn: pulumi.Input[_builtins.str]):
-        """
-        :param pulumi.Input[_builtins.str] runtime_alias: The name of the runtime alias that controls the function's runtime update cadence (for example, stable or latest).
-        :param pulumi.Input[_builtins.str] runtime_arn: The Amazon Resource Name (ARN) of the runtime that the function uses.
-        """
         pulumi.set(__self__, "runtime_alias", runtime_alias)
         pulumi.set(__self__, "runtime_arn", runtime_arn)
 
     @_builtins.property
     @pulumi.getter(name="runtimeAlias")
     def runtime_alias(self) -> pulumi.Input[_builtins.str]:
-        """
-        The name of the runtime alias that controls the function's runtime update cadence (for example, stable or latest).
-        """
         return pulumi.get(self, "runtime_alias")
 
     @runtime_alias.setter
@@ -2791,9 +2783,6 @@ class FunctionRuntimeConfigArgs:
     @_builtins.property
     @pulumi.getter(name="runtimeArn")
     def runtime_arn(self) -> pulumi.Input[_builtins.str]:
-        """
-        The Amazon Resource Name (ARN) of the runtime that the function uses.
-        """
         return pulumi.get(self, "runtime_arn")
 
     @runtime_arn.setter

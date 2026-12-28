@@ -112,6 +112,10 @@ __all__ = [
     'IntegrationTriggerPropertiesArgsDict',
     'IntegrationZendeskSourcePropertiesArgs',
     'IntegrationZendeskSourcePropertiesArgsDict',
+    'IntentDefinitionIntentConfigArgs',
+    'IntentDefinitionIntentConfigArgsDict',
+    'IntentDefinitionIntentTypeConfigArgs',
+    'IntentDefinitionIntentTypeConfigArgsDict',
     'ObjectTypeFieldArgs',
     'ObjectTypeFieldArgsDict',
     'ObjectTypeFieldMapArgs',
@@ -3168,6 +3172,104 @@ class IntegrationZendeskSourcePropertiesArgs:
     @object.setter
     def object(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "object", value)
+
+
+class IntentDefinitionIntentConfigArgsDict(TypedDict):
+    """
+    Configuration for a single intent type within an intent domain. Exactly one member must be set.
+    """
+    last_search_intent_config: NotRequired[pulumi.Input[Optional['IntentDefinitionIntentTypeConfigArgsDict']]]
+    price_sensitivity_config: NotRequired[pulumi.Input[Optional['IntentDefinitionIntentTypeConfigArgsDict']]]
+    upgrade_upsell_propensity_config: NotRequired[pulumi.Input[Optional['IntentDefinitionIntentTypeConfigArgsDict']]]
+    web_session_summary_config: NotRequired[pulumi.Input[Optional['IntentDefinitionIntentTypeConfigArgsDict']]]
+
+@pulumi.input_type
+class IntentDefinitionIntentConfigArgs:
+    def __init__(__self__, *,
+                 last_search_intent_config: pulumi.Input[Optional['IntentDefinitionIntentTypeConfigArgs']] = None,
+                 price_sensitivity_config: pulumi.Input[Optional['IntentDefinitionIntentTypeConfigArgs']] = None,
+                 upgrade_upsell_propensity_config: pulumi.Input[Optional['IntentDefinitionIntentTypeConfigArgs']] = None,
+                 web_session_summary_config: pulumi.Input[Optional['IntentDefinitionIntentTypeConfigArgs']] = None):
+        """
+        Configuration for a single intent type within an intent domain. Exactly one member must be set.
+        """
+        if last_search_intent_config is not None:
+            pulumi.set(__self__, "last_search_intent_config", last_search_intent_config)
+        if price_sensitivity_config is not None:
+            pulumi.set(__self__, "price_sensitivity_config", price_sensitivity_config)
+        if upgrade_upsell_propensity_config is not None:
+            pulumi.set(__self__, "upgrade_upsell_propensity_config", upgrade_upsell_propensity_config)
+        if web_session_summary_config is not None:
+            pulumi.set(__self__, "web_session_summary_config", web_session_summary_config)
+
+    @_builtins.property
+    @pulumi.getter(name="lastSearchIntentConfig")
+    def last_search_intent_config(self) -> pulumi.Input[Optional['IntentDefinitionIntentTypeConfigArgs']]:
+        return pulumi.get(self, "last_search_intent_config")
+
+    @last_search_intent_config.setter
+    def last_search_intent_config(self, value: pulumi.Input[Optional['IntentDefinitionIntentTypeConfigArgs']]):
+        pulumi.set(self, "last_search_intent_config", value)
+
+    @_builtins.property
+    @pulumi.getter(name="priceSensitivityConfig")
+    def price_sensitivity_config(self) -> pulumi.Input[Optional['IntentDefinitionIntentTypeConfigArgs']]:
+        return pulumi.get(self, "price_sensitivity_config")
+
+    @price_sensitivity_config.setter
+    def price_sensitivity_config(self, value: pulumi.Input[Optional['IntentDefinitionIntentTypeConfigArgs']]):
+        pulumi.set(self, "price_sensitivity_config", value)
+
+    @_builtins.property
+    @pulumi.getter(name="upgradeUpsellPropensityConfig")
+    def upgrade_upsell_propensity_config(self) -> pulumi.Input[Optional['IntentDefinitionIntentTypeConfigArgs']]:
+        return pulumi.get(self, "upgrade_upsell_propensity_config")
+
+    @upgrade_upsell_propensity_config.setter
+    def upgrade_upsell_propensity_config(self, value: pulumi.Input[Optional['IntentDefinitionIntentTypeConfigArgs']]):
+        pulumi.set(self, "upgrade_upsell_propensity_config", value)
+
+    @_builtins.property
+    @pulumi.getter(name="webSessionSummaryConfig")
+    def web_session_summary_config(self) -> pulumi.Input[Optional['IntentDefinitionIntentTypeConfigArgs']]:
+        return pulumi.get(self, "web_session_summary_config")
+
+    @web_session_summary_config.setter
+    def web_session_summary_config(self, value: pulumi.Input[Optional['IntentDefinitionIntentTypeConfigArgs']]):
+        pulumi.set(self, "web_session_summary_config", value)
+
+
+class IntentDefinitionIntentTypeConfigArgsDict(TypedDict):
+    """
+    Configuration for a single intent type.
+    """
+    enabled: pulumi.Input[_builtins.bool]
+    """
+    Whether this intent type is enabled.
+    """
+
+@pulumi.input_type
+class IntentDefinitionIntentTypeConfigArgs:
+    def __init__(__self__, *,
+                 enabled: pulumi.Input[_builtins.bool]):
+        """
+        Configuration for a single intent type.
+
+        :param pulumi.Input[_builtins.bool] enabled: Whether this intent type is enabled.
+        """
+        pulumi.set(__self__, "enabled", enabled)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> pulumi.Input[_builtins.bool]:
+        """
+        Whether this intent type is enabled.
+        """
+        return pulumi.get(self, "enabled")
+
+    @enabled.setter
+    def enabled(self, value: pulumi.Input[_builtins.bool]):
+        pulumi.set(self, "enabled", value)
 
 
 class ObjectTypeFieldArgsDict(TypedDict):

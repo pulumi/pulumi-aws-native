@@ -13,6 +13,7 @@ if sys.version_info >= (3, 11):
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from .. import _utilities
+from . import outputs
 from ._enums import *
 
 __all__ = [
@@ -51,7 +52,7 @@ class GetTermsResult:
 
     @_builtins.property
     @pulumi.getter
-    def links(self) -> Optional[Mapping[str, _builtins.str]]:
+    def links(self) -> Optional['outputs.TermsLinksType']:
         """
         A map of URLs to languages. For each localized language that will view the requested `TermsName` , assign a URL. A selection of `cognito:default` displays for all languages that don't have a language-specific URL.
 

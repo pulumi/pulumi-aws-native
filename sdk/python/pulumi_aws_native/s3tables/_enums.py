@@ -14,6 +14,7 @@ __all__ = [
     'TableBucketEncryptionConfigurationSseAlgorithm',
     'TableBucketMetricsConfigurationStatus',
     'TableBucketPartitionedPrefixPartitionDateSource',
+    'TableBucketReplicationMetricsStatus',
     'TableBucketStorageClassConfigurationStorageClass',
     'TableBucketUnreferencedFileRemovalStatus',
     'TableCompactionStatus',
@@ -85,6 +86,15 @@ class TableBucketPartitionedPrefixPartitionDateSource(_builtins.str, Enum):
     """
     EVENT_TIME = "EventTime"
     DELIVERY_TIME = "DeliveryTime"
+
+
+@pulumi.type_token("aws-native:s3tables:TableBucketReplicationMetricsStatus")
+class TableBucketReplicationMetricsStatus(_builtins.str, Enum):
+    """
+    The status of the replication metrics configuration.
+    """
+    ENABLED = "enabled"
+    DISABLED = "disabled"
 
 
 @pulumi.type_token("aws-native:s3tables:TableBucketStorageClassConfigurationStorageClass")

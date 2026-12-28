@@ -152,6 +152,22 @@ export const AlertTriggerStateValuesItem = {
 
 export type AlertTriggerStateValuesItem = (typeof AlertTriggerStateValuesItem)[keyof typeof AlertTriggerStateValuesItem];
 
+export const AnomalyDetectorMetricConfigurationAdaptationSpeed = {
+    Fast: "FAST",
+    Normal: "NORMAL",
+    Slow: "SLOW",
+} as const;
+
+export type AnomalyDetectorMetricConfigurationAdaptationSpeed = (typeof AnomalyDetectorMetricConfigurationAdaptationSpeed)[keyof typeof AnomalyDetectorMetricConfigurationAdaptationSpeed];
+
+export const AnomalyDetectorMetricConfigurationOutlierFilteringStrength = {
+    Minimal: "MINIMAL",
+    Moderate: "MODERATE",
+    Strict: "STRICT",
+} as const;
+
+export type AnomalyDetectorMetricConfigurationOutlierFilteringStrength = (typeof AnomalyDetectorMetricConfigurationOutlierFilteringStrength)[keyof typeof AnomalyDetectorMetricConfigurationOutlierFilteringStrength];
+
 export const DomainAccessGrantForOrganizationGrantType = {
     ServiceManaged: "SERVICE_MANAGED",
     CustomerManaged: "CUSTOMER_MANAGED",

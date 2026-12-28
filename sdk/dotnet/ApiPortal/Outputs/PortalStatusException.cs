@@ -20,6 +20,9 @@ namespace Pulumi.AwsNative.ApiPortal.Outputs
         /// The reason the portal's last publish or disable failed.
         /// </summary>
         public readonly Pulumi.AwsNative.ApiPortal.PortalStatusExceptionException? Exception;
+        /// <summary>
+        /// A description of the failure.
+        /// </summary>
         public readonly string? Message;
 
         [OutputConstructor]

@@ -37,6 +37,7 @@ __all__ = [
     'EvaluationFormSingleSelectQuestionPropertiesDisplayAs',
     'EvaluationFormSingleSelectQuestionRuleCategoryAutomationCondition',
     'EvaluationFormStatus',
+    'EvaluationFormTargetConfigurationAutomatedParticipantRole',
     'EvaluationFormTargetConfigurationContactInteractionType',
     'HoursOfOperationConfigDay',
     'HoursOfOperationOverrideConfigDay',
@@ -67,6 +68,8 @@ __all__ = [
     'RoutingProfileChannel',
     'RuleAssignSlaActionCaseSlaConfigurationPropertiesType',
     'RuleAssignSlaActionSlaAssignmentType',
+    'RuleAutoEvaluationParticipantSelectionParticipantType',
+    'RuleAutoEvaluationParticipantSelectionSelectionMode',
     'RuleCapabilityTiersItem',
     'RulePreEvaluationFilterFilterType',
     'RulePreEvaluationFilterOperator',
@@ -83,6 +86,10 @@ __all__ = [
     'TaskTemplateStatus',
     'TestCaseEntryPointType',
     'TestCaseStatus',
+    'TestCaseSyntheticCustomerPersonaCommunicationStyle',
+    'TestCaseSyntheticCustomerPersonaCooperativeness',
+    'TestCaseSyntheticCustomerPersonaEmotionalState',
+    'TestCaseSyntheticCustomerPersonaVoiceEngine',
     'TrafficDistributionGroupStatus',
     'UseCaseType',
     'UserAfterContactWorkMode',
@@ -185,6 +192,8 @@ class EvaluationFormAiMetricsField(_builtins.str, Enum):
     AI_SESSION_COMPLETENESS_SCORE = "AI_SESSION_COMPLETENESS_SCORE"
     AI_SESSION_FAITHFULNESS_SCORE = "AI_SESSION_FAITHFULNESS_SCORE"
     AI_AGENT_MAX_PROMPT_LATENCY = "AI_AGENT_MAX_PROMPT_LATENCY"
+    AI_AGENT_INVOCATION_SUCCESS = "AI_AGENT_INVOCATION_SUCCESS"
+    AI_AGENT_GOAL_SUCCESS = "AI_AGENT_GOAL_SUCCESS"
     AI_TOOL_MAX_LATENCY = "AI_TOOL_MAX_LATENCY"
     AI_TOOL_SELECTION_ACCURACY = "AI_TOOL_SELECTION_ACCURACY"
     AI_TOOL_PARAMETER_ACCURACY = "AI_TOOL_PARAMETER_ACCURACY"
@@ -467,6 +476,9 @@ class EvaluationFormNumericQuestionPropertyValueAutomationLabel(_builtins.str, E
     AI_TOOL_SELECTION_ACCURACY = "AI_TOOL_SELECTION_ACCURACY"
     AI_TOOL_PARAMETER_ACCURACY = "AI_TOOL_PARAMETER_ACCURACY"
     AI_TOOL_UTILIZATION_ACCURACY = "AI_TOOL_UTILIZATION_ACCURACY"
+    AI_AGENT_CONVERSATION_TURNS = "AI_AGENT_CONVERSATION_TURNS"
+    AI_AGENT_CONTEXT_FIDELITY_SCORE = "AI_AGENT_CONTEXT_FIDELITY_SCORE"
+    LEX_BOT_INTENTS_SUCCESS_RATE = "LEX_BOT_INTENTS_SUCCESS_RATE"
 
 
 @pulumi.type_token("aws-native:connect:EvaluationFormQuestionAutomationAnswerSourceSourceType")
@@ -476,6 +488,7 @@ class EvaluationFormQuestionAutomationAnswerSourceSourceType(_builtins.str, Enum
     """
     CONTACT_LENS_DATA = "CONTACT_LENS_DATA"
     GEN_AI = "GEN_AI"
+    CONDITION = "CONDITION"
 
 
 @pulumi.type_token("aws-native:connect:EvaluationFormQuestionQuestionType")
@@ -550,6 +563,13 @@ class EvaluationFormStatus(_builtins.str, Enum):
     """
     DRAFT = "DRAFT"
     ACTIVE = "ACTIVE"
+
+
+@pulumi.type_token("aws-native:connect:EvaluationFormTargetConfigurationAutomatedParticipantRole")
+class EvaluationFormTargetConfigurationAutomatedParticipantRole(_builtins.str, Enum):
+    LEX_BOT = "LEX_BOT"
+    AI_AGENT = "AI_AGENT"
+    SYSTEM = "SYSTEM"
 
 
 @pulumi.type_token("aws-native:connect:EvaluationFormTargetConfigurationContactInteractionType")
@@ -852,6 +872,24 @@ class RuleAssignSlaActionSlaAssignmentType(_builtins.str, Enum):
     CASES = "CASES"
 
 
+@pulumi.type_token("aws-native:connect:RuleAutoEvaluationParticipantSelectionParticipantType")
+class RuleAutoEvaluationParticipantSelectionParticipantType(_builtins.str, Enum):
+    """
+    The type of automated participant to evaluate.
+    """
+    AI_AGENT = "AI_AGENT"
+    LEX_BOT = "LEX_BOT"
+
+
+@pulumi.type_token("aws-native:connect:RuleAutoEvaluationParticipantSelectionSelectionMode")
+class RuleAutoEvaluationParticipantSelectionSelectionMode(_builtins.str, Enum):
+    """
+    Whether to evaluate all participants of the given type (ALL) or only the participants listed in ParticipantIdentifiers (SPECIFIC).
+    """
+    ALL = "ALL"
+    SPECIFIC = "SPECIFIC"
+
+
 @pulumi.type_token("aws-native:connect:RuleCapabilityTiersItem")
 class RuleCapabilityTiersItem(_builtins.str, Enum):
     GENERATIVE_AI = "GenerativeAI"
@@ -953,6 +991,7 @@ class RuleTriggerEventSourceEventSourceName(_builtins.str, Enum):
     ON_SCHEDULE_PUBLISH = "OnSchedulePublish"
     ON_SCHEDULE_UPDATE = "OnScheduleUpdate"
     ON_SCHEDULE_TIME_OFF_REQUEST_ACTIVITY = "OnScheduleTimeOffRequestActivity"
+    ON_AI_AGENT_LOG_AVAILABLE = "OnAIAgentLogAvailable"
 
 
 @pulumi.type_token("aws-native:connect:SecurityProfileApplicationType")
@@ -1018,6 +1057,51 @@ class TestCaseStatus(_builtins.str, Enum):
     """
     SAVED = "SAVED"
     PUBLISHED = "PUBLISHED"
+
+
+@pulumi.type_token("aws-native:connect:TestCaseSyntheticCustomerPersonaCommunicationStyle")
+class TestCaseSyntheticCustomerPersonaCommunicationStyle(_builtins.str, Enum):
+    """
+    How the synthetic customer speaks.
+    """
+    STANDARD = "STANDARD"
+    VERBOSE = "VERBOSE"
+    CONCISE = "CONCISE"
+    TERSE = "TERSE"
+
+
+@pulumi.type_token("aws-native:connect:TestCaseSyntheticCustomerPersonaCooperativeness")
+class TestCaseSyntheticCustomerPersonaCooperativeness(_builtins.str, Enum):
+    """
+    How cooperative the synthetic customer is.
+    """
+    NEUTRAL = "NEUTRAL"
+    COOPERATIVE = "COOPERATIVE"
+    UNCOOPERATIVE = "UNCOOPERATIVE"
+    EVASIVE = "EVASIVE"
+
+
+@pulumi.type_token("aws-native:connect:TestCaseSyntheticCustomerPersonaEmotionalState")
+class TestCaseSyntheticCustomerPersonaEmotionalState(_builtins.str, Enum):
+    """
+    How the synthetic customer feels.
+    """
+    NEUTRAL = "NEUTRAL"
+    FRUSTRATED = "FRUSTRATED"
+    ANGRY = "ANGRY"
+    ANXIOUS = "ANXIOUS"
+    HAPPY = "HAPPY"
+    CONFUSED = "CONFUSED"
+
+
+@pulumi.type_token("aws-native:connect:TestCaseSyntheticCustomerPersonaVoiceEngine")
+class TestCaseSyntheticCustomerPersonaVoiceEngine(_builtins.str, Enum):
+    """
+    The Amazon Polly engine used to synthesize the synthetic customer's speech. It must be an engine that the selected Voice supports.
+    """
+    STANDARD = "STANDARD"
+    NEURAL = "NEURAL"
+    GENERATIVE = "GENERATIVE"
 
 
 @pulumi.type_token("aws-native:connect:TrafficDistributionGroupStatus")

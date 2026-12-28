@@ -5,7 +5,7 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
 /**
- * Resource Type definition for AWS::APIPortal::ProductManagedApiAssociation. Associates a set of AWS::APIPortal::ManagedApi resources with an AWS::APIPortal::Product. The resource owns all of the product's Managed API associations.
+ * Resource Type definition for AWS::APIPortal::ProductManagedApiAssociation
  */
 export function getProductManagedApiAssociation(args: GetProductManagedApiAssociationArgs, opts?: pulumi.InvokeOptions): Promise<GetProductManagedApiAssociationResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -16,7 +16,7 @@ export function getProductManagedApiAssociation(args: GetProductManagedApiAssoci
 
 export interface GetProductManagedApiAssociationArgs {
     /**
-     * The identifier of the product. The product must use CUSTOM API selection.
+     * The identifier of the product to associate the Managed APIs with.
      */
     productId: string;
 }
@@ -28,7 +28,7 @@ export interface GetProductManagedApiAssociationResult {
     readonly managedApiIds?: string[];
 }
 /**
- * Resource Type definition for AWS::APIPortal::ProductManagedApiAssociation. Associates a set of AWS::APIPortal::ManagedApi resources with an AWS::APIPortal::Product. The resource owns all of the product's Managed API associations.
+ * Resource Type definition for AWS::APIPortal::ProductManagedApiAssociation
  */
 export function getProductManagedApiAssociationOutput(args: GetProductManagedApiAssociationOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetProductManagedApiAssociationResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -39,7 +39,7 @@ export function getProductManagedApiAssociationOutput(args: GetProductManagedApi
 
 export interface GetProductManagedApiAssociationOutputArgs {
     /**
-     * The identifier of the product. The product must use CUSTOM API selection.
+     * The identifier of the product to associate the Managed APIs with.
      */
     productId: pulumi.Input<string>;
 }

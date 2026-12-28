@@ -16,7 +16,13 @@ namespace Pulumi.AwsNative.ApiPortal.Outputs
     [OutputType]
     public sealed class PortalAuthorizationConfig
     {
+        /// <summary>
+        /// Readers sign in through an Amazon Cognito user pool.
+        /// </summary>
         public readonly Outputs.PortalCognitoConfig? CognitoConfig;
+        /// <summary>
+        /// The portal is public and readers do not sign in.
+        /// </summary>
         public readonly Outputs.PortalNone? None;
 
         [OutputConstructor]

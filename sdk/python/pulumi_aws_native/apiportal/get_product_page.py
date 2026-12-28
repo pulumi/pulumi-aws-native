@@ -45,6 +45,9 @@ class GetProductPageResult:
     @_builtins.property
     @pulumi.getter(name="displayContent")
     def display_content(self) -> Optional['outputs.ProductPageDisplayContent']:
+        """
+        The title and body of the page.
+        """
         return pulumi.get(self, "display_content")
 
     @_builtins.property
@@ -59,7 +62,7 @@ class GetProductPageResult:
     @pulumi.getter(name="productPageId")
     def product_page_id(self) -> Optional[_builtins.str]:
         """
-        The product page identifier.
+        The identifier of the product page.
         """
         return pulumi.get(self, "product_page_id")
 
@@ -75,7 +78,7 @@ class GetProductPageResult:
     @pulumi.getter(name="updatedAt")
     def updated_at(self) -> Optional[_builtins.str]:
         """
-        The timestamp when the product page was last modified.
+        When the resource was last updated.
         """
         return pulumi.get(self, "updated_at")
 

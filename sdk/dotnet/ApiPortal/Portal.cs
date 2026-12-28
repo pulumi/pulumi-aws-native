@@ -15,20 +15,26 @@ namespace Pulumi.AwsNative.ApiPortal
     [AwsNativeResourceType("aws-native:apiportal:Portal")]
     public partial class Portal : global::Pulumi.CustomResource
     {
+        /// <summary>
+        /// How readers sign in to the portal, and whether fine-grained access control is on.
+        /// </summary>
         [Output("authorization")]
         public Output<Outputs.PortalAuthorization> Authorization { get; private set; } = null!;
 
+        /// <summary>
+        /// The domain configuration of the portal.
+        /// </summary>
         [Output("endpointConfiguration")]
         public Output<Outputs.PortalEndpointConfiguration> EndpointConfiguration { get; private set; } = null!;
 
         /// <summary>
-        /// The ARNs of the products included in the portal.
+        /// The ARNs of the products the portal includes.
         /// </summary>
         [Output("includedProductArns")]
         public Output<ImmutableArray<string>> IncludedProductArns { get; private set; } = null!;
 
         /// <summary>
-        /// The logo URI
+        /// The S3 location of the portal logo, in the form s3://bucket/key.
         /// </summary>
         [Output("logoUri")]
         public Output<string?> LogoUri { get; private set; } = null!;
@@ -39,35 +45,38 @@ namespace Pulumi.AwsNative.ApiPortal
         [Output("portalArn")]
         public Output<string> PortalArn { get; private set; } = null!;
 
+        /// <summary>
+        /// The portal's display name, description, and theme.
+        /// </summary>
         [Output("portalContent")]
         public Output<Outputs.PortalContent> PortalContent { get; private set; } = null!;
 
         /// <summary>
-        /// The portal identifier.
+        /// The identifier of the portal.
         /// </summary>
         [Output("portalId")]
         public Output<string> PortalId { get; private set; } = null!;
 
         /// <summary>
-        /// A user-written description of the changes made in the last published version of the portal.
+        /// The description supplied with the most recent publish request.
         /// </summary>
         [Output("publishDescription")]
         public Output<string> PublishDescription { get; private set; } = null!;
 
         /// <summary>
-        /// The current publishing status of the portal.
+        /// The publish status of the portal. Absent if the portal has never been published.
         /// </summary>
         [Output("publishStatus")]
         public Output<Pulumi.AwsNative.ApiPortal.PortalPublishStatus> PublishStatus { get; private set; } = null!;
 
         /// <summary>
-        /// The timestamp when the portal was last published.
+        /// When the portal was last published.
         /// </summary>
         [Output("publishedAt")]
         public Output<string> PublishedAt { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the Amazon CloudWatch RUM app monitor.
+        /// The name of the CloudWatch RUM app monitor that collects reader telemetry for the portal.
         /// </summary>
         [Output("rumAppMonitorName")]
         public Output<string?> RumAppMonitorName { get; private set; } = null!;
@@ -82,7 +91,7 @@ namespace Pulumi.AwsNative.ApiPortal
         public Output<ImmutableArray<Pulumi.AwsNative.Outputs.Tag>> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// The timestamp when the portal configuration was last modified.
+        /// When the resource was last updated.
         /// </summary>
         [Output("updatedAt")]
         public Output<string> UpdatedAt { get; private set; } = null!;
@@ -132,9 +141,15 @@ namespace Pulumi.AwsNative.ApiPortal
 
     public sealed class PortalArgs : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// How readers sign in to the portal, and whether fine-grained access control is on.
+        /// </summary>
         [Input("authorization", required: true)]
         public Input<Inputs.PortalAuthorizationArgs> Authorization { get; set; } = null!;
 
+        /// <summary>
+        /// The domain configuration of the portal.
+        /// </summary>
         [Input("endpointConfiguration", required: true)]
         public Input<Inputs.PortalEndpointConfigurationArgs> EndpointConfiguration { get; set; } = null!;
 
@@ -142,7 +157,7 @@ namespace Pulumi.AwsNative.ApiPortal
         private InputList<string>? _includedProductArns;
 
         /// <summary>
-        /// The ARNs of the products included in the portal.
+        /// The ARNs of the products the portal includes.
         /// </summary>
         public InputList<string> IncludedProductArns
         {
@@ -151,16 +166,19 @@ namespace Pulumi.AwsNative.ApiPortal
         }
 
         /// <summary>
-        /// The logo URI
+        /// The S3 location of the portal logo, in the form s3://bucket/key.
         /// </summary>
         [Input("logoUri")]
         public Input<string>? LogoUri { get; set; }
 
+        /// <summary>
+        /// The portal's display name, description, and theme.
+        /// </summary>
         [Input("portalContent", required: true)]
         public Input<Inputs.PortalContentArgs> PortalContent { get; set; } = null!;
 
         /// <summary>
-        /// The name of the Amazon CloudWatch RUM app monitor.
+        /// The name of the CloudWatch RUM app monitor that collects reader telemetry for the portal.
         /// </summary>
         [Input("rumAppMonitorName")]
         public Input<string>? RumAppMonitorName { get; set; }

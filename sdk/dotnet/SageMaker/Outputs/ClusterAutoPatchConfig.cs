@@ -17,9 +17,14 @@ namespace Pulumi.AwsNative.SageMaker.Outputs
     public sealed class ClusterAutoPatchConfig
     {
         public readonly Outputs.ClusterDeploymentConfig? DeploymentConfig;
+        public readonly Outputs.ClusterDrainPolicy? DrainPolicy;
+        /// <summary>
+        /// The maximum time, in seconds, that automatic patching waits for instances to become idle after a scheduled patch starts. Applies only to the WhenIdle and WhenAllIdle strategies. The default is 86400 (24 hours).
+        /// </summary>
+        public readonly int? IdleWaitWindowInSeconds;
         public readonly Outputs.ClusterPatchSchedule? PatchSchedule;
         /// <summary>
-        /// The patching strategy that determines when and how instances are patched. WhenIdle patches instances as they become idle. WhenAllIdle patches all instances when they are all idle.
+        /// The patching strategy that determines when and how instances are patched. WhenIdle patches instances as they become idle. WhenAllIdle patches all instances when they are all idle. DrainFirst evicts the running pods and then patches instances in batches; it requires MaximumBatchSize in DeploymentConfig and is available only for clusters that use Amazon EKS as the orchestrator.
         /// </summary>
         public readonly Pulumi.AwsNative.SageMaker.ClusterAutoPatchConfigPatchingStrategy PatchingStrategy;
 
@@ -27,11 +32,17 @@ namespace Pulumi.AwsNative.SageMaker.Outputs
         private ClusterAutoPatchConfig(
             Outputs.ClusterDeploymentConfig? deploymentConfig,
 
+            Outputs.ClusterDrainPolicy? drainPolicy,
+
+            int? idleWaitWindowInSeconds,
+
             Outputs.ClusterPatchSchedule? patchSchedule,
 
             Pulumi.AwsNative.SageMaker.ClusterAutoPatchConfigPatchingStrategy patchingStrategy)
         {
             DeploymentConfig = deploymentConfig;
+            DrainPolicy = drainPolicy;
+            IdleWaitWindowInSeconds = idleWaitWindowInSeconds;
             PatchSchedule = patchSchedule;
             PatchingStrategy = patchingStrategy;
         }

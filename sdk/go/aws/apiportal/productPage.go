@@ -17,16 +17,17 @@ import (
 type ProductPage struct {
 	pulumi.CustomResourceState
 
+	// The title and body of the page.
 	DisplayContent ProductPageDisplayContentOutput `pulumi:"displayContent"`
-	// The identifier of the parent Product.
+	// The identifier of the product.
 	ProductId pulumi.StringOutput `pulumi:"productId"`
 	// The ARN of the product page.
 	ProductPageArn pulumi.StringOutput `pulumi:"productPageArn"`
-	// The product page identifier.
+	// The identifier of the product page.
 	ProductPageId pulumi.StringOutput `pulumi:"productPageId"`
 	// The tags associated with the product page.
 	Tags aws.TagArrayOutput `pulumi:"tags"`
-	// The timestamp when the product page was last modified.
+	// When the resource was last updated.
 	UpdatedAt pulumi.StringOutput `pulumi:"updatedAt"`
 }
 
@@ -86,8 +87,9 @@ func ProductPageExists(ctx *pulumi.Context,
 }
 
 type productPageArgs struct {
+	// The title and body of the page.
 	DisplayContent ProductPageDisplayContent `pulumi:"displayContent"`
-	// The identifier of the parent Product.
+	// The identifier of the product.
 	ProductId string `pulumi:"productId"`
 	// The tags associated with the product page.
 	Tags []aws.Tag `pulumi:"tags"`
@@ -95,8 +97,9 @@ type productPageArgs struct {
 
 // The set of arguments for constructing a ProductPage resource.
 type ProductPageArgs struct {
+	// The title and body of the page.
 	DisplayContent ProductPageDisplayContentInput
-	// The identifier of the parent Product.
+	// The identifier of the product.
 	ProductId pulumi.StringInput
 	// The tags associated with the product page.
 	Tags aws.TagArrayInput
@@ -139,11 +142,12 @@ func (o ProductPageOutput) ToProductPageOutputWithContext(ctx context.Context) P
 	return o
 }
 
+// The title and body of the page.
 func (o ProductPageOutput) DisplayContent() ProductPageDisplayContentOutput {
 	return o.ApplyT(func(v *ProductPage) ProductPageDisplayContentOutput { return v.DisplayContent }).(ProductPageDisplayContentOutput)
 }
 
-// The identifier of the parent Product.
+// The identifier of the product.
 func (o ProductPageOutput) ProductId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ProductPage) pulumi.StringOutput { return v.ProductId }).(pulumi.StringOutput)
 }
@@ -153,7 +157,7 @@ func (o ProductPageOutput) ProductPageArn() pulumi.StringOutput {
 	return o.ApplyT(func(v *ProductPage) pulumi.StringOutput { return v.ProductPageArn }).(pulumi.StringOutput)
 }
 
-// The product page identifier.
+// The identifier of the product page.
 func (o ProductPageOutput) ProductPageId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ProductPage) pulumi.StringOutput { return v.ProductPageId }).(pulumi.StringOutput)
 }
@@ -163,7 +167,7 @@ func (o ProductPageOutput) Tags() aws.TagArrayOutput {
 	return o.ApplyT(func(v *ProductPage) aws.TagArrayOutput { return v.Tags }).(aws.TagArrayOutput)
 }
 
-// The timestamp when the product page was last modified.
+// When the resource was last updated.
 func (o ProductPageOutput) UpdatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *ProductPage) pulumi.StringOutput { return v.UpdatedAt }).(pulumi.StringOutput)
 }

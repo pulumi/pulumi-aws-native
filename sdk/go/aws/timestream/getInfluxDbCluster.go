@@ -35,6 +35,8 @@ type LookupInfluxDbClusterResult struct {
 	DbInstanceType *InfluxDbClusterDbInstanceType `pulumi:"dbInstanceType"`
 	// The name of an existing InfluxDB parameter group.
 	DbParameterGroupIdentifier *string `pulumi:"dbParameterGroupIdentifier"`
+	// The node-group topology for an InfluxDB V3 Enterprise cluster.
+	DeploymentConfiguration *InfluxDbClusterDeploymentConfiguration `pulumi:"deploymentConfiguration"`
 	// The parameter group actually applied to the InfluxDB cluster. When the service applies optimized defaults it creates a system-managed parameter group and this field reflects that effective parameter group, while DbParameterGroupIdentifier continues to reflect the customer-provided parameter group. When no service-managed parameter group is applied, this equals DbParameterGroupIdentifier.
 	EffectiveDbParameterGroupIdentifier *string `pulumi:"effectiveDbParameterGroupIdentifier"`
 	// The connection endpoint for the InfluxDB cluster.
@@ -108,6 +110,13 @@ func (o LookupInfluxDbClusterResultOutput) DbInstanceType() InfluxDbClusterDbIns
 // The name of an existing InfluxDB parameter group.
 func (o LookupInfluxDbClusterResultOutput) DbParameterGroupIdentifier() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupInfluxDbClusterResult) *string { return v.DbParameterGroupIdentifier }).(pulumi.StringPtrOutput)
+}
+
+// The node-group topology for an InfluxDB V3 Enterprise cluster.
+func (o LookupInfluxDbClusterResultOutput) DeploymentConfiguration() InfluxDbClusterDeploymentConfigurationPtrOutput {
+	return o.ApplyT(func(v LookupInfluxDbClusterResult) *InfluxDbClusterDeploymentConfiguration {
+		return v.DeploymentConfiguration
+	}).(InfluxDbClusterDeploymentConfigurationPtrOutput)
 }
 
 // The parameter group actually applied to the InfluxDB cluster. When the service applies optimized defaults it creates a system-managed parameter group and this field reflects that effective parameter group, while DbParameterGroupIdentifier continues to reflect the customer-provided parameter group. When no service-managed parameter group is applied, this equals DbParameterGroupIdentifier.

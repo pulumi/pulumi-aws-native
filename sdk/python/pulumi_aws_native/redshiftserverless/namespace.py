@@ -39,6 +39,7 @@ class NamespaceArgs:
                  namespace_resource_policy: Optional[Any] = None,
                  redshift_idc_application_arn: pulumi.Input[Optional[_builtins.str]] = None,
                  snapshot_copy_configurations: pulumi.Input[Optional[Sequence[pulumi.Input['NamespaceSnapshotCopyConfigurationArgs']]]] = None,
+                 system_table_integration: pulumi.Input[Optional['NamespaceSystemTableIntegrationArgs']] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input['_root_inputs.TagArgs']]]] = None):
         """
         The set of arguments for constructing a Namespace resource.
@@ -92,6 +93,8 @@ class NamespaceArgs:
             pulumi.set(__self__, "redshift_idc_application_arn", redshift_idc_application_arn)
         if snapshot_copy_configurations is not None:
             pulumi.set(__self__, "snapshot_copy_configurations", snapshot_copy_configurations)
+        if system_table_integration is not None:
+            pulumi.set(__self__, "system_table_integration", system_table_integration)
         if tags is not None:
             pulumi.set(__self__, "tags", tags)
 
@@ -278,6 +281,15 @@ class NamespaceArgs:
         pulumi.set(self, "snapshot_copy_configurations", value)
 
     @_builtins.property
+    @pulumi.getter(name="systemTableIntegration")
+    def system_table_integration(self) -> pulumi.Input[Optional['NamespaceSystemTableIntegrationArgs']]:
+        return pulumi.get(self, "system_table_integration")
+
+    @system_table_integration.setter
+    def system_table_integration(self, value: pulumi.Input[Optional['NamespaceSystemTableIntegrationArgs']]):
+        pulumi.set(self, "system_table_integration", value)
+
+    @_builtins.property
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['_root_inputs.TagArgs']]]]:
         """
@@ -311,6 +323,7 @@ class Namespace(pulumi.CustomResource):
                  namespace_resource_policy: Optional[Any] = None,
                  redshift_idc_application_arn: pulumi.Input[Optional[_builtins.str]] = None,
                  snapshot_copy_configurations: pulumi.Input[Optional[Sequence[pulumi.Input[Union['NamespaceSnapshotCopyConfigurationArgs', 'NamespaceSnapshotCopyConfigurationArgsDict', 'outputs.NamespaceSnapshotCopyConfiguration']]]]] = None,
+                 system_table_integration: pulumi.Input[Optional[Union['NamespaceSystemTableIntegrationArgs', 'NamespaceSystemTableIntegrationArgsDict', 'outputs.NamespaceSystemTableIntegration']]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]]] = None,
                  __props__=None):
         """
@@ -376,6 +389,7 @@ class Namespace(pulumi.CustomResource):
                  namespace_resource_policy: Optional[Any] = None,
                  redshift_idc_application_arn: pulumi.Input[Optional[_builtins.str]] = None,
                  snapshot_copy_configurations: pulumi.Input[Optional[Sequence[pulumi.Input[Union['NamespaceSnapshotCopyConfigurationArgs', 'NamespaceSnapshotCopyConfigurationArgsDict', 'outputs.NamespaceSnapshotCopyConfiguration']]]]] = None,
+                 system_table_integration: pulumi.Input[Optional[Union['NamespaceSystemTableIntegrationArgs', 'NamespaceSystemTableIntegrationArgsDict', 'outputs.NamespaceSystemTableIntegration']]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
@@ -401,6 +415,7 @@ class Namespace(pulumi.CustomResource):
             __props__.__dict__["namespace_resource_policy"] = namespace_resource_policy
             __props__.__dict__["redshift_idc_application_arn"] = redshift_idc_application_arn
             __props__.__dict__["snapshot_copy_configurations"] = snapshot_copy_configurations
+            __props__.__dict__["system_table_integration"] = system_table_integration
             __props__.__dict__["tags"] = tags
             __props__.__dict__["namespace"] = None
         replace_on_changes = pulumi.ResourceOptions(replace_on_changes=["namespaceName"])
@@ -443,6 +458,7 @@ class Namespace(pulumi.CustomResource):
         __props__.__dict__["namespace_resource_policy"] = None
         __props__.__dict__["redshift_idc_application_arn"] = None
         __props__.__dict__["snapshot_copy_configurations"] = None
+        __props__.__dict__["system_table_integration"] = None
         __props__.__dict__["tags"] = None
         return Namespace(resource_name, opts=opts, __props__=__props__)
 
@@ -581,6 +597,11 @@ class Namespace(pulumi.CustomResource):
         The snapshot copy configurations for the namespace.
         """
         return pulumi.get(self, "snapshot_copy_configurations")
+
+    @_builtins.property
+    @pulumi.getter(name="systemTableIntegration")
+    def system_table_integration(self) -> pulumi.Output[Optional['outputs.NamespaceSystemTableIntegration']]:
+        return pulumi.get(self, "system_table_integration")
 
     @_builtins.property
     @pulumi.getter
