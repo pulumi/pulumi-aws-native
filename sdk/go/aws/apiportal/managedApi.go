@@ -17,16 +17,17 @@ import (
 type ManagedApi struct {
 	pulumi.CustomResourceState
 
+	// The attributes that identify the API.
 	ApiSignature ManagedApiApiSignatureOutput `pulumi:"apiSignature"`
-	// The timestamp when the managed API was created.
+	// When the resource was created.
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
-	// The ARN of the managed API.
+	// The ARN of the Managed API.
 	ManagedApiArn pulumi.StringOutput `pulumi:"managedApiArn"`
-	// The managed API identifier.
+	// The identifier of the Managed API.
 	ManagedApiId pulumi.StringOutput `pulumi:"managedApiId"`
 	// The tags associated with the managed API.
 	Tags aws.TagArrayOutput `pulumi:"tags"`
-	// The timestamp when the managed API was last modified.
+	// When the resource was last updated.
 	UpdatedAt pulumi.StringOutput `pulumi:"updatedAt"`
 }
 
@@ -83,6 +84,7 @@ func ManagedApiExists(ctx *pulumi.Context,
 }
 
 type managedApiArgs struct {
+	// The attributes that identify the API.
 	ApiSignature ManagedApiApiSignature `pulumi:"apiSignature"`
 	// The tags associated with the managed API.
 	Tags []aws.Tag `pulumi:"tags"`
@@ -90,6 +92,7 @@ type managedApiArgs struct {
 
 // The set of arguments for constructing a ManagedApi resource.
 type ManagedApiArgs struct {
+	// The attributes that identify the API.
 	ApiSignature ManagedApiApiSignatureInput
 	// The tags associated with the managed API.
 	Tags aws.TagArrayInput
@@ -132,21 +135,22 @@ func (o ManagedApiOutput) ToManagedApiOutputWithContext(ctx context.Context) Man
 	return o
 }
 
+// The attributes that identify the API.
 func (o ManagedApiOutput) ApiSignature() ManagedApiApiSignatureOutput {
 	return o.ApplyT(func(v *ManagedApi) ManagedApiApiSignatureOutput { return v.ApiSignature }).(ManagedApiApiSignatureOutput)
 }
 
-// The timestamp when the managed API was created.
+// When the resource was created.
 func (o ManagedApiOutput) CreatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *ManagedApi) pulumi.StringOutput { return v.CreatedAt }).(pulumi.StringOutput)
 }
 
-// The ARN of the managed API.
+// The ARN of the Managed API.
 func (o ManagedApiOutput) ManagedApiArn() pulumi.StringOutput {
 	return o.ApplyT(func(v *ManagedApi) pulumi.StringOutput { return v.ManagedApiArn }).(pulumi.StringOutput)
 }
 
-// The managed API identifier.
+// The identifier of the Managed API.
 func (o ManagedApiOutput) ManagedApiId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ManagedApi) pulumi.StringOutput { return v.ManagedApiId }).(pulumi.StringOutput)
 }
@@ -156,7 +160,7 @@ func (o ManagedApiOutput) Tags() aws.TagArrayOutput {
 	return o.ApplyT(func(v *ManagedApi) aws.TagArrayOutput { return v.Tags }).(aws.TagArrayOutput)
 }
 
-// The timestamp when the managed API was last modified.
+// When the resource was last updated.
 func (o ManagedApiOutput) UpdatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *ManagedApi) pulumi.StringOutput { return v.UpdatedAt }).(pulumi.StringOutput)
 }

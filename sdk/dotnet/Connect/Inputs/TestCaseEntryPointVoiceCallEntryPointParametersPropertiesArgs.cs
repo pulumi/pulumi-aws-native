@@ -33,6 +33,18 @@ namespace Pulumi.AwsNative.Connect.Inputs
         [Input("sourcePhoneNumber")]
         public Input<string>? SourcePhoneNumber { get; set; }
 
+        [Input("transcriptionLanguageCodes")]
+        private InputList<string>? _transcriptionLanguageCodes;
+
+        /// <summary>
+        /// Amazon Transcribe streaming language codes (for example en-US, zh-CN) used for transcription in the voice simulation. Multiple codes enable automatic language identification.
+        /// </summary>
+        public InputList<string> TranscriptionLanguageCodes
+        {
+            get => _transcriptionLanguageCodes ?? (_transcriptionLanguageCodes = new InputList<string>());
+            set => _transcriptionLanguageCodes = value;
+        }
+
         public TestCaseEntryPointVoiceCallEntryPointParametersPropertiesArgs()
         {
         }

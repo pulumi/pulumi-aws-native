@@ -38,6 +38,8 @@ __all__ = [
     'LogDeliveryConfigurationS3ConfigurationArgsDict',
     'ManagedLoginBrandingAssetTypeArgs',
     'ManagedLoginBrandingAssetTypeArgsDict',
+    'TermsLinksTypeArgs',
+    'TermsLinksTypeArgsDict',
     'UserPoolAccountRecoverySettingArgs',
     'UserPoolAccountRecoverySettingArgsDict',
     'UserPoolAcrConfigurationArgs',
@@ -680,6 +682,15 @@ class ManagedLoginBrandingAssetTypeArgs:
     @resource_id.setter
     def resource_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "resource_id", value)
+
+
+class TermsLinksTypeArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class TermsLinksTypeArgs:
+    def __init__(__self__):
+        pass
 
 
 class UserPoolAccountRecoverySettingArgsDict(TypedDict):

@@ -25,6 +25,8 @@ type SecurityGroup struct {
 	GroupId pulumi.StringOutput `pulumi:"groupId"`
 	// The name of the security group.
 	GroupName pulumi.StringPtrOutput `pulumi:"groupName"`
+	// Overrides the account-level quota for the maximum number of inbound or outbound rules in this security group.
+	MaxRules pulumi.IntPtrOutput `pulumi:"maxRules"`
 	// [VPC only] The outbound rules associated with the security group. There is a short interruption during which you cannot connect to the security group.
 	SecurityGroupEgress SecurityGroupEgressTypeArrayOutput `pulumi:"securityGroupEgress"`
 	// The inbound rules associated with the security group. There is a short interruption during which you cannot connect to the security group.
@@ -94,6 +96,8 @@ type securityGroupArgs struct {
 	GroupDescription string `pulumi:"groupDescription"`
 	// The name of the security group.
 	GroupName *string `pulumi:"groupName"`
+	// Overrides the account-level quota for the maximum number of inbound or outbound rules in this security group.
+	MaxRules *int `pulumi:"maxRules"`
 	// [VPC only] The outbound rules associated with the security group. There is a short interruption during which you cannot connect to the security group.
 	SecurityGroupEgress []SecurityGroupEgressType `pulumi:"securityGroupEgress"`
 	// The inbound rules associated with the security group. There is a short interruption during which you cannot connect to the security group.
@@ -110,6 +114,8 @@ type SecurityGroupArgs struct {
 	GroupDescription pulumi.StringInput
 	// The name of the security group.
 	GroupName pulumi.StringPtrInput
+	// Overrides the account-level quota for the maximum number of inbound or outbound rules in this security group.
+	MaxRules pulumi.IntPtrInput
 	// [VPC only] The outbound rules associated with the security group. There is a short interruption during which you cannot connect to the security group.
 	SecurityGroupEgress SecurityGroupEgressTypeArrayInput
 	// The inbound rules associated with the security group. There is a short interruption during which you cannot connect to the security group.
@@ -175,6 +181,11 @@ func (o SecurityGroupOutput) GroupId() pulumi.StringOutput {
 // The name of the security group.
 func (o SecurityGroupOutput) GroupName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *SecurityGroup) pulumi.StringPtrOutput { return v.GroupName }).(pulumi.StringPtrOutput)
+}
+
+// Overrides the account-level quota for the maximum number of inbound or outbound rules in this security group.
+func (o SecurityGroupOutput) MaxRules() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *SecurityGroup) pulumi.IntPtrOutput { return v.MaxRules }).(pulumi.IntPtrOutput)
 }
 
 // [VPC only] The outbound rules associated with the security group. There is a short interruption during which you cannot connect to the security group.

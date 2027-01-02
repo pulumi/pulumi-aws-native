@@ -1032,6 +1032,205 @@ func (o NamespaceSnapshotCopyConfigurationArrayOutput) Index(i pulumi.IntInput) 
 	}).(NamespaceSnapshotCopyConfigurationOutput)
 }
 
+// Publishes Amazon Redshift system tables to Amazon S3 Tables. Remove this property to stop publishing. Data already published is kept.
+type NamespaceSystemTableIntegration struct {
+	// Where published rows are stored. namespace (default) gives this namespace its own tables. account shares tables with other data warehouses in the same account and Region.
+	Granularity *NamespaceSystemTableIntegrationGranularity `pulumi:"granularity"`
+	// The AWS KMS key ARN or ID used to encrypt the published tables. Defaults to Amazon S3 managed keys (SSE-S3). This can't be changed after the tables exist. A key ID and the ARN of the same key count as the same value; an alias does not. The key policy must allow the Redshift system tables service (systemtables.redshift.amazonaws.com) and S3 Tables maintenance (maintenance.s3tables.amazonaws.com) to use the key.
+	KmsKeyId *string `pulumi:"kmsKeyId"`
+	// The S3 Tables namespace that holds the published tables.
+	S3TableNamespace *string `pulumi:"s3TableNamespace"`
+	// The SYS_* system tables to publish, for example sys_query_history. Use ["all"] on its own to publish every supported system table, including ones added later. This list is the full set: on each stack update, tables turned on outside the template are turned off, and listed tables turned off outside the template are turned back on.
+	SystemTables []string `pulumi:"systemTables"`
+}
+
+// NamespaceSystemTableIntegrationInput is an input type that accepts NamespaceSystemTableIntegrationArgs and NamespaceSystemTableIntegrationOutput values.
+// You can construct a concrete instance of `NamespaceSystemTableIntegrationInput` via:
+//
+//	NamespaceSystemTableIntegrationArgs{...}
+type NamespaceSystemTableIntegrationInput interface {
+	pulumi.Input
+
+	ToNamespaceSystemTableIntegrationOutput() NamespaceSystemTableIntegrationOutput
+	ToNamespaceSystemTableIntegrationOutputWithContext(context.Context) NamespaceSystemTableIntegrationOutput
+}
+
+// Publishes Amazon Redshift system tables to Amazon S3 Tables. Remove this property to stop publishing. Data already published is kept.
+type NamespaceSystemTableIntegrationArgs struct {
+	// Where published rows are stored. namespace (default) gives this namespace its own tables. account shares tables with other data warehouses in the same account and Region.
+	Granularity NamespaceSystemTableIntegrationGranularityPtrInput `pulumi:"granularity"`
+	// The AWS KMS key ARN or ID used to encrypt the published tables. Defaults to Amazon S3 managed keys (SSE-S3). This can't be changed after the tables exist. A key ID and the ARN of the same key count as the same value; an alias does not. The key policy must allow the Redshift system tables service (systemtables.redshift.amazonaws.com) and S3 Tables maintenance (maintenance.s3tables.amazonaws.com) to use the key.
+	KmsKeyId pulumi.StringPtrInput `pulumi:"kmsKeyId"`
+	// The S3 Tables namespace that holds the published tables.
+	S3TableNamespace pulumi.StringPtrInput `pulumi:"s3TableNamespace"`
+	// The SYS_* system tables to publish, for example sys_query_history. Use ["all"] on its own to publish every supported system table, including ones added later. This list is the full set: on each stack update, tables turned on outside the template are turned off, and listed tables turned off outside the template are turned back on.
+	SystemTables pulumi.StringArrayInput `pulumi:"systemTables"`
+}
+
+func (NamespaceSystemTableIntegrationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NamespaceSystemTableIntegration)(nil)).Elem()
+}
+
+func (i NamespaceSystemTableIntegrationArgs) ToNamespaceSystemTableIntegrationOutput() NamespaceSystemTableIntegrationOutput {
+	return i.ToNamespaceSystemTableIntegrationOutputWithContext(context.Background())
+}
+
+func (i NamespaceSystemTableIntegrationArgs) ToNamespaceSystemTableIntegrationOutputWithContext(ctx context.Context) NamespaceSystemTableIntegrationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NamespaceSystemTableIntegrationOutput)
+}
+
+func (i NamespaceSystemTableIntegrationArgs) ToNamespaceSystemTableIntegrationPtrOutput() NamespaceSystemTableIntegrationPtrOutput {
+	return i.ToNamespaceSystemTableIntegrationPtrOutputWithContext(context.Background())
+}
+
+func (i NamespaceSystemTableIntegrationArgs) ToNamespaceSystemTableIntegrationPtrOutputWithContext(ctx context.Context) NamespaceSystemTableIntegrationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NamespaceSystemTableIntegrationOutput).ToNamespaceSystemTableIntegrationPtrOutputWithContext(ctx)
+}
+
+// NamespaceSystemTableIntegrationPtrInput is an input type that accepts NamespaceSystemTableIntegrationArgs, NamespaceSystemTableIntegrationPtr and NamespaceSystemTableIntegrationPtrOutput values.
+// You can construct a concrete instance of `NamespaceSystemTableIntegrationPtrInput` via:
+//
+//	        NamespaceSystemTableIntegrationArgs{...}
+//
+//	or:
+//
+//	        nil
+type NamespaceSystemTableIntegrationPtrInput interface {
+	pulumi.Input
+
+	ToNamespaceSystemTableIntegrationPtrOutput() NamespaceSystemTableIntegrationPtrOutput
+	ToNamespaceSystemTableIntegrationPtrOutputWithContext(context.Context) NamespaceSystemTableIntegrationPtrOutput
+}
+
+type namespaceSystemTableIntegrationPtrType NamespaceSystemTableIntegrationArgs
+
+func NamespaceSystemTableIntegrationPtr(v *NamespaceSystemTableIntegrationArgs) NamespaceSystemTableIntegrationPtrInput {
+	return (*namespaceSystemTableIntegrationPtrType)(v)
+}
+
+func (*namespaceSystemTableIntegrationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NamespaceSystemTableIntegration)(nil)).Elem()
+}
+
+func (i *namespaceSystemTableIntegrationPtrType) ToNamespaceSystemTableIntegrationPtrOutput() NamespaceSystemTableIntegrationPtrOutput {
+	return i.ToNamespaceSystemTableIntegrationPtrOutputWithContext(context.Background())
+}
+
+func (i *namespaceSystemTableIntegrationPtrType) ToNamespaceSystemTableIntegrationPtrOutputWithContext(ctx context.Context) NamespaceSystemTableIntegrationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NamespaceSystemTableIntegrationPtrOutput)
+}
+
+// Publishes Amazon Redshift system tables to Amazon S3 Tables. Remove this property to stop publishing. Data already published is kept.
+type NamespaceSystemTableIntegrationOutput struct{ *pulumi.OutputState }
+
+func (NamespaceSystemTableIntegrationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NamespaceSystemTableIntegration)(nil)).Elem()
+}
+
+func (o NamespaceSystemTableIntegrationOutput) ToNamespaceSystemTableIntegrationOutput() NamespaceSystemTableIntegrationOutput {
+	return o
+}
+
+func (o NamespaceSystemTableIntegrationOutput) ToNamespaceSystemTableIntegrationOutputWithContext(ctx context.Context) NamespaceSystemTableIntegrationOutput {
+	return o
+}
+
+func (o NamespaceSystemTableIntegrationOutput) ToNamespaceSystemTableIntegrationPtrOutput() NamespaceSystemTableIntegrationPtrOutput {
+	return o.ToNamespaceSystemTableIntegrationPtrOutputWithContext(context.Background())
+}
+
+func (o NamespaceSystemTableIntegrationOutput) ToNamespaceSystemTableIntegrationPtrOutputWithContext(ctx context.Context) NamespaceSystemTableIntegrationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NamespaceSystemTableIntegration) *NamespaceSystemTableIntegration {
+		return &v
+	}).(NamespaceSystemTableIntegrationPtrOutput)
+}
+
+// Where published rows are stored. namespace (default) gives this namespace its own tables. account shares tables with other data warehouses in the same account and Region.
+func (o NamespaceSystemTableIntegrationOutput) Granularity() NamespaceSystemTableIntegrationGranularityPtrOutput {
+	return o.ApplyT(func(v NamespaceSystemTableIntegration) *NamespaceSystemTableIntegrationGranularity {
+		return v.Granularity
+	}).(NamespaceSystemTableIntegrationGranularityPtrOutput)
+}
+
+// The AWS KMS key ARN or ID used to encrypt the published tables. Defaults to Amazon S3 managed keys (SSE-S3). This can't be changed after the tables exist. A key ID and the ARN of the same key count as the same value; an alias does not. The key policy must allow the Redshift system tables service (systemtables.redshift.amazonaws.com) and S3 Tables maintenance (maintenance.s3tables.amazonaws.com) to use the key.
+func (o NamespaceSystemTableIntegrationOutput) KmsKeyId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NamespaceSystemTableIntegration) *string { return v.KmsKeyId }).(pulumi.StringPtrOutput)
+}
+
+// The S3 Tables namespace that holds the published tables.
+func (o NamespaceSystemTableIntegrationOutput) S3TableNamespace() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NamespaceSystemTableIntegration) *string { return v.S3TableNamespace }).(pulumi.StringPtrOutput)
+}
+
+// The SYS_* system tables to publish, for example sys_query_history. Use ["all"] on its own to publish every supported system table, including ones added later. This list is the full set: on each stack update, tables turned on outside the template are turned off, and listed tables turned off outside the template are turned back on.
+func (o NamespaceSystemTableIntegrationOutput) SystemTables() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v NamespaceSystemTableIntegration) []string { return v.SystemTables }).(pulumi.StringArrayOutput)
+}
+
+type NamespaceSystemTableIntegrationPtrOutput struct{ *pulumi.OutputState }
+
+func (NamespaceSystemTableIntegrationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NamespaceSystemTableIntegration)(nil)).Elem()
+}
+
+func (o NamespaceSystemTableIntegrationPtrOutput) ToNamespaceSystemTableIntegrationPtrOutput() NamespaceSystemTableIntegrationPtrOutput {
+	return o
+}
+
+func (o NamespaceSystemTableIntegrationPtrOutput) ToNamespaceSystemTableIntegrationPtrOutputWithContext(ctx context.Context) NamespaceSystemTableIntegrationPtrOutput {
+	return o
+}
+
+func (o NamespaceSystemTableIntegrationPtrOutput) Elem() NamespaceSystemTableIntegrationOutput {
+	return o.ApplyT(func(v *NamespaceSystemTableIntegration) NamespaceSystemTableIntegration {
+		if v != nil {
+			return *v
+		}
+		var ret NamespaceSystemTableIntegration
+		return ret
+	}).(NamespaceSystemTableIntegrationOutput)
+}
+
+// Where published rows are stored. namespace (default) gives this namespace its own tables. account shares tables with other data warehouses in the same account and Region.
+func (o NamespaceSystemTableIntegrationPtrOutput) Granularity() NamespaceSystemTableIntegrationGranularityPtrOutput {
+	return o.ApplyT(func(v *NamespaceSystemTableIntegration) *NamespaceSystemTableIntegrationGranularity {
+		if v == nil {
+			return nil
+		}
+		return v.Granularity
+	}).(NamespaceSystemTableIntegrationGranularityPtrOutput)
+}
+
+// The AWS KMS key ARN or ID used to encrypt the published tables. Defaults to Amazon S3 managed keys (SSE-S3). This can't be changed after the tables exist. A key ID and the ARN of the same key count as the same value; an alias does not. The key policy must allow the Redshift system tables service (systemtables.redshift.amazonaws.com) and S3 Tables maintenance (maintenance.s3tables.amazonaws.com) to use the key.
+func (o NamespaceSystemTableIntegrationPtrOutput) KmsKeyId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NamespaceSystemTableIntegration) *string {
+		if v == nil {
+			return nil
+		}
+		return v.KmsKeyId
+	}).(pulumi.StringPtrOutput)
+}
+
+// The S3 Tables namespace that holds the published tables.
+func (o NamespaceSystemTableIntegrationPtrOutput) S3TableNamespace() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NamespaceSystemTableIntegration) *string {
+		if v == nil {
+			return nil
+		}
+		return v.S3TableNamespace
+	}).(pulumi.StringPtrOutput)
+}
+
+// The SYS_* system tables to publish, for example sys_query_history. Use ["all"] on its own to publish every supported system table, including ones added later. This list is the full set: on each stack update, tables turned on outside the template are turned off, and listed tables turned off outside the template are turned back on.
+func (o NamespaceSystemTableIntegrationPtrOutput) SystemTables() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *NamespaceSystemTableIntegration) []string {
+		if v == nil {
+			return nil
+		}
+		return v.SystemTables
+	}).(pulumi.StringArrayOutput)
+}
+
 type NamespaceTag struct {
 	// The key to use in the tag.
 	Key string `pulumi:"key"`
@@ -2368,6 +2567,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*LoggingConfigurationPropertiesS3TablePublishStatusPropertiesPtrInput)(nil)).Elem(), LoggingConfigurationPropertiesS3TablePublishStatusPropertiesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NamespaceSnapshotCopyConfigurationInput)(nil)).Elem(), NamespaceSnapshotCopyConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NamespaceSnapshotCopyConfigurationArrayInput)(nil)).Elem(), NamespaceSnapshotCopyConfigurationArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NamespaceSystemTableIntegrationInput)(nil)).Elem(), NamespaceSystemTableIntegrationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NamespaceSystemTableIntegrationPtrInput)(nil)).Elem(), NamespaceSystemTableIntegrationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*WorkgroupTypeInput)(nil)).Elem(), WorkgroupTypeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*WorkgroupTypePtrInput)(nil)).Elem(), WorkgroupTypeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*WorkgroupConfigParameterInput)(nil)).Elem(), WorkgroupConfigParameterArgs{})
@@ -2392,6 +2593,8 @@ func init() {
 	pulumi.RegisterOutputType(NamespaceTypePtrOutput{})
 	pulumi.RegisterOutputType(NamespaceSnapshotCopyConfigurationOutput{})
 	pulumi.RegisterOutputType(NamespaceSnapshotCopyConfigurationArrayOutput{})
+	pulumi.RegisterOutputType(NamespaceSystemTableIntegrationOutput{})
+	pulumi.RegisterOutputType(NamespaceSystemTableIntegrationPtrOutput{})
 	pulumi.RegisterOutputType(SnapshotTypeOutput{})
 	pulumi.RegisterOutputType(SnapshotTypePtrOutput{})
 	pulumi.RegisterOutputType(WorkgroupTypeOutput{})

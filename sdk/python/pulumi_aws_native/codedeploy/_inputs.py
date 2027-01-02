@@ -13,6 +13,7 @@ if sys.version_info >= (3, 11):
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from .. import _utilities
+from ._enums import *
 
 __all__ = [
     'DeploymentConfigMinimumHealthyHostsArgs',
@@ -39,6 +40,8 @@ __all__ = [
     'DeploymentGroupBlueInstanceTerminationOptionArgsDict',
     'DeploymentGroupDeploymentArgs',
     'DeploymentGroupDeploymentArgsDict',
+    'DeploymentGroupDeploymentQueueArgs',
+    'DeploymentGroupDeploymentQueueArgsDict',
     'DeploymentGroupDeploymentReadyOptionArgs',
     'DeploymentGroupDeploymentReadyOptionArgsDict',
     'DeploymentGroupDeploymentStyleArgs',
@@ -818,6 +821,39 @@ class DeploymentGroupDeploymentArgs:
     @ignore_application_stop_failures.setter
     def ignore_application_stop_failures(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "ignore_application_stop_failures", value)
+
+
+class DeploymentGroupDeploymentQueueArgsDict(TypedDict):
+    """
+    Information about deployment queuing for the deployment group.
+    """
+    status: pulumi.Input['DeploymentGroupDeploymentQueueStatus']
+    """
+    Indicates whether deployment queuing is turned on for the deployment group. If this option is set to ENABLED, a deployment created while another deployment is in progress in the deployment group can wait with status Queued and start when the deployment group is free, instead of failing with DeploymentLimitExceededException. If this option is set to DISABLED, such a deployment fails with DeploymentLimitExceededException. Removing the DeploymentQueue property from a template sets it to DISABLED.
+    """
+
+@pulumi.input_type
+class DeploymentGroupDeploymentQueueArgs:
+    def __init__(__self__, *,
+                 status: pulumi.Input['DeploymentGroupDeploymentQueueStatus']):
+        """
+        Information about deployment queuing for the deployment group.
+
+        :param pulumi.Input['DeploymentGroupDeploymentQueueStatus'] status: Indicates whether deployment queuing is turned on for the deployment group. If this option is set to ENABLED, a deployment created while another deployment is in progress in the deployment group can wait with status Queued and start when the deployment group is free, instead of failing with DeploymentLimitExceededException. If this option is set to DISABLED, such a deployment fails with DeploymentLimitExceededException. Removing the DeploymentQueue property from a template sets it to DISABLED.
+        """
+        pulumi.set(__self__, "status", status)
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> pulumi.Input['DeploymentGroupDeploymentQueueStatus']:
+        """
+        Indicates whether deployment queuing is turned on for the deployment group. If this option is set to ENABLED, a deployment created while another deployment is in progress in the deployment group can wait with status Queued and start when the deployment group is free, instead of failing with DeploymentLimitExceededException. If this option is set to DISABLED, such a deployment fails with DeploymentLimitExceededException. Removing the DeploymentQueue property from a template sets it to DISABLED.
+        """
+        return pulumi.get(self, "status")
+
+    @status.setter
+    def status(self, value: pulumi.Input['DeploymentGroupDeploymentQueueStatus']):
+        pulumi.set(self, "status", value)
 
 
 class DeploymentGroupDeploymentReadyOptionArgsDict(TypedDict):

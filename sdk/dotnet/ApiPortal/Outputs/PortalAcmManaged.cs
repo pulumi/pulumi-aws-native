@@ -11,13 +11,13 @@ namespace Pulumi.AwsNative.ApiPortal.Outputs
 {
 
     /// <summary>
-    /// Represents a domain name and certificate for a portal.
+    /// A custom domain for the portal and the ACM certificate that covers it.
     /// </summary>
     [OutputType]
     public sealed class PortalAcmManaged
     {
         /// <summary>
-        /// The certificate ARN.
+        /// The ARN of the ACM certificate for the domain. The certificate must be in us-east-1, issued, not private, and must cover the domain name.
         /// </summary>
         public readonly string CertificateArn;
         /// <summary>

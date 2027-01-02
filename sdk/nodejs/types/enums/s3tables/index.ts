@@ -69,6 +69,16 @@ export const TableBucketPartitionedPrefixPartitionDateSource = {
  */
 export type TableBucketPartitionedPrefixPartitionDateSource = (typeof TableBucketPartitionedPrefixPartitionDateSource)[keyof typeof TableBucketPartitionedPrefixPartitionDateSource];
 
+export const TableBucketReplicationMetricsStatus = {
+    Enabled: "enabled",
+    Disabled: "disabled",
+} as const;
+
+/**
+ * The status of the replication metrics configuration.
+ */
+export type TableBucketReplicationMetricsStatus = (typeof TableBucketReplicationMetricsStatus)[keyof typeof TableBucketReplicationMetricsStatus];
+
 export const TableBucketStorageClassConfigurationStorageClass = {
     Standard: "STANDARD",
     IntelligentTiering: "INTELLIGENT_TIERING",

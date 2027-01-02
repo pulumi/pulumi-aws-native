@@ -73,6 +73,7 @@ namespace Pulumi.AwsNative.S3Vectors
         /// Example: `2024-12-21T10:30:00Z`
         /// </summary>
         public readonly string? CreationTime;
+        public readonly Outputs.VectorBucketLoggingConfiguration? LoggingConfiguration;
         /// <summary>
         /// User tags (key-value pairs) to associate with the vector bucket.
         /// </summary>
@@ -88,11 +89,14 @@ namespace Pulumi.AwsNative.S3Vectors
         private GetVectorBucketResult(
             string? creationTime,
 
+            Outputs.VectorBucketLoggingConfiguration? loggingConfiguration,
+
             ImmutableArray<Pulumi.AwsNative.Outputs.Tag> tags,
 
             string? vectorBucketArn)
         {
             CreationTime = creationTime;
+            LoggingConfiguration = loggingConfiguration;
             Tags = tags;
             VectorBucketArn = vectorBucketArn;
         }

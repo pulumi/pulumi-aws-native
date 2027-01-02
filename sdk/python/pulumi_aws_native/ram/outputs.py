@@ -13,11 +13,95 @@ if sys.version_info >= (3, 11):
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from .. import _utilities
+from . import outputs
 from ._enums import *
 
 __all__ = [
+    'PermissionAssociationPermissionTemplateParameter',
+    'PermissionTemplateParameterDeclaration',
     'ResourceShareConfiguration',
+    'ResourceSharePermissionArnTemplateParameters',
+    'ResourceSharePermissionTemplateParameter',
 ]
+
+@pulumi.output_type
+class PermissionAssociationPermissionTemplateParameter(dict):
+    """
+    Specifies a template parameter name and its associated values for a managed permission.
+    """
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 values: Sequence[_builtins.str]):
+        """
+        Specifies a template parameter name and its associated values for a managed permission.
+
+        :param _builtins.str name: The name of the template parameter.
+        :param Sequence[_builtins.str] values: The values for the template parameter.
+        """
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "values", values)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        The name of the template parameter.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> Sequence[_builtins.str]:
+        """
+        The values for the template parameter.
+        """
+        return pulumi.get(self, "values")
+
+
+@pulumi.output_type
+class PermissionTemplateParameterDeclaration(dict):
+    """
+    A template parameter declared by a customer managed permission's policy template. The name is used as the placeholder in the policy template using the syntax @{parameterName}.
+    """
+    def __init__(__self__, *,
+                 description: _builtins.str,
+                 name: _builtins.str,
+                 type: 'PermissionTemplateParameterDeclarationType'):
+        """
+        A template parameter declared by a customer managed permission's policy template. The name is used as the placeholder in the policy template using the syntax @{parameterName}.
+
+        :param _builtins.str description: A description of the template parameter that helps consumers understand what value to provide.
+        :param _builtins.str name: The name of the template parameter.
+        :param 'PermissionTemplateParameterDeclarationType' type: The type of the template parameter. STRING substitutes a single string value directly into the template; STRING_LIST expands one or more string values to an array in the rendered policy.
+        """
+        pulumi.set(__self__, "description", description)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> _builtins.str:
+        """
+        A description of the template parameter that helps consumers understand what value to provide.
+        """
+        return pulumi.get(self, "description")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        The name of the template parameter.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> 'PermissionTemplateParameterDeclarationType':
+        """
+        The type of the template parameter. STRING substitutes a single string value directly into the template; STRING_LIST expands one or more string values to an array in the rendered policy.
+        """
+        return pulumi.get(self, "type")
+
 
 @pulumi.output_type
 class ResourceShareConfiguration(dict):
@@ -72,5 +156,93 @@ class ResourceShareConfiguration(dict):
         Specifies whether the consumer account retains access to the resource share after leaving the organization.
         """
         return pulumi.get(self, "retain_sharing_on_account_leave_organization")
+
+
+@pulumi.output_type
+class ResourceSharePermissionArnTemplateParameters(dict):
+    """
+    Specifies a permission ARN and its template parameters for a resource share.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "permissionArn":
+            suggest = "permission_arn"
+        elif key == "permissionTemplateParameters":
+            suggest = "permission_template_parameters"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ResourceSharePermissionArnTemplateParameters. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ResourceSharePermissionArnTemplateParameters.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ResourceSharePermissionArnTemplateParameters.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 permission_arn: _builtins.str,
+                 permission_template_parameters: Optional[Sequence['outputs.ResourceSharePermissionTemplateParameter']] = None):
+        """
+        Specifies a permission ARN and its template parameters for a resource share.
+
+        :param _builtins.str permission_arn: The Amazon Resource Name (ARN) of the permission.
+        :param Sequence['ResourceSharePermissionTemplateParameter'] permission_template_parameters: The template parameters for the permission.
+        """
+        pulumi.set(__self__, "permission_arn", permission_arn)
+        if permission_template_parameters is not None:
+            pulumi.set(__self__, "permission_template_parameters", permission_template_parameters)
+
+    @_builtins.property
+    @pulumi.getter(name="permissionArn")
+    def permission_arn(self) -> _builtins.str:
+        """
+        The Amazon Resource Name (ARN) of the permission.
+        """
+        return pulumi.get(self, "permission_arn")
+
+    @_builtins.property
+    @pulumi.getter(name="permissionTemplateParameters")
+    def permission_template_parameters(self) -> Optional[Sequence['outputs.ResourceSharePermissionTemplateParameter']]:
+        """
+        The template parameters for the permission.
+        """
+        return pulumi.get(self, "permission_template_parameters")
+
+
+@pulumi.output_type
+class ResourceSharePermissionTemplateParameter(dict):
+    """
+    A single template parameter name and its values for a managed permission.
+    """
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 values: Sequence[_builtins.str]):
+        """
+        A single template parameter name and its values for a managed permission.
+
+        :param _builtins.str name: The name of the template parameter.
+        :param Sequence[_builtins.str] values: The values for the template parameter.
+        """
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "values", values)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        The name of the template parameter.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> Sequence[_builtins.str]:
+        """
+        The values for the template parameter.
+        """
+        return pulumi.get(self, "values")
 
 

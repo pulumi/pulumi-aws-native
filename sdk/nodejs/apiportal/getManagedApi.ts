@@ -19,22 +19,22 @@ export function getManagedApi(args: GetManagedApiArgs, opts?: pulumi.InvokeOptio
 
 export interface GetManagedApiArgs {
     /**
-     * The ARN of the managed API.
+     * The ARN of the Managed API.
      */
     managedApiArn: string;
 }
 
 export interface GetManagedApiResult {
     /**
-     * The timestamp when the managed API was created.
+     * When the resource was created.
      */
     readonly createdAt?: string;
     /**
-     * The ARN of the managed API.
+     * The ARN of the Managed API.
      */
     readonly managedApiArn?: string;
     /**
-     * The managed API identifier.
+     * The identifier of the Managed API.
      */
     readonly managedApiId?: string;
     /**
@@ -42,7 +42,7 @@ export interface GetManagedApiResult {
      */
     readonly tags?: outputs.Tag[];
     /**
-     * The timestamp when the managed API was last modified.
+     * When the resource was last updated.
      */
     readonly updatedAt?: string;
 }
@@ -58,7 +58,7 @@ export function getManagedApiOutput(args: GetManagedApiOutputArgs, opts?: pulumi
 
 export interface GetManagedApiOutputArgs {
     /**
-     * The ARN of the managed API.
+     * The ARN of the Managed API.
      */
     managedApiArn: pulumi.Input<string>;
 }

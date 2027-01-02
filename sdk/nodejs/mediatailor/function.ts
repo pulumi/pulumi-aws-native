@@ -69,6 +69,10 @@ export class Function extends pulumi.CustomResource {
      * The type of the function. Determines which configuration object is used.
      */
     declare public readonly functionType: pulumi.Output<enums.mediatailor.FunctionType>;
+    /**
+     * The configuration for an HLS_TAG_PROCESSOR function. Required when FunctionType is HLS_TAG_PROCESSOR.
+     */
+    declare public readonly hlsTagProcessorConfiguration: pulumi.Output<outputs.mediatailor.FunctionHlsTagProcessorConfiguration | undefined>;
     declare public readonly httpRequestConfiguration: pulumi.Output<outputs.mediatailor.FunctionHttpRequestConfiguration | undefined>;
     declare public readonly sequentialExecutorConfiguration: pulumi.Output<outputs.mediatailor.FunctionSequentialExecutorConfiguration | undefined>;
     /**
@@ -100,6 +104,7 @@ export class Function extends pulumi.CustomResource {
             resourceInputs["description"] = args?.description;
             resourceInputs["functionId"] = args?.functionId;
             resourceInputs["functionType"] = args?.functionType;
+            resourceInputs["hlsTagProcessorConfiguration"] = args?.hlsTagProcessorConfiguration;
             resourceInputs["httpRequestConfiguration"] = args?.httpRequestConfiguration;
             resourceInputs["sequentialExecutorConfiguration"] = args?.sequentialExecutorConfiguration;
             resourceInputs["tags"] = args?.tags;
@@ -113,6 +118,7 @@ export class Function extends pulumi.CustomResource {
             resourceInputs["description"] = undefined /*out*/;
             resourceInputs["functionId"] = undefined /*out*/;
             resourceInputs["functionType"] = undefined /*out*/;
+            resourceInputs["hlsTagProcessorConfiguration"] = undefined /*out*/;
             resourceInputs["httpRequestConfiguration"] = undefined /*out*/;
             resourceInputs["sequentialExecutorConfiguration"] = undefined /*out*/;
             resourceInputs["tags"] = undefined /*out*/;
@@ -147,6 +153,10 @@ export interface FunctionArgs {
      * The type of the function. Determines which configuration object is used.
      */
     functionType: pulumi.Input<enums.mediatailor.FunctionType>;
+    /**
+     * The configuration for an HLS_TAG_PROCESSOR function. Required when FunctionType is HLS_TAG_PROCESSOR.
+     */
+    hlsTagProcessorConfiguration?: pulumi.Input<inputs.mediatailor.FunctionHlsTagProcessorConfigurationArgs | undefined>;
     httpRequestConfiguration?: pulumi.Input<inputs.mediatailor.FunctionHttpRequestConfigurationArgs | undefined>;
     sequentialExecutorConfiguration?: pulumi.Input<inputs.mediatailor.FunctionSequentialExecutorConfigurationArgs | undefined>;
     /**

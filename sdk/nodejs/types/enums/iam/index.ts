@@ -11,3 +11,33 @@ export const SamlProviderAssertionEncryptionMode = {
  * The encryption setting for the SAML provider
  */
 export type SamlProviderAssertionEncryptionMode = (typeof SamlProviderAssertionEncryptionMode)[keyof typeof SamlProviderAssertionEncryptionMode];
+
+export const WorkloadIdentityProviderResourceScope = {
+    Account: "ACCOUNT",
+    Organization: "ORGANIZATION",
+} as const;
+
+/**
+ * The scope the provider is created at, which is fixed at creation. ACCOUNT is your account and ORGANIZATION is your organization. IAM defaults an omitted value to ACCOUNT.
+ */
+export type WorkloadIdentityProviderResourceScope = (typeof WorkloadIdentityProviderResourceScope)[keyof typeof WorkloadIdentityProviderResourceScope];
+
+export const WorkloadIdentityProviderScheme = {
+    None: "NONE",
+    Spiffe: "SPIFFE",
+} as const;
+
+/**
+ * The naming scheme of the identifiers minted under the provider. SPIFFE renders the identifier in the form defined by SPIFFE (Secure Production Identity Framework For Everyone), an open standard for workload identity, rooted at the provider's WorkloadIdentityDomain. NONE renders the path alone, with neither the spiffe:// prefix nor the domain. SPIFFE input requires WorkloadIdentityDomain; NONE input forbids it.
+ */
+export type WorkloadIdentityProviderScheme = (typeof WorkloadIdentityProviderScheme)[keyof typeof WorkloadIdentityProviderScheme];
+
+export const WorkloadIdentityTemplateResourceScope = {
+    Account: "ACCOUNT",
+    Organization: "ORGANIZATION",
+} as const;
+
+/**
+ * The scope the workload identity template is created at. ACCOUNT is your account and ORGANIZATION is your organization. IAM defaults an omitted value to ACCOUNT. Not accepted with TemplateDefinition.
+ */
+export type WorkloadIdentityTemplateResourceScope = (typeof WorkloadIdentityTemplateResourceScope)[keyof typeof WorkloadIdentityTemplateResourceScope];

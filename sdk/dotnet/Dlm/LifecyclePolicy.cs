@@ -179,6 +179,9 @@ namespace Pulumi.AwsNative.Dlm
         [Output("createInterval")]
         public Output<int?> CreateInterval { get; private set; } = null!;
 
+        [Output("crossRegionCopyConfiguration")]
+        public Output<Outputs.LifecyclePolicyCrossRegionCopyConfiguration?> CrossRegionCopyConfiguration { get; private set; } = null!;
+
         /// <summary>
         /// *[Default policies only]* Specifies destination Regions for snapshot or AMI copies. You can specify up to 3 destination Regions. If you do not want to create cross-Region copies, omit this parameter.
         /// </summary>
@@ -214,6 +217,14 @@ namespace Pulumi.AwsNative.Dlm
         /// </summary>
         [Output("extendDeletion")]
         public Output<bool?> ExtendDeletion { get; private set; } = null!;
+
+        /// <summary>
+        /// The policy classification. Currently supported values:
+        /// 
+        /// * `MULTI_AVAILABILITY_ZONE_POLICY` — Creates a Multi-Availability Zone (Multi-AZ) policy that takes a snapshot every 15 minutes of each eligible Multi-AZ volume in the Region and retains only the most recent snapshot. Only one Multi-AZ policy can exist per Region. Cannot be combined with `PolicyDetails` or `DefaultPolicy`.
+        /// </summary>
+        [Output("policyClass")]
+        public Output<string?> PolicyClass { get; private set; } = null!;
 
         /// <summary>
         /// The configuration details of the lifecycle policy.
@@ -270,6 +281,10 @@ namespace Pulumi.AwsNative.Dlm
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                ReplaceOnChanges =
+                {
+                    "policyClass",
+                },
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.
@@ -303,6 +318,9 @@ namespace Pulumi.AwsNative.Dlm
         /// </summary>
         [Input("createInterval")]
         public Input<int>? CreateInterval { get; set; }
+
+        [Input("crossRegionCopyConfiguration")]
+        public Input<Inputs.LifecyclePolicyCrossRegionCopyConfigurationArgs>? CrossRegionCopyConfiguration { get; set; }
 
         [Input("crossRegionCopyTargets")]
         private InputList<Inputs.LifecyclePolicyCrossRegionCopyTargetArgs>? _crossRegionCopyTargets;
@@ -345,6 +363,14 @@ namespace Pulumi.AwsNative.Dlm
         /// </summary>
         [Input("extendDeletion")]
         public Input<bool>? ExtendDeletion { get; set; }
+
+        /// <summary>
+        /// The policy classification. Currently supported values:
+        /// 
+        /// * `MULTI_AVAILABILITY_ZONE_POLICY` — Creates a Multi-Availability Zone (Multi-AZ) policy that takes a snapshot every 15 minutes of each eligible Multi-AZ volume in the Region and retains only the most recent snapshot. Only one Multi-AZ policy can exist per Region. Cannot be combined with `PolicyDetails` or `DefaultPolicy`.
+        /// </summary>
+        [Input("policyClass")]
+        public Input<string>? PolicyClass { get; set; }
 
         /// <summary>
         /// The configuration details of the lifecycle policy.

@@ -8,7 +8,7 @@ import * as enums from "../types/enums";
 import * as utilities from "../utilities";
 
 /**
- * Resource Type definition for AWS::APIPortal::OrganizationDiscoveryConfiguration. Organization-wide singleton that configures API discovery across an organization.
+ * Resource Type definition for AWS::APIPortal::OrganizationDiscoveryConfiguration
  */
 export class OrganizationDiscoveryConfiguration extends pulumi.CustomResource {
     /**
@@ -52,7 +52,7 @@ export class OrganizationDiscoveryConfiguration extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly arn: pulumi.Output<string>;
     /**
-     * The timestamp when the organization discovery configuration was created.
+     * When the resource was created.
      */
     declare public /*out*/ readonly createdAt: pulumi.Output<string>;
     /**
@@ -63,9 +63,12 @@ export class OrganizationDiscoveryConfiguration extends pulumi.CustomResource {
      * Optional discovery capabilities to enable.
      */
     declare public readonly discoveryFeatures: pulumi.Output<enums.apiportal.OrganizationDiscoveryConfigurationDiscoveryFeature[] | undefined>;
+    /**
+     * The accounts or organizational units included in or excluded from discovery.
+     */
     declare public readonly discoveryFilters: pulumi.Output<outputs.apiportal.OrganizationDiscoveryConfigurationDiscoveryFilters | undefined>;
     /**
-     * The AWS services whose resources are scanned to discover APIs.
+     * The sources APIs are discovered from.
      */
     declare public readonly discoverySources: pulumi.Output<enums.apiportal.OrganizationDiscoveryConfigurationDiscoverySource[]>;
     /**
@@ -73,7 +76,7 @@ export class OrganizationDiscoveryConfiguration extends pulumi.CustomResource {
      */
     declare public readonly tags: pulumi.Output<outputs.Tag[] | undefined>;
     /**
-     * The timestamp when the organization discovery configuration was last modified.
+     * When the resource was last updated.
      */
     declare public /*out*/ readonly updatedAt: pulumi.Output<string>;
 
@@ -122,9 +125,12 @@ export interface OrganizationDiscoveryConfigurationArgs {
      * Optional discovery capabilities to enable.
      */
     discoveryFeatures?: pulumi.Input<pulumi.Input<enums.apiportal.OrganizationDiscoveryConfigurationDiscoveryFeature>[] | undefined>;
+    /**
+     * The accounts or organizational units included in or excluded from discovery.
+     */
     discoveryFilters?: pulumi.Input<inputs.apiportal.OrganizationDiscoveryConfigurationDiscoveryFiltersArgs | undefined>;
     /**
-     * The AWS services whose resources are scanned to discover APIs.
+     * The sources APIs are discovered from.
      */
     discoverySources: pulumi.Input<pulumi.Input<enums.apiportal.OrganizationDiscoveryConfigurationDiscoverySource>[]>;
     /**

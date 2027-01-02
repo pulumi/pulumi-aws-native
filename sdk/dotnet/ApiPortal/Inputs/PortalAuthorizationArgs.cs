@@ -11,7 +11,7 @@ namespace Pulumi.AwsNative.ApiPortal.Inputs
 {
 
     /// <summary>
-    /// Represents an authorization configuration for a portal.
+    /// How readers sign in to a portal.
     /// </summary>
     public sealed class PortalAuthorizationArgs : global::Pulumi.ResourceArgs
     {
@@ -19,7 +19,7 @@ namespace Pulumi.AwsNative.ApiPortal.Inputs
         public Input<Inputs.PortalAuthorizationConfigArgs> AuthorizationConfig { get; set; } = null!;
 
         /// <summary>
-        /// Whether fine-grained access control is enforced for the portal. No default: the template states the posture explicitly.
+        /// Whether access to individual products in the portal is controlled per reader.
         /// </summary>
         [Input("fineGrainedAccessControl", required: true)]
         public Input<Pulumi.AwsNative.ApiPortal.PortalAuthorizationFineGrainedAccessControl> FineGrainedAccessControl { get; set; } = null!;

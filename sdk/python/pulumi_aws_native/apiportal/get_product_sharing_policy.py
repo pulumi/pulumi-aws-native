@@ -36,7 +36,7 @@ class GetProductSharingPolicyResult:
     @pulumi.getter(name="policyDocument")
     def policy_document(self) -> Optional[_builtins.str]:
         """
-        JSON IAM-style resource-based policy document. Size limit raised to 409,600 chars per RAM's recommended public-policy onboarding guidance.
+        The sharing policy as a JSON resource policy document.
         """
         return pulumi.get(self, "policy_document")
 
@@ -62,9 +62,9 @@ class AwaitableGetProductSharingPolicyResult(GetProductSharingPolicyResult):
 def get_product_sharing_policy(product_id: Optional[_builtins.str] = None,
                                opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetProductSharingPolicyResult:
     """
-    Resource Type definition for AWS::APIPortal::ProductSharingPolicy. Singleton sub-property of an AWS::APIPortal::Product capturing the resource-based sharing policy attached via RAM.
+    Resource Type definition for AWS::APIPortal::ProductSharingPolicy
 
-    :param _builtins.str product_id: The identifier of the parent Product. Singleton key for this CFN type.
+    :param _builtins.str product_id: The identifier of the product.
     """
     __args__ = dict()
     __args__['productId'] = product_id
@@ -77,9 +77,9 @@ def get_product_sharing_policy(product_id: Optional[_builtins.str] = None,
 def get_product_sharing_policy_output(product_id: pulumi.Input[Optional[_builtins.str]] = None,
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetProductSharingPolicyResult]:
     """
-    Resource Type definition for AWS::APIPortal::ProductSharingPolicy. Singleton sub-property of an AWS::APIPortal::Product capturing the resource-based sharing policy attached via RAM.
+    Resource Type definition for AWS::APIPortal::ProductSharingPolicy
 
-    :param _builtins.str product_id: The identifier of the parent Product. Singleton key for this CFN type.
+    :param _builtins.str product_id: The identifier of the product.
     """
     __args__ = dict()
     __args__['productId'] = product_id

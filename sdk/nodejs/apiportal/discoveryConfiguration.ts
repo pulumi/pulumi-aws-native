@@ -8,7 +8,7 @@ import * as enums from "../types/enums";
 import * as utilities from "../utilities";
 
 /**
- * Resource Type definition for AWS::APIPortal::DiscoveryConfiguration. Represents an API discovery configuration that controls how APIs are discovered in the account
+ * Resource Type definition for AWS::APIPortal::DiscoveryConfiguration
  */
 export class DiscoveryConfiguration extends pulumi.CustomResource {
     /**
@@ -52,7 +52,7 @@ export class DiscoveryConfiguration extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly arn: pulumi.Output<string>;
     /**
-     * The timestamp when the discovery configuration was created.
+     * When the resource was created.
      */
     declare public /*out*/ readonly createdAt: pulumi.Output<string>;
     /**
@@ -64,11 +64,11 @@ export class DiscoveryConfiguration extends pulumi.CustomResource {
      */
     declare public readonly discoveryFeatures: pulumi.Output<enums.apiportal.DiscoveryConfigurationDiscoveryFeature[] | undefined>;
     /**
-     * The AWS services whose resources are scanned to discover APIs.
+     * The sources APIs are discovered from.
      */
     declare public readonly discoverySources: pulumi.Output<enums.apiportal.DiscoveryConfigurationDiscoverySource[]>;
     /**
-     * ARNs of resources to exclude from discovery.
+     * The ARNs of resources left out of discovery.
      */
     declare public readonly excludedResources: pulumi.Output<string[] | undefined>;
     /**
@@ -76,7 +76,7 @@ export class DiscoveryConfiguration extends pulumi.CustomResource {
      */
     declare public readonly tags: pulumi.Output<outputs.Tag[] | undefined>;
     /**
-     * The timestamp when the discovery configuration was last modified.
+     * When the resource was last updated.
      */
     declare public /*out*/ readonly updatedAt: pulumi.Output<string>;
 
@@ -126,11 +126,11 @@ export interface DiscoveryConfigurationArgs {
      */
     discoveryFeatures?: pulumi.Input<pulumi.Input<enums.apiportal.DiscoveryConfigurationDiscoveryFeature>[] | undefined>;
     /**
-     * The AWS services whose resources are scanned to discover APIs.
+     * The sources APIs are discovered from.
      */
     discoverySources: pulumi.Input<pulumi.Input<enums.apiportal.DiscoveryConfigurationDiscoverySource>[]>;
     /**
-     * ARNs of resources to exclude from discovery.
+     * The ARNs of resources left out of discovery.
      */
     excludedResources?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**

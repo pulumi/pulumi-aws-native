@@ -11,24 +11,25 @@
     },
     "ProductPageId" : {
       "type" : "string",
-      "description" : "The product page identifier.",
+      "description" : "The identifier of the product page.",
       "pattern" : "^[a-z0-9]+$",
       "minLength" : 10,
       "maxLength" : 30
     },
     "ProductId" : {
       "type" : "string",
-      "description" : "The identifier of the parent Product.",
+      "description" : "The identifier of the product.",
       "pattern" : "^[a-z0-9]+$",
       "minLength" : 10,
       "maxLength" : 30
     },
     "DisplayContent" : {
+      "description" : "The title and body of the page.",
       "$ref" : "#/definitions/DisplayContent"
     },
     "UpdatedAt" : {
       "type" : "string",
-      "description" : "The timestamp when the product page was last modified.",
+      "description" : "When the resource was last updated.",
       "format" : "date-time"
     },
     "Tags" : {
@@ -63,17 +64,17 @@
     "DisplayContent" : {
       "type" : "object",
       "additionalProperties" : false,
-      "description" : "The displayed content of the product page.",
+      "description" : "The content of a product page.",
       "properties" : {
         "Title" : {
           "type" : "string",
-          "description" : "The title of the product page.",
+          "description" : "The page title, from 1 to 255 characters.",
           "minLength" : 1,
           "maxLength" : 255
         },
         "Body" : {
           "type" : "string",
-          "description" : "Markdown-formatted body of the product page.",
+          "description" : "The Markdown body of the page, from 1 to 32,768 characters.",
           "minLength" : 1,
           "maxLength" : 32768
         }

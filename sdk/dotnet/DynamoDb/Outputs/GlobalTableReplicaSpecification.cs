@@ -26,7 +26,7 @@ namespace Pulumi.AwsNative.DynamoDb.Outputs
         /// Defines additional settings for the global secondary indexes of this replica.
         /// </summary>
         public readonly ImmutableArray<Outputs.GlobalTableReplicaGlobalSecondaryIndexSpecification> GlobalSecondaryIndexes;
-        public readonly Pulumi.AwsNative.DynamoDb.GlobalTableReplicaSpecificationGlobalTableSettingsReplicationMode? GlobalTableSettingsReplicationMode;
+        public readonly string? GlobalTableSettingsReplicationMode;
         /// <summary>
         /// Defines the Kinesis Data Streams configuration for the specified replica.
         /// </summary>
@@ -82,7 +82,7 @@ namespace Pulumi.AwsNative.DynamoDb.Outputs
 
             ImmutableArray<Outputs.GlobalTableReplicaGlobalSecondaryIndexSpecification> globalSecondaryIndexes,
 
-            Pulumi.AwsNative.DynamoDb.GlobalTableReplicaSpecificationGlobalTableSettingsReplicationMode? globalTableSettingsReplicationMode,
+            string? globalTableSettingsReplicationMode,
 
             Outputs.GlobalTableKinesisStreamSpecification? kinesisStreamSpecification,
 

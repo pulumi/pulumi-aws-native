@@ -64,7 +64,7 @@ class GetOrganizationDiscoveryConfigurationResult:
     @pulumi.getter(name="createdAt")
     def created_at(self) -> Optional[_builtins.str]:
         """
-        The timestamp when the organization discovery configuration was created.
+        When the resource was created.
         """
         return pulumi.get(self, "created_at")
 
@@ -87,13 +87,16 @@ class GetOrganizationDiscoveryConfigurationResult:
     @_builtins.property
     @pulumi.getter(name="discoveryFilters")
     def discovery_filters(self) -> Optional['outputs.OrganizationDiscoveryConfigurationDiscoveryFilters']:
+        """
+        The accounts or organizational units included in or excluded from discovery.
+        """
         return pulumi.get(self, "discovery_filters")
 
     @_builtins.property
     @pulumi.getter(name="discoverySources")
     def discovery_sources(self) -> Optional[Sequence['OrganizationDiscoveryConfigurationDiscoverySource']]:
         """
-        The AWS services whose resources are scanned to discover APIs.
+        The sources APIs are discovered from.
         """
         return pulumi.get(self, "discovery_sources")
 
@@ -109,7 +112,7 @@ class GetOrganizationDiscoveryConfigurationResult:
     @pulumi.getter(name="updatedAt")
     def updated_at(self) -> Optional[_builtins.str]:
         """
-        The timestamp when the organization discovery configuration was last modified.
+        When the resource was last updated.
         """
         return pulumi.get(self, "updated_at")
 
@@ -133,7 +136,7 @@ class AwaitableGetOrganizationDiscoveryConfigurationResult(GetOrganizationDiscov
 def get_organization_discovery_configuration(arn: Optional[_builtins.str] = None,
                                              opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetOrganizationDiscoveryConfigurationResult:
     """
-    Resource Type definition for AWS::APIPortal::OrganizationDiscoveryConfiguration. Organization-wide singleton that configures API discovery across an organization.
+    Resource Type definition for AWS::APIPortal::OrganizationDiscoveryConfiguration
 
     :param _builtins.str arn: The ARN of the organization discovery configuration.
     """
@@ -154,7 +157,7 @@ def get_organization_discovery_configuration(arn: Optional[_builtins.str] = None
 def get_organization_discovery_configuration_output(arn: pulumi.Input[Optional[_builtins.str]] = None,
                                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOrganizationDiscoveryConfigurationResult]:
     """
-    Resource Type definition for AWS::APIPortal::OrganizationDiscoveryConfiguration. Organization-wide singleton that configures API discovery across an organization.
+    Resource Type definition for AWS::APIPortal::OrganizationDiscoveryConfiguration
 
     :param _builtins.str arn: The ARN of the organization discovery configuration.
     """

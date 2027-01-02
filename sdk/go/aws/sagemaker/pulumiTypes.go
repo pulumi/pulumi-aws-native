@@ -4541,8 +4541,11 @@ func (o ClusterAlarmDetailsArrayOutput) Index(i pulumi.IntInput) ClusterAlarmDet
 // The configuration for automatic patching of the instance group. Enables workload-aware, patch-level AMI updates.
 type ClusterAutoPatchConfig struct {
 	DeploymentConfig *ClusterDeploymentConfig `pulumi:"deploymentConfig"`
-	PatchSchedule    *ClusterPatchSchedule    `pulumi:"patchSchedule"`
-	// The patching strategy that determines when and how instances are patched. WhenIdle patches instances as they become idle. WhenAllIdle patches all instances when they are all idle.
+	DrainPolicy      *ClusterDrainPolicy      `pulumi:"drainPolicy"`
+	// The maximum time, in seconds, that automatic patching waits for instances to become idle after a scheduled patch starts. Applies only to the WhenIdle and WhenAllIdle strategies. The default is 86400 (24 hours).
+	IdleWaitWindowInSeconds *int                  `pulumi:"idleWaitWindowInSeconds"`
+	PatchSchedule           *ClusterPatchSchedule `pulumi:"patchSchedule"`
+	// The patching strategy that determines when and how instances are patched. WhenIdle patches instances as they become idle. WhenAllIdle patches all instances when they are all idle. DrainFirst evicts the running pods and then patches instances in batches; it requires MaximumBatchSize in DeploymentConfig and is available only for clusters that use Amazon EKS as the orchestrator.
 	PatchingStrategy ClusterAutoPatchConfigPatchingStrategy `pulumi:"patchingStrategy"`
 }
 
@@ -4560,8 +4563,11 @@ type ClusterAutoPatchConfigInput interface {
 // The configuration for automatic patching of the instance group. Enables workload-aware, patch-level AMI updates.
 type ClusterAutoPatchConfigArgs struct {
 	DeploymentConfig ClusterDeploymentConfigPtrInput `pulumi:"deploymentConfig"`
-	PatchSchedule    ClusterPatchSchedulePtrInput    `pulumi:"patchSchedule"`
-	// The patching strategy that determines when and how instances are patched. WhenIdle patches instances as they become idle. WhenAllIdle patches all instances when they are all idle.
+	DrainPolicy      ClusterDrainPolicyPtrInput      `pulumi:"drainPolicy"`
+	// The maximum time, in seconds, that automatic patching waits for instances to become idle after a scheduled patch starts. Applies only to the WhenIdle and WhenAllIdle strategies. The default is 86400 (24 hours).
+	IdleWaitWindowInSeconds pulumi.IntPtrInput           `pulumi:"idleWaitWindowInSeconds"`
+	PatchSchedule           ClusterPatchSchedulePtrInput `pulumi:"patchSchedule"`
+	// The patching strategy that determines when and how instances are patched. WhenIdle patches instances as they become idle. WhenAllIdle patches all instances when they are all idle. DrainFirst evicts the running pods and then patches instances in batches; it requires MaximumBatchSize in DeploymentConfig and is available only for clusters that use Amazon EKS as the orchestrator.
 	PatchingStrategy ClusterAutoPatchConfigPatchingStrategyInput `pulumi:"patchingStrategy"`
 }
 
@@ -4647,11 +4653,20 @@ func (o ClusterAutoPatchConfigOutput) DeploymentConfig() ClusterDeploymentConfig
 	return o.ApplyT(func(v ClusterAutoPatchConfig) *ClusterDeploymentConfig { return v.DeploymentConfig }).(ClusterDeploymentConfigPtrOutput)
 }
 
+func (o ClusterAutoPatchConfigOutput) DrainPolicy() ClusterDrainPolicyPtrOutput {
+	return o.ApplyT(func(v ClusterAutoPatchConfig) *ClusterDrainPolicy { return v.DrainPolicy }).(ClusterDrainPolicyPtrOutput)
+}
+
+// The maximum time, in seconds, that automatic patching waits for instances to become idle after a scheduled patch starts. Applies only to the WhenIdle and WhenAllIdle strategies. The default is 86400 (24 hours).
+func (o ClusterAutoPatchConfigOutput) IdleWaitWindowInSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ClusterAutoPatchConfig) *int { return v.IdleWaitWindowInSeconds }).(pulumi.IntPtrOutput)
+}
+
 func (o ClusterAutoPatchConfigOutput) PatchSchedule() ClusterPatchSchedulePtrOutput {
 	return o.ApplyT(func(v ClusterAutoPatchConfig) *ClusterPatchSchedule { return v.PatchSchedule }).(ClusterPatchSchedulePtrOutput)
 }
 
-// The patching strategy that determines when and how instances are patched. WhenIdle patches instances as they become idle. WhenAllIdle patches all instances when they are all idle.
+// The patching strategy that determines when and how instances are patched. WhenIdle patches instances as they become idle. WhenAllIdle patches all instances when they are all idle. DrainFirst evicts the running pods and then patches instances in batches; it requires MaximumBatchSize in DeploymentConfig and is available only for clusters that use Amazon EKS as the orchestrator.
 func (o ClusterAutoPatchConfigOutput) PatchingStrategy() ClusterAutoPatchConfigPatchingStrategyOutput {
 	return o.ApplyT(func(v ClusterAutoPatchConfig) ClusterAutoPatchConfigPatchingStrategy { return v.PatchingStrategy }).(ClusterAutoPatchConfigPatchingStrategyOutput)
 }
@@ -4689,6 +4704,25 @@ func (o ClusterAutoPatchConfigPtrOutput) DeploymentConfig() ClusterDeploymentCon
 	}).(ClusterDeploymentConfigPtrOutput)
 }
 
+func (o ClusterAutoPatchConfigPtrOutput) DrainPolicy() ClusterDrainPolicyPtrOutput {
+	return o.ApplyT(func(v *ClusterAutoPatchConfig) *ClusterDrainPolicy {
+		if v == nil {
+			return nil
+		}
+		return v.DrainPolicy
+	}).(ClusterDrainPolicyPtrOutput)
+}
+
+// The maximum time, in seconds, that automatic patching waits for instances to become idle after a scheduled patch starts. Applies only to the WhenIdle and WhenAllIdle strategies. The default is 86400 (24 hours).
+func (o ClusterAutoPatchConfigPtrOutput) IdleWaitWindowInSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ClusterAutoPatchConfig) *int {
+		if v == nil {
+			return nil
+		}
+		return v.IdleWaitWindowInSeconds
+	}).(pulumi.IntPtrOutput)
+}
+
 func (o ClusterAutoPatchConfigPtrOutput) PatchSchedule() ClusterPatchSchedulePtrOutput {
 	return o.ApplyT(func(v *ClusterAutoPatchConfig) *ClusterPatchSchedule {
 		if v == nil {
@@ -4698,7 +4732,7 @@ func (o ClusterAutoPatchConfigPtrOutput) PatchSchedule() ClusterPatchSchedulePtr
 	}).(ClusterPatchSchedulePtrOutput)
 }
 
-// The patching strategy that determines when and how instances are patched. WhenIdle patches instances as they become idle. WhenAllIdle patches all instances when they are all idle.
+// The patching strategy that determines when and how instances are patched. WhenIdle patches instances as they become idle. WhenAllIdle patches all instances when they are all idle. DrainFirst evicts the running pods and then patches instances in batches; it requires MaximumBatchSize in DeploymentConfig and is available only for clusters that use Amazon EKS as the orchestrator.
 func (o ClusterAutoPatchConfigPtrOutput) PatchingStrategy() ClusterAutoPatchConfigPatchingStrategyPtrOutput {
 	return o.ApplyT(func(v *ClusterAutoPatchConfig) *ClusterAutoPatchConfigPatchingStrategy {
 		if v == nil {
@@ -5347,6 +5381,165 @@ func (o ClusterDeploymentConfigPtrOutput) WaitIntervalInSeconds() pulumi.IntPtrO
 	}).(pulumi.IntPtrOutput)
 }
 
+// Specifies how pods are evicted from an instance before it is patched with the DrainFirst strategy. Valid only when PatchingStrategy is DrainFirst.
+type ClusterDrainPolicy struct {
+	// The maximum time, in seconds, to wait for the pods on an instance to drain. The default is 3600 (1 hour).
+	DrainTimeoutInSeconds *int `pulumi:"drainTimeoutInSeconds"`
+	// The action to take if the pods on an instance don't drain within DrainTimeoutInSeconds. Skip leaves the instance on the previous AMI version. Force deletes the remaining pods without respecting Pod Disruption Budgets, and then patches the instance. The default is Skip.
+	OnDrainTimeout *ClusterDrainPolicyOnDrainTimeout `pulumi:"onDrainTimeout"`
+}
+
+// ClusterDrainPolicyInput is an input type that accepts ClusterDrainPolicyArgs and ClusterDrainPolicyOutput values.
+// You can construct a concrete instance of `ClusterDrainPolicyInput` via:
+//
+//	ClusterDrainPolicyArgs{...}
+type ClusterDrainPolicyInput interface {
+	pulumi.Input
+
+	ToClusterDrainPolicyOutput() ClusterDrainPolicyOutput
+	ToClusterDrainPolicyOutputWithContext(context.Context) ClusterDrainPolicyOutput
+}
+
+// Specifies how pods are evicted from an instance before it is patched with the DrainFirst strategy. Valid only when PatchingStrategy is DrainFirst.
+type ClusterDrainPolicyArgs struct {
+	// The maximum time, in seconds, to wait for the pods on an instance to drain. The default is 3600 (1 hour).
+	DrainTimeoutInSeconds pulumi.IntPtrInput `pulumi:"drainTimeoutInSeconds"`
+	// The action to take if the pods on an instance don't drain within DrainTimeoutInSeconds. Skip leaves the instance on the previous AMI version. Force deletes the remaining pods without respecting Pod Disruption Budgets, and then patches the instance. The default is Skip.
+	OnDrainTimeout ClusterDrainPolicyOnDrainTimeoutPtrInput `pulumi:"onDrainTimeout"`
+}
+
+func (ClusterDrainPolicyArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClusterDrainPolicy)(nil)).Elem()
+}
+
+func (i ClusterDrainPolicyArgs) ToClusterDrainPolicyOutput() ClusterDrainPolicyOutput {
+	return i.ToClusterDrainPolicyOutputWithContext(context.Background())
+}
+
+func (i ClusterDrainPolicyArgs) ToClusterDrainPolicyOutputWithContext(ctx context.Context) ClusterDrainPolicyOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClusterDrainPolicyOutput)
+}
+
+func (i ClusterDrainPolicyArgs) ToClusterDrainPolicyPtrOutput() ClusterDrainPolicyPtrOutput {
+	return i.ToClusterDrainPolicyPtrOutputWithContext(context.Background())
+}
+
+func (i ClusterDrainPolicyArgs) ToClusterDrainPolicyPtrOutputWithContext(ctx context.Context) ClusterDrainPolicyPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClusterDrainPolicyOutput).ToClusterDrainPolicyPtrOutputWithContext(ctx)
+}
+
+// ClusterDrainPolicyPtrInput is an input type that accepts ClusterDrainPolicyArgs, ClusterDrainPolicyPtr and ClusterDrainPolicyPtrOutput values.
+// You can construct a concrete instance of `ClusterDrainPolicyPtrInput` via:
+//
+//	        ClusterDrainPolicyArgs{...}
+//
+//	or:
+//
+//	        nil
+type ClusterDrainPolicyPtrInput interface {
+	pulumi.Input
+
+	ToClusterDrainPolicyPtrOutput() ClusterDrainPolicyPtrOutput
+	ToClusterDrainPolicyPtrOutputWithContext(context.Context) ClusterDrainPolicyPtrOutput
+}
+
+type clusterDrainPolicyPtrType ClusterDrainPolicyArgs
+
+func ClusterDrainPolicyPtr(v *ClusterDrainPolicyArgs) ClusterDrainPolicyPtrInput {
+	return (*clusterDrainPolicyPtrType)(v)
+}
+
+func (*clusterDrainPolicyPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ClusterDrainPolicy)(nil)).Elem()
+}
+
+func (i *clusterDrainPolicyPtrType) ToClusterDrainPolicyPtrOutput() ClusterDrainPolicyPtrOutput {
+	return i.ToClusterDrainPolicyPtrOutputWithContext(context.Background())
+}
+
+func (i *clusterDrainPolicyPtrType) ToClusterDrainPolicyPtrOutputWithContext(ctx context.Context) ClusterDrainPolicyPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClusterDrainPolicyPtrOutput)
+}
+
+// Specifies how pods are evicted from an instance before it is patched with the DrainFirst strategy. Valid only when PatchingStrategy is DrainFirst.
+type ClusterDrainPolicyOutput struct{ *pulumi.OutputState }
+
+func (ClusterDrainPolicyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClusterDrainPolicy)(nil)).Elem()
+}
+
+func (o ClusterDrainPolicyOutput) ToClusterDrainPolicyOutput() ClusterDrainPolicyOutput {
+	return o
+}
+
+func (o ClusterDrainPolicyOutput) ToClusterDrainPolicyOutputWithContext(ctx context.Context) ClusterDrainPolicyOutput {
+	return o
+}
+
+func (o ClusterDrainPolicyOutput) ToClusterDrainPolicyPtrOutput() ClusterDrainPolicyPtrOutput {
+	return o.ToClusterDrainPolicyPtrOutputWithContext(context.Background())
+}
+
+func (o ClusterDrainPolicyOutput) ToClusterDrainPolicyPtrOutputWithContext(ctx context.Context) ClusterDrainPolicyPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ClusterDrainPolicy) *ClusterDrainPolicy {
+		return &v
+	}).(ClusterDrainPolicyPtrOutput)
+}
+
+// The maximum time, in seconds, to wait for the pods on an instance to drain. The default is 3600 (1 hour).
+func (o ClusterDrainPolicyOutput) DrainTimeoutInSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ClusterDrainPolicy) *int { return v.DrainTimeoutInSeconds }).(pulumi.IntPtrOutput)
+}
+
+// The action to take if the pods on an instance don't drain within DrainTimeoutInSeconds. Skip leaves the instance on the previous AMI version. Force deletes the remaining pods without respecting Pod Disruption Budgets, and then patches the instance. The default is Skip.
+func (o ClusterDrainPolicyOutput) OnDrainTimeout() ClusterDrainPolicyOnDrainTimeoutPtrOutput {
+	return o.ApplyT(func(v ClusterDrainPolicy) *ClusterDrainPolicyOnDrainTimeout { return v.OnDrainTimeout }).(ClusterDrainPolicyOnDrainTimeoutPtrOutput)
+}
+
+type ClusterDrainPolicyPtrOutput struct{ *pulumi.OutputState }
+
+func (ClusterDrainPolicyPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ClusterDrainPolicy)(nil)).Elem()
+}
+
+func (o ClusterDrainPolicyPtrOutput) ToClusterDrainPolicyPtrOutput() ClusterDrainPolicyPtrOutput {
+	return o
+}
+
+func (o ClusterDrainPolicyPtrOutput) ToClusterDrainPolicyPtrOutputWithContext(ctx context.Context) ClusterDrainPolicyPtrOutput {
+	return o
+}
+
+func (o ClusterDrainPolicyPtrOutput) Elem() ClusterDrainPolicyOutput {
+	return o.ApplyT(func(v *ClusterDrainPolicy) ClusterDrainPolicy {
+		if v != nil {
+			return *v
+		}
+		var ret ClusterDrainPolicy
+		return ret
+	}).(ClusterDrainPolicyOutput)
+}
+
+// The maximum time, in seconds, to wait for the pods on an instance to drain. The default is 3600 (1 hour).
+func (o ClusterDrainPolicyPtrOutput) DrainTimeoutInSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ClusterDrainPolicy) *int {
+		if v == nil {
+			return nil
+		}
+		return v.DrainTimeoutInSeconds
+	}).(pulumi.IntPtrOutput)
+}
+
+// The action to take if the pods on an instance don't drain within DrainTimeoutInSeconds. Skip leaves the instance on the previous AMI version. Force deletes the remaining pods without respecting Pod Disruption Budgets, and then patches the instance. The default is Skip.
+func (o ClusterDrainPolicyPtrOutput) OnDrainTimeout() ClusterDrainPolicyOnDrainTimeoutPtrOutput {
+	return o.ApplyT(func(v *ClusterDrainPolicy) *ClusterDrainPolicyOnDrainTimeout {
+		if v == nil {
+			return nil
+		}
+		return v.OnDrainTimeout
+	}).(ClusterDrainPolicyOnDrainTimeoutPtrOutput)
+}
+
 // Defines the configuration for attaching additional Amazon Elastic Block Store (EBS) volumes to the instances in the SageMaker HyperPod cluster instance group. The additional EBS volume is attached to each instance within the SageMaker HyperPod cluster instance group and mounted to /opt/sagemaker.
 type ClusterEbsVolumeConfig struct {
 	RootVolume     *bool   `pulumi:"rootVolume"`
@@ -5976,9 +6169,11 @@ type ClusterInstanceGroup struct {
 	AutoPatchConfig      *ClusterAutoPatchConfig      `pulumi:"autoPatchConfig"`
 	CapacityRequirements *ClusterCapacityRequirements `pulumi:"capacityRequirements"`
 	// The number of instances that are currently in the instance group of a SageMaker HyperPod cluster.
-	CurrentCount  *int    `pulumi:"currentCount"`
-	ExecutionRole string  `pulumi:"executionRole"`
-	ImageId       *string `pulumi:"imageId"`
+	CurrentCount *int `pulumi:"currentCount"`
+	// The deployment configuration that SageMaker uses to update the instance group when its ImageId or ImageReleaseVersion changes in a stack update. It is passed to the UpdateClusterSoftware call, which then updates instances in batches and can roll back on CloudWatch alarms. Without it, all instances in the group are updated at once. Instance groups whose AMI changes in the same stack update must use the same DeploymentConfig. Not applied when the cluster or instance group is created.
+	DeploymentConfig *ClusterDeploymentConfig `pulumi:"deploymentConfig"`
+	ExecutionRole    string                   `pulumi:"executionRole"`
+	ImageId          *string                  `pulumi:"imageId"`
 	// The version of the HyperPod-managed AMI for the instance group, in semantic version format MAJOR.MINOR.PATCH (for example, 1.2.3). Supported only for EKS-orchestrated clusters. If omitted at creation, the latest available version is used (or the version of an existing same-architecture instance group when adding a group). Changing this value on an existing instance group triggers a software update via UpdateClusterSoftware. Automatic patching (AutoPatchConfig) and out-of-band software updates can advance the running version past this value; CloudFormation does not revert such changes and may report the property as drifted. Only an explicit change to this value in the template triggers an update.
 	ImageReleaseVersion *string `pulumi:"imageReleaseVersion"`
 	// The number of instances you specified to add to the instance group of a SageMaker HyperPod cluster.
@@ -6018,9 +6213,11 @@ type ClusterInstanceGroupArgs struct {
 	AutoPatchConfig      ClusterAutoPatchConfigPtrInput      `pulumi:"autoPatchConfig"`
 	CapacityRequirements ClusterCapacityRequirementsPtrInput `pulumi:"capacityRequirements"`
 	// The number of instances that are currently in the instance group of a SageMaker HyperPod cluster.
-	CurrentCount  pulumi.IntPtrInput    `pulumi:"currentCount"`
-	ExecutionRole pulumi.StringInput    `pulumi:"executionRole"`
-	ImageId       pulumi.StringPtrInput `pulumi:"imageId"`
+	CurrentCount pulumi.IntPtrInput `pulumi:"currentCount"`
+	// The deployment configuration that SageMaker uses to update the instance group when its ImageId or ImageReleaseVersion changes in a stack update. It is passed to the UpdateClusterSoftware call, which then updates instances in batches and can roll back on CloudWatch alarms. Without it, all instances in the group are updated at once. Instance groups whose AMI changes in the same stack update must use the same DeploymentConfig. Not applied when the cluster or instance group is created.
+	DeploymentConfig ClusterDeploymentConfigPtrInput `pulumi:"deploymentConfig"`
+	ExecutionRole    pulumi.StringInput              `pulumi:"executionRole"`
+	ImageId          pulumi.StringPtrInput           `pulumi:"imageId"`
 	// The version of the HyperPod-managed AMI for the instance group, in semantic version format MAJOR.MINOR.PATCH (for example, 1.2.3). Supported only for EKS-orchestrated clusters. If omitted at creation, the latest available version is used (or the version of an existing same-architecture instance group when adding a group). Changing this value on an existing instance group triggers a software update via UpdateClusterSoftware. Automatic patching (AutoPatchConfig) and out-of-band software updates can advance the running version past this value; CloudFormation does not revert such changes and may report the property as drifted. Only an explicit change to this value in the template triggers an update.
 	ImageReleaseVersion pulumi.StringPtrInput `pulumi:"imageReleaseVersion"`
 	// The number of instances you specified to add to the instance group of a SageMaker HyperPod cluster.
@@ -6107,6 +6304,11 @@ func (o ClusterInstanceGroupOutput) CapacityRequirements() ClusterCapacityRequir
 // The number of instances that are currently in the instance group of a SageMaker HyperPod cluster.
 func (o ClusterInstanceGroupOutput) CurrentCount() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ClusterInstanceGroup) *int { return v.CurrentCount }).(pulumi.IntPtrOutput)
+}
+
+// The deployment configuration that SageMaker uses to update the instance group when its ImageId or ImageReleaseVersion changes in a stack update. It is passed to the UpdateClusterSoftware call, which then updates instances in batches and can roll back on CloudWatch alarms. Without it, all instances in the group are updated at once. Instance groups whose AMI changes in the same stack update must use the same DeploymentConfig. Not applied when the cluster or instance group is created.
+func (o ClusterInstanceGroupOutput) DeploymentConfig() ClusterDeploymentConfigPtrOutput {
+	return o.ApplyT(func(v ClusterInstanceGroup) *ClusterDeploymentConfig { return v.DeploymentConfig }).(ClusterDeploymentConfigPtrOutput)
 }
 
 func (o ClusterInstanceGroupOutput) ExecutionRole() pulumi.StringOutput {
@@ -16403,7 +16605,7 @@ type DomainResourceSpec struct {
 	LifecycleConfigArn *string `pulumi:"lifecycleConfigArn"`
 	// The Amazon Resource Name (ARN) of the SageMaker image that the image version belongs to.
 	SageMakerImageArn *string `pulumi:"sageMakerImageArn"`
-	// The Amazon Resource Name (ARN) of the image version created on the instance.
+	// The Amazon Resource Name (ARN) of the image version created on the instance. To clear the value set for <code>SageMakerImageVersionArn</code>, pass <code>None</code> as the value.
 	SageMakerImageVersionArn *string `pulumi:"sageMakerImageVersionArn"`
 	// The Amazon Resource Name (ARN) of the training plan to use for the ResourceSpec.
 	TrainingPlanArn *string `pulumi:"trainingPlanArn"`
@@ -16431,7 +16633,7 @@ type DomainResourceSpecArgs struct {
 	LifecycleConfigArn pulumi.StringPtrInput `pulumi:"lifecycleConfigArn"`
 	// The Amazon Resource Name (ARN) of the SageMaker image that the image version belongs to.
 	SageMakerImageArn pulumi.StringPtrInput `pulumi:"sageMakerImageArn"`
-	// The Amazon Resource Name (ARN) of the image version created on the instance.
+	// The Amazon Resource Name (ARN) of the image version created on the instance. To clear the value set for <code>SageMakerImageVersionArn</code>, pass <code>None</code> as the value.
 	SageMakerImageVersionArn pulumi.StringPtrInput `pulumi:"sageMakerImageVersionArn"`
 	// The Amazon Resource Name (ARN) of the training plan to use for the ResourceSpec.
 	TrainingPlanArn pulumi.StringPtrInput `pulumi:"trainingPlanArn"`
@@ -16533,7 +16735,7 @@ func (o DomainResourceSpecOutput) SageMakerImageArn() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DomainResourceSpec) *string { return v.SageMakerImageArn }).(pulumi.StringPtrOutput)
 }
 
-// The Amazon Resource Name (ARN) of the image version created on the instance.
+// The Amazon Resource Name (ARN) of the image version created on the instance. To clear the value set for <code>SageMakerImageVersionArn</code>, pass <code>None</code> as the value.
 func (o DomainResourceSpecOutput) SageMakerImageVersionArn() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DomainResourceSpec) *string { return v.SageMakerImageVersionArn }).(pulumi.StringPtrOutput)
 }
@@ -16601,7 +16803,7 @@ func (o DomainResourceSpecPtrOutput) SageMakerImageArn() pulumi.StringPtrOutput 
 	}).(pulumi.StringPtrOutput)
 }
 
-// The Amazon Resource Name (ARN) of the image version created on the instance.
+// The Amazon Resource Name (ARN) of the image version created on the instance. To clear the value set for <code>SageMakerImageVersionArn</code>, pass <code>None</code> as the value.
 func (o DomainResourceSpecPtrOutput) SageMakerImageVersionArn() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DomainResourceSpec) *string {
 		if v == nil {
@@ -66487,6 +66689,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ClusterCapacitySizeConfigPtrInput)(nil)).Elem(), ClusterCapacitySizeConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ClusterDeploymentConfigInput)(nil)).Elem(), ClusterDeploymentConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ClusterDeploymentConfigPtrInput)(nil)).Elem(), ClusterDeploymentConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ClusterDrainPolicyInput)(nil)).Elem(), ClusterDrainPolicyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ClusterDrainPolicyPtrInput)(nil)).Elem(), ClusterDrainPolicyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ClusterEbsVolumeConfigInput)(nil)).Elem(), ClusterEbsVolumeConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ClusterEbsVolumeConfigPtrInput)(nil)).Elem(), ClusterEbsVolumeConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ClusterEnvironmentConfigInput)(nil)).Elem(), ClusterEnvironmentConfigArgs{})
@@ -67284,6 +67488,8 @@ func init() {
 	pulumi.RegisterOutputType(ClusterCapacitySizeConfigPtrOutput{})
 	pulumi.RegisterOutputType(ClusterDeploymentConfigOutput{})
 	pulumi.RegisterOutputType(ClusterDeploymentConfigPtrOutput{})
+	pulumi.RegisterOutputType(ClusterDrainPolicyOutput{})
+	pulumi.RegisterOutputType(ClusterDrainPolicyPtrOutput{})
 	pulumi.RegisterOutputType(ClusterEbsVolumeConfigOutput{})
 	pulumi.RegisterOutputType(ClusterEbsVolumeConfigPtrOutput{})
 	pulumi.RegisterOutputType(ClusterEnvironmentConfigOutput{})

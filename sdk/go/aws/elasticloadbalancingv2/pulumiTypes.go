@@ -6956,6 +6956,162 @@ func (o TargetGroupMatcherPtrOutput) HttpCode() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
+type TargetGroupQuicCidEncryption struct {
+	// The ARN of the ELB-managed Secrets Manager secret that holds the QUIC CID encryption key.
+	SecretArn *string `pulumi:"secretArn"`
+	// The status of the ELB-managed secret. The possible values are active and impaired.
+	SecretStatus *string `pulumi:"secretStatus"`
+}
+
+// TargetGroupQuicCidEncryptionInput is an input type that accepts TargetGroupQuicCidEncryptionArgs and TargetGroupQuicCidEncryptionOutput values.
+// You can construct a concrete instance of `TargetGroupQuicCidEncryptionInput` via:
+//
+//	TargetGroupQuicCidEncryptionArgs{...}
+type TargetGroupQuicCidEncryptionInput interface {
+	pulumi.Input
+
+	ToTargetGroupQuicCidEncryptionOutput() TargetGroupQuicCidEncryptionOutput
+	ToTargetGroupQuicCidEncryptionOutputWithContext(context.Context) TargetGroupQuicCidEncryptionOutput
+}
+
+type TargetGroupQuicCidEncryptionArgs struct {
+	// The ARN of the ELB-managed Secrets Manager secret that holds the QUIC CID encryption key.
+	SecretArn pulumi.StringPtrInput `pulumi:"secretArn"`
+	// The status of the ELB-managed secret. The possible values are active and impaired.
+	SecretStatus pulumi.StringPtrInput `pulumi:"secretStatus"`
+}
+
+func (TargetGroupQuicCidEncryptionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TargetGroupQuicCidEncryption)(nil)).Elem()
+}
+
+func (i TargetGroupQuicCidEncryptionArgs) ToTargetGroupQuicCidEncryptionOutput() TargetGroupQuicCidEncryptionOutput {
+	return i.ToTargetGroupQuicCidEncryptionOutputWithContext(context.Background())
+}
+
+func (i TargetGroupQuicCidEncryptionArgs) ToTargetGroupQuicCidEncryptionOutputWithContext(ctx context.Context) TargetGroupQuicCidEncryptionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TargetGroupQuicCidEncryptionOutput)
+}
+
+func (i TargetGroupQuicCidEncryptionArgs) ToTargetGroupQuicCidEncryptionPtrOutput() TargetGroupQuicCidEncryptionPtrOutput {
+	return i.ToTargetGroupQuicCidEncryptionPtrOutputWithContext(context.Background())
+}
+
+func (i TargetGroupQuicCidEncryptionArgs) ToTargetGroupQuicCidEncryptionPtrOutputWithContext(ctx context.Context) TargetGroupQuicCidEncryptionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TargetGroupQuicCidEncryptionOutput).ToTargetGroupQuicCidEncryptionPtrOutputWithContext(ctx)
+}
+
+// TargetGroupQuicCidEncryptionPtrInput is an input type that accepts TargetGroupQuicCidEncryptionArgs, TargetGroupQuicCidEncryptionPtr and TargetGroupQuicCidEncryptionPtrOutput values.
+// You can construct a concrete instance of `TargetGroupQuicCidEncryptionPtrInput` via:
+//
+//	        TargetGroupQuicCidEncryptionArgs{...}
+//
+//	or:
+//
+//	        nil
+type TargetGroupQuicCidEncryptionPtrInput interface {
+	pulumi.Input
+
+	ToTargetGroupQuicCidEncryptionPtrOutput() TargetGroupQuicCidEncryptionPtrOutput
+	ToTargetGroupQuicCidEncryptionPtrOutputWithContext(context.Context) TargetGroupQuicCidEncryptionPtrOutput
+}
+
+type targetGroupQuicCidEncryptionPtrType TargetGroupQuicCidEncryptionArgs
+
+func TargetGroupQuicCidEncryptionPtr(v *TargetGroupQuicCidEncryptionArgs) TargetGroupQuicCidEncryptionPtrInput {
+	return (*targetGroupQuicCidEncryptionPtrType)(v)
+}
+
+func (*targetGroupQuicCidEncryptionPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TargetGroupQuicCidEncryption)(nil)).Elem()
+}
+
+func (i *targetGroupQuicCidEncryptionPtrType) ToTargetGroupQuicCidEncryptionPtrOutput() TargetGroupQuicCidEncryptionPtrOutput {
+	return i.ToTargetGroupQuicCidEncryptionPtrOutputWithContext(context.Background())
+}
+
+func (i *targetGroupQuicCidEncryptionPtrType) ToTargetGroupQuicCidEncryptionPtrOutputWithContext(ctx context.Context) TargetGroupQuicCidEncryptionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TargetGroupQuicCidEncryptionPtrOutput)
+}
+
+type TargetGroupQuicCidEncryptionOutput struct{ *pulumi.OutputState }
+
+func (TargetGroupQuicCidEncryptionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TargetGroupQuicCidEncryption)(nil)).Elem()
+}
+
+func (o TargetGroupQuicCidEncryptionOutput) ToTargetGroupQuicCidEncryptionOutput() TargetGroupQuicCidEncryptionOutput {
+	return o
+}
+
+func (o TargetGroupQuicCidEncryptionOutput) ToTargetGroupQuicCidEncryptionOutputWithContext(ctx context.Context) TargetGroupQuicCidEncryptionOutput {
+	return o
+}
+
+func (o TargetGroupQuicCidEncryptionOutput) ToTargetGroupQuicCidEncryptionPtrOutput() TargetGroupQuicCidEncryptionPtrOutput {
+	return o.ToTargetGroupQuicCidEncryptionPtrOutputWithContext(context.Background())
+}
+
+func (o TargetGroupQuicCidEncryptionOutput) ToTargetGroupQuicCidEncryptionPtrOutputWithContext(ctx context.Context) TargetGroupQuicCidEncryptionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TargetGroupQuicCidEncryption) *TargetGroupQuicCidEncryption {
+		return &v
+	}).(TargetGroupQuicCidEncryptionPtrOutput)
+}
+
+// The ARN of the ELB-managed Secrets Manager secret that holds the QUIC CID encryption key.
+func (o TargetGroupQuicCidEncryptionOutput) SecretArn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TargetGroupQuicCidEncryption) *string { return v.SecretArn }).(pulumi.StringPtrOutput)
+}
+
+// The status of the ELB-managed secret. The possible values are active and impaired.
+func (o TargetGroupQuicCidEncryptionOutput) SecretStatus() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TargetGroupQuicCidEncryption) *string { return v.SecretStatus }).(pulumi.StringPtrOutput)
+}
+
+type TargetGroupQuicCidEncryptionPtrOutput struct{ *pulumi.OutputState }
+
+func (TargetGroupQuicCidEncryptionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TargetGroupQuicCidEncryption)(nil)).Elem()
+}
+
+func (o TargetGroupQuicCidEncryptionPtrOutput) ToTargetGroupQuicCidEncryptionPtrOutput() TargetGroupQuicCidEncryptionPtrOutput {
+	return o
+}
+
+func (o TargetGroupQuicCidEncryptionPtrOutput) ToTargetGroupQuicCidEncryptionPtrOutputWithContext(ctx context.Context) TargetGroupQuicCidEncryptionPtrOutput {
+	return o
+}
+
+func (o TargetGroupQuicCidEncryptionPtrOutput) Elem() TargetGroupQuicCidEncryptionOutput {
+	return o.ApplyT(func(v *TargetGroupQuicCidEncryption) TargetGroupQuicCidEncryption {
+		if v != nil {
+			return *v
+		}
+		var ret TargetGroupQuicCidEncryption
+		return ret
+	}).(TargetGroupQuicCidEncryptionOutput)
+}
+
+// The ARN of the ELB-managed Secrets Manager secret that holds the QUIC CID encryption key.
+func (o TargetGroupQuicCidEncryptionPtrOutput) SecretArn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TargetGroupQuicCidEncryption) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SecretArn
+	}).(pulumi.StringPtrOutput)
+}
+
+// The status of the ELB-managed secret. The possible values are active and impaired.
+func (o TargetGroupQuicCidEncryptionPtrOutput) SecretStatus() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TargetGroupQuicCidEncryption) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SecretStatus
+	}).(pulumi.StringPtrOutput)
+}
+
 type TargetGroupTag struct {
 	// The value for the tag.
 	Key string `pulumi:"key"`
@@ -7362,6 +7518,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*TargetGroupAttributeArrayInput)(nil)).Elem(), TargetGroupAttributeArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TargetGroupMatcherInput)(nil)).Elem(), TargetGroupMatcherArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TargetGroupMatcherPtrInput)(nil)).Elem(), TargetGroupMatcherArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TargetGroupQuicCidEncryptionInput)(nil)).Elem(), TargetGroupQuicCidEncryptionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TargetGroupQuicCidEncryptionPtrInput)(nil)).Elem(), TargetGroupQuicCidEncryptionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TargetGroupTargetDescriptionInput)(nil)).Elem(), TargetGroupTargetDescriptionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TargetGroupTargetDescriptionArrayInput)(nil)).Elem(), TargetGroupTargetDescriptionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TrustStoreRevocationRevocationContentInput)(nil)).Elem(), TrustStoreRevocationRevocationContentArgs{})
@@ -7444,6 +7602,8 @@ func init() {
 	pulumi.RegisterOutputType(TargetGroupAttributeArrayOutput{})
 	pulumi.RegisterOutputType(TargetGroupMatcherOutput{})
 	pulumi.RegisterOutputType(TargetGroupMatcherPtrOutput{})
+	pulumi.RegisterOutputType(TargetGroupQuicCidEncryptionOutput{})
+	pulumi.RegisterOutputType(TargetGroupQuicCidEncryptionPtrOutput{})
 	pulumi.RegisterOutputType(TargetGroupTargetDescriptionOutput{})
 	pulumi.RegisterOutputType(TargetGroupTargetDescriptionArrayOutput{})
 	pulumi.RegisterOutputType(TrustStoreRevocationTypeOutput{})

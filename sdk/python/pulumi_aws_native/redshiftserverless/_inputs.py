@@ -24,6 +24,8 @@ __all__ = [
     'LoggingConfigurationPropertiesS3TablePublishStatusPropertiesArgsDict',
     'NamespaceSnapshotCopyConfigurationArgs',
     'NamespaceSnapshotCopyConfigurationArgsDict',
+    'NamespaceSystemTableIntegrationArgs',
+    'NamespaceSystemTableIntegrationArgsDict',
     'WorkgroupArgs',
     'WorkgroupArgsDict',
     'WorkgroupConfigParameterArgs',
@@ -385,6 +387,99 @@ class NamespaceSnapshotCopyConfigurationArgs:
     @snapshot_retention_period.setter
     def snapshot_retention_period(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "snapshot_retention_period", value)
+
+
+class NamespaceSystemTableIntegrationArgsDict(TypedDict):
+    """
+    Publishes Amazon Redshift system tables to Amazon S3 Tables. Remove this property to stop publishing. Data already published is kept.
+    """
+    system_tables: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    The SYS_* system tables to publish, for example sys_query_history. Use ["all"] on its own to publish every supported system table, including ones added later. This list is the full set: on each stack update, tables turned on outside the template are turned off, and listed tables turned off outside the template are turned back on.
+    """
+    granularity: NotRequired[pulumi.Input[Optional['NamespaceSystemTableIntegrationGranularity']]]
+    """
+    Where published rows are stored. namespace (default) gives this namespace its own tables. account shares tables with other data warehouses in the same account and Region.
+    """
+    kms_key_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The AWS KMS key ARN or ID used to encrypt the published tables. Defaults to Amazon S3 managed keys (SSE-S3). This can't be changed after the tables exist. A key ID and the ARN of the same key count as the same value; an alias does not. The key policy must allow the Redshift system tables service (systemtables.redshift.amazonaws.com) and S3 Tables maintenance (maintenance.s3tables.amazonaws.com) to use the key.
+    """
+    s3_table_namespace: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The S3 Tables namespace that holds the published tables.
+    """
+
+@pulumi.input_type
+class NamespaceSystemTableIntegrationArgs:
+    def __init__(__self__, *,
+                 system_tables: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 granularity: pulumi.Input[Optional['NamespaceSystemTableIntegrationGranularity']] = None,
+                 kms_key_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 s3_table_namespace: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        Publishes Amazon Redshift system tables to Amazon S3 Tables. Remove this property to stop publishing. Data already published is kept.
+
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] system_tables: The SYS_* system tables to publish, for example sys_query_history. Use ["all"] on its own to publish every supported system table, including ones added later. This list is the full set: on each stack update, tables turned on outside the template are turned off, and listed tables turned off outside the template are turned back on.
+        :param pulumi.Input['NamespaceSystemTableIntegrationGranularity'] granularity: Where published rows are stored. namespace (default) gives this namespace its own tables. account shares tables with other data warehouses in the same account and Region.
+        :param pulumi.Input[_builtins.str] kms_key_id: The AWS KMS key ARN or ID used to encrypt the published tables. Defaults to Amazon S3 managed keys (SSE-S3). This can't be changed after the tables exist. A key ID and the ARN of the same key count as the same value; an alias does not. The key policy must allow the Redshift system tables service (systemtables.redshift.amazonaws.com) and S3 Tables maintenance (maintenance.s3tables.amazonaws.com) to use the key.
+        :param pulumi.Input[_builtins.str] s3_table_namespace: The S3 Tables namespace that holds the published tables.
+        """
+        pulumi.set(__self__, "system_tables", system_tables)
+        if granularity is not None:
+            pulumi.set(__self__, "granularity", granularity)
+        if kms_key_id is not None:
+            pulumi.set(__self__, "kms_key_id", kms_key_id)
+        if s3_table_namespace is not None:
+            pulumi.set(__self__, "s3_table_namespace", s3_table_namespace)
+
+    @_builtins.property
+    @pulumi.getter(name="systemTables")
+    def system_tables(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        The SYS_* system tables to publish, for example sys_query_history. Use ["all"] on its own to publish every supported system table, including ones added later. This list is the full set: on each stack update, tables turned on outside the template are turned off, and listed tables turned off outside the template are turned back on.
+        """
+        return pulumi.get(self, "system_tables")
+
+    @system_tables.setter
+    def system_tables(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "system_tables", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def granularity(self) -> pulumi.Input[Optional['NamespaceSystemTableIntegrationGranularity']]:
+        """
+        Where published rows are stored. namespace (default) gives this namespace its own tables. account shares tables with other data warehouses in the same account and Region.
+        """
+        return pulumi.get(self, "granularity")
+
+    @granularity.setter
+    def granularity(self, value: pulumi.Input[Optional['NamespaceSystemTableIntegrationGranularity']]):
+        pulumi.set(self, "granularity", value)
+
+    @_builtins.property
+    @pulumi.getter(name="kmsKeyId")
+    def kms_key_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The AWS KMS key ARN or ID used to encrypt the published tables. Defaults to Amazon S3 managed keys (SSE-S3). This can't be changed after the tables exist. A key ID and the ARN of the same key count as the same value; an alias does not. The key policy must allow the Redshift system tables service (systemtables.redshift.amazonaws.com) and S3 Tables maintenance (maintenance.s3tables.amazonaws.com) to use the key.
+        """
+        return pulumi.get(self, "kms_key_id")
+
+    @kms_key_id.setter
+    def kms_key_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "kms_key_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="s3TableNamespace")
+    def s3_table_namespace(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The S3 Tables namespace that holds the published tables.
+        """
+        return pulumi.get(self, "s3_table_namespace")
+
+    @s3_table_namespace.setter
+    def s3_table_namespace(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "s3_table_namespace", value)
 
 
 class WorkgroupArgsDict(TypedDict):

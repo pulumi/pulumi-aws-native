@@ -25,7 +25,7 @@ __all__ = [
 
 @pulumi.output_type
 class GetRoleResult:
-    def __init__(__self__, arn=None, assume_role_policy_document=None, description=None, managed_policy_arns=None, max_session_duration=None, permissions_boundary=None, policies=None, role_id=None, tags=None):
+    def __init__(__self__, arn=None, assume_role_policy_document=None, description=None, managed_policy_arns=None, max_session_duration=None, max_signin_session_duration=None, permissions_boundary=None, policies=None, role_id=None, tags=None):
         if arn and not isinstance(arn, str):
             raise TypeError("Expected argument 'arn' to be a str")
         pulumi.set(__self__, "arn", arn)
@@ -41,6 +41,9 @@ class GetRoleResult:
         if max_session_duration and not isinstance(max_session_duration, int):
             raise TypeError("Expected argument 'max_session_duration' to be a int")
         pulumi.set(__self__, "max_session_duration", max_session_duration)
+        if max_signin_session_duration and not isinstance(max_signin_session_duration, int):
+            raise TypeError("Expected argument 'max_signin_session_duration' to be a int")
+        pulumi.set(__self__, "max_signin_session_duration", max_signin_session_duration)
         if permissions_boundary and not isinstance(permissions_boundary, str):
             raise TypeError("Expected argument 'permissions_boundary' to be a str")
         pulumi.set(__self__, "permissions_boundary", permissions_boundary)
@@ -103,6 +106,11 @@ class GetRoleResult:
         return pulumi.get(self, "max_session_duration")
 
     @_builtins.property
+    @pulumi.getter(name="maxSigninSessionDuration")
+    def max_signin_session_duration(self) -> Optional[_builtins.int]:
+        return pulumi.get(self, "max_signin_session_duration")
+
+    @_builtins.property
     @pulumi.getter(name="permissionsBoundary")
     def permissions_boundary(self) -> Optional[_builtins.str]:
         """
@@ -157,6 +165,7 @@ class AwaitableGetRoleResult(GetRoleResult):
             description=self.description,
             managed_policy_arns=self.managed_policy_arns,
             max_session_duration=self.max_session_duration,
+            max_signin_session_duration=self.max_signin_session_duration,
             permissions_boundary=self.permissions_boundary,
             policies=self.policies,
             role_id=self.role_id,
@@ -190,6 +199,7 @@ def get_role(role_name: Optional[_builtins.str] = None,
         description=pulumi.get(__ret__, 'description'),
         managed_policy_arns=pulumi.get(__ret__, 'managed_policy_arns'),
         max_session_duration=pulumi.get(__ret__, 'max_session_duration'),
+        max_signin_session_duration=pulumi.get(__ret__, 'max_signin_session_duration'),
         permissions_boundary=pulumi.get(__ret__, 'permissions_boundary'),
         policies=pulumi.get(__ret__, 'policies'),
         role_id=pulumi.get(__ret__, 'role_id'),
@@ -220,6 +230,7 @@ def get_role_output(role_name: pulumi.Input[Optional[_builtins.str]] = None,
         description=pulumi.get(__response__, 'description'),
         managed_policy_arns=pulumi.get(__response__, 'managed_policy_arns'),
         max_session_duration=pulumi.get(__response__, 'max_session_duration'),
+        max_signin_session_duration=pulumi.get(__response__, 'max_signin_session_duration'),
         permissions_boundary=pulumi.get(__response__, 'permissions_boundary'),
         policies=pulumi.get(__response__, 'policies'),
         role_id=pulumi.get(__response__, 'role_id'),

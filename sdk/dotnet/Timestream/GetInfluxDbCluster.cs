@@ -76,6 +76,10 @@ namespace Pulumi.AwsNative.Timestream
         /// </summary>
         public readonly string? DbParameterGroupIdentifier;
         /// <summary>
+        /// The node-group topology for an InfluxDB V3 Enterprise cluster.
+        /// </summary>
+        public readonly Outputs.InfluxDbClusterDeploymentConfiguration? DeploymentConfiguration;
+        /// <summary>
         /// The parameter group actually applied to the InfluxDB cluster. When the service applies optimized defaults it creates a system-managed parameter group and this field reflects that effective parameter group, while DbParameterGroupIdentifier continues to reflect the customer-provided parameter group. When no service-managed parameter group is applied, this equals DbParameterGroupIdentifier.
         /// </summary>
         public readonly string? EffectiveDbParameterGroupIdentifier;
@@ -144,6 +148,8 @@ namespace Pulumi.AwsNative.Timestream
 
             string? dbParameterGroupIdentifier,
 
+            Outputs.InfluxDbClusterDeploymentConfiguration? deploymentConfiguration,
+
             string? effectiveDbParameterGroupIdentifier,
 
             string? endpoint,
@@ -177,6 +183,7 @@ namespace Pulumi.AwsNative.Timestream
             Arn = arn;
             DbInstanceType = dbInstanceType;
             DbParameterGroupIdentifier = dbParameterGroupIdentifier;
+            DeploymentConfiguration = deploymentConfiguration;
             EffectiveDbParameterGroupIdentifier = effectiveDbParameterGroupIdentifier;
             Endpoint = endpoint;
             EngineType = engineType;

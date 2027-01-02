@@ -1481,6 +1481,73 @@ func (o ManagedLoginBrandingAssetTypeArrayOutput) Index(i pulumi.IntInput) Manag
 	}).(ManagedLoginBrandingAssetTypeOutput)
 }
 
+type TermsLinksType struct {
+}
+
+// TermsLinksTypeInput is an input type that accepts TermsLinksTypeArgs and TermsLinksTypeOutput values.
+// You can construct a concrete instance of `TermsLinksTypeInput` via:
+//
+//	TermsLinksTypeArgs{...}
+type TermsLinksTypeInput interface {
+	pulumi.Input
+
+	ToTermsLinksTypeOutput() TermsLinksTypeOutput
+	ToTermsLinksTypeOutputWithContext(context.Context) TermsLinksTypeOutput
+}
+
+type TermsLinksTypeArgs struct {
+}
+
+func (TermsLinksTypeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TermsLinksType)(nil)).Elem()
+}
+
+func (i TermsLinksTypeArgs) ToTermsLinksTypeOutput() TermsLinksTypeOutput {
+	return i.ToTermsLinksTypeOutputWithContext(context.Background())
+}
+
+func (i TermsLinksTypeArgs) ToTermsLinksTypeOutputWithContext(ctx context.Context) TermsLinksTypeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TermsLinksTypeOutput)
+}
+
+type TermsLinksTypeOutput struct{ *pulumi.OutputState }
+
+func (TermsLinksTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TermsLinksType)(nil)).Elem()
+}
+
+func (o TermsLinksTypeOutput) ToTermsLinksTypeOutput() TermsLinksTypeOutput {
+	return o
+}
+
+func (o TermsLinksTypeOutput) ToTermsLinksTypeOutputWithContext(ctx context.Context) TermsLinksTypeOutput {
+	return o
+}
+
+type TermsLinksTypePtrOutput struct{ *pulumi.OutputState }
+
+func (TermsLinksTypePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TermsLinksType)(nil)).Elem()
+}
+
+func (o TermsLinksTypePtrOutput) ToTermsLinksTypePtrOutput() TermsLinksTypePtrOutput {
+	return o
+}
+
+func (o TermsLinksTypePtrOutput) ToTermsLinksTypePtrOutputWithContext(ctx context.Context) TermsLinksTypePtrOutput {
+	return o
+}
+
+func (o TermsLinksTypePtrOutput) Elem() TermsLinksTypeOutput {
+	return o.ApplyT(func(v *TermsLinksType) TermsLinksType {
+		if v != nil {
+			return *v
+		}
+		var ret TermsLinksType
+		return ret
+	}).(TermsLinksTypeOutput)
+}
+
 type UserPoolAccountRecoverySetting struct {
 	// The list of options and priorities for user message delivery in forgot-password operations. Sets or displays user pool preferences for email or SMS message priority, whether users should fall back to a second delivery method, and whether passwords should only be reset by administrators.
 	RecoveryMechanisms []UserPoolRecoveryOption `pulumi:"recoveryMechanisms"`
@@ -11208,6 +11275,7 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*LogDeliveryConfigurationS3ConfigurationPtrInput)(nil)).Elem(), LogDeliveryConfigurationS3ConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ManagedLoginBrandingAssetTypeInput)(nil)).Elem(), ManagedLoginBrandingAssetTypeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ManagedLoginBrandingAssetTypeArrayInput)(nil)).Elem(), ManagedLoginBrandingAssetTypeArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TermsLinksTypeInput)(nil)).Elem(), TermsLinksTypeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*UserPoolAccountRecoverySettingInput)(nil)).Elem(), UserPoolAccountRecoverySettingArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*UserPoolAccountRecoverySettingPtrInput)(nil)).Elem(), UserPoolAccountRecoverySettingArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*UserPoolAcrConfigurationInput)(nil)).Elem(), UserPoolAcrConfigurationArgs{})
@@ -11340,6 +11408,8 @@ func init() {
 	pulumi.RegisterOutputType(LogDeliveryConfigurationS3ConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(ManagedLoginBrandingAssetTypeOutput{})
 	pulumi.RegisterOutputType(ManagedLoginBrandingAssetTypeArrayOutput{})
+	pulumi.RegisterOutputType(TermsLinksTypeOutput{})
+	pulumi.RegisterOutputType(TermsLinksTypePtrOutput{})
 	pulumi.RegisterOutputType(UserPoolAccountRecoverySettingOutput{})
 	pulumi.RegisterOutputType(UserPoolAccountRecoverySettingPtrOutput{})
 	pulumi.RegisterOutputType(UserPoolAcrConfigurationOutput{})

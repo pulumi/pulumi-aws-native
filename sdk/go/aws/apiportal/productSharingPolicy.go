@@ -13,13 +13,13 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Resource Type definition for AWS::APIPortal::ProductSharingPolicy. Singleton sub-property of an AWS::APIPortal::Product capturing the resource-based sharing policy attached via RAM.
+// Resource Type definition for AWS::APIPortal::ProductSharingPolicy
 type ProductSharingPolicy struct {
 	pulumi.CustomResourceState
 
-	// JSON IAM-style resource-based policy document. Size limit raised to 409,600 chars per RAM's recommended public-policy onboarding guidance.
+	// The sharing policy as a JSON resource policy document.
 	PolicyDocument pulumi.StringOutput `pulumi:"policyDocument"`
-	// The identifier of the parent Product. Singleton key for this CFN type.
+	// The identifier of the product.
 	ProductId pulumi.StringOutput `pulumi:"productId"`
 	// The tags associated with the product sharing policy.
 	Tags aws.TagArrayOutput `pulumi:"tags"`
@@ -81,9 +81,9 @@ func ProductSharingPolicyExists(ctx *pulumi.Context,
 }
 
 type productSharingPolicyArgs struct {
-	// JSON IAM-style resource-based policy document. Size limit raised to 409,600 chars per RAM's recommended public-policy onboarding guidance.
+	// The sharing policy as a JSON resource policy document.
 	PolicyDocument string `pulumi:"policyDocument"`
-	// The identifier of the parent Product. Singleton key for this CFN type.
+	// The identifier of the product.
 	ProductId string `pulumi:"productId"`
 	// The tags associated with the product sharing policy.
 	Tags []aws.Tag `pulumi:"tags"`
@@ -91,9 +91,9 @@ type productSharingPolicyArgs struct {
 
 // The set of arguments for constructing a ProductSharingPolicy resource.
 type ProductSharingPolicyArgs struct {
-	// JSON IAM-style resource-based policy document. Size limit raised to 409,600 chars per RAM's recommended public-policy onboarding guidance.
+	// The sharing policy as a JSON resource policy document.
 	PolicyDocument pulumi.StringInput
-	// The identifier of the parent Product. Singleton key for this CFN type.
+	// The identifier of the product.
 	ProductId pulumi.StringInput
 	// The tags associated with the product sharing policy.
 	Tags aws.TagArrayInput
@@ -136,12 +136,12 @@ func (o ProductSharingPolicyOutput) ToProductSharingPolicyOutputWithContext(ctx 
 	return o
 }
 
-// JSON IAM-style resource-based policy document. Size limit raised to 409,600 chars per RAM's recommended public-policy onboarding guidance.
+// The sharing policy as a JSON resource policy document.
 func (o ProductSharingPolicyOutput) PolicyDocument() pulumi.StringOutput {
 	return o.ApplyT(func(v *ProductSharingPolicy) pulumi.StringOutput { return v.PolicyDocument }).(pulumi.StringOutput)
 }
 
-// The identifier of the parent Product. Singleton key for this CFN type.
+// The identifier of the product.
 func (o ProductSharingPolicyOutput) ProductId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ProductSharingPolicy) pulumi.StringOutput { return v.ProductId }).(pulumi.StringOutput)
 }

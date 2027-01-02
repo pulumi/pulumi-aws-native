@@ -38,6 +38,10 @@ export interface GetInfluxDbClusterResult {
      */
     readonly dbParameterGroupIdentifier?: string;
     /**
+     * The node-group topology for an InfluxDB V3 Enterprise cluster.
+     */
+    readonly deploymentConfiguration?: outputs.timestream.InfluxDbClusterDeploymentConfiguration;
+    /**
      * The parameter group actually applied to the InfluxDB cluster. When the service applies optimized defaults it creates a system-managed parameter group and this field reflects that effective parameter group, while DbParameterGroupIdentifier continues to reflect the customer-provided parameter group. When no service-managed parameter group is applied, this equals DbParameterGroupIdentifier.
      */
     readonly effectiveDbParameterGroupIdentifier?: string;

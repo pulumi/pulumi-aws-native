@@ -220,6 +220,10 @@ class MultiRegionPropertiesPropertiesArgsDict(TypedDict):
     """
     The set of peered clusters that form the multi-Region cluster configuration. Each peered cluster represents a database instance in a different Region.
     """
+    multi_region_enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Set to true to create a multi-Region cluster.
+    """
     witness_region: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The witness region in a multi-region cluster.
@@ -229,15 +233,19 @@ class MultiRegionPropertiesPropertiesArgsDict(TypedDict):
 class MultiRegionPropertiesPropertiesArgs:
     def __init__(__self__, *,
                  clusters: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 multi_region_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  witness_region: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The Multi-region properties associated to this cluster.
 
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] clusters: The set of peered clusters that form the multi-Region cluster configuration. Each peered cluster represents a database instance in a different Region.
+        :param pulumi.Input[_builtins.bool] multi_region_enabled: Set to true to create a multi-Region cluster.
         :param pulumi.Input[_builtins.str] witness_region: The witness region in a multi-region cluster.
         """
         if clusters is not None:
             pulumi.set(__self__, "clusters", clusters)
+        if multi_region_enabled is not None:
+            pulumi.set(__self__, "multi_region_enabled", multi_region_enabled)
         if witness_region is not None:
             pulumi.set(__self__, "witness_region", witness_region)
 
@@ -252,6 +260,18 @@ class MultiRegionPropertiesPropertiesArgs:
     @clusters.setter
     def clusters(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "clusters", value)
+
+    @_builtins.property
+    @pulumi.getter(name="multiRegionEnabled")
+    def multi_region_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Set to true to create a multi-Region cluster.
+        """
+        return pulumi.get(self, "multi_region_enabled")
+
+    @multi_region_enabled.setter
+    def multi_region_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "multi_region_enabled", value)
 
     @_builtins.property
     @pulumi.getter(name="witnessRegion")

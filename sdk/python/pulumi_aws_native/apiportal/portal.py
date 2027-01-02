@@ -34,9 +34,12 @@ class PortalArgs:
         """
         The set of arguments for constructing a Portal resource.
 
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] included_product_arns: The ARNs of the products included in the portal.
-        :param pulumi.Input[_builtins.str] logo_uri: The logo URI
-        :param pulumi.Input[_builtins.str] rum_app_monitor_name: The name of the Amazon CloudWatch RUM app monitor.
+        :param pulumi.Input['PortalAuthorizationArgs'] authorization: How readers sign in to the portal, and whether fine-grained access control is on.
+        :param pulumi.Input['PortalEndpointConfigurationArgs'] endpoint_configuration: The domain configuration of the portal.
+        :param pulumi.Input['PortalContentArgs'] portal_content: The portal's display name, description, and theme.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] included_product_arns: The ARNs of the products the portal includes.
+        :param pulumi.Input[_builtins.str] logo_uri: The S3 location of the portal logo, in the form s3://bucket/key.
+        :param pulumi.Input[_builtins.str] rum_app_monitor_name: The name of the CloudWatch RUM app monitor that collects reader telemetry for the portal.
         :param pulumi.Input[Sequence[pulumi.Input['_root_inputs.TagArgs']]] tags: The tags associated with a portal.
         """
         pulumi.set(__self__, "authorization", authorization)
@@ -54,6 +57,9 @@ class PortalArgs:
     @_builtins.property
     @pulumi.getter
     def authorization(self) -> pulumi.Input['PortalAuthorizationArgs']:
+        """
+        How readers sign in to the portal, and whether fine-grained access control is on.
+        """
         return pulumi.get(self, "authorization")
 
     @authorization.setter
@@ -63,6 +69,9 @@ class PortalArgs:
     @_builtins.property
     @pulumi.getter(name="endpointConfiguration")
     def endpoint_configuration(self) -> pulumi.Input['PortalEndpointConfigurationArgs']:
+        """
+        The domain configuration of the portal.
+        """
         return pulumi.get(self, "endpoint_configuration")
 
     @endpoint_configuration.setter
@@ -72,6 +81,9 @@ class PortalArgs:
     @_builtins.property
     @pulumi.getter(name="portalContent")
     def portal_content(self) -> pulumi.Input['PortalContentArgs']:
+        """
+        The portal's display name, description, and theme.
+        """
         return pulumi.get(self, "portal_content")
 
     @portal_content.setter
@@ -82,7 +94,7 @@ class PortalArgs:
     @pulumi.getter(name="includedProductArns")
     def included_product_arns(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The ARNs of the products included in the portal.
+        The ARNs of the products the portal includes.
         """
         return pulumi.get(self, "included_product_arns")
 
@@ -94,7 +106,7 @@ class PortalArgs:
     @pulumi.getter(name="logoUri")
     def logo_uri(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The logo URI
+        The S3 location of the portal logo, in the form s3://bucket/key.
         """
         return pulumi.get(self, "logo_uri")
 
@@ -106,7 +118,7 @@ class PortalArgs:
     @pulumi.getter(name="rumAppMonitorName")
     def rum_app_monitor_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the Amazon CloudWatch RUM app monitor.
+        The name of the CloudWatch RUM app monitor that collects reader telemetry for the portal.
         """
         return pulumi.get(self, "rum_app_monitor_name")
 
@@ -146,9 +158,12 @@ class Portal(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] included_product_arns: The ARNs of the products included in the portal.
-        :param pulumi.Input[_builtins.str] logo_uri: The logo URI
-        :param pulumi.Input[_builtins.str] rum_app_monitor_name: The name of the Amazon CloudWatch RUM app monitor.
+        :param pulumi.Input[Union['PortalAuthorizationArgs', 'PortalAuthorizationArgsDict', 'outputs.PortalAuthorization']] authorization: How readers sign in to the portal, and whether fine-grained access control is on.
+        :param pulumi.Input[Union['PortalEndpointConfigurationArgs', 'PortalEndpointConfigurationArgsDict', 'outputs.PortalEndpointConfiguration']] endpoint_configuration: The domain configuration of the portal.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] included_product_arns: The ARNs of the products the portal includes.
+        :param pulumi.Input[_builtins.str] logo_uri: The S3 location of the portal logo, in the form s3://bucket/key.
+        :param pulumi.Input[Union['PortalContentArgs', 'PortalContentArgsDict', 'outputs.PortalContent']] portal_content: The portal's display name, description, and theme.
+        :param pulumi.Input[_builtins.str] rum_app_monitor_name: The name of the CloudWatch RUM app monitor that collects reader telemetry for the portal.
         :param pulumi.Input[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]] tags: The tags associated with a portal.
         """
         ...
@@ -258,18 +273,24 @@ class Portal(pulumi.CustomResource):
     @_builtins.property
     @pulumi.getter
     def authorization(self) -> pulumi.Output['outputs.PortalAuthorization']:
+        """
+        How readers sign in to the portal, and whether fine-grained access control is on.
+        """
         return pulumi.get(self, "authorization")
 
     @_builtins.property
     @pulumi.getter(name="endpointConfiguration")
     def endpoint_configuration(self) -> pulumi.Output['outputs.PortalEndpointConfiguration']:
+        """
+        The domain configuration of the portal.
+        """
         return pulumi.get(self, "endpoint_configuration")
 
     @_builtins.property
     @pulumi.getter(name="includedProductArns")
     def included_product_arns(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
         """
-        The ARNs of the products included in the portal.
+        The ARNs of the products the portal includes.
         """
         return pulumi.get(self, "included_product_arns")
 
@@ -277,7 +298,7 @@ class Portal(pulumi.CustomResource):
     @pulumi.getter(name="logoUri")
     def logo_uri(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The logo URI
+        The S3 location of the portal logo, in the form s3://bucket/key.
         """
         return pulumi.get(self, "logo_uri")
 
@@ -292,13 +313,16 @@ class Portal(pulumi.CustomResource):
     @_builtins.property
     @pulumi.getter(name="portalContent")
     def portal_content(self) -> pulumi.Output['outputs.PortalContent']:
+        """
+        The portal's display name, description, and theme.
+        """
         return pulumi.get(self, "portal_content")
 
     @_builtins.property
     @pulumi.getter(name="portalId")
     def portal_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The portal identifier.
+        The identifier of the portal.
         """
         return pulumi.get(self, "portal_id")
 
@@ -306,7 +330,7 @@ class Portal(pulumi.CustomResource):
     @pulumi.getter(name="publishDescription")
     def publish_description(self) -> pulumi.Output[_builtins.str]:
         """
-        A user-written description of the changes made in the last published version of the portal.
+        The description supplied with the most recent publish request.
         """
         return pulumi.get(self, "publish_description")
 
@@ -314,7 +338,7 @@ class Portal(pulumi.CustomResource):
     @pulumi.getter(name="publishStatus")
     def publish_status(self) -> pulumi.Output['PortalPublishStatus']:
         """
-        The current publishing status of the portal.
+        The publish status of the portal. Absent if the portal has never been published.
         """
         return pulumi.get(self, "publish_status")
 
@@ -322,7 +346,7 @@ class Portal(pulumi.CustomResource):
     @pulumi.getter(name="publishedAt")
     def published_at(self) -> pulumi.Output[_builtins.str]:
         """
-        The timestamp when the portal was last published.
+        When the portal was last published.
         """
         return pulumi.get(self, "published_at")
 
@@ -330,7 +354,7 @@ class Portal(pulumi.CustomResource):
     @pulumi.getter(name="rumAppMonitorName")
     def rum_app_monitor_name(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The name of the Amazon CloudWatch RUM app monitor.
+        The name of the CloudWatch RUM app monitor that collects reader telemetry for the portal.
         """
         return pulumi.get(self, "rum_app_monitor_name")
 
@@ -351,7 +375,7 @@ class Portal(pulumi.CustomResource):
     @pulumi.getter(name="updatedAt")
     def updated_at(self) -> pulumi.Output[_builtins.str]:
         """
-        The timestamp when the portal configuration was last modified.
+        When the resource was last updated.
         """
         return pulumi.get(self, "updated_at")
 

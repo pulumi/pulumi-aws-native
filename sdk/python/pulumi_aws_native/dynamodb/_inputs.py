@@ -1029,7 +1029,7 @@ class GlobalTableReplicaSpecificationArgsDict(TypedDict):
     """
     Defines additional settings for the global secondary indexes of this replica.
     """
-    global_table_settings_replication_mode: NotRequired[pulumi.Input[Optional['GlobalTableReplicaSpecificationGlobalTableSettingsReplicationMode']]]
+    global_table_settings_replication_mode: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     kinesis_stream_specification: NotRequired[pulumi.Input[Optional['GlobalTableKinesisStreamSpecificationArgsDict']]]
     """
     Defines the Kinesis Data Streams configuration for the specified replica.
@@ -1079,7 +1079,7 @@ class GlobalTableReplicaSpecificationArgs:
                  deletion_protection_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  disassociation_protection_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  global_secondary_indexes: pulumi.Input[Optional[Sequence[pulumi.Input['GlobalTableReplicaGlobalSecondaryIndexSpecificationArgs']]]] = None,
-                 global_table_settings_replication_mode: pulumi.Input[Optional['GlobalTableReplicaSpecificationGlobalTableSettingsReplicationMode']] = None,
+                 global_table_settings_replication_mode: pulumi.Input[Optional[_builtins.str]] = None,
                  kinesis_stream_specification: pulumi.Input[Optional['GlobalTableKinesisStreamSpecificationArgs']] = None,
                  point_in_time_recovery_specification: pulumi.Input[Optional['GlobalTablePointInTimeRecoverySpecificationArgs']] = None,
                  read_on_demand_throughput_settings: pulumi.Input[Optional['GlobalTableReadOnDemandThroughputSettingsArgs']] = None,
@@ -1197,11 +1197,11 @@ class GlobalTableReplicaSpecificationArgs:
 
     @_builtins.property
     @pulumi.getter(name="globalTableSettingsReplicationMode")
-    def global_table_settings_replication_mode(self) -> pulumi.Input[Optional['GlobalTableReplicaSpecificationGlobalTableSettingsReplicationMode']]:
+    def global_table_settings_replication_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "global_table_settings_replication_mode")
 
     @global_table_settings_replication_mode.setter
-    def global_table_settings_replication_mode(self, value: pulumi.Input[Optional['GlobalTableReplicaSpecificationGlobalTableSettingsReplicationMode']]):
+    def global_table_settings_replication_mode(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "global_table_settings_replication_mode", value)
 
     @_builtins.property

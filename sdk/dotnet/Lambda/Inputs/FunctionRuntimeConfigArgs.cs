@@ -12,15 +12,9 @@ namespace Pulumi.AwsNative.Lambda.Inputs
 
     public sealed class FunctionRuntimeConfigArgs : global::Pulumi.ResourceArgs
     {
-        /// <summary>
-        /// The name of the runtime alias that controls the function's runtime update cadence (for example, stable or latest).
-        /// </summary>
         [Input("runtimeAlias", required: true)]
         public Input<string> RuntimeAlias { get; set; } = null!;
 
-        /// <summary>
-        /// The Amazon Resource Name (ARN) of the runtime that the function uses.
-        /// </summary>
         [Input("runtimeArn", required: true)]
         public Input<string> RuntimeArn { get; set; } = null!;
 

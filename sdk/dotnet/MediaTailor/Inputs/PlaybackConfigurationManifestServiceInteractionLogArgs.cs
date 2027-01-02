@@ -13,15 +13,27 @@ namespace Pulumi.AwsNative.MediaTailor.Inputs
     public sealed class PlaybackConfigurationManifestServiceInteractionLogArgs : global::Pulumi.ResourceArgs
     {
         [Input("excludeEventTypes")]
-        private InputList<string>? _excludeEventTypes;
+        private InputList<Pulumi.AwsNative.MediaTailor.PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem>? _excludeEventTypes;
 
         /// <summary>
         /// Indicates that MediaTailor won't emit the selected events in the logs for playback sessions that are initialized with this configuration.
         /// </summary>
-        public InputList<string> ExcludeEventTypes
+        public InputList<Pulumi.AwsNative.MediaTailor.PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem> ExcludeEventTypes
         {
-            get => _excludeEventTypes ?? (_excludeEventTypes = new InputList<string>());
+            get => _excludeEventTypes ?? (_excludeEventTypes = new InputList<Pulumi.AwsNative.MediaTailor.PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem>());
             set => _excludeEventTypes = value;
+        }
+
+        [Input("publishOptInEventTypes")]
+        private InputList<Pulumi.AwsNative.MediaTailor.PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem>? _publishOptInEventTypes;
+
+        /// <summary>
+        /// The event types that MediaTailor emits only when explicitly enabled.
+        /// </summary>
+        public InputList<Pulumi.AwsNative.MediaTailor.PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem> PublishOptInEventTypes
+        {
+            get => _publishOptInEventTypes ?? (_publishOptInEventTypes = new InputList<Pulumi.AwsNative.MediaTailor.PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem>());
+            set => _publishOptInEventTypes = value;
         }
 
         public PlaybackConfigurationManifestServiceInteractionLogArgs()

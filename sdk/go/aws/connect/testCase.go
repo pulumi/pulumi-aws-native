@@ -35,6 +35,8 @@ type TestCase struct {
 	Name pulumi.StringOutput `pulumi:"name"`
 	// The status of the test case.
 	Status TestCaseStatusPtrOutput `pulumi:"status"`
+	// The configuration for an AI-driven synthetic customer simulation.
+	SyntheticCustomerConfiguration TestCaseSyntheticCustomerConfigurationPtrOutput `pulumi:"syntheticCustomerConfiguration"`
 	// One or more tags.
 	Tags aws.TagArrayOutput `pulumi:"tags"`
 	// The identifier of the test case.
@@ -107,6 +109,8 @@ type testCaseArgs struct {
 	Name *string `pulumi:"name"`
 	// The status of the test case.
 	Status *TestCaseStatus `pulumi:"status"`
+	// The configuration for an AI-driven synthetic customer simulation.
+	SyntheticCustomerConfiguration *TestCaseSyntheticCustomerConfiguration `pulumi:"syntheticCustomerConfiguration"`
 	// One or more tags.
 	Tags []aws.Tag `pulumi:"tags"`
 }
@@ -127,6 +131,8 @@ type TestCaseArgs struct {
 	Name pulumi.StringPtrInput
 	// The status of the test case.
 	Status TestCaseStatusPtrInput
+	// The configuration for an AI-driven synthetic customer simulation.
+	SyntheticCustomerConfiguration TestCaseSyntheticCustomerConfigurationPtrInput
 	// One or more tags.
 	Tags aws.TagArrayInput
 }
@@ -211,6 +217,13 @@ func (o TestCaseOutput) Name() pulumi.StringOutput {
 // The status of the test case.
 func (o TestCaseOutput) Status() TestCaseStatusPtrOutput {
 	return o.ApplyT(func(v *TestCase) TestCaseStatusPtrOutput { return v.Status }).(TestCaseStatusPtrOutput)
+}
+
+// The configuration for an AI-driven synthetic customer simulation.
+func (o TestCaseOutput) SyntheticCustomerConfiguration() TestCaseSyntheticCustomerConfigurationPtrOutput {
+	return o.ApplyT(func(v *TestCase) TestCaseSyntheticCustomerConfigurationPtrOutput {
+		return v.SyntheticCustomerConfiguration
+	}).(TestCaseSyntheticCustomerConfigurationPtrOutput)
 }
 
 // One or more tags.

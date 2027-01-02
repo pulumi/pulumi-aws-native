@@ -170,6 +170,6 @@
   },
   "additionalProperties" : false,
   "propertyTransform" : {
-    "/properties/Source/SourceData/X509CertificateData" : "$replace(X509CertificateData, /\\s+$/, '')"
+    "/properties/Source/SourceData/X509CertificateData" : "$contains(X509CertificateData, '-----BEGIN') ? $replace(X509CertificateData, /\\s+$/, '') : '-----BEGIN CERTIFICATE-----\\n' & $join($map([0..$floor(($length($replace(X509CertificateData, /\\s/, '')) - 1) / 64)], function($i) { $substring($replace(X509CertificateData, /\\s/, ''), $i * 64, 64) }), '\\n') & '\\n-----END CERTIFICATE-----'"
   }
 }

@@ -41,6 +41,10 @@ export interface GetPermissionResult {
      */
     readonly permissionType?: string;
     /**
+     * The status of the permission. Set DEPRECATED to stop the permission from being attached to new resource shares or receiving new versions; set ATTACHABLE to restore it. A permission is created ATTACHABLE, so Status can only be changed by a subsequent update.
+     */
+    readonly status?: string;
+    /**
      * Specifies a list of one or more tag key and value pairs to attach to the permission.
      */
     readonly tags?: outputs.Tag[];

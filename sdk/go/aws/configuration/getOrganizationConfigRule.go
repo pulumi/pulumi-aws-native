@@ -7,6 +7,7 @@ import (
 	"context"
 	"reflect"
 
+	"github.com/pulumi/pulumi-aws-native/sdk/go/aws"
 	"github.com/pulumi/pulumi-aws-native/sdk/go/aws/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
@@ -38,6 +39,8 @@ type LookupOrganizationConfigRuleResult struct {
 	OrganizationCustomRuleMetadata *OrganizationConfigRuleOrganizationCustomRuleMetadata `pulumi:"organizationCustomRuleMetadata"`
 	// This object specifies organization managed rule metadata such as resource type and ID of AWS resource along with the rule identifier.
 	OrganizationManagedRuleMetadata *OrganizationConfigRuleOrganizationManagedRuleMetadata `pulumi:"organizationManagedRuleMetadata"`
+	// The tags for the organization config rule.
+	Tags []aws.Tag `pulumi:"tags"`
 }
 
 func LookupOrganizationConfigRuleOutput(ctx *pulumi.Context, args LookupOrganizationConfigRuleOutputArgs, opts ...pulumi.InvokeOption) LookupOrganizationConfigRuleResultOutput {
@@ -97,6 +100,11 @@ func (o LookupOrganizationConfigRuleResultOutput) OrganizationManagedRuleMetadat
 	return o.ApplyT(func(v LookupOrganizationConfigRuleResult) *OrganizationConfigRuleOrganizationManagedRuleMetadata {
 		return v.OrganizationManagedRuleMetadata
 	}).(OrganizationConfigRuleOrganizationManagedRuleMetadataPtrOutput)
+}
+
+// The tags for the organization config rule.
+func (o LookupOrganizationConfigRuleResultOutput) Tags() aws.TagArrayOutput {
+	return o.ApplyT(func(v LookupOrganizationConfigRuleResult) []aws.Tag { return v.Tags }).(aws.TagArrayOutput)
 }
 
 func init() {

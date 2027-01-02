@@ -27,6 +27,12 @@ namespace Pulumi.AwsNative.SageMaker.Inputs
         [Input("currentCount")]
         public Input<int>? CurrentCount { get; set; }
 
+        /// <summary>
+        /// The deployment configuration that SageMaker uses to update the instance group when its ImageId or ImageReleaseVersion changes in a stack update. It is passed to the UpdateClusterSoftware call, which then updates instances in batches and can roll back on CloudWatch alarms. Without it, all instances in the group are updated at once. Instance groups whose AMI changes in the same stack update must use the same DeploymentConfig. Not applied when the cluster or instance group is created.
+        /// </summary>
+        [Input("deploymentConfig")]
+        public Input<Inputs.ClusterDeploymentConfigArgs>? DeploymentConfig { get; set; }
+
         [Input("executionRole", required: true)]
         public Input<string> ExecutionRole { get; set; } = null!;
 

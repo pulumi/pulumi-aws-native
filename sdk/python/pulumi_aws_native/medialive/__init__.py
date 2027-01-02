@@ -7,12 +7,14 @@ from .. import _utilities
 import typing
 # Export this package's modules as members:
 from ._enums import *
+from .channel import *
 from .channel_placement_group import *
 from .cloud_watch_alarm_template import *
 from .cloud_watch_alarm_template_group import *
 from .cluster import *
 from .event_bridge_rule_template import *
 from .event_bridge_rule_template_group import *
+from .get_channel import *
 from .get_channel_placement_group import *
 from .get_cloud_watch_alarm_template import *
 from .get_cloud_watch_alarm_template_group import *

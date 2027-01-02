@@ -34,7 +34,7 @@ namespace Pulumi.AwsNative.ApiPortal
     public sealed class GetManagedApiArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// The ARN of the managed API.
+        /// The ARN of the Managed API.
         /// </summary>
         [Input("managedApiArn", required: true)]
         public string ManagedApiArn { get; set; } = null!;
@@ -48,7 +48,7 @@ namespace Pulumi.AwsNative.ApiPortal
     public sealed class GetManagedApiInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// The ARN of the managed API.
+        /// The ARN of the Managed API.
         /// </summary>
         [Input("managedApiArn", required: true)]
         public Input<string> ManagedApiArn { get; set; } = null!;
@@ -64,15 +64,15 @@ namespace Pulumi.AwsNative.ApiPortal
     public sealed class GetManagedApiResult
     {
         /// <summary>
-        /// The timestamp when the managed API was created.
+        /// When the resource was created.
         /// </summary>
         public readonly string? CreatedAt;
         /// <summary>
-        /// The ARN of the managed API.
+        /// The ARN of the Managed API.
         /// </summary>
         public readonly string? ManagedApiArn;
         /// <summary>
-        /// The managed API identifier.
+        /// The identifier of the Managed API.
         /// </summary>
         public readonly string? ManagedApiId;
         /// <summary>
@@ -80,7 +80,7 @@ namespace Pulumi.AwsNative.ApiPortal
         /// </summary>
         public readonly ImmutableArray<Pulumi.AwsNative.Outputs.Tag> Tags;
         /// <summary>
-        /// The timestamp when the managed API was last modified.
+        /// When the resource was last updated.
         /// </summary>
         public readonly string? UpdatedAt;
 

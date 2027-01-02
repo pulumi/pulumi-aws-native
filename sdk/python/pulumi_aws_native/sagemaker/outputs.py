@@ -55,6 +55,7 @@ __all__ = [
     'ClusterCapacityRequirements',
     'ClusterCapacitySizeConfig',
     'ClusterDeploymentConfig',
+    'ClusterDrainPolicy',
     'ClusterEbsVolumeConfig',
     'ClusterEnvironmentConfig',
     'ClusterFSxLustreConfig',
@@ -2192,6 +2193,10 @@ class ClusterAutoPatchConfig(dict):
             suggest = "patching_strategy"
         elif key == "deploymentConfig":
             suggest = "deployment_config"
+        elif key == "drainPolicy":
+            suggest = "drain_policy"
+        elif key == "idleWaitWindowInSeconds":
+            suggest = "idle_wait_window_in_seconds"
         elif key == "patchSchedule":
             suggest = "patch_schedule"
 
@@ -2209,15 +2214,22 @@ class ClusterAutoPatchConfig(dict):
     def __init__(__self__, *,
                  patching_strategy: 'ClusterAutoPatchConfigPatchingStrategy',
                  deployment_config: Optional['outputs.ClusterDeploymentConfig'] = None,
+                 drain_policy: Optional['outputs.ClusterDrainPolicy'] = None,
+                 idle_wait_window_in_seconds: Optional[_builtins.int] = None,
                  patch_schedule: Optional['outputs.ClusterPatchSchedule'] = None):
         """
         The configuration for automatic patching of the instance group. Enables workload-aware, patch-level AMI updates.
 
-        :param 'ClusterAutoPatchConfigPatchingStrategy' patching_strategy: The patching strategy that determines when and how instances are patched. WhenIdle patches instances as they become idle. WhenAllIdle patches all instances when they are all idle.
+        :param 'ClusterAutoPatchConfigPatchingStrategy' patching_strategy: The patching strategy that determines when and how instances are patched. WhenIdle patches instances as they become idle. WhenAllIdle patches all instances when they are all idle. DrainFirst evicts the running pods and then patches instances in batches; it requires MaximumBatchSize in DeploymentConfig and is available only for clusters that use Amazon EKS as the orchestrator.
+        :param _builtins.int idle_wait_window_in_seconds: The maximum time, in seconds, that automatic patching waits for instances to become idle after a scheduled patch starts. Applies only to the WhenIdle and WhenAllIdle strategies. The default is 86400 (24 hours).
         """
         pulumi.set(__self__, "patching_strategy", patching_strategy)
         if deployment_config is not None:
             pulumi.set(__self__, "deployment_config", deployment_config)
+        if drain_policy is not None:
+            pulumi.set(__self__, "drain_policy", drain_policy)
+        if idle_wait_window_in_seconds is not None:
+            pulumi.set(__self__, "idle_wait_window_in_seconds", idle_wait_window_in_seconds)
         if patch_schedule is not None:
             pulumi.set(__self__, "patch_schedule", patch_schedule)
 
@@ -2225,7 +2237,7 @@ class ClusterAutoPatchConfig(dict):
     @pulumi.getter(name="patchingStrategy")
     def patching_strategy(self) -> 'ClusterAutoPatchConfigPatchingStrategy':
         """
-        The patching strategy that determines when and how instances are patched. WhenIdle patches instances as they become idle. WhenAllIdle patches all instances when they are all idle.
+        The patching strategy that determines when and how instances are patched. WhenIdle patches instances as they become idle. WhenAllIdle patches all instances when they are all idle. DrainFirst evicts the running pods and then patches instances in batches; it requires MaximumBatchSize in DeploymentConfig and is available only for clusters that use Amazon EKS as the orchestrator.
         """
         return pulumi.get(self, "patching_strategy")
 
@@ -2233,6 +2245,19 @@ class ClusterAutoPatchConfig(dict):
     @pulumi.getter(name="deploymentConfig")
     def deployment_config(self) -> Optional['outputs.ClusterDeploymentConfig']:
         return pulumi.get(self, "deployment_config")
+
+    @_builtins.property
+    @pulumi.getter(name="drainPolicy")
+    def drain_policy(self) -> Optional['outputs.ClusterDrainPolicy']:
+        return pulumi.get(self, "drain_policy")
+
+    @_builtins.property
+    @pulumi.getter(name="idleWaitWindowInSeconds")
+    def idle_wait_window_in_seconds(self) -> Optional[_builtins.int]:
+        """
+        The maximum time, in seconds, that automatic patching waits for instances to become idle after a scheduled patch starts. Applies only to the WhenIdle and WhenAllIdle strategies. The default is 86400 (24 hours).
+        """
+        return pulumi.get(self, "idle_wait_window_in_seconds")
 
     @_builtins.property
     @pulumi.getter(name="patchSchedule")
@@ -2429,6 +2454,61 @@ class ClusterDeploymentConfig(dict):
         The duration in seconds that SageMaker waits before updating more instances in the cluster.
         """
         return pulumi.get(self, "wait_interval_in_seconds")
+
+
+@pulumi.output_type
+class ClusterDrainPolicy(dict):
+    """
+    Specifies how pods are evicted from an instance before it is patched with the DrainFirst strategy. Valid only when PatchingStrategy is DrainFirst.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "drainTimeoutInSeconds":
+            suggest = "drain_timeout_in_seconds"
+        elif key == "onDrainTimeout":
+            suggest = "on_drain_timeout"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ClusterDrainPolicy. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ClusterDrainPolicy.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ClusterDrainPolicy.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 drain_timeout_in_seconds: Optional[_builtins.int] = None,
+                 on_drain_timeout: Optional['ClusterDrainPolicyOnDrainTimeout'] = None):
+        """
+        Specifies how pods are evicted from an instance before it is patched with the DrainFirst strategy. Valid only when PatchingStrategy is DrainFirst.
+
+        :param _builtins.int drain_timeout_in_seconds: The maximum time, in seconds, to wait for the pods on an instance to drain. The default is 3600 (1 hour).
+        :param 'ClusterDrainPolicyOnDrainTimeout' on_drain_timeout: The action to take if the pods on an instance don't drain within DrainTimeoutInSeconds. Skip leaves the instance on the previous AMI version. Force deletes the remaining pods without respecting Pod Disruption Budgets, and then patches the instance. The default is Skip.
+        """
+        if drain_timeout_in_seconds is not None:
+            pulumi.set(__self__, "drain_timeout_in_seconds", drain_timeout_in_seconds)
+        if on_drain_timeout is not None:
+            pulumi.set(__self__, "on_drain_timeout", on_drain_timeout)
+
+    @_builtins.property
+    @pulumi.getter(name="drainTimeoutInSeconds")
+    def drain_timeout_in_seconds(self) -> Optional[_builtins.int]:
+        """
+        The maximum time, in seconds, to wait for the pods on an instance to drain. The default is 3600 (1 hour).
+        """
+        return pulumi.get(self, "drain_timeout_in_seconds")
+
+    @_builtins.property
+    @pulumi.getter(name="onDrainTimeout")
+    def on_drain_timeout(self) -> Optional['ClusterDrainPolicyOnDrainTimeout']:
+        """
+        The action to take if the pods on an instance don't drain within DrainTimeoutInSeconds. Skip leaves the instance on the previous AMI version. Force deletes the remaining pods without respecting Pod Disruption Budgets, and then patches the instance. The default is Skip.
+        """
+        return pulumi.get(self, "on_drain_timeout")
 
 
 @pulumi.output_type
@@ -2655,6 +2735,8 @@ class ClusterInstanceGroup(dict):
             suggest = "capacity_requirements"
         elif key == "currentCount":
             suggest = "current_count"
+        elif key == "deploymentConfig":
+            suggest = "deployment_config"
         elif key == "imageId":
             suggest = "image_id"
         elif key == "imageReleaseVersion":
@@ -2704,6 +2786,7 @@ class ClusterInstanceGroup(dict):
                  auto_patch_config: Optional['outputs.ClusterAutoPatchConfig'] = None,
                  capacity_requirements: Optional['outputs.ClusterCapacityRequirements'] = None,
                  current_count: Optional[_builtins.int] = None,
+                 deployment_config: Optional['outputs.ClusterDeploymentConfig'] = None,
                  image_id: Optional[_builtins.str] = None,
                  image_release_version: Optional[_builtins.str] = None,
                  instance_requirements: Optional['outputs.ClusterInstanceRequirements'] = None,
@@ -2724,6 +2807,7 @@ class ClusterInstanceGroup(dict):
 
         :param _builtins.int instance_count: The number of instances you specified to add to the instance group of a SageMaker HyperPod cluster.
         :param _builtins.int current_count: The number of instances that are currently in the instance group of a SageMaker HyperPod cluster.
+        :param 'ClusterDeploymentConfig' deployment_config: The deployment configuration that SageMaker uses to update the instance group when its ImageId or ImageReleaseVersion changes in a stack update. It is passed to the UpdateClusterSoftware call, which then updates instances in batches and can roll back on CloudWatch alarms. Without it, all instances in the group are updated at once. Instance groups whose AMI changes in the same stack update must use the same DeploymentConfig. Not applied when the cluster or instance group is created.
         :param _builtins.str image_release_version: The version of the HyperPod-managed AMI for the instance group, in semantic version format MAJOR.MINOR.PATCH (for example, 1.2.3). Supported only for EKS-orchestrated clusters. If omitted at creation, the latest available version is used (or the version of an existing same-architecture instance group when adding a group). Changing this value on an existing instance group triggers a software update via UpdateClusterSoftware. Automatic patching (AutoPatchConfig) and out-of-band software updates can advance the running version past this value; CloudFormation does not revert such changes and may report the property as drifted. Only an explicit change to this value in the template triggers an update.
         :param _builtins.int min_instance_count: The minimum number of instances required for the instance group to be InService. MinInstanceCount must be less than or equal to InstanceCount.
         :param _builtins.int threads_per_core: The number you specified to TreadsPerCore in CreateCluster for enabling or disabling multithreading. For instance types that support multithreading, you can specify 1 for disabling multithreading and 2 for enabling multithreading.
@@ -2738,6 +2822,8 @@ class ClusterInstanceGroup(dict):
             pulumi.set(__self__, "capacity_requirements", capacity_requirements)
         if current_count is not None:
             pulumi.set(__self__, "current_count", current_count)
+        if deployment_config is not None:
+            pulumi.set(__self__, "deployment_config", deployment_config)
         if image_id is not None:
             pulumi.set(__self__, "image_id", image_id)
         if image_release_version is not None:
@@ -2804,6 +2890,14 @@ class ClusterInstanceGroup(dict):
         The number of instances that are currently in the instance group of a SageMaker HyperPod cluster.
         """
         return pulumi.get(self, "current_count")
+
+    @_builtins.property
+    @pulumi.getter(name="deploymentConfig")
+    def deployment_config(self) -> Optional['outputs.ClusterDeploymentConfig']:
+        """
+        The deployment configuration that SageMaker uses to update the instance group when its ImageId or ImageReleaseVersion changes in a stack update. It is passed to the UpdateClusterSoftware call, which then updates instances in batches and can roll back on CloudWatch alarms. Without it, all instances in the group are updated at once. Instance groups whose AMI changes in the same stack update must use the same DeploymentConfig. Not applied when the cluster or instance group is created.
+        """
+        return pulumi.get(self, "deployment_config")
 
     @_builtins.property
     @pulumi.getter(name="imageId")
@@ -6865,7 +6959,7 @@ class DomainResourceSpec(dict):
                > For *KernelGateway apps* , the `system` value is translated to `ml.t3.medium` . KernelGateway apps also support all other values for available instance types.
         :param _builtins.str lifecycle_config_arn: The Amazon Resource Name (ARN) of the Lifecycle Configuration to attach to the Resource.
         :param _builtins.str sage_maker_image_arn: The Amazon Resource Name (ARN) of the SageMaker image that the image version belongs to.
-        :param _builtins.str sage_maker_image_version_arn: The Amazon Resource Name (ARN) of the image version created on the instance.
+        :param _builtins.str sage_maker_image_version_arn: The Amazon Resource Name (ARN) of the image version created on the instance. To clear the value set for <code>SageMakerImageVersionArn</code>, pass <code>None</code> as the value.
         :param _builtins.str training_plan_arn: The Amazon Resource Name (ARN) of the training plan to use for the ResourceSpec.
         """
         if instance_type is not None:
@@ -6911,7 +7005,7 @@ class DomainResourceSpec(dict):
     @pulumi.getter(name="sageMakerImageVersionArn")
     def sage_maker_image_version_arn(self) -> Optional[_builtins.str]:
         """
-        The Amazon Resource Name (ARN) of the image version created on the instance.
+        The Amazon Resource Name (ARN) of the image version created on the instance. To clear the value set for <code>SageMakerImageVersionArn</code>, pass <code>None</code> as the value.
         """
         return pulumi.get(self, "sage_maker_image_version_arn")
 

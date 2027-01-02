@@ -12,19 +12,19 @@ namespace Pulumi.AwsNative.ApiPortal
     public static class GetDiscoveryConfiguration
     {
         /// <summary>
-        /// Resource Type definition for AWS::APIPortal::DiscoveryConfiguration. Represents an API discovery configuration that controls how APIs are discovered in the account
+        /// Resource Type definition for AWS::APIPortal::DiscoveryConfiguration
         /// </summary>
         public static Task<GetDiscoveryConfigurationResult> InvokeAsync(GetDiscoveryConfigurationArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetDiscoveryConfigurationResult>("aws-native:apiportal:getDiscoveryConfiguration", args ?? new GetDiscoveryConfigurationArgs(), options.WithDefaults());
 
         /// <summary>
-        /// Resource Type definition for AWS::APIPortal::DiscoveryConfiguration. Represents an API discovery configuration that controls how APIs are discovered in the account
+        /// Resource Type definition for AWS::APIPortal::DiscoveryConfiguration
         /// </summary>
         public static Output<GetDiscoveryConfigurationResult> Invoke(GetDiscoveryConfigurationInvokeArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetDiscoveryConfigurationResult>("aws-native:apiportal:getDiscoveryConfiguration", args ?? new GetDiscoveryConfigurationInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// Resource Type definition for AWS::APIPortal::DiscoveryConfiguration. Represents an API discovery configuration that controls how APIs are discovered in the account
+        /// Resource Type definition for AWS::APIPortal::DiscoveryConfiguration
         /// </summary>
         public static Output<GetDiscoveryConfigurationResult> Invoke(GetDiscoveryConfigurationInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetDiscoveryConfigurationResult>("aws-native:apiportal:getDiscoveryConfiguration", args ?? new GetDiscoveryConfigurationInvokeArgs(), options.WithDefaults());
@@ -68,7 +68,7 @@ namespace Pulumi.AwsNative.ApiPortal
         /// </summary>
         public readonly string? Arn;
         /// <summary>
-        /// The timestamp when the discovery configuration was created.
+        /// When the resource was created.
         /// </summary>
         public readonly string? CreatedAt;
         /// <summary>
@@ -80,11 +80,11 @@ namespace Pulumi.AwsNative.ApiPortal
         /// </summary>
         public readonly ImmutableArray<Pulumi.AwsNative.ApiPortal.DiscoveryConfigurationDiscoveryFeature> DiscoveryFeatures;
         /// <summary>
-        /// The AWS services whose resources are scanned to discover APIs.
+        /// The sources APIs are discovered from.
         /// </summary>
         public readonly ImmutableArray<Pulumi.AwsNative.ApiPortal.DiscoveryConfigurationDiscoverySource> DiscoverySources;
         /// <summary>
-        /// ARNs of resources to exclude from discovery.
+        /// The ARNs of resources left out of discovery.
         /// </summary>
         public readonly ImmutableArray<string> ExcludedResources;
         /// <summary>
@@ -92,7 +92,7 @@ namespace Pulumi.AwsNative.ApiPortal
         /// </summary>
         public readonly ImmutableArray<Pulumi.AwsNative.Outputs.Tag> Tags;
         /// <summary>
-        /// The timestamp when the discovery configuration was last modified.
+        /// When the resource was last updated.
         /// </summary>
         public readonly string? UpdatedAt;
 

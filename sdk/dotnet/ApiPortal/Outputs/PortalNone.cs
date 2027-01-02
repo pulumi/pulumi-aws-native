@@ -11,7 +11,7 @@ namespace Pulumi.AwsNative.ApiPortal.Outputs
 {
 
     /// <summary>
-    /// Provide no authorization for your portal. This makes your portal publicly accessible on the web.
+    /// An empty value, used in a union to choose the option that has no settings.
     /// </summary>
     [OutputType]
     public sealed class PortalNone

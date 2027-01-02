@@ -29,6 +29,7 @@ class ServiceArgs:
                  custom_domain_name: pulumi.Input[Optional[_builtins.str]] = None,
                  dns_entry: pulumi.Input[Optional['ServiceDnsEntryArgs']] = None,
                  idle_timeout_seconds: pulumi.Input[Optional[_builtins.int]] = None,
+                 max_request_duration_seconds: pulumi.Input[Optional[_builtins.int]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input['_root_inputs.TagArgs']]]] = None):
         """
@@ -41,6 +42,7 @@ class ServiceArgs:
         :param pulumi.Input[_builtins.str] certificate_arn: The Amazon Resource Name (ARN) of the certificate.
         :param pulumi.Input[_builtins.str] custom_domain_name: The custom domain name of the service.
         :param pulumi.Input['ServiceDnsEntryArgs'] dns_entry: Describes the DNS information of the service. This field is read-only.
+        :param pulumi.Input[_builtins.int] max_request_duration_seconds: The maximum amount of time, in seconds, that a request to the service can take, including a streamed response, before VPC Lattice ends it. Applies to HTTP and HTTPS listeners. Removing this property doesn't reset the value.
         :param pulumi.Input[_builtins.str] name: The name of the service. The name must be unique within the account. The valid characters are a-z, 0-9, and hyphens (-). You can't use a hyphen as the first or last character, or immediately after another hyphen.
                
                If you don't specify a name, CloudFormation generates one. However, if you specify a name, and later want to replace the resource, you must specify a new name.
@@ -56,6 +58,8 @@ class ServiceArgs:
             pulumi.set(__self__, "dns_entry", dns_entry)
         if idle_timeout_seconds is not None:
             pulumi.set(__self__, "idle_timeout_seconds", idle_timeout_seconds)
+        if max_request_duration_seconds is not None:
+            pulumi.set(__self__, "max_request_duration_seconds", max_request_duration_seconds)
         if name is not None:
             pulumi.set(__self__, "name", name)
         if tags is not None:
@@ -122,6 +126,18 @@ class ServiceArgs:
         pulumi.set(self, "idle_timeout_seconds", value)
 
     @_builtins.property
+    @pulumi.getter(name="maxRequestDurationSeconds")
+    def max_request_duration_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The maximum amount of time, in seconds, that a request to the service can take, including a streamed response, before VPC Lattice ends it. Applies to HTTP and HTTPS listeners. Removing this property doesn't reset the value.
+        """
+        return pulumi.get(self, "max_request_duration_seconds")
+
+    @max_request_duration_seconds.setter
+    def max_request_duration_seconds(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "max_request_duration_seconds", value)
+
+    @_builtins.property
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -159,6 +175,7 @@ class Service(pulumi.CustomResource):
                  custom_domain_name: pulumi.Input[Optional[_builtins.str]] = None,
                  dns_entry: pulumi.Input[Optional[Union['ServiceDnsEntryArgs', 'ServiceDnsEntryArgsDict', 'outputs.ServiceDnsEntry']]] = None,
                  idle_timeout_seconds: pulumi.Input[Optional[_builtins.int]] = None,
+                 max_request_duration_seconds: pulumi.Input[Optional[_builtins.int]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]]] = None,
                  __props__=None):
@@ -174,6 +191,7 @@ class Service(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] certificate_arn: The Amazon Resource Name (ARN) of the certificate.
         :param pulumi.Input[_builtins.str] custom_domain_name: The custom domain name of the service.
         :param pulumi.Input[Union['ServiceDnsEntryArgs', 'ServiceDnsEntryArgsDict', 'outputs.ServiceDnsEntry']] dns_entry: Describes the DNS information of the service. This field is read-only.
+        :param pulumi.Input[_builtins.int] max_request_duration_seconds: The maximum amount of time, in seconds, that a request to the service can take, including a streamed response, before VPC Lattice ends it. Applies to HTTP and HTTPS listeners. Removing this property doesn't reset the value.
         :param pulumi.Input[_builtins.str] name: The name of the service. The name must be unique within the account. The valid characters are a-z, 0-9, and hyphens (-). You can't use a hyphen as the first or last character, or immediately after another hyphen.
                
                If you don't specify a name, CloudFormation generates one. However, if you specify a name, and later want to replace the resource, you must specify a new name.
@@ -208,6 +226,7 @@ class Service(pulumi.CustomResource):
                  custom_domain_name: pulumi.Input[Optional[_builtins.str]] = None,
                  dns_entry: pulumi.Input[Optional[Union['ServiceDnsEntryArgs', 'ServiceDnsEntryArgsDict', 'outputs.ServiceDnsEntry']]] = None,
                  idle_timeout_seconds: pulumi.Input[Optional[_builtins.int]] = None,
+                 max_request_duration_seconds: pulumi.Input[Optional[_builtins.int]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]]] = None,
                  __props__=None):
@@ -224,6 +243,7 @@ class Service(pulumi.CustomResource):
             __props__.__dict__["custom_domain_name"] = custom_domain_name
             __props__.__dict__["dns_entry"] = dns_entry
             __props__.__dict__["idle_timeout_seconds"] = idle_timeout_seconds
+            __props__.__dict__["max_request_duration_seconds"] = max_request_duration_seconds
             __props__.__dict__["name"] = name
             __props__.__dict__["tags"] = tags
             __props__.__dict__["arn"] = None
@@ -264,6 +284,7 @@ class Service(pulumi.CustomResource):
         __props__.__dict__["dns_entry"] = None
         __props__.__dict__["idle_timeout_seconds"] = None
         __props__.__dict__["last_updated_at"] = None
+        __props__.__dict__["max_request_duration_seconds"] = None
         __props__.__dict__["name"] = None
         __props__.__dict__["status"] = None
         __props__.__dict__["tags"] = None
@@ -346,6 +367,14 @@ class Service(pulumi.CustomResource):
         The date and time that the service was last updated, specified in ISO-8601 format.
         """
         return pulumi.get(self, "last_updated_at")
+
+    @_builtins.property
+    @pulumi.getter(name="maxRequestDurationSeconds")
+    def max_request_duration_seconds(self) -> pulumi.Output[Optional[_builtins.int]]:
+        """
+        The maximum amount of time, in seconds, that a request to the service can take, including a streamed response, before VPC Lattice ends it. Applies to HTTP and HTTPS listeners. Removing this property doesn't reset the value.
+        """
+        return pulumi.get(self, "max_request_duration_seconds")
 
     @_builtins.property
     @pulumi.getter

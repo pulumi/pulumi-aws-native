@@ -7,6 +7,9 @@
     "tagProperty" : "/properties/Tags",
     "cloudFormationSystemTags" : true
   },
+  "propertyTransform" : {
+    "/properties/Name" : "$lowercase(Name)"
+  },
   "handlers" : {
     "read" : {
       "permissions" : [ "rds:DescribeDBClusterParameterGroups", "rds:DescribeDBClusterParameters", "rds:ListTagsForResource" ]

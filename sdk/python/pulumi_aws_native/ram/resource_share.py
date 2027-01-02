@@ -27,6 +27,7 @@ class ResourceShareArgs:
                  allow_external_principals: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  permission_arns: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 permission_template_parameters: pulumi.Input[Optional[Sequence[pulumi.Input['ResourceSharePermissionArnTemplateParametersArgs']]]] = None,
                  principals: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  resource_arns: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  resource_share_configuration: pulumi.Input[Optional['ResourceShareConfigurationArgs']] = None,
@@ -38,6 +39,7 @@ class ResourceShareArgs:
         :param pulumi.Input[_builtins.bool] allow_external_principals: Specifies whether principals outside your organization in AWS Organizations can be associated with a resource share. A value of `true` lets you share with individual AWS accounts that are not in your organization. A value of `false` only has meaning if your account is a member of an AWS Organization. The default value is `true`.
         :param pulumi.Input[_builtins.str] name: Specifies the name of the resource share.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] permission_arns: Specifies the [Amazon Resource Names (ARNs)](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html) of the AWS RAM permission to associate with the resource share. If you do not specify an ARN for the permission, AWS RAM automatically attaches the default version of the permission for each resource type. You can associate only one permission with each resource type included in the resource share.
+        :param pulumi.Input[Sequence[pulumi.Input['ResourceSharePermissionArnTemplateParametersArgs']]] permission_template_parameters: Specifies the permission template parameters for managed permissions associated with the resource share. Each entry maps a permission ARN to its template parameter inputs.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] principals: Specifies the principals to associate with the resource share. The possible values are:
                
                - An AWS account ID
@@ -60,6 +62,8 @@ class ResourceShareArgs:
             pulumi.set(__self__, "name", name)
         if permission_arns is not None:
             pulumi.set(__self__, "permission_arns", permission_arns)
+        if permission_template_parameters is not None:
+            pulumi.set(__self__, "permission_template_parameters", permission_template_parameters)
         if principals is not None:
             pulumi.set(__self__, "principals", principals)
         if resource_arns is not None:
@@ -106,6 +110,18 @@ class ResourceShareArgs:
     @permission_arns.setter
     def permission_arns(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "permission_arns", value)
+
+    @_builtins.property
+    @pulumi.getter(name="permissionTemplateParameters")
+    def permission_template_parameters(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ResourceSharePermissionArnTemplateParametersArgs']]]]:
+        """
+        Specifies the permission template parameters for managed permissions associated with the resource share. Each entry maps a permission ARN to its template parameter inputs.
+        """
+        return pulumi.get(self, "permission_template_parameters")
+
+    @permission_template_parameters.setter
+    def permission_template_parameters(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ResourceSharePermissionArnTemplateParametersArgs']]]]):
+        pulumi.set(self, "permission_template_parameters", value)
 
     @_builtins.property
     @pulumi.getter
@@ -187,6 +203,7 @@ class ResourceShare(pulumi.CustomResource):
                  allow_external_principals: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  permission_arns: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 permission_template_parameters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ResourceSharePermissionArnTemplateParametersArgs', 'ResourceSharePermissionArnTemplateParametersArgsDict', 'outputs.ResourceSharePermissionArnTemplateParameters']]]]] = None,
                  principals: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  resource_arns: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  resource_share_configuration: pulumi.Input[Optional[Union['ResourceShareConfigurationArgs', 'ResourceShareConfigurationArgsDict', 'outputs.ResourceShareConfiguration']]] = None,
@@ -248,6 +265,7 @@ class ResourceShare(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] allow_external_principals: Specifies whether principals outside your organization in AWS Organizations can be associated with a resource share. A value of `true` lets you share with individual AWS accounts that are not in your organization. A value of `false` only has meaning if your account is a member of an AWS Organization. The default value is `true`.
         :param pulumi.Input[_builtins.str] name: Specifies the name of the resource share.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] permission_arns: Specifies the [Amazon Resource Names (ARNs)](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html) of the AWS RAM permission to associate with the resource share. If you do not specify an ARN for the permission, AWS RAM automatically attaches the default version of the permission for each resource type. You can associate only one permission with each resource type included in the resource share.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ResourceSharePermissionArnTemplateParametersArgs', 'ResourceSharePermissionArnTemplateParametersArgsDict', 'outputs.ResourceSharePermissionArnTemplateParameters']]]] permission_template_parameters: Specifies the permission template parameters for managed permissions associated with the resource share. Each entry maps a permission ARN to its template parameter inputs.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] principals: Specifies the principals to associate with the resource share. The possible values are:
                
                - An AWS account ID
@@ -338,6 +356,7 @@ class ResourceShare(pulumi.CustomResource):
                  allow_external_principals: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  permission_arns: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 permission_template_parameters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ResourceSharePermissionArnTemplateParametersArgs', 'ResourceSharePermissionArnTemplateParametersArgsDict', 'outputs.ResourceSharePermissionArnTemplateParameters']]]]] = None,
                  principals: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  resource_arns: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  resource_share_configuration: pulumi.Input[Optional[Union['ResourceShareConfigurationArgs', 'ResourceShareConfigurationArgsDict', 'outputs.ResourceShareConfiguration']]] = None,
@@ -355,6 +374,7 @@ class ResourceShare(pulumi.CustomResource):
             __props__.__dict__["allow_external_principals"] = allow_external_principals
             __props__.__dict__["name"] = name
             __props__.__dict__["permission_arns"] = permission_arns
+            __props__.__dict__["permission_template_parameters"] = permission_template_parameters
             __props__.__dict__["principals"] = principals
             __props__.__dict__["resource_arns"] = resource_arns
             __props__.__dict__["resource_share_configuration"] = resource_share_configuration
@@ -398,6 +418,7 @@ class ResourceShare(pulumi.CustomResource):
         __props__.__dict__["name"] = None
         __props__.__dict__["owning_account_id"] = None
         __props__.__dict__["permission_arns"] = None
+        __props__.__dict__["permission_template_parameters"] = None
         __props__.__dict__["principals"] = None
         __props__.__dict__["resource_arns"] = None
         __props__.__dict__["resource_share_configuration"] = None
@@ -475,6 +496,14 @@ class ResourceShare(pulumi.CustomResource):
         Specifies the [Amazon Resource Names (ARNs)](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html) of the AWS RAM permission to associate with the resource share. If you do not specify an ARN for the permission, AWS RAM automatically attaches the default version of the permission for each resource type. You can associate only one permission with each resource type included in the resource share.
         """
         return pulumi.get(self, "permission_arns")
+
+    @_builtins.property
+    @pulumi.getter(name="permissionTemplateParameters")
+    def permission_template_parameters(self) -> pulumi.Output[Optional[Sequence['outputs.ResourceSharePermissionArnTemplateParameters']]]:
+        """
+        Specifies the permission template parameters for managed permissions associated with the resource share. Each entry maps a permission ARN to its template parameter inputs.
+        """
+        return pulumi.get(self, "permission_template_parameters")
 
     @_builtins.property
     @pulumi.getter

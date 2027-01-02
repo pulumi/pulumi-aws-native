@@ -328,6 +328,15 @@ export const GatewayPolicyEngineMode = {
 
 export type GatewayPolicyEngineMode = (typeof GatewayPolicyEngineMode)[keyof typeof GatewayPolicyEngineMode];
 
+export const GatewayProtocolType = {
+    Mcp: "MCP",
+} as const;
+
+/**
+ * The protocol type for the gateway target.
+ */
+export type GatewayProtocolType = (typeof GatewayProtocolType)[keyof typeof GatewayProtocolType];
+
 export const GatewayRateLimitPeriod = {
     Second: "second",
     Minute: "minute",
@@ -917,6 +926,15 @@ export const OAuth2CredentialProviderOauth2ProviderConfigOutputClientAuthenticat
  * The client authentication method used when authenticating with the token endpoint
  */
 export type OAuth2CredentialProviderOauth2ProviderConfigOutputClientAuthenticationMethod = (typeof OAuth2CredentialProviderOauth2ProviderConfigOutputClientAuthenticationMethod)[keyof typeof OAuth2CredentialProviderOauth2ProviderConfigOutputClientAuthenticationMethod];
+
+export const OAuth2CredentialProviderOnBehalfOfAuthenticationConfigClientAuthenticationMethod = {
+    NoClient: "NO_CLIENT",
+} as const;
+
+/**
+ * The client authentication method to use during the on-behalf-of token exchange. NO_CLIENT omits the clientId and clientSecret during the on-behalf-of token exchange with the identity provider.
+ */
+export type OAuth2CredentialProviderOnBehalfOfAuthenticationConfigClientAuthenticationMethod = (typeof OAuth2CredentialProviderOnBehalfOfAuthenticationConfigClientAuthenticationMethod)[keyof typeof OAuth2CredentialProviderOnBehalfOfAuthenticationConfigClientAuthenticationMethod];
 
 export const OAuth2CredentialProviderOnBehalfOfTokenExchangeConfigGrantType = {
     TokenExchange: "TOKEN_EXCHANGE",

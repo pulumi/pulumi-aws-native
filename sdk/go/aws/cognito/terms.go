@@ -23,7 +23,7 @@ type Terms struct {
 	// A map of URLs to languages. For each localized language that will view the requested `TermsName` , assign a URL. A selection of `cognito:default` displays for all languages that don't have a language-specific URL.
 	//
 	// For example, `"cognito:default": "https://terms.example.com", "cognito:spanish": "https://terms.example.com/es"` .
-	Links pulumi.StringMapOutput `pulumi:"links"`
+	Links TermsLinksTypeOutput `pulumi:"links"`
 	// The ID of the terms documents.
 	TermsId pulumi.StringOutput `pulumi:"termsId"`
 	// The type and friendly name of the terms documents.
@@ -104,7 +104,7 @@ type termsArgs struct {
 	// A map of URLs to languages. For each localized language that will view the requested `TermsName` , assign a URL. A selection of `cognito:default` displays for all languages that don't have a language-specific URL.
 	//
 	// For example, `"cognito:default": "https://terms.example.com", "cognito:spanish": "https://terms.example.com/es"` .
-	Links map[string]string `pulumi:"links"`
+	Links TermsLinksType `pulumi:"links"`
 	// The type and friendly name of the terms documents.
 	TermsName *string `pulumi:"termsName"`
 	// This parameter is reserved for future use and currently accepts one value.
@@ -122,7 +122,7 @@ type TermsArgs struct {
 	// A map of URLs to languages. For each localized language that will view the requested `TermsName` , assign a URL. A selection of `cognito:default` displays for all languages that don't have a language-specific URL.
 	//
 	// For example, `"cognito:default": "https://terms.example.com", "cognito:spanish": "https://terms.example.com/es"` .
-	Links pulumi.StringMapInput
+	Links TermsLinksTypeInput
 	// The type and friendly name of the terms documents.
 	TermsName pulumi.StringPtrInput
 	// This parameter is reserved for future use and currently accepts one value.
@@ -181,8 +181,8 @@ func (o TermsOutput) Enforcement() TermsEnforcementTypeOutput {
 // A map of URLs to languages. For each localized language that will view the requested `TermsName` , assign a URL. A selection of `cognito:default` displays for all languages that don't have a language-specific URL.
 //
 // For example, `"cognito:default": "https://terms.example.com", "cognito:spanish": "https://terms.example.com/es"` .
-func (o TermsOutput) Links() pulumi.StringMapOutput {
-	return o.ApplyT(func(v *Terms) pulumi.StringMapOutput { return v.Links }).(pulumi.StringMapOutput)
+func (o TermsOutput) Links() TermsLinksTypeOutput {
+	return o.ApplyT(func(v *Terms) TermsLinksTypeOutput { return v.Links }).(TermsLinksTypeOutput)
 }
 
 // The ID of the terms documents.

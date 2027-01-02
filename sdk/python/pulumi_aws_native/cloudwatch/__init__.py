@@ -12,6 +12,7 @@ from .access_profile import *
 from .alarm import *
 from .alarm_mute_rule import *
 from .alert import *
+from .anomaly_detector import *
 from .composite_alarm import *
 from .dashboard import *
 from .domain import *
@@ -23,6 +24,7 @@ from .get_access_profile import *
 from .get_alarm import *
 from .get_alarm_mute_rule import *
 from .get_alert import *
+from .get_anomaly_detector import *
 from .get_composite_alarm import *
 from .get_dashboard import *
 from .get_domain import *

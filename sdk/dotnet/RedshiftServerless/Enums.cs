@@ -187,6 +187,37 @@ namespace Pulumi.AwsNative.RedshiftServerless
         public override string ToString() => _value;
     }
 
+    /// <summary>
+    /// Where published rows are stored. namespace (default) gives this namespace its own tables. account shares tables with other data warehouses in the same account and Region.
+    /// </summary>
+    [EnumType]
+    public readonly struct NamespaceSystemTableIntegrationGranularity : IEquatable<NamespaceSystemTableIntegrationGranularity>
+    {
+        private readonly string _value;
+
+        private NamespaceSystemTableIntegrationGranularity(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static NamespaceSystemTableIntegrationGranularity Namespace { get; } = new NamespaceSystemTableIntegrationGranularity("namespace");
+        public static NamespaceSystemTableIntegrationGranularity Account { get; } = new NamespaceSystemTableIntegrationGranularity("account");
+
+        public static bool operator ==(NamespaceSystemTableIntegrationGranularity left, NamespaceSystemTableIntegrationGranularity right) => left.Equals(right);
+        public static bool operator !=(NamespaceSystemTableIntegrationGranularity left, NamespaceSystemTableIntegrationGranularity right) => !left.Equals(right);
+
+        public static explicit operator string(NamespaceSystemTableIntegrationGranularity value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is NamespaceSystemTableIntegrationGranularity other && Equals(other);
+        public bool Equals(NamespaceSystemTableIntegrationGranularity other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
     [EnumType]
     public readonly struct SnapshotStatus : IEquatable<SnapshotStatus>
     {

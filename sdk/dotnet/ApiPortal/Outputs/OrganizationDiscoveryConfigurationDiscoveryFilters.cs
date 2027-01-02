@@ -11,7 +11,7 @@ namespace Pulumi.AwsNative.ApiPortal.Outputs
 {
 
     /// <summary>
-    /// Scopes organization-wide discovery. Exactly one of ExclusionFilters or InclusionFilters is set.
+    /// Limits organization-scoped discovery. Set exactly one member: InclusionFilters to discover only the matching targets, or ExclusionFilters to discover everything except them.
     /// </summary>
     [OutputType]
     public sealed class OrganizationDiscoveryConfigurationDiscoveryFilters

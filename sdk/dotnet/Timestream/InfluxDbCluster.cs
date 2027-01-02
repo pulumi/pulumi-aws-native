@@ -58,6 +58,12 @@ namespace Pulumi.AwsNative.Timestream
         public Output<Pulumi.AwsNative.Timestream.InfluxDbClusterDbStorageType?> DbStorageType { get; private set; } = null!;
 
         /// <summary>
+        /// The node-group topology for an InfluxDB V3 Enterprise cluster.
+        /// </summary>
+        [Output("deploymentConfiguration")]
+        public Output<Outputs.InfluxDbClusterDeploymentConfiguration?> DeploymentConfiguration { get; private set; } = null!;
+
+        /// <summary>
         /// Deployment type of the InfluxDB cluster.
         /// </summary>
         [Output("deploymentType")]
@@ -291,6 +297,12 @@ namespace Pulumi.AwsNative.Timestream
         /// </summary>
         [Input("dbStorageType")]
         public Input<Pulumi.AwsNative.Timestream.InfluxDbClusterDbStorageType>? DbStorageType { get; set; }
+
+        /// <summary>
+        /// The node-group topology for an InfluxDB V3 Enterprise cluster.
+        /// </summary>
+        [Input("deploymentConfiguration")]
+        public Input<Inputs.InfluxDbClusterDeploymentConfigurationArgs>? DeploymentConfiguration { get; set; }
 
         /// <summary>
         /// Deployment type of the InfluxDB cluster.

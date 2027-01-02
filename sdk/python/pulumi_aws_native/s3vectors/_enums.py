@@ -12,6 +12,7 @@ __all__ = [
     'IndexEncryptionConfigurationSseType',
     'IndexTextSearchConfigurationLanguage',
     'VectorBucketEncryptionConfigurationSseType',
+    'VectorBucketPartitionedPrefixPartitionDateSource',
 ]
 
 
@@ -62,3 +63,12 @@ class VectorBucketEncryptionConfigurationSseType(_builtins.str, Enum):
     """
     AES256 = "AES256"
     AWSKMS = "aws:kms"
+
+
+@pulumi.type_token("aws-native:s3vectors:VectorBucketPartitionedPrefixPartitionDateSource")
+class VectorBucketPartitionedPrefixPartitionDateSource(_builtins.str, Enum):
+    """
+    The date to use for the log object key partitions. Valid values are EventTime, the time that the requests in the log were made, and DeliveryTime, the time that the log was delivered.
+    """
+    EVENT_TIME = "EventTime"
+    DELIVERY_TIME = "DeliveryTime"

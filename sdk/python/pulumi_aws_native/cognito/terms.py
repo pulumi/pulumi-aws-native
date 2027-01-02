@@ -13,7 +13,9 @@ if sys.version_info >= (3, 11):
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from .. import _utilities
+from . import outputs
 from ._enums import *
+from ._inputs import *
 
 __all__ = ['TermsArgs', 'Terms']
 
@@ -21,7 +23,7 @@ __all__ = ['TermsArgs', 'Terms']
 class TermsArgs:
     def __init__(__self__, *,
                  enforcement: pulumi.Input['TermsEnforcementType'],
-                 links: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]],
+                 links: pulumi.Input['TermsLinksTypeArgs'],
                  terms_source: pulumi.Input['TermsSourceType'],
                  user_pool_id: pulumi.Input[_builtins.str],
                  client_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -30,7 +32,7 @@ class TermsArgs:
         The set of arguments for constructing a Terms resource.
 
         :param pulumi.Input['TermsEnforcementType'] enforcement: This parameter is reserved for future use and currently accepts one value.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] links: A map of URLs to languages. For each localized language that will view the requested `TermsName` , assign a URL. A selection of `cognito:default` displays for all languages that don't have a language-specific URL.
+        :param pulumi.Input['TermsLinksTypeArgs'] links: A map of URLs to languages. For each localized language that will view the requested `TermsName` , assign a URL. A selection of `cognito:default` displays for all languages that don't have a language-specific URL.
                
                For example, `"cognito:default": "https://terms.example.com", "cognito:spanish": "https://terms.example.com/es"` .
         :param pulumi.Input['TermsSourceType'] terms_source: This parameter is reserved for future use and currently accepts one value.
@@ -61,7 +63,7 @@ class TermsArgs:
 
     @_builtins.property
     @pulumi.getter
-    def links(self) -> pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]:
+    def links(self) -> pulumi.Input['TermsLinksTypeArgs']:
         """
         A map of URLs to languages. For each localized language that will view the requested `TermsName` , assign a URL. A selection of `cognito:default` displays for all languages that don't have a language-specific URL.
 
@@ -70,7 +72,7 @@ class TermsArgs:
         return pulumi.get(self, "links")
 
     @links.setter
-    def links(self, value: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]):
+    def links(self, value: pulumi.Input['TermsLinksTypeArgs']):
         pulumi.set(self, "links", value)
 
     @_builtins.property
@@ -130,7 +132,7 @@ class Terms(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  client_id: pulumi.Input[Optional[_builtins.str]] = None,
                  enforcement: pulumi.Input[Optional['TermsEnforcementType']] = None,
-                 links: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 links: pulumi.Input[Optional[Union['TermsLinksTypeArgs', 'TermsLinksTypeArgsDict', 'outputs.TermsLinksType']]] = None,
                  terms_name: pulumi.Input[Optional[_builtins.str]] = None,
                  terms_source: pulumi.Input[Optional['TermsSourceType']] = None,
                  user_pool_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -142,7 +144,7 @@ class Terms(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] client_id: The ID of the app client that the terms documents are assigned to.
         :param pulumi.Input['TermsEnforcementType'] enforcement: This parameter is reserved for future use and currently accepts one value.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] links: A map of URLs to languages. For each localized language that will view the requested `TermsName` , assign a URL. A selection of `cognito:default` displays for all languages that don't have a language-specific URL.
+        :param pulumi.Input[Union['TermsLinksTypeArgs', 'TermsLinksTypeArgsDict', 'outputs.TermsLinksType']] links: A map of URLs to languages. For each localized language that will view the requested `TermsName` , assign a URL. A selection of `cognito:default` displays for all languages that don't have a language-specific URL.
                
                For example, `"cognito:default": "https://terms.example.com", "cognito:spanish": "https://terms.example.com/es"` .
         :param pulumi.Input[_builtins.str] terms_name: The type and friendly name of the terms documents.
@@ -175,7 +177,7 @@ class Terms(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  client_id: pulumi.Input[Optional[_builtins.str]] = None,
                  enforcement: pulumi.Input[Optional['TermsEnforcementType']] = None,
-                 links: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 links: pulumi.Input[Optional[Union['TermsLinksTypeArgs', 'TermsLinksTypeArgsDict', 'outputs.TermsLinksType']]] = None,
                  terms_name: pulumi.Input[Optional[_builtins.str]] = None,
                  terms_source: pulumi.Input[Optional['TermsSourceType']] = None,
                  user_pool_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -260,7 +262,7 @@ class Terms(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter
-    def links(self) -> pulumi.Output[Mapping[str, _builtins.str]]:
+    def links(self) -> pulumi.Output['outputs.TermsLinksType']:
         """
         A map of URLs to languages. For each localized language that will view the requested `TermsName` , assign a URL. A selection of `cognito:default` displays for all languages that don't have a language-specific URL.
 

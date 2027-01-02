@@ -47,7 +47,9 @@ class DbClusterArgs:
                  enable_global_write_forwarding: pulumi.Input[Optional[_builtins.bool]] = None,
                  enable_http_endpoint: pulumi.Input[Optional[_builtins.bool]] = None,
                  enable_iam_database_authentication: pulumi.Input[Optional[_builtins.bool]] = None,
+                 enable_internet_access_gateway: pulumi.Input[Optional[_builtins.bool]] = None,
                  enable_local_write_forwarding: pulumi.Input[Optional[_builtins.bool]] = None,
+                 enable_vpc_networking: pulumi.Input[Optional[_builtins.bool]] = None,
                  engine: pulumi.Input[Optional[_builtins.str]] = None,
                  engine_lifecycle_support: pulumi.Input[Optional[_builtins.str]] = None,
                  engine_mode: pulumi.Input[Optional[_builtins.str]] = None,
@@ -395,6 +397,12 @@ class DbClusterArgs:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vpc_security_group_ids: A list of EC2 VPC security groups to associate with this DB cluster.
                 If you plan to update the resource, don't specify VPC security groups in a shared VPC.
                 Valid for: Aurora DB clusters and Multi-AZ DB clusters
+        :param pulumi.Input[_builtins.bool] with_express_configuration: Specifies whether Amazon RDS creates the DB cluster with express configuration.
+                Valid for Cluster Type: Aurora DB clusters
+                Express configuration creates a writer DB instance and sets defaults for the remaining properties. For more information about express configuration, see [Create with express configuration](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_GettingStartedAurora.AuroraPostgreSQL.ExpressConfig.html) in the *Amazon Aurora User Guide*.
+                CloudFormation doesn't manage the writer DB instance. To manage it, import it into your stack as an ``AWS::RDS::DBInstance`` resource. For more information about importing resources, see [Import existing resources into a CloudFormation stack](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/import-resources.html) in the *CloudFormation User Guide*.
+                 Only Aurora PostgreSQL DB clusters support this setting.
+                  When CloudFormation deletes the DB cluster, it also deletes the writer DB instance.
         """
         if allocated_storage is not None:
             pulumi.set(__self__, "allocated_storage", allocated_storage)
@@ -444,8 +452,12 @@ class DbClusterArgs:
             pulumi.set(__self__, "enable_http_endpoint", enable_http_endpoint)
         if enable_iam_database_authentication is not None:
             pulumi.set(__self__, "enable_iam_database_authentication", enable_iam_database_authentication)
+        if enable_internet_access_gateway is not None:
+            pulumi.set(__self__, "enable_internet_access_gateway", enable_internet_access_gateway)
         if enable_local_write_forwarding is not None:
             pulumi.set(__self__, "enable_local_write_forwarding", enable_local_write_forwarding)
+        if enable_vpc_networking is not None:
+            pulumi.set(__self__, "enable_vpc_networking", enable_vpc_networking)
         if engine is not None:
             pulumi.set(__self__, "engine", engine)
         if engine_lifecycle_support is not None:
@@ -870,6 +882,15 @@ class DbClusterArgs:
         pulumi.set(self, "enable_iam_database_authentication", value)
 
     @_builtins.property
+    @pulumi.getter(name="enableInternetAccessGateway")
+    def enable_internet_access_gateway(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "enable_internet_access_gateway")
+
+    @enable_internet_access_gateway.setter
+    def enable_internet_access_gateway(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enable_internet_access_gateway", value)
+
+    @_builtins.property
     @pulumi.getter(name="enableLocalWriteForwarding")
     def enable_local_write_forwarding(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
@@ -881,6 +902,15 @@ class DbClusterArgs:
     @enable_local_write_forwarding.setter
     def enable_local_write_forwarding(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "enable_local_write_forwarding", value)
+
+    @_builtins.property
+    @pulumi.getter(name="enableVpcNetworking")
+    def enable_vpc_networking(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "enable_vpc_networking")
+
+    @enable_vpc_networking.setter
+    def enable_vpc_networking(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enable_vpc_networking", value)
 
     @_builtins.property
     @pulumi.getter
@@ -1502,6 +1532,14 @@ class DbClusterArgs:
     @_builtins.property
     @pulumi.getter(name="withExpressConfiguration")
     def with_express_configuration(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Specifies whether Amazon RDS creates the DB cluster with express configuration.
+         Valid for Cluster Type: Aurora DB clusters
+         Express configuration creates a writer DB instance and sets defaults for the remaining properties. For more information about express configuration, see [Create with express configuration](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_GettingStartedAurora.AuroraPostgreSQL.ExpressConfig.html) in the *Amazon Aurora User Guide*.
+         CloudFormation doesn't manage the writer DB instance. To manage it, import it into your stack as an ``AWS::RDS::DBInstance`` resource. For more information about importing resources, see [Import existing resources into a CloudFormation stack](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/import-resources.html) in the *CloudFormation User Guide*.
+          Only Aurora PostgreSQL DB clusters support this setting.
+           When CloudFormation deletes the DB cluster, it also deletes the writer DB instance.
+        """
         return pulumi.get(self, "with_express_configuration")
 
     @with_express_configuration.setter
@@ -1539,7 +1577,9 @@ class DbCluster(pulumi.CustomResource):
                  enable_global_write_forwarding: pulumi.Input[Optional[_builtins.bool]] = None,
                  enable_http_endpoint: pulumi.Input[Optional[_builtins.bool]] = None,
                  enable_iam_database_authentication: pulumi.Input[Optional[_builtins.bool]] = None,
+                 enable_internet_access_gateway: pulumi.Input[Optional[_builtins.bool]] = None,
                  enable_local_write_forwarding: pulumi.Input[Optional[_builtins.bool]] = None,
+                 enable_vpc_networking: pulumi.Input[Optional[_builtins.bool]] = None,
                  engine: pulumi.Input[Optional[_builtins.str]] = None,
                  engine_lifecycle_support: pulumi.Input[Optional[_builtins.str]] = None,
                  engine_mode: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1906,6 +1946,12 @@ class DbCluster(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vpc_security_group_ids: A list of EC2 VPC security groups to associate with this DB cluster.
                 If you plan to update the resource, don't specify VPC security groups in a shared VPC.
                 Valid for: Aurora DB clusters and Multi-AZ DB clusters
+        :param pulumi.Input[_builtins.bool] with_express_configuration: Specifies whether Amazon RDS creates the DB cluster with express configuration.
+                Valid for Cluster Type: Aurora DB clusters
+                Express configuration creates a writer DB instance and sets defaults for the remaining properties. For more information about express configuration, see [Create with express configuration](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_GettingStartedAurora.AuroraPostgreSQL.ExpressConfig.html) in the *Amazon Aurora User Guide*.
+                CloudFormation doesn't manage the writer DB instance. To manage it, import it into your stack as an ``AWS::RDS::DBInstance`` resource. For more information about importing resources, see [Import existing resources into a CloudFormation stack](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/import-resources.html) in the *CloudFormation User Guide*.
+                 Only Aurora PostgreSQL DB clusters support this setting.
+                  When CloudFormation deletes the DB cluster, it also deletes the writer DB instance.
         """
         ...
     @overload
@@ -1971,7 +2017,9 @@ class DbCluster(pulumi.CustomResource):
                  enable_global_write_forwarding: pulumi.Input[Optional[_builtins.bool]] = None,
                  enable_http_endpoint: pulumi.Input[Optional[_builtins.bool]] = None,
                  enable_iam_database_authentication: pulumi.Input[Optional[_builtins.bool]] = None,
+                 enable_internet_access_gateway: pulumi.Input[Optional[_builtins.bool]] = None,
                  enable_local_write_forwarding: pulumi.Input[Optional[_builtins.bool]] = None,
+                 enable_vpc_networking: pulumi.Input[Optional[_builtins.bool]] = None,
                  engine: pulumi.Input[Optional[_builtins.str]] = None,
                  engine_lifecycle_support: pulumi.Input[Optional[_builtins.str]] = None,
                  engine_mode: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2042,7 +2090,9 @@ class DbCluster(pulumi.CustomResource):
             __props__.__dict__["enable_global_write_forwarding"] = enable_global_write_forwarding
             __props__.__dict__["enable_http_endpoint"] = enable_http_endpoint
             __props__.__dict__["enable_iam_database_authentication"] = enable_iam_database_authentication
+            __props__.__dict__["enable_internet_access_gateway"] = enable_internet_access_gateway
             __props__.__dict__["enable_local_write_forwarding"] = enable_local_write_forwarding
+            __props__.__dict__["enable_vpc_networking"] = enable_vpc_networking
             __props__.__dict__["engine"] = engine
             __props__.__dict__["engine_lifecycle_support"] = engine_lifecycle_support
             __props__.__dict__["engine_mode"] = engine_mode
@@ -2136,7 +2186,9 @@ class DbCluster(pulumi.CustomResource):
         __props__.__dict__["enable_global_write_forwarding"] = None
         __props__.__dict__["enable_http_endpoint"] = None
         __props__.__dict__["enable_iam_database_authentication"] = None
+        __props__.__dict__["enable_internet_access_gateway"] = None
         __props__.__dict__["enable_local_write_forwarding"] = None
+        __props__.__dict__["enable_vpc_networking"] = None
         __props__.__dict__["endpoint"] = None
         __props__.__dict__["engine"] = None
         __props__.__dict__["engine_lifecycle_support"] = None
@@ -2455,6 +2507,11 @@ class DbCluster(pulumi.CustomResource):
         return pulumi.get(self, "enable_iam_database_authentication")
 
     @_builtins.property
+    @pulumi.getter(name="enableInternetAccessGateway")
+    def enable_internet_access_gateway(self) -> pulumi.Output[Optional[_builtins.bool]]:
+        return pulumi.get(self, "enable_internet_access_gateway")
+
+    @_builtins.property
     @pulumi.getter(name="enableLocalWriteForwarding")
     def enable_local_write_forwarding(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
@@ -2462,6 +2519,11 @@ class DbCluster(pulumi.CustomResource):
          Valid for: Aurora DB clusters only
         """
         return pulumi.get(self, "enable_local_write_forwarding")
+
+    @_builtins.property
+    @pulumi.getter(name="enableVpcNetworking")
+    def enable_vpc_networking(self) -> pulumi.Output[Optional[_builtins.bool]]:
+        return pulumi.get(self, "enable_vpc_networking")
 
     @_builtins.property
     @pulumi.getter
@@ -2964,5 +3026,13 @@ class DbCluster(pulumi.CustomResource):
     @_builtins.property
     @pulumi.getter(name="withExpressConfiguration")
     def with_express_configuration(self) -> pulumi.Output[Optional[_builtins.bool]]:
+        """
+        Specifies whether Amazon RDS creates the DB cluster with express configuration.
+         Valid for Cluster Type: Aurora DB clusters
+         Express configuration creates a writer DB instance and sets defaults for the remaining properties. For more information about express configuration, see [Create with express configuration](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_GettingStartedAurora.AuroraPostgreSQL.ExpressConfig.html) in the *Amazon Aurora User Guide*.
+         CloudFormation doesn't manage the writer DB instance. To manage it, import it into your stack as an ``AWS::RDS::DBInstance`` resource. For more information about importing resources, see [Import existing resources into a CloudFormation stack](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/import-resources.html) in the *CloudFormation User Guide*.
+          Only Aurora PostgreSQL DB clusters support this setting.
+           When CloudFormation deletes the DB cluster, it also deletes the writer DB instance.
+        """
         return pulumi.get(self, "with_express_configuration")
 

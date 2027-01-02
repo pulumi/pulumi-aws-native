@@ -42,7 +42,7 @@ type Project struct {
 	ProjectCategory pulumi.StringPtrOutput `pulumi:"projectCategory"`
 	// The project execution role ARN.
 	ProjectExecutionRole pulumi.StringPtrOutput `pulumi:"projectExecutionRole"`
-	// The project profile ID.
+	// The project profile ID. Removing this property on update disassociates the project from its project profile. Adding it to, or changing it on, an existing project replaces the project.
 	ProjectProfileId pulumi.StringPtrOutput `pulumi:"projectProfileId"`
 	// The project profile version to which the project should be updated. You can only specify the following string for this parameter: latest.
 	ProjectProfileVersion pulumi.StringPtrOutput `pulumi:"projectProfileVersion"`
@@ -69,7 +69,6 @@ func NewProject(ctx *pulumi.Context,
 		"membershipAssignments[*]",
 		"projectCategory",
 		"projectExecutionRole",
-		"projectProfileId",
 	})
 	opts = append(opts, replaceOnChanges)
 	opts = internal.PkgResourceDefaultOpts(opts)
@@ -127,7 +126,7 @@ type projectArgs struct {
 	ProjectCategory *string `pulumi:"projectCategory"`
 	// The project execution role ARN.
 	ProjectExecutionRole *string `pulumi:"projectExecutionRole"`
-	// The project profile ID.
+	// The project profile ID. Removing this property on update disassociates the project from its project profile. Adding it to, or changing it on, an existing project replaces the project.
 	ProjectProfileId *string `pulumi:"projectProfileId"`
 	// The project profile version to which the project should be updated. You can only specify the following string for this parameter: latest.
 	ProjectProfileVersion *string `pulumi:"projectProfileVersion"`
@@ -155,7 +154,7 @@ type ProjectArgs struct {
 	ProjectCategory pulumi.StringPtrInput
 	// The project execution role ARN.
 	ProjectExecutionRole pulumi.StringPtrInput
-	// The project profile ID.
+	// The project profile ID. Removing this property on update disassociates the project from its project profile. Adding it to, or changing it on, an existing project replaces the project.
 	ProjectProfileId pulumi.StringPtrInput
 	// The project profile version to which the project should be updated. You can only specify the following string for this parameter: latest.
 	ProjectProfileVersion pulumi.StringPtrInput
@@ -267,7 +266,7 @@ func (o ProjectOutput) ProjectExecutionRole() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Project) pulumi.StringPtrOutput { return v.ProjectExecutionRole }).(pulumi.StringPtrOutput)
 }
 
-// The project profile ID.
+// The project profile ID. Removing this property on update disassociates the project from its project profile. Adding it to, or changing it on, an existing project replaces the project.
 func (o ProjectOutput) ProjectProfileId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Project) pulumi.StringPtrOutput { return v.ProjectProfileId }).(pulumi.StringPtrOutput)
 }

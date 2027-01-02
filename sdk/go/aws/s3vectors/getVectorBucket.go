@@ -34,7 +34,8 @@ type LookupVectorBucketResult struct {
 	// Returns the date and time when the vector bucket was created.
 	//
 	// Example: `2024-12-21T10:30:00Z`
-	CreationTime *string `pulumi:"creationTime"`
+	CreationTime         *string                           `pulumi:"creationTime"`
+	LoggingConfiguration *VectorBucketLoggingConfiguration `pulumi:"loggingConfiguration"`
 	// User tags (key-value pairs) to associate with the vector bucket.
 	Tags []aws.Tag `pulumi:"tags"`
 	// Returns the Amazon Resource Name (ARN) of the specified vector bucket.
@@ -78,6 +79,10 @@ func (o LookupVectorBucketResultOutput) ToLookupVectorBucketResultOutputWithCont
 // Example: `2024-12-21T10:30:00Z`
 func (o LookupVectorBucketResultOutput) CreationTime() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupVectorBucketResult) *string { return v.CreationTime }).(pulumi.StringPtrOutput)
+}
+
+func (o LookupVectorBucketResultOutput) LoggingConfiguration() VectorBucketLoggingConfigurationPtrOutput {
+	return o.ApplyT(func(v LookupVectorBucketResult) *VectorBucketLoggingConfiguration { return v.LoggingConfiguration }).(VectorBucketLoggingConfigurationPtrOutput)
 }
 
 // User tags (key-value pairs) to associate with the vector bucket.

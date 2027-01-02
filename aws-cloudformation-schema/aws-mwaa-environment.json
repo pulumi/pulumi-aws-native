@@ -10,36 +10,6 @@
       "maxLength" : 80,
       "pattern" : "^[a-zA-Z][0-9a-zA-Z\\-_]*$"
     },
-    "EnvironmentStatus" : {
-      "type" : "string",
-      "description" : "The status of the environment.",
-      "enum" : [ "CREATING", "CREATE_FAILED", "AVAILABLE", "UPDATING", "DELETING", "DELETED", "UPDATE_FAILED", "UNAVAILABLE", "PENDING" ]
-    },
-    "UpdateStatus" : {
-      "type" : "string",
-      "description" : "",
-      "enum" : [ "SUCCESS", "PENDING", "FAILED" ]
-    },
-    "UpdateError" : {
-      "type" : "object",
-      "description" : "The error associated with an update request.",
-      "additionalProperties" : false,
-      "properties" : {
-        "ErrorCode" : {
-          "$ref" : "#/definitions/ErrorCode"
-        },
-        "ErrorMessage" : {
-          "$ref" : "#/definitions/ErrorMessage"
-        }
-      }
-    },
-    "AirflowArn" : {
-      "type" : "string",
-      "description" : "",
-      "minLength" : 1,
-      "maxLength" : 1224,
-      "pattern" : "^arn:(aws|aws-us-gov|aws-cn|aws-iso|aws-iso-b)(-[a-z]+)?:airflow:[a-z0-9\\-]+:\\d{12}:environment/\\w+"
-    },
     "EnvironmentArn" : {
       "type" : "string",
       "description" : "ARN for the MWAA environment.",
@@ -54,14 +24,6 @@
       "maxLength" : 1224,
       "pattern" : "^arn:(aws|aws-us-gov|aws-cn|aws-iso|aws-iso-b)(-[a-z]+)?:s3:::[a-z0-9.\\-]+$"
     },
-    "CreatedAt" : {
-      "type" : "string",
-      "description" : "When the environment resource was created."
-    },
-    "UpdateCreatedAt" : {
-      "type" : "string",
-      "description" : "When the update request was created."
-    },
     "WebserverUrl" : {
       "type" : "string",
       "description" : "Url endpoint for the environment's Airflow UI.",
@@ -72,12 +34,6 @@
     "ExecutionRoleArn" : {
       "type" : "string",
       "description" : "IAM role to be used by tasks.",
-      "maxLength" : 1224,
-      "pattern" : "^arn:(aws|aws-us-gov|aws-cn|aws-iso|aws-iso-b)(-[a-z]+)?:iam::\\d{12}:role/?[a-zA-Z_0-9+=,.@\\-_/]+$"
-    },
-    "ServiceRoleArn" : {
-      "type" : "string",
-      "description" : "IAM role to be used by MWAA to perform AWS API calls on behalf of the customer.",
       "maxLength" : 1224,
       "pattern" : "^arn:(aws|aws-us-gov|aws-cn|aws-iso|aws-iso-b)(-[a-z]+)?:iam::\\d{12}:role/?[a-zA-Z_0-9+=,.@\\-_/]+$"
     },
@@ -97,18 +53,6 @@
       "type" : "string",
       "description" : "Represents an S3 prefix relative to the root of an S3 bucket.",
       "maxLength" : 1024,
-      "pattern" : ".*"
-    },
-    "ConfigKey" : {
-      "type" : "string",
-      "description" : "",
-      "maxLength" : 64,
-      "pattern" : "^[a-z]+([a-z._]*[a-z]+)?$"
-    },
-    "ConfigValue" : {
-      "type" : "string",
-      "description" : "",
-      "maxLength" : 256,
       "pattern" : ".*"
     },
     "SecurityGroupId" : {
@@ -219,28 +163,6 @@
         }
       }
     },
-    "LoggingConfigurationInput" : {
-      "type" : "object",
-      "description" : "Configures logging for the environment.",
-      "additionalProperties" : false,
-      "properties" : {
-        "DagProcessingLogs" : {
-          "$ref" : "#/definitions/ModuleLoggingConfigurationInput"
-        },
-        "SchedulerLogs" : {
-          "$ref" : "#/definitions/ModuleLoggingConfigurationInput"
-        },
-        "WebserverLogs" : {
-          "$ref" : "#/definitions/ModuleLoggingConfigurationInput"
-        },
-        "WorkerLogs" : {
-          "$ref" : "#/definitions/ModuleLoggingConfigurationInput"
-        },
-        "TaskLogs" : {
-          "$ref" : "#/definitions/ModuleLoggingConfigurationInput"
-        }
-      }
-    },
     "ModuleLoggingConfiguration" : {
       "type" : "object",
       "description" : "Logging configuration for a specific airflow component.",
@@ -255,50 +177,8 @@
         "CloudWatchLogGroupArn" : {
           "$ref" : "#/definitions/CloudWatchLogGroupArn"
         }
-      }
-    },
-    "ModuleLoggingConfigurationInput" : {
-      "type" : "object",
-      "description" : "Configures airflow component logging for the environment.",
-      "additionalProperties" : false,
-      "properties" : {
-        "Enabled" : {
-          "$ref" : "#/definitions/LoggingEnabled"
-        },
-        "LogLevel" : {
-          "$ref" : "#/definitions/LoggingLevel"
-        }
-      }
-    },
-    "LastUpdate" : {
-      "type" : "object",
-      "description" : "Details about the last update performed on the environment.",
-      "additionalProperties" : false,
-      "properties" : {
-        "Status" : {
-          "$ref" : "#/definitions/UpdateStatus"
-        },
-        "CreatedAt" : {
-          "$ref" : "#/definitions/UpdateCreatedAt"
-        },
-        "Error" : {
-          "$ref" : "#/definitions/UpdateError"
-        },
-        "WorkerReplacementStrategy" : {
-          "$ref" : "#/definitions/WorkerReplacementStrategy"
-        }
-      }
-    },
-    "ErrorCode" : {
-      "type" : "string",
-      "description" : "The error code associated with an error."
-    },
-    "ErrorMessage" : {
-      "type" : "string",
-      "description" : "Error message describing a failed operation.",
-      "minLength" : 1,
-      "maxLength" : 1024,
-      "pattern" : "^.+$"
+      },
+      "required" : [ "Enabled", "LogLevel" ]
     },
     "S3ObjectVersion" : {
       "type" : "string",
@@ -336,9 +216,51 @@
       "description" : "The webserver VPC endpoint service name, applicable if private webserver access mode selected.",
       "maxLength" : 1224
     },
+    "IdentityCenterStartUrl" : {
+      "type" : "string",
+      "description" : "The AWS IAM Identity Center (IdC) access portal start URL.",
+      "minLength" : 1,
+      "maxLength" : 512,
+      "pattern" : "^https://.+$"
+    },
+    "IdentityCenterIdentityStoreId" : {
+      "type" : "string",
+      "description" : "The ID of the AWS IAM Identity Center (IdC) identity store, either in the form d-xxxxxxxxxx or as a UUID.",
+      "minLength" : 1,
+      "maxLength" : 36,
+      "pattern" : "^(d-[0-9a-f]{10}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$"
+    },
+    "IdentityCenterConfiguration" : {
+      "type" : "object",
+      "description" : "The AWS IAM Identity Center (IdC) configuration for the environment.",
+      "additionalProperties" : false,
+      "properties" : {
+        "StartUrl" : {
+          "$ref" : "#/definitions/IdentityCenterStartUrl"
+        },
+        "IdentityStoreId" : {
+          "$ref" : "#/definitions/IdentityCenterIdentityStoreId"
+        }
+      },
+      "required" : [ "StartUrl", "IdentityStoreId" ]
+    },
+    "TeamConfig" : {
+      "type" : "object",
+      "description" : "The configuration of a single team in a multi-team environment.",
+      "additionalProperties" : false,
+      "properties" : {
+        "SourceBucketArn" : {
+          "$ref" : "#/definitions/S3BucketArn"
+        },
+        "DagS3Path" : {
+          "$ref" : "#/definitions/RelativePath"
+        }
+      },
+      "required" : [ "SourceBucketArn", "DagS3Path" ]
+    },
     "WorkerReplacementStrategy" : {
       "type" : "string",
-      "description" : "The worker replacement strategy to use when updating the environment. Valid values: `FORCED`, `GRACEFUL`. FORCED means Apache Airflow workers will be stopped and replaced without waiting for tasks to complete before an update. GRACEFUL means Apache Airflow workers will be able to complete running tasks for up to 12 hours during an update before being stopped and replaced.",
+      "description" : "The worker replacement strategy to use when updating the environment. Valid values: `FORCED`, `GRACEFUL`. FORCED means Apache Airflow workers will be stopped and replaced without waiting for tasks to complete before an update. GRACEFUL means Apache Airflow workers will be able to complete running tasks for up to 12 hours during an update before being stopped and replaced. An update that changes only the Tags of the environment does not call UpdateEnvironment. Changing this property, like any other property of the environment, does.",
       "enum" : [ "FORCED", "GRACEFUL" ]
     }
   },
@@ -437,10 +359,25 @@
     },
     "WorkerReplacementStrategy" : {
       "$ref" : "#/definitions/WorkerReplacementStrategy"
+    },
+    "IdentityCenterConfiguration" : {
+      "$ref" : "#/definitions/IdentityCenterConfiguration"
+    },
+    "Teams" : {
+      "type" : "object",
+      "description" : "A map of team names to their configuration, for multi-team environments (1 to 20 teams). Team names must be 3 to 50 characters, alphanumeric with hyphens and underscores.",
+      "minProperties" : 1,
+      "maxProperties" : 20,
+      "patternProperties" : {
+        "^[a-zA-Z0-9][a-zA-Z0-9_-]{2,49}$" : {
+          "$ref" : "#/definitions/TeamConfig"
+        }
+      },
+      "additionalProperties" : false
     }
   },
   "additionalProperties" : false,
-  "required" : [ "Name" ],
+  "required" : [ "Name", "DagS3Path", "SourceBucketArn", "NetworkConfiguration", "ExecutionRoleArn" ],
   "createOnlyProperties" : [ "/properties/Name", "/properties/KmsKey", "/properties/NetworkConfiguration/SubnetIds", "/properties/EndpointManagement" ],
   "readOnlyProperties" : [ "/properties/Arn", "/properties/CeleryExecutorQueue", "/properties/DatabaseVpcEndpointService", "/properties/WebserverVpcEndpointService", "/properties/WebserverUrl", "/properties/LoggingConfiguration/DagProcessingLogs/CloudWatchLogGroupArn", "/properties/LoggingConfiguration/SchedulerLogs/CloudWatchLogGroupArn", "/properties/LoggingConfiguration/WebserverLogs/CloudWatchLogGroupArn", "/properties/LoggingConfiguration/WorkerLogs/CloudWatchLogGroupArn", "/properties/LoggingConfiguration/TaskLogs/CloudWatchLogGroupArn" ],
   "writeOnlyProperties" : [ "/properties/WorkerReplacementStrategy" ],

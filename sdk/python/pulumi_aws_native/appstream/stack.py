@@ -39,7 +39,8 @@ class StackArgs:
                  storage_connectors: pulumi.Input[Optional[Sequence[pulumi.Input['StackStorageConnectorArgs']]]] = None,
                  streaming_experience_settings: pulumi.Input[Optional['StackStreamingExperienceSettingsArgs']] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input['_root_inputs.TagArgs']]]] = None,
-                 user_settings: pulumi.Input[Optional[Sequence[pulumi.Input['StackUserSettingArgs']]]] = None):
+                 user_settings: pulumi.Input[Optional[Sequence[pulumi.Input['StackUserSettingArgs']]]] = None,
+                 web_authn_redirection: pulumi.Input[Optional['StackWebAuthnRedirectionArgs']] = None):
         """
         The set of arguments for constructing a Stack resource.
 
@@ -60,6 +61,7 @@ class StackArgs:
         :param pulumi.Input['StackStreamingExperienceSettingsArgs'] streaming_experience_settings: The streaming protocol that you want your stack to prefer. This can be UDP or TCP. Currently, UDP is only supported in the Windows native client.
         :param pulumi.Input[Sequence[pulumi.Input['_root_inputs.TagArgs']]] tags: An array of key-value pairs.
         :param pulumi.Input[Sequence[pulumi.Input['StackUserSettingArgs']]] user_settings: The actions that are enabled or disabled for users during their streaming sessions. By default, these actions are enabled.
+        :param pulumi.Input['StackWebAuthnRedirectionArgs'] web_authn_redirection: The WebAuthn redirection settings for the stack. With WebAuthn redirection, your users can complete passkey and security-key authentication from a streaming session by using an authenticator attached to their local device.
         """
         if access_endpoints is not None:
             pulumi.set(__self__, "access_endpoints", access_endpoints)
@@ -95,6 +97,8 @@ class StackArgs:
             pulumi.set(__self__, "tags", tags)
         if user_settings is not None:
             pulumi.set(__self__, "user_settings", user_settings)
+        if web_authn_redirection is not None:
+            pulumi.set(__self__, "web_authn_redirection", web_authn_redirection)
 
     @_builtins.property
     @pulumi.getter(name="accessEndpoints")
@@ -300,6 +304,18 @@ class StackArgs:
     def user_settings(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['StackUserSettingArgs']]]]):
         pulumi.set(self, "user_settings", value)
 
+    @_builtins.property
+    @pulumi.getter(name="webAuthnRedirection")
+    def web_authn_redirection(self) -> pulumi.Input[Optional['StackWebAuthnRedirectionArgs']]:
+        """
+        The WebAuthn redirection settings for the stack. With WebAuthn redirection, your users can complete passkey and security-key authentication from a streaming session by using an authenticator attached to their local device.
+        """
+        return pulumi.get(self, "web_authn_redirection")
+
+    @web_authn_redirection.setter
+    def web_authn_redirection(self, value: pulumi.Input[Optional['StackWebAuthnRedirectionArgs']]):
+        pulumi.set(self, "web_authn_redirection", value)
+
 
 @pulumi.type_token("aws-native:appstream:Stack")
 class Stack(pulumi.CustomResource):
@@ -324,6 +340,7 @@ class Stack(pulumi.CustomResource):
                  streaming_experience_settings: pulumi.Input[Optional[Union['StackStreamingExperienceSettingsArgs', 'StackStreamingExperienceSettingsArgsDict', 'outputs.StackStreamingExperienceSettings']]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]]] = None,
                  user_settings: pulumi.Input[Optional[Sequence[pulumi.Input[Union['StackUserSettingArgs', 'StackUserSettingArgsDict', 'outputs.StackUserSetting']]]]] = None,
+                 web_authn_redirection: pulumi.Input[Optional[Union['StackWebAuthnRedirectionArgs', 'StackWebAuthnRedirectionArgsDict', 'outputs.StackWebAuthnRedirection']]] = None,
                  __props__=None):
         """
         Resource Type definition for AWS::AppStream::Stack
@@ -347,6 +364,7 @@ class Stack(pulumi.CustomResource):
         :param pulumi.Input[Union['StackStreamingExperienceSettingsArgs', 'StackStreamingExperienceSettingsArgsDict', 'outputs.StackStreamingExperienceSettings']] streaming_experience_settings: The streaming protocol that you want your stack to prefer. This can be UDP or TCP. Currently, UDP is only supported in the Windows native client.
         :param pulumi.Input[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]] tags: An array of key-value pairs.
         :param pulumi.Input[Sequence[pulumi.Input[Union['StackUserSettingArgs', 'StackUserSettingArgsDict', 'outputs.StackUserSetting']]]] user_settings: The actions that are enabled or disabled for users during their streaming sessions. By default, these actions are enabled.
+        :param pulumi.Input[Union['StackWebAuthnRedirectionArgs', 'StackWebAuthnRedirectionArgsDict', 'outputs.StackWebAuthnRedirection']] web_authn_redirection: The WebAuthn redirection settings for the stack. With WebAuthn redirection, your users can complete passkey and security-key authentication from a streaming session by using an authenticator attached to their local device.
         """
         ...
     @overload
@@ -389,6 +407,7 @@ class Stack(pulumi.CustomResource):
                  streaming_experience_settings: pulumi.Input[Optional[Union['StackStreamingExperienceSettingsArgs', 'StackStreamingExperienceSettingsArgsDict', 'outputs.StackStreamingExperienceSettings']]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]]] = None,
                  user_settings: pulumi.Input[Optional[Sequence[pulumi.Input[Union['StackUserSettingArgs', 'StackUserSettingArgsDict', 'outputs.StackUserSetting']]]]] = None,
+                 web_authn_redirection: pulumi.Input[Optional[Union['StackWebAuthnRedirectionArgs', 'StackWebAuthnRedirectionArgsDict', 'outputs.StackWebAuthnRedirection']]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -415,6 +434,7 @@ class Stack(pulumi.CustomResource):
             __props__.__dict__["streaming_experience_settings"] = streaming_experience_settings
             __props__.__dict__["tags"] = tags
             __props__.__dict__["user_settings"] = user_settings
+            __props__.__dict__["web_authn_redirection"] = web_authn_redirection
         replace_on_changes = pulumi.ResourceOptions(replace_on_changes=["name"])
         opts = pulumi.ResourceOptions.merge(opts, replace_on_changes)
         super(Stack, __self__).__init__(
@@ -456,6 +476,7 @@ class Stack(pulumi.CustomResource):
         __props__.__dict__["streaming_experience_settings"] = None
         __props__.__dict__["tags"] = None
         __props__.__dict__["user_settings"] = None
+        __props__.__dict__["web_authn_redirection"] = None
         return Stack(resource_name, opts=opts, __props__=__props__)
 
     @staticmethod
@@ -599,4 +620,12 @@ class Stack(pulumi.CustomResource):
         The actions that are enabled or disabled for users during their streaming sessions. By default, these actions are enabled.
         """
         return pulumi.get(self, "user_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="webAuthnRedirection")
+    def web_authn_redirection(self) -> pulumi.Output[Optional['outputs.StackWebAuthnRedirection']]:
+        """
+        The WebAuthn redirection settings for the stack. With WebAuthn redirection, your users can complete passkey and security-key authentication from a streaming session by using an authenticator attached to their local device.
+        """
+        return pulumi.get(self, "web_authn_redirection")
 

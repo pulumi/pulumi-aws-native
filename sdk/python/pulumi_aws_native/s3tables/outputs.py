@@ -31,6 +31,7 @@ __all__ = [
     'TableBucketPolicyResourcePolicy',
     'TableBucketReplicationConfiguration',
     'TableBucketReplicationDestination',
+    'TableBucketReplicationMetrics',
     'TableBucketReplicationRule',
     'TableBucketStorageClassConfiguration',
     'TableBucketTargetObjectKeyFormat',
@@ -669,13 +670,17 @@ class TableBucketReplicationDestination(dict):
         return super().get(key, default)
 
     def __init__(__self__, *,
-                 destination_table_bucket_arn: _builtins.str):
+                 destination_table_bucket_arn: _builtins.str,
+                 metrics: Optional['outputs.TableBucketReplicationMetrics'] = None):
         """
         A replication destination
 
         :param _builtins.str destination_table_bucket_arn: The ARN of the destination table bucket
+        :param 'TableBucketReplicationMetrics' metrics: The replication metrics configuration for the destination. If you don't specify Metrics, Amazon S3 Tables doesn't publish replication metrics for the destination.
         """
         pulumi.set(__self__, "destination_table_bucket_arn", destination_table_bucket_arn)
+        if metrics is not None:
+            pulumi.set(__self__, "metrics", metrics)
 
     @_builtins.property
     @pulumi.getter(name="destinationTableBucketArn")
@@ -684,6 +689,37 @@ class TableBucketReplicationDestination(dict):
         The ARN of the destination table bucket
         """
         return pulumi.get(self, "destination_table_bucket_arn")
+
+    @_builtins.property
+    @pulumi.getter
+    def metrics(self) -> Optional['outputs.TableBucketReplicationMetrics']:
+        """
+        The replication metrics configuration for the destination. If you don't specify Metrics, Amazon S3 Tables doesn't publish replication metrics for the destination.
+        """
+        return pulumi.get(self, "metrics")
+
+
+@pulumi.output_type
+class TableBucketReplicationMetrics(dict):
+    """
+    Specifies the replication metrics configuration for a destination.
+    """
+    def __init__(__self__, *,
+                 status: 'TableBucketReplicationMetricsStatus'):
+        """
+        Specifies the replication metrics configuration for a destination.
+
+        :param 'TableBucketReplicationMetricsStatus' status: The status of the replication metrics configuration.
+        """
+        pulumi.set(__self__, "status", status)
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> 'TableBucketReplicationMetricsStatus':
+        """
+        The status of the replication metrics configuration.
+        """
+        return pulumi.get(self, "status")
 
 
 @pulumi.output_type

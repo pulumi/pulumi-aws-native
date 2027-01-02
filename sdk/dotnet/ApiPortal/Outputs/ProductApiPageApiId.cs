@@ -11,11 +11,14 @@ namespace Pulumi.AwsNative.ApiPortal.Outputs
 {
 
     /// <summary>
-    /// The route (Path + Method) on the source-service resource, resolved from the Managed API's signature. One ResourceArn covers API Gateway, ALB, and CloudFront.
+    /// Identifies the API an API page documents.
     /// </summary>
     [OutputType]
     public sealed class ProductApiPageApiId
     {
+        /// <summary>
+        /// The resource, method, and path that identify the API.
+        /// </summary>
         public readonly Outputs.ProductApiPageIdentifierParts IdentifierParts;
 
         [OutputConstructor]

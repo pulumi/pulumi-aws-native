@@ -43,6 +43,10 @@ export interface GetFunctionResult {
      * The type of the function. Determines which configuration object is used.
      */
     readonly functionType?: enums.mediatailor.FunctionType;
+    /**
+     * The configuration for an HLS_TAG_PROCESSOR function. Required when FunctionType is HLS_TAG_PROCESSOR.
+     */
+    readonly hlsTagProcessorConfiguration?: outputs.mediatailor.FunctionHlsTagProcessorConfiguration;
     readonly httpRequestConfiguration?: outputs.mediatailor.FunctionHttpRequestConfiguration;
     readonly sequentialExecutorConfiguration?: outputs.mediatailor.FunctionSequentialExecutorConfiguration;
     /**

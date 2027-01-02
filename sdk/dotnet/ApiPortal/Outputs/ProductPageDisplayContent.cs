@@ -11,17 +11,17 @@ namespace Pulumi.AwsNative.ApiPortal.Outputs
 {
 
     /// <summary>
-    /// The displayed content of the product page.
+    /// The content of a product page.
     /// </summary>
     [OutputType]
     public sealed class ProductPageDisplayContent
     {
         /// <summary>
-        /// Markdown-formatted body of the product page.
+        /// The Markdown body of the page, from 1 to 32,768 characters.
         /// </summary>
         public readonly string Body;
         /// <summary>
-        /// The title of the product page.
+        /// The page title, from 1 to 255 characters.
         /// </summary>
         public readonly string Title;
 

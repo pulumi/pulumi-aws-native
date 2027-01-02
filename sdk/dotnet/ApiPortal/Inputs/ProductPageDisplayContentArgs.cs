@@ -11,18 +11,18 @@ namespace Pulumi.AwsNative.ApiPortal.Inputs
 {
 
     /// <summary>
-    /// The displayed content of the product page.
+    /// The content of a product page.
     /// </summary>
     public sealed class ProductPageDisplayContentArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Markdown-formatted body of the product page.
+        /// The Markdown body of the page, from 1 to 32,768 characters.
         /// </summary>
         [Input("body", required: true)]
         public Input<string> Body { get; set; } = null!;
 
         /// <summary>
-        /// The title of the product page.
+        /// The page title, from 1 to 255 characters.
         /// </summary>
         [Input("title", required: true)]
         public Input<string> Title { get; set; } = null!;

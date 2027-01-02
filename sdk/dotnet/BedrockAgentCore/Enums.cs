@@ -985,6 +985,36 @@ namespace Pulumi.AwsNative.BedrockAgentCore
     }
 
     /// <summary>
+    /// The protocol type for the gateway target.
+    /// </summary>
+    [EnumType]
+    public readonly struct GatewayProtocolType : IEquatable<GatewayProtocolType>
+    {
+        private readonly string _value;
+
+        private GatewayProtocolType(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static GatewayProtocolType Mcp { get; } = new GatewayProtocolType("MCP");
+
+        public static bool operator ==(GatewayProtocolType left, GatewayProtocolType right) => left.Equals(right);
+        public static bool operator !=(GatewayProtocolType left, GatewayProtocolType right) => !left.Equals(right);
+
+        public static explicit operator string(GatewayProtocolType value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is GatewayProtocolType other && Equals(other);
+        public bool Equals(GatewayProtocolType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
     /// Time period for rate limiting
     /// </summary>
     [EnumType]
@@ -2806,6 +2836,36 @@ namespace Pulumi.AwsNative.BedrockAgentCore
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override bool Equals(object? obj) => obj is OAuth2CredentialProviderOauth2ProviderConfigOutputClientAuthenticationMethod other && Equals(other);
         public bool Equals(OAuth2CredentialProviderOauth2ProviderConfigOutputClientAuthenticationMethod other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The client authentication method to use during the on-behalf-of token exchange. NO_CLIENT omits the clientId and clientSecret during the on-behalf-of token exchange with the identity provider.
+    /// </summary>
+    [EnumType]
+    public readonly struct OAuth2CredentialProviderOnBehalfOfAuthenticationConfigClientAuthenticationMethod : IEquatable<OAuth2CredentialProviderOnBehalfOfAuthenticationConfigClientAuthenticationMethod>
+    {
+        private readonly string _value;
+
+        private OAuth2CredentialProviderOnBehalfOfAuthenticationConfigClientAuthenticationMethod(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static OAuth2CredentialProviderOnBehalfOfAuthenticationConfigClientAuthenticationMethod NoClient { get; } = new OAuth2CredentialProviderOnBehalfOfAuthenticationConfigClientAuthenticationMethod("NO_CLIENT");
+
+        public static bool operator ==(OAuth2CredentialProviderOnBehalfOfAuthenticationConfigClientAuthenticationMethod left, OAuth2CredentialProviderOnBehalfOfAuthenticationConfigClientAuthenticationMethod right) => left.Equals(right);
+        public static bool operator !=(OAuth2CredentialProviderOnBehalfOfAuthenticationConfigClientAuthenticationMethod left, OAuth2CredentialProviderOnBehalfOfAuthenticationConfigClientAuthenticationMethod right) => !left.Equals(right);
+
+        public static explicit operator string(OAuth2CredentialProviderOnBehalfOfAuthenticationConfigClientAuthenticationMethod value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is OAuth2CredentialProviderOnBehalfOfAuthenticationConfigClientAuthenticationMethod other && Equals(other);
+        public bool Equals(OAuth2CredentialProviderOnBehalfOfAuthenticationConfigClientAuthenticationMethod other) => string.Equals(_value, other._value, StringComparison.Ordinal);
 
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override int GetHashCode() => _value?.GetHashCode() ?? 0;

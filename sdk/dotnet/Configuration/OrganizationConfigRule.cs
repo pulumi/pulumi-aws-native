@@ -51,6 +51,12 @@ namespace Pulumi.AwsNative.Configuration
         [Output("organizationManagedRuleMetadata")]
         public Output<Outputs.OrganizationConfigRuleOrganizationManagedRuleMetadata?> OrganizationManagedRuleMetadata { get; private set; } = null!;
 
+        /// <summary>
+        /// The tags for the organization config rule.
+        /// </summary>
+        [Output("tags")]
+        public Output<ImmutableArray<Pulumi.AwsNative.Outputs.Tag>> Tags { get; private set; } = null!;
+
 
         /// <summary>
         /// Create a OrganizationConfigRule resource with the given unique name, arguments, and options.
@@ -135,6 +141,18 @@ namespace Pulumi.AwsNative.Configuration
         /// </summary>
         [Input("organizationManagedRuleMetadata")]
         public Input<Inputs.OrganizationConfigRuleOrganizationManagedRuleMetadataArgs>? OrganizationManagedRuleMetadata { get; set; }
+
+        [Input("tags")]
+        private InputList<Pulumi.AwsNative.Inputs.TagArgs>? _tags;
+
+        /// <summary>
+        /// The tags for the organization config rule.
+        /// </summary>
+        public InputList<Pulumi.AwsNative.Inputs.TagArgs> Tags
+        {
+            get => _tags ?? (_tags = new InputList<Pulumi.AwsNative.Inputs.TagArgs>());
+            set => _tags = value;
+        }
 
         public OrganizationConfigRuleArgs()
         {

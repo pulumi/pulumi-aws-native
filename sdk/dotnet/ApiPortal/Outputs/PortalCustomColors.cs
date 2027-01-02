@@ -11,16 +11,34 @@ namespace Pulumi.AwsNative.ApiPortal.Outputs
 {
 
     /// <summary>
-    /// Represents custom colors for a published portal.
+    /// The colors of a portal. Each value is a color string of up to 16 characters.
     /// </summary>
     [OutputType]
     public sealed class PortalCustomColors
     {
+        /// <summary>
+        /// The color of links, buttons, and other highlighted elements.
+        /// </summary>
         public readonly string AccentColor;
+        /// <summary>
+        /// The page background color.
+        /// </summary>
         public readonly string BackgroundColor;
+        /// <summary>
+        /// The color of error and validation messages.
+        /// </summary>
         public readonly string ErrorValidationColor;
+        /// <summary>
+        /// The header color.
+        /// </summary>
         public readonly string HeaderColor;
+        /// <summary>
+        /// The navigation pane color.
+        /// </summary>
         public readonly string NavigationColor;
+        /// <summary>
+        /// The text color.
+        /// </summary>
         public readonly string TextColor;
 
         [OutputConstructor]

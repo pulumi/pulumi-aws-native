@@ -47,17 +47,20 @@ export class ManagedApi extends pulumi.CustomResource {
         return obj['__pulumiType'] === ManagedApi.__pulumiType;
     }
 
+    /**
+     * The attributes that identify the API.
+     */
     declare public readonly apiSignature: pulumi.Output<outputs.apiportal.ManagedApiApiSignature>;
     /**
-     * The timestamp when the managed API was created.
+     * When the resource was created.
      */
     declare public /*out*/ readonly createdAt: pulumi.Output<string>;
     /**
-     * The ARN of the managed API.
+     * The ARN of the Managed API.
      */
     declare public /*out*/ readonly managedApiArn: pulumi.Output<string>;
     /**
-     * The managed API identifier.
+     * The identifier of the Managed API.
      */
     declare public /*out*/ readonly managedApiId: pulumi.Output<string>;
     /**
@@ -65,7 +68,7 @@ export class ManagedApi extends pulumi.CustomResource {
      */
     declare public readonly tags: pulumi.Output<outputs.Tag[] | undefined>;
     /**
-     * The timestamp when the managed API was last modified.
+     * When the resource was last updated.
      */
     declare public /*out*/ readonly updatedAt: pulumi.Output<string>;
 
@@ -108,6 +111,9 @@ export class ManagedApi extends pulumi.CustomResource {
  * The set of arguments for constructing a ManagedApi resource.
  */
 export interface ManagedApiArgs {
+    /**
+     * The attributes that identify the API.
+     */
     apiSignature: pulumi.Input<inputs.apiportal.ManagedApiApiSignatureArgs>;
     /**
      * The tags associated with the managed API.

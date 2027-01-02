@@ -35,7 +35,7 @@ type LookupTermsResult struct {
 	// A map of URLs to languages. For each localized language that will view the requested `TermsName` , assign a URL. A selection of `cognito:default` displays for all languages that don't have a language-specific URL.
 	//
 	// For example, `"cognito:default": "https://terms.example.com", "cognito:spanish": "https://terms.example.com/es"` .
-	Links map[string]string `pulumi:"links"`
+	Links *TermsLinksType `pulumi:"links"`
 	// The ID of the terms documents.
 	TermsId *string `pulumi:"termsId"`
 	// The type and friendly name of the terms documents.
@@ -82,8 +82,8 @@ func (o LookupTermsResultOutput) Enforcement() TermsEnforcementTypePtrOutput {
 // A map of URLs to languages. For each localized language that will view the requested `TermsName` , assign a URL. A selection of `cognito:default` displays for all languages that don't have a language-specific URL.
 //
 // For example, `"cognito:default": "https://terms.example.com", "cognito:spanish": "https://terms.example.com/es"` .
-func (o LookupTermsResultOutput) Links() pulumi.StringMapOutput {
-	return o.ApplyT(func(v LookupTermsResult) map[string]string { return v.Links }).(pulumi.StringMapOutput)
+func (o LookupTermsResultOutput) Links() TermsLinksTypePtrOutput {
+	return o.ApplyT(func(v LookupTermsResult) *TermsLinksType { return v.Links }).(TermsLinksTypePtrOutput)
 }
 
 // The ID of the terms documents.

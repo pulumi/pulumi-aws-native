@@ -47,6 +47,8 @@ type LookupServiceResult struct {
 	IdleTimeoutSeconds *int    `pulumi:"idleTimeoutSeconds"`
 	// The date and time that the service was last updated, specified in ISO-8601 format.
 	LastUpdatedAt *string `pulumi:"lastUpdatedAt"`
+	// The maximum amount of time, in seconds, that a request to the service can take, including a streamed response, before VPC Lattice ends it. Applies to HTTP and HTTPS listeners. Removing this property doesn't reset the value.
+	MaxRequestDurationSeconds *int `pulumi:"maxRequestDurationSeconds"`
 	// The status of the service.
 	Status *ServiceStatus `pulumi:"status"`
 	// The tags for the service.
@@ -121,6 +123,11 @@ func (o LookupServiceResultOutput) IdleTimeoutSeconds() pulumi.IntPtrOutput {
 // The date and time that the service was last updated, specified in ISO-8601 format.
 func (o LookupServiceResultOutput) LastUpdatedAt() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupServiceResult) *string { return v.LastUpdatedAt }).(pulumi.StringPtrOutput)
+}
+
+// The maximum amount of time, in seconds, that a request to the service can take, including a streamed response, before VPC Lattice ends it. Applies to HTTP and HTTPS listeners. Removing this property doesn't reset the value.
+func (o LookupServiceResultOutput) MaxRequestDurationSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v LookupServiceResult) *int { return v.MaxRequestDurationSeconds }).(pulumi.IntPtrOutput)
 }
 
 // The status of the service.

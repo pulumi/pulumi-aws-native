@@ -119,6 +119,14 @@
     "TargetControlPort" : {
       "type" : "integer",
       "description" : "The port that the target control agent uses to communicate the available capacity of targets to the load balancer."
+    },
+    "QuicCidEncryptionEnabled" : {
+      "type" : "boolean",
+      "description" : "Indicates whether QUIC CID encryption is enabled for the target group. Applies to QUIC and TCP_QUIC target groups only. Set at target group creation and can't be changed afterward."
+    },
+    "QuicCidEncryption" : {
+      "$ref" : "#/definitions/QuicCidEncryption",
+      "description" : "The QUIC CID encryption state for the target group. Present only when encryption is enabled."
     }
   },
   "definitions" : {
@@ -187,11 +195,26 @@
         }
       },
       "required" : [ "Value", "Key" ]
+    },
+    "QuicCidEncryption" : {
+      "type" : "object",
+      "additionalProperties" : false,
+      "properties" : {
+        "SecretArn" : {
+          "type" : "string",
+          "description" : "The ARN of the ELB-managed Secrets Manager secret that holds the QUIC CID encryption key."
+        },
+        "SecretStatus" : {
+          "type" : "string",
+          "description" : "The status of the ELB-managed secret. The possible values are active and impaired."
+        }
+      }
     }
   },
-  "createOnlyProperties" : [ "/properties/TargetType", "/properties/ProtocolVersion", "/properties/Port", "/properties/Name", "/properties/VpcId", "/properties/Protocol", "/properties/IpAddressType" ],
+  "createOnlyProperties" : [ "/properties/TargetType", "/properties/ProtocolVersion", "/properties/Port", "/properties/Name", "/properties/VpcId", "/properties/Protocol", "/properties/IpAddressType", "/properties/QuicCidEncryptionEnabled" ],
   "primaryIdentifier" : [ "/properties/TargetGroupArn" ],
-  "readOnlyProperties" : [ "/properties/LoadBalancerArns", "/properties/TargetGroupArn", "/properties/TargetGroupName", "/properties/TargetGroupFullName" ],
+  "readOnlyProperties" : [ "/properties/LoadBalancerArns", "/properties/TargetGroupArn", "/properties/TargetGroupName", "/properties/TargetGroupFullName", "/properties/QuicCidEncryption/SecretArn", "/properties/QuicCidEncryption/SecretStatus" ],
+  "writeOnlyProperties" : [ "/properties/QuicCidEncryptionEnabled" ],
   "tagging" : {
     "taggable" : true,
     "tagOnCreate" : true,
@@ -202,7 +225,7 @@
   },
   "handlers" : {
     "create" : {
-      "permissions" : [ "elasticloadbalancing:CreateTargetGroup", "elasticloadbalancing:DescribeTargetGroups", "elasticloadbalancing:RegisterTargets", "elasticloadbalancing:ModifyTargetGroupAttributes", "elasticloadbalancing:DescribeTargetHealth", "elasticloadbalancing:AddTags", "ec2:DescribeVpcs" ]
+      "permissions" : [ "elasticloadbalancing:CreateTargetGroup", "elasticloadbalancing:DescribeTargetGroups", "elasticloadbalancing:RegisterTargets", "elasticloadbalancing:ModifyTargetGroupAttributes", "elasticloadbalancing:DescribeTargetHealth", "elasticloadbalancing:AddTags", "ec2:DescribeVpcs", "secretsmanager:CreateSecret" ]
     },
     "delete" : {
       "permissions" : [ "elasticloadbalancing:DeleteTargetGroup", "elasticloadbalancing:DescribeTargetGroups" ]

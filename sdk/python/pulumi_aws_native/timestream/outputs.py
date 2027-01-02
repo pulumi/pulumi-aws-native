@@ -21,8 +21,11 @@ __all__ = [
     'InfluxDbBackupLogDeliveryConfiguration',
     'InfluxDbBackupMaintenanceSchedule',
     'InfluxDbBackupS3Configuration',
+    'InfluxDbClusterDeploymentConfiguration',
+    'InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfiguration',
     'InfluxDbClusterMaintenanceSchedule',
     'InfluxDbClusterMemberModeCount',
+    'InfluxDbClusterNodeGroup',
     'InfluxDbInstanceMaintenanceSchedule',
     'LogDeliveryConfigurationProperties',
     'LogDeliveryConfigurationPropertiesS3ConfigurationProperties',
@@ -252,6 +255,76 @@ class InfluxDbBackupS3Configuration(dict):
 
 
 @pulumi.output_type
+class InfluxDbClusterDeploymentConfiguration(dict):
+    """
+    The deployment topology for the InfluxDB cluster.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "influxDBv3Enterprise":
+            suggest = "influx_d_bv3_enterprise"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in InfluxDbClusterDeploymentConfiguration. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        InfluxDbClusterDeploymentConfiguration.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        InfluxDbClusterDeploymentConfiguration.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 influx_d_bv3_enterprise: 'outputs.InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfiguration'):
+        """
+        The deployment topology for the InfluxDB cluster.
+        """
+        pulumi.set(__self__, "influx_d_bv3_enterprise", influx_d_bv3_enterprise)
+
+    @_builtins.property
+    @pulumi.getter(name="influxDBv3Enterprise")
+    def influx_d_bv3_enterprise(self) -> 'outputs.InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfiguration':
+        return pulumi.get(self, "influx_d_bv3_enterprise")
+
+
+@pulumi.output_type
+class InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfiguration(dict):
+    """
+    The node-group topology for an InfluxDB V3 Enterprise cluster.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "nodeGroups":
+            suggest = "node_groups"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfiguration. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfiguration.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfiguration.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 node_groups: Sequence['outputs.InfluxDbClusterNodeGroup']):
+        """
+        The node-group topology for an InfluxDB V3 Enterprise cluster.
+        """
+        pulumi.set(__self__, "node_groups", node_groups)
+
+    @_builtins.property
+    @pulumi.getter(name="nodeGroups")
+    def node_groups(self) -> Sequence['outputs.InfluxDbClusterNodeGroup']:
+        return pulumi.get(self, "node_groups")
+
+
+@pulumi.output_type
 class InfluxDbClusterMaintenanceSchedule(dict):
     """
     The maintenance schedule for the InfluxDB cluster.
@@ -309,12 +382,12 @@ class InfluxDbClusterMemberModeCount(dict):
     """
     def __init__(__self__, *,
                  count: _builtins.int,
-                 mode: 'InfluxDbClusterMemberModeCountMode'):
+                 mode: 'InfluxDbClusterInstanceMode'):
         """
         The number of DB cluster members reporting one instance mode.
 
         :param _builtins.int count: The number of DB cluster members reporting this instance mode.
-        :param 'InfluxDbClusterMemberModeCountMode' mode: The instance mode reported by DB cluster members.
+        :param 'InfluxDbClusterInstanceMode' mode: The instance mode reported by DB cluster members.
         """
         pulumi.set(__self__, "count", count)
         pulumi.set(__self__, "mode", mode)
@@ -329,11 +402,75 @@ class InfluxDbClusterMemberModeCount(dict):
 
     @_builtins.property
     @pulumi.getter
-    def mode(self) -> 'InfluxDbClusterMemberModeCountMode':
+    def mode(self) -> 'InfluxDbClusterInstanceMode':
         """
         The instance mode reported by DB cluster members.
         """
         return pulumi.get(self, "mode")
+
+
+@pulumi.output_type
+class InfluxDbClusterNodeGroup(dict):
+    """
+    A group of InfluxDB nodes with the same modes and instance type.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "instanceModes":
+            suggest = "instance_modes"
+        elif key == "instanceType":
+            suggest = "instance_type"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in InfluxDbClusterNodeGroup. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        InfluxDbClusterNodeGroup.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        InfluxDbClusterNodeGroup.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 count: _builtins.int,
+                 instance_modes: Sequence['InfluxDbClusterInstanceMode'],
+                 instance_type: 'InfluxDbClusterNodeGroupInstanceType'):
+        """
+        A group of InfluxDB nodes with the same modes and instance type.
+
+        :param _builtins.int count: The number of nodes in this group.
+        :param Sequence['InfluxDbClusterInstanceMode'] instance_modes: The modes performed by nodes in this group.
+        :param 'InfluxDbClusterNodeGroupInstanceType' instance_type: The compute instance type used by nodes in this group.
+        """
+        pulumi.set(__self__, "count", count)
+        pulumi.set(__self__, "instance_modes", instance_modes)
+        pulumi.set(__self__, "instance_type", instance_type)
+
+    @_builtins.property
+    @pulumi.getter
+    def count(self) -> _builtins.int:
+        """
+        The number of nodes in this group.
+        """
+        return pulumi.get(self, "count")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceModes")
+    def instance_modes(self) -> Sequence['InfluxDbClusterInstanceMode']:
+        """
+        The modes performed by nodes in this group.
+        """
+        return pulumi.get(self, "instance_modes")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceType")
+    def instance_type(self) -> 'InfluxDbClusterNodeGroupInstanceType':
+        """
+        The compute instance type used by nodes in this group.
+        """
+        return pulumi.get(self, "instance_type")
 
 
 @pulumi.output_type

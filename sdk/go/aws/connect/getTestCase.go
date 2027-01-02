@@ -47,6 +47,8 @@ type LookupTestCaseResult struct {
 	Name *string `pulumi:"name"`
 	// The status of the test case.
 	Status *TestCaseStatus `pulumi:"status"`
+	// The configuration for an AI-driven synthetic customer simulation.
+	SyntheticCustomerConfiguration *TestCaseSyntheticCustomerConfiguration `pulumi:"syntheticCustomerConfiguration"`
 	// One or more tags.
 	Tags []aws.Tag `pulumi:"tags"`
 	// The identifier of the test case.
@@ -124,6 +126,13 @@ func (o LookupTestCaseResultOutput) Name() pulumi.StringPtrOutput {
 // The status of the test case.
 func (o LookupTestCaseResultOutput) Status() TestCaseStatusPtrOutput {
 	return o.ApplyT(func(v LookupTestCaseResult) *TestCaseStatus { return v.Status }).(TestCaseStatusPtrOutput)
+}
+
+// The configuration for an AI-driven synthetic customer simulation.
+func (o LookupTestCaseResultOutput) SyntheticCustomerConfiguration() TestCaseSyntheticCustomerConfigurationPtrOutput {
+	return o.ApplyT(func(v LookupTestCaseResult) *TestCaseSyntheticCustomerConfiguration {
+		return v.SyntheticCustomerConfiguration
+	}).(TestCaseSyntheticCustomerConfigurationPtrOutput)
 }
 
 // One or more tags.

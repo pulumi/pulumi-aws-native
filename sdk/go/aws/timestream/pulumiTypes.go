@@ -334,6 +334,282 @@ type InfluxDbBackupTag struct {
 	Value string `pulumi:"value"`
 }
 
+// The deployment topology for the InfluxDB cluster.
+type InfluxDbClusterDeploymentConfiguration struct {
+	InfluxDBv3Enterprise InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfiguration `pulumi:"influxDBv3Enterprise"`
+}
+
+// InfluxDbClusterDeploymentConfigurationInput is an input type that accepts InfluxDbClusterDeploymentConfigurationArgs and InfluxDbClusterDeploymentConfigurationOutput values.
+// You can construct a concrete instance of `InfluxDbClusterDeploymentConfigurationInput` via:
+//
+//	InfluxDbClusterDeploymentConfigurationArgs{...}
+type InfluxDbClusterDeploymentConfigurationInput interface {
+	pulumi.Input
+
+	ToInfluxDbClusterDeploymentConfigurationOutput() InfluxDbClusterDeploymentConfigurationOutput
+	ToInfluxDbClusterDeploymentConfigurationOutputWithContext(context.Context) InfluxDbClusterDeploymentConfigurationOutput
+}
+
+// The deployment topology for the InfluxDB cluster.
+type InfluxDbClusterDeploymentConfigurationArgs struct {
+	InfluxDBv3Enterprise InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationInput `pulumi:"influxDBv3Enterprise"`
+}
+
+func (InfluxDbClusterDeploymentConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*InfluxDbClusterDeploymentConfiguration)(nil)).Elem()
+}
+
+func (i InfluxDbClusterDeploymentConfigurationArgs) ToInfluxDbClusterDeploymentConfigurationOutput() InfluxDbClusterDeploymentConfigurationOutput {
+	return i.ToInfluxDbClusterDeploymentConfigurationOutputWithContext(context.Background())
+}
+
+func (i InfluxDbClusterDeploymentConfigurationArgs) ToInfluxDbClusterDeploymentConfigurationOutputWithContext(ctx context.Context) InfluxDbClusterDeploymentConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(InfluxDbClusterDeploymentConfigurationOutput)
+}
+
+func (i InfluxDbClusterDeploymentConfigurationArgs) ToInfluxDbClusterDeploymentConfigurationPtrOutput() InfluxDbClusterDeploymentConfigurationPtrOutput {
+	return i.ToInfluxDbClusterDeploymentConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i InfluxDbClusterDeploymentConfigurationArgs) ToInfluxDbClusterDeploymentConfigurationPtrOutputWithContext(ctx context.Context) InfluxDbClusterDeploymentConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(InfluxDbClusterDeploymentConfigurationOutput).ToInfluxDbClusterDeploymentConfigurationPtrOutputWithContext(ctx)
+}
+
+// InfluxDbClusterDeploymentConfigurationPtrInput is an input type that accepts InfluxDbClusterDeploymentConfigurationArgs, InfluxDbClusterDeploymentConfigurationPtr and InfluxDbClusterDeploymentConfigurationPtrOutput values.
+// You can construct a concrete instance of `InfluxDbClusterDeploymentConfigurationPtrInput` via:
+//
+//	        InfluxDbClusterDeploymentConfigurationArgs{...}
+//
+//	or:
+//
+//	        nil
+type InfluxDbClusterDeploymentConfigurationPtrInput interface {
+	pulumi.Input
+
+	ToInfluxDbClusterDeploymentConfigurationPtrOutput() InfluxDbClusterDeploymentConfigurationPtrOutput
+	ToInfluxDbClusterDeploymentConfigurationPtrOutputWithContext(context.Context) InfluxDbClusterDeploymentConfigurationPtrOutput
+}
+
+type influxDbClusterDeploymentConfigurationPtrType InfluxDbClusterDeploymentConfigurationArgs
+
+func InfluxDbClusterDeploymentConfigurationPtr(v *InfluxDbClusterDeploymentConfigurationArgs) InfluxDbClusterDeploymentConfigurationPtrInput {
+	return (*influxDbClusterDeploymentConfigurationPtrType)(v)
+}
+
+func (*influxDbClusterDeploymentConfigurationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**InfluxDbClusterDeploymentConfiguration)(nil)).Elem()
+}
+
+func (i *influxDbClusterDeploymentConfigurationPtrType) ToInfluxDbClusterDeploymentConfigurationPtrOutput() InfluxDbClusterDeploymentConfigurationPtrOutput {
+	return i.ToInfluxDbClusterDeploymentConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i *influxDbClusterDeploymentConfigurationPtrType) ToInfluxDbClusterDeploymentConfigurationPtrOutputWithContext(ctx context.Context) InfluxDbClusterDeploymentConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(InfluxDbClusterDeploymentConfigurationPtrOutput)
+}
+
+// The deployment topology for the InfluxDB cluster.
+type InfluxDbClusterDeploymentConfigurationOutput struct{ *pulumi.OutputState }
+
+func (InfluxDbClusterDeploymentConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*InfluxDbClusterDeploymentConfiguration)(nil)).Elem()
+}
+
+func (o InfluxDbClusterDeploymentConfigurationOutput) ToInfluxDbClusterDeploymentConfigurationOutput() InfluxDbClusterDeploymentConfigurationOutput {
+	return o
+}
+
+func (o InfluxDbClusterDeploymentConfigurationOutput) ToInfluxDbClusterDeploymentConfigurationOutputWithContext(ctx context.Context) InfluxDbClusterDeploymentConfigurationOutput {
+	return o
+}
+
+func (o InfluxDbClusterDeploymentConfigurationOutput) ToInfluxDbClusterDeploymentConfigurationPtrOutput() InfluxDbClusterDeploymentConfigurationPtrOutput {
+	return o.ToInfluxDbClusterDeploymentConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (o InfluxDbClusterDeploymentConfigurationOutput) ToInfluxDbClusterDeploymentConfigurationPtrOutputWithContext(ctx context.Context) InfluxDbClusterDeploymentConfigurationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v InfluxDbClusterDeploymentConfiguration) *InfluxDbClusterDeploymentConfiguration {
+		return &v
+	}).(InfluxDbClusterDeploymentConfigurationPtrOutput)
+}
+
+func (o InfluxDbClusterDeploymentConfigurationOutput) InfluxDBv3Enterprise() InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationOutput {
+	return o.ApplyT(func(v InfluxDbClusterDeploymentConfiguration) InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfiguration {
+		return v.InfluxDBv3Enterprise
+	}).(InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationOutput)
+}
+
+type InfluxDbClusterDeploymentConfigurationPtrOutput struct{ *pulumi.OutputState }
+
+func (InfluxDbClusterDeploymentConfigurationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**InfluxDbClusterDeploymentConfiguration)(nil)).Elem()
+}
+
+func (o InfluxDbClusterDeploymentConfigurationPtrOutput) ToInfluxDbClusterDeploymentConfigurationPtrOutput() InfluxDbClusterDeploymentConfigurationPtrOutput {
+	return o
+}
+
+func (o InfluxDbClusterDeploymentConfigurationPtrOutput) ToInfluxDbClusterDeploymentConfigurationPtrOutputWithContext(ctx context.Context) InfluxDbClusterDeploymentConfigurationPtrOutput {
+	return o
+}
+
+func (o InfluxDbClusterDeploymentConfigurationPtrOutput) Elem() InfluxDbClusterDeploymentConfigurationOutput {
+	return o.ApplyT(func(v *InfluxDbClusterDeploymentConfiguration) InfluxDbClusterDeploymentConfiguration {
+		if v != nil {
+			return *v
+		}
+		var ret InfluxDbClusterDeploymentConfiguration
+		return ret
+	}).(InfluxDbClusterDeploymentConfigurationOutput)
+}
+
+func (o InfluxDbClusterDeploymentConfigurationPtrOutput) InfluxDBv3Enterprise() InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationPtrOutput {
+	return o.ApplyT(func(v *InfluxDbClusterDeploymentConfiguration) *InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfiguration {
+		if v == nil {
+			return nil
+		}
+		return &v.InfluxDBv3Enterprise
+	}).(InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationPtrOutput)
+}
+
+// The node-group topology for an InfluxDB V3 Enterprise cluster.
+type InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfiguration struct {
+	NodeGroups []InfluxDbClusterNodeGroup `pulumi:"nodeGroups"`
+}
+
+// InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationInput is an input type that accepts InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationArgs and InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationOutput values.
+// You can construct a concrete instance of `InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationInput` via:
+//
+//	InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationArgs{...}
+type InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationInput interface {
+	pulumi.Input
+
+	ToInfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationOutput() InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationOutput
+	ToInfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationOutputWithContext(context.Context) InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationOutput
+}
+
+// The node-group topology for an InfluxDB V3 Enterprise cluster.
+type InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationArgs struct {
+	NodeGroups InfluxDbClusterNodeGroupArrayInput `pulumi:"nodeGroups"`
+}
+
+func (InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfiguration)(nil)).Elem()
+}
+
+func (i InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationArgs) ToInfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationOutput() InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationOutput {
+	return i.ToInfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationOutputWithContext(context.Background())
+}
+
+func (i InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationArgs) ToInfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationOutputWithContext(ctx context.Context) InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationOutput)
+}
+
+func (i InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationArgs) ToInfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationPtrOutput() InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationPtrOutput {
+	return i.ToInfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationArgs) ToInfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationPtrOutputWithContext(ctx context.Context) InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationOutput).ToInfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationPtrOutputWithContext(ctx)
+}
+
+// InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationPtrInput is an input type that accepts InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationArgs, InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationPtr and InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationPtrOutput values.
+// You can construct a concrete instance of `InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationPtrInput` via:
+//
+//	        InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationArgs{...}
+//
+//	or:
+//
+//	        nil
+type InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationPtrInput interface {
+	pulumi.Input
+
+	ToInfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationPtrOutput() InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationPtrOutput
+	ToInfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationPtrOutputWithContext(context.Context) InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationPtrOutput
+}
+
+type influxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationPtrType InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationArgs
+
+func InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationPtr(v *InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationArgs) InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationPtrInput {
+	return (*influxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationPtrType)(v)
+}
+
+func (*influxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfiguration)(nil)).Elem()
+}
+
+func (i *influxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationPtrType) ToInfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationPtrOutput() InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationPtrOutput {
+	return i.ToInfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i *influxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationPtrType) ToInfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationPtrOutputWithContext(ctx context.Context) InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationPtrOutput)
+}
+
+// The node-group topology for an InfluxDB V3 Enterprise cluster.
+type InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationOutput struct{ *pulumi.OutputState }
+
+func (InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfiguration)(nil)).Elem()
+}
+
+func (o InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationOutput) ToInfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationOutput() InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationOutput {
+	return o
+}
+
+func (o InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationOutput) ToInfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationOutputWithContext(ctx context.Context) InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationOutput {
+	return o
+}
+
+func (o InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationOutput) ToInfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationPtrOutput() InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationPtrOutput {
+	return o.ToInfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (o InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationOutput) ToInfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationPtrOutputWithContext(ctx context.Context) InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfiguration) *InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfiguration {
+		return &v
+	}).(InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationPtrOutput)
+}
+
+func (o InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationOutput) NodeGroups() InfluxDbClusterNodeGroupArrayOutput {
+	return o.ApplyT(func(v InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfiguration) []InfluxDbClusterNodeGroup {
+		return v.NodeGroups
+	}).(InfluxDbClusterNodeGroupArrayOutput)
+}
+
+type InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationPtrOutput struct{ *pulumi.OutputState }
+
+func (InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfiguration)(nil)).Elem()
+}
+
+func (o InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationPtrOutput) ToInfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationPtrOutput() InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationPtrOutput {
+	return o
+}
+
+func (o InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationPtrOutput) ToInfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationPtrOutputWithContext(ctx context.Context) InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationPtrOutput {
+	return o
+}
+
+func (o InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationPtrOutput) Elem() InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationOutput {
+	return o.ApplyT(func(v *InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfiguration) InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfiguration {
+		if v != nil {
+			return *v
+		}
+		var ret InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfiguration
+		return ret
+	}).(InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationOutput)
+}
+
+func (o InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationPtrOutput) NodeGroups() InfluxDbClusterNodeGroupArrayOutput {
+	return o.ApplyT(func(v *InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfiguration) []InfluxDbClusterNodeGroup {
+		if v == nil {
+			return nil
+		}
+		return v.NodeGroups
+	}).(InfluxDbClusterNodeGroupArrayOutput)
+}
+
 // The maintenance schedule for the InfluxDB cluster.
 type InfluxDbClusterMaintenanceSchedule struct {
 	// The preferred maintenance window in format ddd:HH:MM-ddd:HH:MM.
@@ -498,7 +774,7 @@ type InfluxDbClusterMemberModeCount struct {
 	// The number of DB cluster members reporting this instance mode.
 	Count int `pulumi:"count"`
 	// The instance mode reported by DB cluster members.
-	Mode InfluxDbClusterMemberModeCountMode `pulumi:"mode"`
+	Mode InfluxDbClusterInstanceMode `pulumi:"mode"`
 }
 
 // The number of DB cluster members reporting one instance mode.
@@ -522,8 +798,8 @@ func (o InfluxDbClusterMemberModeCountOutput) Count() pulumi.IntOutput {
 }
 
 // The instance mode reported by DB cluster members.
-func (o InfluxDbClusterMemberModeCountOutput) Mode() InfluxDbClusterMemberModeCountModeOutput {
-	return o.ApplyT(func(v InfluxDbClusterMemberModeCount) InfluxDbClusterMemberModeCountMode { return v.Mode }).(InfluxDbClusterMemberModeCountModeOutput)
+func (o InfluxDbClusterMemberModeCountOutput) Mode() InfluxDbClusterInstanceModeOutput {
+	return o.ApplyT(func(v InfluxDbClusterMemberModeCount) InfluxDbClusterInstanceMode { return v.Mode }).(InfluxDbClusterInstanceModeOutput)
 }
 
 type InfluxDbClusterMemberModeCountArrayOutput struct{ *pulumi.OutputState }
@@ -544,6 +820,124 @@ func (o InfluxDbClusterMemberModeCountArrayOutput) Index(i pulumi.IntInput) Infl
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) InfluxDbClusterMemberModeCount {
 		return vs[0].([]InfluxDbClusterMemberModeCount)[vs[1].(int)]
 	}).(InfluxDbClusterMemberModeCountOutput)
+}
+
+// A group of InfluxDB nodes with the same modes and instance type.
+type InfluxDbClusterNodeGroup struct {
+	// The number of nodes in this group.
+	Count int `pulumi:"count"`
+	// The modes performed by nodes in this group.
+	InstanceModes []InfluxDbClusterInstanceMode `pulumi:"instanceModes"`
+	// The compute instance type used by nodes in this group.
+	InstanceType InfluxDbClusterNodeGroupInstanceType `pulumi:"instanceType"`
+}
+
+// InfluxDbClusterNodeGroupInput is an input type that accepts InfluxDbClusterNodeGroupArgs and InfluxDbClusterNodeGroupOutput values.
+// You can construct a concrete instance of `InfluxDbClusterNodeGroupInput` via:
+//
+//	InfluxDbClusterNodeGroupArgs{...}
+type InfluxDbClusterNodeGroupInput interface {
+	pulumi.Input
+
+	ToInfluxDbClusterNodeGroupOutput() InfluxDbClusterNodeGroupOutput
+	ToInfluxDbClusterNodeGroupOutputWithContext(context.Context) InfluxDbClusterNodeGroupOutput
+}
+
+// A group of InfluxDB nodes with the same modes and instance type.
+type InfluxDbClusterNodeGroupArgs struct {
+	// The number of nodes in this group.
+	Count pulumi.IntInput `pulumi:"count"`
+	// The modes performed by nodes in this group.
+	InstanceModes InfluxDbClusterInstanceModeArrayInput `pulumi:"instanceModes"`
+	// The compute instance type used by nodes in this group.
+	InstanceType InfluxDbClusterNodeGroupInstanceTypeInput `pulumi:"instanceType"`
+}
+
+func (InfluxDbClusterNodeGroupArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*InfluxDbClusterNodeGroup)(nil)).Elem()
+}
+
+func (i InfluxDbClusterNodeGroupArgs) ToInfluxDbClusterNodeGroupOutput() InfluxDbClusterNodeGroupOutput {
+	return i.ToInfluxDbClusterNodeGroupOutputWithContext(context.Background())
+}
+
+func (i InfluxDbClusterNodeGroupArgs) ToInfluxDbClusterNodeGroupOutputWithContext(ctx context.Context) InfluxDbClusterNodeGroupOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(InfluxDbClusterNodeGroupOutput)
+}
+
+// InfluxDbClusterNodeGroupArrayInput is an input type that accepts InfluxDbClusterNodeGroupArray and InfluxDbClusterNodeGroupArrayOutput values.
+// You can construct a concrete instance of `InfluxDbClusterNodeGroupArrayInput` via:
+//
+//	InfluxDbClusterNodeGroupArray{ InfluxDbClusterNodeGroupArgs{...} }
+type InfluxDbClusterNodeGroupArrayInput interface {
+	pulumi.Input
+
+	ToInfluxDbClusterNodeGroupArrayOutput() InfluxDbClusterNodeGroupArrayOutput
+	ToInfluxDbClusterNodeGroupArrayOutputWithContext(context.Context) InfluxDbClusterNodeGroupArrayOutput
+}
+
+type InfluxDbClusterNodeGroupArray []InfluxDbClusterNodeGroupInput
+
+func (InfluxDbClusterNodeGroupArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]InfluxDbClusterNodeGroup)(nil)).Elem()
+}
+
+func (i InfluxDbClusterNodeGroupArray) ToInfluxDbClusterNodeGroupArrayOutput() InfluxDbClusterNodeGroupArrayOutput {
+	return i.ToInfluxDbClusterNodeGroupArrayOutputWithContext(context.Background())
+}
+
+func (i InfluxDbClusterNodeGroupArray) ToInfluxDbClusterNodeGroupArrayOutputWithContext(ctx context.Context) InfluxDbClusterNodeGroupArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(InfluxDbClusterNodeGroupArrayOutput)
+}
+
+// A group of InfluxDB nodes with the same modes and instance type.
+type InfluxDbClusterNodeGroupOutput struct{ *pulumi.OutputState }
+
+func (InfluxDbClusterNodeGroupOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*InfluxDbClusterNodeGroup)(nil)).Elem()
+}
+
+func (o InfluxDbClusterNodeGroupOutput) ToInfluxDbClusterNodeGroupOutput() InfluxDbClusterNodeGroupOutput {
+	return o
+}
+
+func (o InfluxDbClusterNodeGroupOutput) ToInfluxDbClusterNodeGroupOutputWithContext(ctx context.Context) InfluxDbClusterNodeGroupOutput {
+	return o
+}
+
+// The number of nodes in this group.
+func (o InfluxDbClusterNodeGroupOutput) Count() pulumi.IntOutput {
+	return o.ApplyT(func(v InfluxDbClusterNodeGroup) int { return v.Count }).(pulumi.IntOutput)
+}
+
+// The modes performed by nodes in this group.
+func (o InfluxDbClusterNodeGroupOutput) InstanceModes() InfluxDbClusterInstanceModeArrayOutput {
+	return o.ApplyT(func(v InfluxDbClusterNodeGroup) []InfluxDbClusterInstanceMode { return v.InstanceModes }).(InfluxDbClusterInstanceModeArrayOutput)
+}
+
+// The compute instance type used by nodes in this group.
+func (o InfluxDbClusterNodeGroupOutput) InstanceType() InfluxDbClusterNodeGroupInstanceTypeOutput {
+	return o.ApplyT(func(v InfluxDbClusterNodeGroup) InfluxDbClusterNodeGroupInstanceType { return v.InstanceType }).(InfluxDbClusterNodeGroupInstanceTypeOutput)
+}
+
+type InfluxDbClusterNodeGroupArrayOutput struct{ *pulumi.OutputState }
+
+func (InfluxDbClusterNodeGroupArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]InfluxDbClusterNodeGroup)(nil)).Elem()
+}
+
+func (o InfluxDbClusterNodeGroupArrayOutput) ToInfluxDbClusterNodeGroupArrayOutput() InfluxDbClusterNodeGroupArrayOutput {
+	return o
+}
+
+func (o InfluxDbClusterNodeGroupArrayOutput) ToInfluxDbClusterNodeGroupArrayOutputWithContext(ctx context.Context) InfluxDbClusterNodeGroupArrayOutput {
+	return o
+}
+
+func (o InfluxDbClusterNodeGroupArrayOutput) Index(i pulumi.IntInput) InfluxDbClusterNodeGroupOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) InfluxDbClusterNodeGroup {
+		return vs[0].([]InfluxDbClusterNodeGroup)[vs[1].(int)]
+	}).(InfluxDbClusterNodeGroupOutput)
 }
 
 // A key-value pair to associate with a resource.
@@ -3150,8 +3544,14 @@ type TableTag struct {
 }
 
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*InfluxDbClusterDeploymentConfigurationInput)(nil)).Elem(), InfluxDbClusterDeploymentConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*InfluxDbClusterDeploymentConfigurationPtrInput)(nil)).Elem(), InfluxDbClusterDeploymentConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationInput)(nil)).Elem(), InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationPtrInput)(nil)).Elem(), InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*InfluxDbClusterMaintenanceScheduleInput)(nil)).Elem(), InfluxDbClusterMaintenanceScheduleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*InfluxDbClusterMaintenanceSchedulePtrInput)(nil)).Elem(), InfluxDbClusterMaintenanceScheduleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*InfluxDbClusterNodeGroupInput)(nil)).Elem(), InfluxDbClusterNodeGroupArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*InfluxDbClusterNodeGroupArrayInput)(nil)).Elem(), InfluxDbClusterNodeGroupArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*InfluxDbInstanceMaintenanceScheduleInput)(nil)).Elem(), InfluxDbInstanceMaintenanceScheduleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*InfluxDbInstanceMaintenanceSchedulePtrInput)(nil)).Elem(), InfluxDbInstanceMaintenanceScheduleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*LogDeliveryConfigurationPropertiesInput)(nil)).Elem(), LogDeliveryConfigurationPropertiesArgs{})
@@ -3195,10 +3595,16 @@ func init() {
 	pulumi.RegisterOutputType(InfluxDbBackupMaintenanceSchedulePtrOutput{})
 	pulumi.RegisterOutputType(InfluxDbBackupS3ConfigurationOutput{})
 	pulumi.RegisterOutputType(InfluxDbBackupS3ConfigurationPtrOutput{})
+	pulumi.RegisterOutputType(InfluxDbClusterDeploymentConfigurationOutput{})
+	pulumi.RegisterOutputType(InfluxDbClusterDeploymentConfigurationPtrOutput{})
+	pulumi.RegisterOutputType(InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationOutput{})
+	pulumi.RegisterOutputType(InfluxDbClusterInfluxDBv3EnterpriseDeploymentConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(InfluxDbClusterMaintenanceScheduleOutput{})
 	pulumi.RegisterOutputType(InfluxDbClusterMaintenanceSchedulePtrOutput{})
 	pulumi.RegisterOutputType(InfluxDbClusterMemberModeCountOutput{})
 	pulumi.RegisterOutputType(InfluxDbClusterMemberModeCountArrayOutput{})
+	pulumi.RegisterOutputType(InfluxDbClusterNodeGroupOutput{})
+	pulumi.RegisterOutputType(InfluxDbClusterNodeGroupArrayOutput{})
 	pulumi.RegisterOutputType(InfluxDbInstanceMaintenanceScheduleOutput{})
 	pulumi.RegisterOutputType(InfluxDbInstanceMaintenanceSchedulePtrOutput{})
 	pulumi.RegisterOutputType(LogDeliveryConfigurationPropertiesOutput{})

@@ -63,13 +63,16 @@ namespace Pulumi.AwsNative.ApiPortal
     [OutputType]
     public sealed class GetProductPageResult
     {
+        /// <summary>
+        /// The title and body of the page.
+        /// </summary>
         public readonly Outputs.ProductPageDisplayContent? DisplayContent;
         /// <summary>
         /// The ARN of the product page.
         /// </summary>
         public readonly string? ProductPageArn;
         /// <summary>
-        /// The product page identifier.
+        /// The identifier of the product page.
         /// </summary>
         public readonly string? ProductPageId;
         /// <summary>
@@ -77,7 +80,7 @@ namespace Pulumi.AwsNative.ApiPortal
         /// </summary>
         public readonly ImmutableArray<Pulumi.AwsNative.Outputs.Tag> Tags;
         /// <summary>
-        /// The timestamp when the product page was last modified.
+        /// When the resource was last updated.
         /// </summary>
         public readonly string? UpdatedAt;
 

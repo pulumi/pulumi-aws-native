@@ -38,7 +38,9 @@ type LookupFunctionResult struct {
 	// A description of the function.
 	Description *string `pulumi:"description"`
 	// The type of the function. Determines which configuration object is used.
-	FunctionType                    *FunctionType                            `pulumi:"functionType"`
+	FunctionType *FunctionType `pulumi:"functionType"`
+	// The configuration for an HLS_TAG_PROCESSOR function. Required when FunctionType is HLS_TAG_PROCESSOR.
+	HlsTagProcessorConfiguration    *FunctionHlsTagProcessorConfiguration    `pulumi:"hlsTagProcessorConfiguration"`
 	HttpRequestConfiguration        *FunctionHttpRequestConfiguration        `pulumi:"httpRequestConfiguration"`
 	SequentialExecutorConfiguration *FunctionSequentialExecutorConfiguration `pulumi:"sequentialExecutorConfiguration"`
 	// The tags to assign to the function resource.
@@ -104,6 +106,13 @@ func (o LookupFunctionResultOutput) Description() pulumi.StringPtrOutput {
 // The type of the function. Determines which configuration object is used.
 func (o LookupFunctionResultOutput) FunctionType() FunctionTypePtrOutput {
 	return o.ApplyT(func(v LookupFunctionResult) *FunctionType { return v.FunctionType }).(FunctionTypePtrOutput)
+}
+
+// The configuration for an HLS_TAG_PROCESSOR function. Required when FunctionType is HLS_TAG_PROCESSOR.
+func (o LookupFunctionResultOutput) HlsTagProcessorConfiguration() FunctionHlsTagProcessorConfigurationPtrOutput {
+	return o.ApplyT(func(v LookupFunctionResult) *FunctionHlsTagProcessorConfiguration {
+		return v.HlsTagProcessorConfiguration
+	}).(FunctionHlsTagProcessorConfigurationPtrOutput)
 }
 
 func (o LookupFunctionResultOutput) HttpRequestConfiguration() FunctionHttpRequestConfigurationPtrOutput {

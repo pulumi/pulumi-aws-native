@@ -60,6 +60,10 @@ export class Permission extends pulumi.CustomResource {
      */
     declare public readonly name: pulumi.Output<string>;
     /**
+     * The template parameters declared by the permission's policy template, each with a name, type, and description.
+     */
+    declare public readonly permissionTemplateParameters: pulumi.Output<outputs.ram.PermissionTemplateParameterDeclaration[] | undefined>;
+    /**
      * The type of managed permission. This can be one of the following values:
      *
      * - *AWS_MANAGED_PERMISSION* – AWS created and manages this managed permission. You can associate it with your resource shares, but you can't modify it.
@@ -76,6 +80,10 @@ export class Permission extends pulumi.CustomResource {
      * The resource type this permission can be used with.
      */
     declare public readonly resourceType: pulumi.Output<string>;
+    /**
+     * The status of the permission. Set DEPRECATED to stop the permission from being attached to new resource shares or receiving new versions; set ATTACHABLE to restore it. A permission is created ATTACHABLE, so Status can only be changed by a subsequent update.
+     */
+    declare public readonly status: pulumi.Output<string | undefined>;
     /**
      * Specifies a list of one or more tag key and value pairs to attach to the permission.
      */
@@ -103,8 +111,10 @@ export class Permission extends pulumi.CustomResource {
                 throw new Error("Missing required property 'resourceType'");
             }
             resourceInputs["name"] = args?.name;
+            resourceInputs["permissionTemplateParameters"] = args?.permissionTemplateParameters;
             resourceInputs["policyTemplate"] = args?.policyTemplate;
             resourceInputs["resourceType"] = args?.resourceType;
+            resourceInputs["status"] = args?.status;
             resourceInputs["tags"] = args?.tags;
             resourceInputs["arn"] = undefined /*out*/;
             resourceInputs["isResourceTypeDefault"] = undefined /*out*/;
@@ -114,14 +124,16 @@ export class Permission extends pulumi.CustomResource {
             resourceInputs["arn"] = undefined /*out*/;
             resourceInputs["isResourceTypeDefault"] = undefined /*out*/;
             resourceInputs["name"] = undefined /*out*/;
+            resourceInputs["permissionTemplateParameters"] = undefined /*out*/;
             resourceInputs["permissionType"] = undefined /*out*/;
             resourceInputs["policyTemplate"] = undefined /*out*/;
             resourceInputs["resourceType"] = undefined /*out*/;
+            resourceInputs["status"] = undefined /*out*/;
             resourceInputs["tags"] = undefined /*out*/;
             resourceInputs["version"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const replaceOnChanges = { replaceOnChanges: ["name", "policyTemplate", "resourceType"] };
+        const replaceOnChanges = { replaceOnChanges: ["name", "permissionTemplateParameters[*]", "policyTemplate", "resourceType"] };
         opts = pulumi.mergeOptions(opts, replaceOnChanges);
         super(Permission.__pulumiType, name, resourceInputs, opts);
     }
@@ -136,6 +148,10 @@ export interface PermissionArgs {
      */
     name?: pulumi.Input<string | undefined>;
     /**
+     * The template parameters declared by the permission's policy template, each with a name, type, and description.
+     */
+    permissionTemplateParameters?: pulumi.Input<pulumi.Input<inputs.ram.PermissionTemplateParameterDeclarationArgs>[] | undefined>;
+    /**
      * Policy template for the permission.
      *
      * Search the [CloudFormation User Guide](https://docs.aws.amazon.com/cloudformation/) for `AWS::RAM::Permission` for more information about the expected schema for this property.
@@ -145,6 +161,10 @@ export interface PermissionArgs {
      * The resource type this permission can be used with.
      */
     resourceType: pulumi.Input<string>;
+    /**
+     * The status of the permission. Set DEPRECATED to stop the permission from being attached to new resource shares or receiving new versions; set ATTACHABLE to restore it. A permission is created ATTACHABLE, so Status can only be changed by a subsequent update.
+     */
+    status?: pulumi.Input<string | undefined>;
     /**
      * Specifies a list of one or more tag key and value pairs to attach to the permission.
      */

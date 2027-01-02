@@ -26,15 +26,15 @@ export interface GetProductArgs {
 
 export interface GetProductResult {
     /**
-     * Configuration controlling how APIs are selected for the product.
+     * How Managed APIs are selected for a product. With CUSTOM, you associate APIs yourself. With RULE_BASED, the APIs that match RuleFilters are selected.
      */
     readonly apiSelectionConfiguration?: outputs.apiportal.ProductApiSelectionConfiguration;
     /**
-     * A description of the product.
+     * A description of the product, up to 1024 characters.
      */
     readonly description?: string;
     /**
-     * The display name of the product.
+     * The name of the product, from 1 to 255 characters.
      */
     readonly displayName?: string;
     /**
@@ -42,15 +42,19 @@ export interface GetProductResult {
      */
     readonly productArn?: string;
     /**
-     * The product identifier.
+     * The identifier of the product.
      */
     readonly productId?: string;
+    /**
+     * Whether the product's member APIs match its ApiSelectionConfiguration.
+     */
+    readonly status?: enums.apiportal.ProductStatus;
     /**
      * The tags associated with the product.
      */
     readonly tags?: outputs.Tag[];
     /**
-     * The timestamp when the product was last modified.
+     * When the resource was last updated.
      */
     readonly updatedAt?: string;
 }

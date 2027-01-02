@@ -31,8 +31,9 @@ class OrganizationDiscoveryConfigurationArgs:
         """
         The set of arguments for constructing a OrganizationDiscoveryConfiguration resource.
 
-        :param pulumi.Input[Sequence[pulumi.Input['OrganizationDiscoveryConfigurationDiscoverySource']]] discovery_sources: The AWS services whose resources are scanned to discover APIs.
+        :param pulumi.Input[Sequence[pulumi.Input['OrganizationDiscoveryConfigurationDiscoverySource']]] discovery_sources: The sources APIs are discovered from.
         :param pulumi.Input[Sequence[pulumi.Input['OrganizationDiscoveryConfigurationDiscoveryFeature']]] discovery_features: Optional discovery capabilities to enable.
+        :param pulumi.Input['OrganizationDiscoveryConfigurationDiscoveryFiltersArgs'] discovery_filters: The accounts or organizational units included in or excluded from discovery.
         :param pulumi.Input[Sequence[pulumi.Input['_root_inputs.TagArgs']]] tags: The tags associated with the organization discovery configuration.
         """
         pulumi.set(__self__, "discovery_sources", discovery_sources)
@@ -47,7 +48,7 @@ class OrganizationDiscoveryConfigurationArgs:
     @pulumi.getter(name="discoverySources")
     def discovery_sources(self) -> pulumi.Input[Sequence[pulumi.Input['OrganizationDiscoveryConfigurationDiscoverySource']]]:
         """
-        The AWS services whose resources are scanned to discover APIs.
+        The sources APIs are discovered from.
         """
         return pulumi.get(self, "discovery_sources")
 
@@ -70,6 +71,9 @@ class OrganizationDiscoveryConfigurationArgs:
     @_builtins.property
     @pulumi.getter(name="discoveryFilters")
     def discovery_filters(self) -> pulumi.Input[Optional['OrganizationDiscoveryConfigurationDiscoveryFiltersArgs']]:
+        """
+        The accounts or organizational units included in or excluded from discovery.
+        """
         return pulumi.get(self, "discovery_filters")
 
     @discovery_filters.setter
@@ -101,12 +105,13 @@ class OrganizationDiscoveryConfiguration(pulumi.CustomResource):
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]]] = None,
                  __props__=None):
         """
-        Resource Type definition for AWS::APIPortal::OrganizationDiscoveryConfiguration. Organization-wide singleton that configures API discovery across an organization.
+        Resource Type definition for AWS::APIPortal::OrganizationDiscoveryConfiguration
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input['OrganizationDiscoveryConfigurationDiscoveryFeature']]] discovery_features: Optional discovery capabilities to enable.
-        :param pulumi.Input[Sequence[pulumi.Input['OrganizationDiscoveryConfigurationDiscoverySource']]] discovery_sources: The AWS services whose resources are scanned to discover APIs.
+        :param pulumi.Input[Union['OrganizationDiscoveryConfigurationDiscoveryFiltersArgs', 'OrganizationDiscoveryConfigurationDiscoveryFiltersArgsDict', 'outputs.OrganizationDiscoveryConfigurationDiscoveryFilters']] discovery_filters: The accounts or organizational units included in or excluded from discovery.
+        :param pulumi.Input[Sequence[pulumi.Input['OrganizationDiscoveryConfigurationDiscoverySource']]] discovery_sources: The sources APIs are discovered from.
         :param pulumi.Input[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]] tags: The tags associated with the organization discovery configuration.
         """
         ...
@@ -116,7 +121,7 @@ class OrganizationDiscoveryConfiguration(pulumi.CustomResource):
                  args: OrganizationDiscoveryConfigurationArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Resource Type definition for AWS::APIPortal::OrganizationDiscoveryConfiguration. Organization-wide singleton that configures API discovery across an organization.
+        Resource Type definition for AWS::APIPortal::OrganizationDiscoveryConfiguration
 
         :param str resource_name: The name of the resource.
         :param OrganizationDiscoveryConfigurationArgs args: The arguments to use to populate this resource's properties.
@@ -206,7 +211,7 @@ class OrganizationDiscoveryConfiguration(pulumi.CustomResource):
     @pulumi.getter(name="createdAt")
     def created_at(self) -> pulumi.Output[_builtins.str]:
         """
-        The timestamp when the organization discovery configuration was created.
+        When the resource was created.
         """
         return pulumi.get(self, "created_at")
 
@@ -229,13 +234,16 @@ class OrganizationDiscoveryConfiguration(pulumi.CustomResource):
     @_builtins.property
     @pulumi.getter(name="discoveryFilters")
     def discovery_filters(self) -> pulumi.Output[Optional['outputs.OrganizationDiscoveryConfigurationDiscoveryFilters']]:
+        """
+        The accounts or organizational units included in or excluded from discovery.
+        """
         return pulumi.get(self, "discovery_filters")
 
     @_builtins.property
     @pulumi.getter(name="discoverySources")
     def discovery_sources(self) -> pulumi.Output[Sequence['OrganizationDiscoveryConfigurationDiscoverySource']]:
         """
-        The AWS services whose resources are scanned to discover APIs.
+        The sources APIs are discovered from.
         """
         return pulumi.get(self, "discovery_sources")
 
@@ -251,7 +259,7 @@ class OrganizationDiscoveryConfiguration(pulumi.CustomResource):
     @pulumi.getter(name="updatedAt")
     def updated_at(self) -> pulumi.Output[_builtins.str]:
         """
-        The timestamp when the organization discovery configuration was last modified.
+        When the resource was last updated.
         """
         return pulumi.get(self, "updated_at")
 

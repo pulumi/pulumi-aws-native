@@ -58,7 +58,7 @@ class GetContainerAssociationResult:
     @pulumi.getter(name="containerMonitoringConfigurations")
     def container_monitoring_configurations(self) -> Optional[Sequence['outputs.ContainerAssociationContainerMonitoringConfiguration']]:
         """
-        The monitoring configurations for the container association. Each configuration specifies an Amazon ECS or Amazon EKS cluster to monitor and optional attribute filters to narrow which containers are tracked.
+        The monitoring configurations for the container association. Each configuration specifies an Amazon ECS or Amazon EKS cluster to monitor and optional attribute filters or attribute filter groups to narrow which containers are tracked.
         """
         return pulumi.get(self, "container_monitoring_configurations")
 

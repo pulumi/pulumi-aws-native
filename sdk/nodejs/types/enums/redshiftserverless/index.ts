@@ -56,6 +56,16 @@ export const NamespaceStatus = {
 
 export type NamespaceStatus = (typeof NamespaceStatus)[keyof typeof NamespaceStatus];
 
+export const NamespaceSystemTableIntegrationGranularity = {
+    Namespace: "namespace",
+    Account: "account",
+} as const;
+
+/**
+ * Where published rows are stored. namespace (default) gives this namespace its own tables. account shares tables with other data warehouses in the same account and Region.
+ */
+export type NamespaceSystemTableIntegrationGranularity = (typeof NamespaceSystemTableIntegrationGranularity)[keyof typeof NamespaceSystemTableIntegrationGranularity];
+
 export const SnapshotStatus = {
     Available: "AVAILABLE",
     Creating: "CREATING",

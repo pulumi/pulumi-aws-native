@@ -47,39 +47,48 @@ export class Portal extends pulumi.CustomResource {
         return obj['__pulumiType'] === Portal.__pulumiType;
     }
 
+    /**
+     * How readers sign in to the portal, and whether fine-grained access control is on.
+     */
     declare public readonly authorization: pulumi.Output<outputs.apiportal.PortalAuthorization>;
+    /**
+     * The domain configuration of the portal.
+     */
     declare public readonly endpointConfiguration: pulumi.Output<outputs.apiportal.PortalEndpointConfiguration>;
     /**
-     * The ARNs of the products included in the portal.
+     * The ARNs of the products the portal includes.
      */
     declare public readonly includedProductArns: pulumi.Output<string[] | undefined>;
     /**
-     * The logo URI
+     * The S3 location of the portal logo, in the form s3://bucket/key.
      */
     declare public readonly logoUri: pulumi.Output<string | undefined>;
     /**
      * The ARN of the portal.
      */
     declare public /*out*/ readonly portalArn: pulumi.Output<string>;
+    /**
+     * The portal's display name, description, and theme.
+     */
     declare public readonly portalContent: pulumi.Output<outputs.apiportal.PortalContent>;
     /**
-     * The portal identifier.
+     * The identifier of the portal.
      */
     declare public /*out*/ readonly portalId: pulumi.Output<string>;
     /**
-     * A user-written description of the changes made in the last published version of the portal.
+     * The description supplied with the most recent publish request.
      */
     declare public /*out*/ readonly publishDescription: pulumi.Output<string>;
     /**
-     * The current publishing status of the portal.
+     * The publish status of the portal. Absent if the portal has never been published.
      */
     declare public /*out*/ readonly publishStatus: pulumi.Output<enums.apiportal.PortalPublishStatus>;
     /**
-     * The timestamp when the portal was last published.
+     * When the portal was last published.
      */
     declare public /*out*/ readonly publishedAt: pulumi.Output<string>;
     /**
-     * The name of the Amazon CloudWatch RUM app monitor.
+     * The name of the CloudWatch RUM app monitor that collects reader telemetry for the portal.
      */
     declare public readonly rumAppMonitorName: pulumi.Output<string | undefined>;
     declare public /*out*/ readonly statusException: pulumi.Output<outputs.apiportal.PortalStatusException>;
@@ -88,7 +97,7 @@ export class Portal extends pulumi.CustomResource {
      */
     declare public readonly tags: pulumi.Output<outputs.Tag[] | undefined>;
     /**
-     * The timestamp when the portal configuration was last modified.
+     * When the resource was last updated.
      */
     declare public /*out*/ readonly updatedAt: pulumi.Output<string>;
 
@@ -151,19 +160,28 @@ export class Portal extends pulumi.CustomResource {
  * The set of arguments for constructing a Portal resource.
  */
 export interface PortalArgs {
+    /**
+     * How readers sign in to the portal, and whether fine-grained access control is on.
+     */
     authorization: pulumi.Input<inputs.apiportal.PortalAuthorizationArgs>;
+    /**
+     * The domain configuration of the portal.
+     */
     endpointConfiguration: pulumi.Input<inputs.apiportal.PortalEndpointConfigurationArgs>;
     /**
-     * The ARNs of the products included in the portal.
+     * The ARNs of the products the portal includes.
      */
     includedProductArns?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The logo URI
+     * The S3 location of the portal logo, in the form s3://bucket/key.
      */
     logoUri?: pulumi.Input<string | undefined>;
+    /**
+     * The portal's display name, description, and theme.
+     */
     portalContent: pulumi.Input<inputs.apiportal.PortalContentArgs>;
     /**
-     * The name of the Amazon CloudWatch RUM app monitor.
+     * The name of the CloudWatch RUM app monitor that collects reader telemetry for the portal.
      */
     rumAppMonitorName?: pulumi.Input<string | undefined>;
     /**

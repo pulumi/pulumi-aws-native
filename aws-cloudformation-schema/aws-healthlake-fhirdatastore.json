@@ -90,7 +90,7 @@
           "enum" : [ "CUSTOMER_MANAGED_KMS_KEY", "AWS_OWNED_KMS_KEY" ]
         },
         "KmsKeyId" : {
-          "description" : "The KMS encryption key id/alias used to encrypt the Data Store contents at rest.",
+          "description" : "The ARN of the KMS key used to encrypt the Data Store contents at rest. A key ID or alias is also accepted, but the Data Store always returns the key ARN, so specify the ARN to avoid drift.",
           "type" : "string",
           "minLength" : 1,
           "maxLength" : 400,

@@ -1027,14 +1027,14 @@
         "items": {
           "$ref": "#/types/aws-native:apiportal:DiscoveryConfigurationDiscoverySource"
         },
-        "description": "The AWS services whose resources are scanned to discover APIs."
+        "description": "The sources APIs are discovered from."
       },
       "excludedResources": {
         "type": "array",
         "items": {
           "type": "string"
         },
-        "description": "ARNs of resources to exclude from discovery."
+        "description": "The ARNs of resources left out of discovery."
       },
       "tags": {
         "type": "array",
@@ -1058,7 +1058,8 @@
     "cfTypeName": "AWS::APIPortal::ManagedApi",
     "properties": {
       "apiSignature": {
-        "$ref": "#/types/aws-native:apiportal:ManagedApiApiSignature"
+        "$ref": "#/types/aws-native:apiportal:ManagedApiApiSignature",
+        "description": "The attributes that identify the API."
       },
       "tags": {
         "type": "array",
@@ -1080,14 +1081,15 @@
         "description": "Optional discovery capabilities to enable."
       },
       "discoveryFilters": {
-        "$ref": "#/types/aws-native:apiportal:OrganizationDiscoveryConfigurationDiscoveryFilters"
+        "$ref": "#/types/aws-native:apiportal:OrganizationDiscoveryConfigurationDiscoveryFilters",
+        "description": "The accounts or organizational units included in or excluded from discovery."
       },
       "discoverySources": {
         "type": "array",
         "items": {
           "$ref": "#/types/aws-native:apiportal:OrganizationDiscoveryConfigurationDiscoverySource"
         },
-        "description": "The AWS services whose resources are scanned to discover APIs."
+        "description": "The sources APIs are discovered from."
       },
       "tags": {
         "type": "array",
@@ -1102,28 +1104,31 @@
     "cfTypeName": "AWS::APIPortal::Portal",
     "properties": {
       "authorization": {
-        "$ref": "#/types/aws-native:apiportal:PortalAuthorization"
+        "$ref": "#/types/aws-native:apiportal:PortalAuthorization",
+        "description": "How readers sign in to the portal, and whether fine-grained access control is on."
       },
       "endpointConfiguration": {
-        "$ref": "#/types/aws-native:apiportal:PortalEndpointConfiguration"
+        "$ref": "#/types/aws-native:apiportal:PortalEndpointConfiguration",
+        "description": "The domain configuration of the portal."
       },
       "includedProductArns": {
         "type": "array",
         "items": {
           "type": "string"
         },
-        "description": "The ARNs of the products included in the portal."
+        "description": "The ARNs of the products the portal includes."
       },
       "logoUri": {
         "type": "string",
-        "description": "The logo URI"
+        "description": "The S3 location of the portal logo, in the form s3://bucket/key."
       },
       "portalContent": {
-        "$ref": "#/types/aws-native:apiportal:PortalContent"
+        "$ref": "#/types/aws-native:apiportal:PortalContent",
+        "description": "The portal's display name, description, and theme."
       },
       "rumAppMonitorName": {
         "type": "string",
-        "description": "The name of the Amazon CloudWatch RUM app monitor."
+        "description": "The name of the CloudWatch RUM app monitor that collects reader telemetry for the portal."
       },
       "tags": {
         "type": "array",
@@ -1139,15 +1144,15 @@
     "properties": {
       "changeToken": {
         "type": "string",
-        "description": "Customer-supplied change-trigger string. Any change forces a republish on UpdateHandler. Customers may set this to a literal token, a CFN parameter, or a Fn::Sub-composed string (for example, a concatenation of dependent resources' UpdatedAt attributes) to chain republish through CFN's dependency graph."
+        "description": "Customer-supplied change-trigger string. Any change forces a republish on UpdateHandler. Customers may set this to a literal token or to a Fn::Sub-composed string (for example, a concatenation of dependent resources' UpdatedAt attributes)."
       },
       "description": {
         "type": "string",
-        "description": "A description of the changes made in this published version. Forwarded to PublishPortal.description."
+        "description": "A description of this publish request, up to 1024 characters."
       },
       "portalArn": {
         "type": "string",
-        "description": "The ARN of the parent portal that this PortalPublication targets."
+        "description": "The ARN of the portal."
       }
     }
   },
@@ -1156,15 +1161,15 @@
     "properties": {
       "apiSelectionConfiguration": {
         "$ref": "#/types/aws-native:apiportal:ProductApiSelectionConfiguration",
-        "description": "Configuration controlling how APIs are selected for the product."
+        "description": "How Managed APIs are selected for a product. With CUSTOM, you associate APIs yourself. With RULE_BASED, the APIs that match RuleFilters are selected."
       },
       "description": {
         "type": "string",
-        "description": "A description of the product."
+        "description": "A description of the product, up to 1024 characters."
       },
       "displayName": {
         "type": "string",
-        "description": "The display name of the product."
+        "description": "The name of the product, from 1 to 255 characters."
       },
       "tags": {
         "type": "array",
@@ -1179,15 +1184,16 @@
     "cfTypeName": "AWS::APIPortal::ProductApiPage",
     "properties": {
       "displayContent": {
-        "$ref": "#/types/aws-native:apiportal:ProductApiPageDisplayContent"
+        "$ref": "#/types/aws-native:apiportal:ProductApiPageDisplayContent",
+        "description": "The content shown on the page."
       },
       "managedApiId": {
         "type": "string",
-        "description": "Identifier of the Managed API this page documents."
+        "description": "The identifier of the Managed API."
       },
       "productId": {
         "type": "string",
-        "description": "The identifier of the parent Product."
+        "description": "The identifier of the product."
       },
       "tags": {
         "type": "array",
@@ -1198,7 +1204,7 @@
       },
       "tryItState": {
         "$ref": "#/types/aws-native:apiportal:ProductApiPageTryItState",
-        "description": "Whether the interactive TryIt UI is enabled for this API."
+        "description": "Whether Try-It is enabled on the page."
       }
     }
   },
@@ -1209,23 +1215,21 @@
         "type": "array",
         "items": {
           "$ref": "#/types/aws-native:apiportal:ProductDisplayOrderSection"
-        },
-        "description": "Sectioned arrangement of ProductApiPage ARNs."
+        }
       },
       "overviewPageArn": {
         "type": "string",
-        "description": "ARN of the ProductPage rendered as the overview/landing page."
+        "description": "The ARN of the product page shown as the product overview."
       },
       "productId": {
         "type": "string",
-        "description": "The identifier of the parent Product. Singleton key for this CFN type."
+        "description": "The identifier of the product."
       },
       "productPageArns": {
         "type": "array",
         "items": {
           "type": "string"
-        },
-        "description": "Top-level ProductPage ARNs in display order."
+        }
       }
     }
   },
@@ -1241,7 +1245,7 @@
       },
       "productId": {
         "type": "string",
-        "description": "The identifier of the product. The product must use CUSTOM API selection."
+        "description": "The identifier of the product to associate the Managed APIs with."
       }
     }
   },
@@ -1249,11 +1253,12 @@
     "cfTypeName": "AWS::APIPortal::ProductPage",
     "properties": {
       "displayContent": {
-        "$ref": "#/types/aws-native:apiportal:ProductPageDisplayContent"
+        "$ref": "#/types/aws-native:apiportal:ProductPageDisplayContent",
+        "description": "The title and body of the page."
       },
       "productId": {
         "type": "string",
-        "description": "The identifier of the parent Product."
+        "description": "The identifier of the product."
       },
       "tags": {
         "type": "array",
@@ -1269,11 +1274,11 @@
     "properties": {
       "policyDocument": {
         "type": "string",
-        "description": "JSON IAM-style resource-based policy document. Size limit raised to 409,600 chars per RAM's recommended public-policy onboarding guidance."
+        "description": "The sharing policy as a JSON resource policy document."
       },
       "productId": {
         "type": "string",
-        "description": "The identifier of the parent Product. Singleton key for this CFN type."
+        "description": "The identifier of the product."
       },
       "tags": {
         "type": "array",
@@ -3536,6 +3541,46 @@
       }
     }
   },
+  "aws-native:cloudwatch:AnomalyDetector": {
+    "cfTypeName": "AWS::CloudWatch::AnomalyDetector",
+    "properties": {
+      "configuration": {
+        "$ref": "#/types/aws-native:cloudwatch:AnomalyDetectorMetricConfiguration",
+        "description": "Specifies details about how the anomaly detection model is to be trained, including time ranges to exclude when training and updating the model. The configuration can also include the time zone to use for the metric."
+      },
+      "dimensions": {
+        "type": "array",
+        "items": {
+          "$ref": "#/types/aws-native:cloudwatch:AnomalyDetectorDimension"
+        },
+        "description": "The dimensions of the metric associated with the anomaly detection band."
+      },
+      "metricCharacteristics": {
+        "$ref": "#/types/aws-native:cloudwatch:AnomalyDetectorMetricCharacteristics",
+        "description": "Use this object to include parameters to provide information about your metric to CloudWatch to help it build more accurate anomaly detection models. Currently, it includes the `PeriodicSpikes` parameter."
+      },
+      "metricMathAnomalyDetector": {
+        "$ref": "#/types/aws-native:cloudwatch:AnomalyDetectorMetricMathAnomalyDetector",
+        "description": "The CloudWatch metric math expression for this anomaly detector."
+      },
+      "metricName": {
+        "type": "string",
+        "description": "The name of the metric associated with the anomaly detection band."
+      },
+      "namespace": {
+        "type": "string",
+        "description": "The namespace of the metric associated with the anomaly detection band."
+      },
+      "singleMetricAnomalyDetector": {
+        "$ref": "#/types/aws-native:cloudwatch:AnomalyDetectorSingleMetricAnomalyDetector",
+        "description": "The CloudWatch metric and statistic for this anomaly detector."
+      },
+      "stat": {
+        "type": "string",
+        "description": "The statistic of the metric associated with the anomaly detection band."
+      }
+    }
+  },
   "aws-native:cloudwatch:MetricDataQueryDefinition": {
     "cfTypeName": "AWS::CloudWatch::MetricDataQueryDefinition",
     "properties": {
@@ -4714,6 +4759,31 @@
       "uri": {
         "type": "string",
         "description": "The URI of the S3 bucket or any other type of data source."
+      }
+    }
+  },
+  "aws-native:customerprofiles:IntentDefinition": {
+    "cfTypeName": "AWS::CustomerProfiles::IntentDefinition",
+    "properties": {
+      "domainName": {
+        "type": "string"
+      },
+      "intentDomain": {
+        "$ref": "#/types/aws-native:customerprofiles:IntentDefinitionIntentDomain"
+      },
+      "intents": {
+        "type": "array",
+        "items": {
+          "$ref": "#/types/aws-native:customerprofiles:IntentDefinitionIntentConfig"
+        },
+        "description": "The list of intent type configurations for this intent domain."
+      },
+      "tags": {
+        "type": "array",
+        "items": {
+          "$ref": "#/types/aws-native:index:Tag"
+        },
+        "description": "The tags used to organize, track, or control access for this resource."
       }
     }
   },
@@ -6036,6 +6106,9 @@
         "type": "integer",
         "description": "**[Default policies only]** Specifies how often the policy should run and create snapshots or AMIs. The creation frequency can range from 1 to 7 days."
       },
+      "crossRegionCopyConfiguration": {
+        "$ref": "#/types/aws-native:dlm:LifecyclePolicyCrossRegionCopyConfiguration"
+      },
       "crossRegionCopyTargets": {
         "type": "array",
         "items": {
@@ -6062,6 +6135,10 @@
       "extendDeletion": {
         "type": "boolean",
         "description": "**[Default policies only]** Defines the snapshot or AMI retention behavior for the policy if the source volume or instance is deleted, or if the policy enters the error, disabled, or deleted state."
+      },
+      "policyClass": {
+        "type": "string",
+        "description": "The policy classification. Currently supported values:\n\n* `MULTI_AVAILABILITY_ZONE_POLICY` — Creates a Multi-Availability Zone (Multi-AZ) policy that takes a snapshot every 15 minutes of each eligible Multi-AZ volume in the Region and retains only the most recent snapshot. Only one Multi-AZ policy can exist per Region. Cannot be combined with `PolicyDetails` or `DefaultPolicy`."
       },
       "policyDetails": {
         "$ref": "#/types/aws-native:dlm:LifecyclePolicyPolicyDetails",
@@ -6444,6 +6521,143 @@
       "taskData": {
         "type": "string",
         "description": "Supplemental information that the task requires to migrate the data for certain source and target endpoints."
+      }
+    }
+  },
+  "aws-native:docdb:DbCluster": {
+    "cfTypeName": "AWS::DocDB::DBCluster",
+    "properties": {
+      "availabilityZones": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "A list of Amazon EC2 Availability Zones that instances in the cluster can be created in."
+      },
+      "backupRetentionPeriod": {
+        "type": "integer",
+        "description": "The number of days for which automated backups are retained. You must specify a minimum value of 1."
+      },
+      "copyTagsToSnapshot": {
+        "type": "boolean",
+        "description": "Set to true to copy all tags from the source cluster snapshot to the target cluster snapshot, and otherwise false. The default is false."
+      },
+      "dbClusterIdentifier": {
+        "type": "string",
+        "description": "The cluster identifier. This parameter is stored as a lowercase string."
+      },
+      "dbClusterParameterGroupName": {
+        "type": "string",
+        "description": "The name of the cluster parameter group to associate with this cluster."
+      },
+      "dbSubnetGroupName": {
+        "type": "string",
+        "description": "A subnet group to associate with this cluster."
+      },
+      "deletionProtection": {
+        "type": "boolean",
+        "description": "Protects clusters from being accidentally deleted. If enabled, the cluster cannot be deleted unless it is modified and DeletionProtection is disabled."
+      },
+      "enableCloudwatchLogsExports": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "The list of log types that need to be enabled for exporting to Amazon CloudWatch Logs. You can enable audit logs or profiler logs."
+      },
+      "engineVersion": {
+        "type": "string",
+        "description": "The version number of the database engine to use."
+      },
+      "globalClusterIdentifier": {
+        "type": "string",
+        "description": "The cluster identifier of the new global cluster."
+      },
+      "kmsKeyId": {
+        "type": "string",
+        "description": "The AWS KMS key identifier for an encrypted cluster."
+      },
+      "manageMasterUserPassword": {
+        "type": "boolean",
+        "description": "Specifies whether to manage the master user password with Amazon Web Services Secrets Manager."
+      },
+      "masterUserPassword": {
+        "type": "string",
+        "description": "The password for the master database user."
+      },
+      "masterUserSecretKmsKeyId": {
+        "type": "string",
+        "description": "The Amazon Web Services KMS key identifier to encrypt a secret that is automatically generated and managed in Amazon Web Services Secrets Manager."
+      },
+      "masterUsername": {
+        "type": "string",
+        "description": "The name of the master user for the cluster."
+      },
+      "networkType": {
+        "type": "string",
+        "description": "The network type of the cluster.\n\nThe network type is determined by the `DBSubnetGroup` specified for the cluster. A `DBSubnetGroup` can support only the IPv4 protocol or the IPv4 and the IPv6 protocols ( `DUAL` ).\n\nFor more information, see [DocumentDB clusters in a VPC](https://docs.aws.amazon.com/documentdb/latest/developerguide/vpc-clusters.html) in the Amazon DocumentDB Developer Guide.\n\nValid Values: `IPV4` | `DUAL`"
+      },
+      "port": {
+        "type": "integer",
+        "description": "Specifies the port that the database engine is listening on."
+      },
+      "preferredBackupWindow": {
+        "type": "string",
+        "description": "The daily time range during which automated backups are created if automated backups are enabled using the BackupRetentionPeriod parameter."
+      },
+      "preferredMaintenanceWindow": {
+        "type": "string",
+        "description": "The weekly time range during which system maintenance can occur, in Universal Coordinated Time (UTC)."
+      },
+      "restoreToTime": {
+        "type": "string",
+        "description": "The date and time to restore the cluster to."
+      },
+      "restoreType": {
+        "type": "string",
+        "description": "The type of restore to be performed."
+      },
+      "rotateMasterUserPassword": {
+        "type": "boolean",
+        "description": "Specifies whether to rotate the secret managed by Amazon Web Services Secrets Manager for the master user password. The value of this property is applied whenever CFN updates the resource, whether this property is changed or another property is changed. Setting this `false` then `true` can be used to trigger a rotation (and `false` if you do not intend other updates to rotate)."
+      },
+      "serverlessV2ScalingConfiguration": {
+        "$ref": "#/types/aws-native:docdb:DbClusterServerlessV2ScalingConfiguration",
+        "description": "Property description not available."
+      },
+      "snapshotIdentifier": {
+        "type": "string",
+        "description": "The identifier for the snapshot or cluster snapshot to restore from."
+      },
+      "sourceDbClusterIdentifier": {
+        "type": "string",
+        "description": "The identifier of the source cluster from which to restore."
+      },
+      "storageEncrypted": {
+        "type": "boolean",
+        "description": "Specifies whether the cluster is encrypted."
+      },
+      "storageType": {
+        "type": "string",
+        "description": "The storage type to associate with the DB cluster."
+      },
+      "tags": {
+        "type": "array",
+        "items": {
+          "$ref": "#/types/aws-native:index:Tag"
+        },
+        "description": "The tags to be assigned to the cluster."
+      },
+      "useLatestRestorableTime": {
+        "type": "boolean",
+        "description": "A value that is set to true to restore the cluster to the latest restorable backup time, and false otherwise."
+      },
+      "vpcSecurityGroupIds": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "A list of EC2 VPC security groups to associate with this cluster."
       }
     }
   },
@@ -14424,6 +14638,38 @@
       }
     }
   },
+  "aws-native:lakeformation:Permissions": {
+    "cfTypeName": "AWS::LakeFormation::Permissions",
+    "properties": {
+      "dataLakePrincipal": {
+        "$ref": "#/types/aws-native:lakeformation:PermissionsDataLakePrincipal",
+        "description": "The AWS Lake Formation principal."
+      },
+      "permissions": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "The permissions granted or revoked.",
+        "language": {
+          "csharp": {
+            "name": "PermissionsValue"
+          }
+        }
+      },
+      "permissionsWithGrantOption": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Indicates the ability to grant permissions (as a subset of permissions granted)."
+      },
+      "resource": {
+        "$ref": "#/types/aws-native:lakeformation:PermissionsResource",
+        "description": "A structure for the resource."
+      }
+    }
+  },
   "aws-native:lakeformation:PrincipalPermissions": {
     "cfTypeName": "AWS::LakeFormation::PrincipalPermissions",
     "properties": {
@@ -14802,7 +15048,8 @@
         "description": "The policy document you want to add to your LAM resource. This is formatted as a JSON string.\n For more information, see [Working with resource-based policies in](https://docs.aws.amazon.com/lambda/latest/dg/access-control-resource-based.html) in the *Developer Guide*.\n\nSearch the [CloudFormation User Guide](https://docs.aws.amazon.com/cloudformation/) for `AWS::Lambda::ResourcePolicy` for more information about the expected schema for this property."
       },
       "resourceArn": {
-        "type": "string"
+        "type": "string",
+        "description": "The Amazon Resource Name (ARN) of the LAM resource you want to add the policy to. You can specify one of the following resource types:\n  +  *event function* – A qualified or unqualified event function ARN.\n Pattern: ``^(arn:(aws[a-zA-Z-]*)?:lambda:)?([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:)?(\\d{12}:)?(function:)?([a-zA-Z0-9-_]+)(:(\\$LATEST(\\.PUBLISHED)?|[a-zA-Z0-9-_]+))?$``\n  +  *web function* – A web function ARN. Web function ARNs don't have a qualified form.\n Pattern: ``^(?:arn:(?:aws[a-zA-Z-]*)?:lambda:)?(?:[a-z]{2}(?:(?:-gov)|(?:-iso(?:[a-z]?)))?-[a-z]+-\\d{1}:)?(?:\\d{12}:)?web-function/[a-zA-Z0-9-_]+$``\n  \n The value must be a complete ARN, and the operation does not accept wildcard characters."
       }
     }
   },
@@ -15596,6 +15843,10 @@
       "functionType": {
         "$ref": "#/types/aws-native:mediatailor:FunctionType",
         "description": "The type of the function. Determines which configuration object is used."
+      },
+      "hlsTagProcessorConfiguration": {
+        "$ref": "#/types/aws-native:mediatailor:FunctionHlsTagProcessorConfiguration",
+        "description": "The configuration for an HLS_TAG_PROCESSOR function. Required when FunctionType is HLS_TAG_PROCESSOR."
       },
       "httpRequestConfiguration": {
         "$ref": "#/types/aws-native:mediatailor:FunctionHttpRequestConfiguration"
@@ -18109,6 +18360,13 @@
         "type": "string",
         "description": "Specifies the [Amazon Resource Name (ARN)](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html) of the AWS RAM permission to associate with the resource share."
       },
+      "permissionTemplateParameters": {
+        "type": "array",
+        "items": {
+          "$ref": "#/types/aws-native:ram:PermissionAssociationPermissionTemplateParameter"
+        },
+        "description": "Specifies the template parameter name and value inputs for a managed permission associated with the resource share."
+      },
       "replace": {
         "type": "boolean",
         "description": "Specifies whether to replace the existing permission on the resource share. Use `true` to replace the current permission. Use `false` to add the permission when no permission is currently associated. The default value is `false`. Updating an existing association also requires `true`, because AWS RAM applies the change by re-associating the permission."
@@ -18394,9 +18652,15 @@
         "type": "boolean",
         "description": "A value that indicates whether to enable mapping of AWS Identity and Access Management (IAM) accounts to database accounts. By default, mapping is disabled.\n For more information, see [IAM Database Authentication](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/UsingWithRDS.IAMDBAuth.html) in the *Amazon Aurora User Guide.*\n Valid for: Aurora DB clusters only"
       },
+      "enableInternetAccessGateway": {
+        "type": "boolean"
+      },
       "enableLocalWriteForwarding": {
         "type": "boolean",
         "description": "Specifies whether read replicas can forward write operations to the writer DB instance in the DB cluster. By default, write operations aren't allowed on reader DB instances.\n Valid for: Aurora DB clusters only"
+      },
+      "enableVpcNetworking": {
+        "type": "boolean"
       },
       "engine": {
         "type": "string",
@@ -18549,7 +18813,8 @@
         "description": "A list of EC2 VPC security groups to associate with this DB cluster.\n If you plan to update the resource, don't specify VPC security groups in a shared VPC.\n Valid for: Aurora DB clusters and Multi-AZ DB clusters"
       },
       "withExpressConfiguration": {
-        "type": "boolean"
+        "type": "boolean",
+        "description": "Specifies whether Amazon RDS creates the DB cluster with express configuration.\n Valid for Cluster Type: Aurora DB clusters\n Express configuration creates a writer DB instance and sets defaults for the remaining properties. For more information about express configuration, see [Create with express configuration](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_GettingStartedAurora.AuroraPostgreSQL.ExpressConfig.html) in the *Amazon Aurora User Guide*.\n CloudFormation doesn't manage the writer DB instance. To manage it, import it into your stack as an ``AWS::RDS::DBInstance`` resource. For more information about importing resources, see [Import existing resources into a CloudFormation stack](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/import-resources.html) in the *CloudFormation User Guide*.\n  Only Aurora PostgreSQL DB clusters support this setting.\n   When CloudFormation deletes the DB cluster, it also deletes the writer DB instance."
       }
     }
   },
@@ -19616,6 +19881,23 @@
           "$ref": "#/types/aws-native:index:Tag"
         },
         "description": "An array of key-value pairs to apply to this resource."
+      }
+    }
+  },
+  "aws-native:resiliencehubv2:ScoringConfiguration": {
+    "cfTypeName": "AWS::ResilienceHubV2::ScoringConfiguration",
+    "properties": {
+      "scope": {
+        "$ref": "#/types/aws-native:resiliencehubv2:ScoringConfigurationScope",
+        "description": "ACCOUNT applies to this account. ORG_STANDARD applies to every account of the Organization and can be set only by the management account or the delegated administrator. If you don't specify a scope, ACCOUNT is used."
+      },
+      "scoreThresholds": {
+        "$ref": "#/types/aws-native:resiliencehubv2:ScoringConfigurationThresholds",
+        "description": "The minimum scores of the GOOD and FAIR bands."
+      },
+      "signals": {
+        "$ref": "#/types/aws-native:resiliencehubv2:ScoringConfigurationSignals",
+        "description": "The signals that make up the score."
       }
     }
   },

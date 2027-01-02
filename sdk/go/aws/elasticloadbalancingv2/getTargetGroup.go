@@ -47,6 +47,8 @@ type LookupTargetGroupResult struct {
 	LoadBalancerArns []string `pulumi:"loadBalancerArns"`
 	// [HTTP/HTTPS health checks] The HTTP or gRPC codes to use when checking for a successful response from a target.
 	Matcher *TargetGroupMatcher `pulumi:"matcher"`
+	// The QUIC CID encryption state for the target group. Present only when encryption is enabled.
+	QuicCidEncryption *TargetGroupQuicCidEncryption `pulumi:"quicCidEncryption"`
 	// The tags.
 	Tags []aws.Tag `pulumi:"tags"`
 	// The port that the target control agent uses to communicate the available capacity of targets to the load balancer.
@@ -136,6 +138,11 @@ func (o LookupTargetGroupResultOutput) LoadBalancerArns() pulumi.StringArrayOutp
 // [HTTP/HTTPS health checks] The HTTP or gRPC codes to use when checking for a successful response from a target.
 func (o LookupTargetGroupResultOutput) Matcher() TargetGroupMatcherPtrOutput {
 	return o.ApplyT(func(v LookupTargetGroupResult) *TargetGroupMatcher { return v.Matcher }).(TargetGroupMatcherPtrOutput)
+}
+
+// The QUIC CID encryption state for the target group. Present only when encryption is enabled.
+func (o LookupTargetGroupResultOutput) QuicCidEncryption() TargetGroupQuicCidEncryptionPtrOutput {
+	return o.ApplyT(func(v LookupTargetGroupResult) *TargetGroupQuicCidEncryption { return v.QuicCidEncryption }).(TargetGroupQuicCidEncryptionPtrOutput)
 }
 
 // The tags.

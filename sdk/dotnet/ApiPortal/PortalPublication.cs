@@ -10,25 +10,25 @@ using Pulumi.Serialization;
 namespace Pulumi.AwsNative.ApiPortal
 {
     /// <summary>
-    /// Resource Type definition for AWS::APIPortal::PortalPublication. Drives the publish/unpublish lifecycle of an AWS::APIPortal::Portal. A separate resource keyed on PortalArn with a customer-controlled ChangeToken as the change-trigger. Customers may set ChangeToken to a literal value, a CFN parameter (manual republish), or a Fn::Sub-composed string referencing dependent resources' UpdatedAt attributes (auto-republish through CFN's dependency graph).
+    /// Resource Type definition for AWS::APIPortal::PortalPublication
     /// </summary>
     [AwsNativeResourceType("aws-native:apiportal:PortalPublication")]
     public partial class PortalPublication : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Customer-supplied change-trigger string. Any change forces a republish on UpdateHandler. Customers may set this to a literal token, a CFN parameter, or a Fn::Sub-composed string (for example, a concatenation of dependent resources' UpdatedAt attributes) to chain republish through CFN's dependency graph.
+        /// Customer-supplied change-trigger string. Any change forces a republish on UpdateHandler. Customers may set this to a literal token or to a Fn::Sub-composed string (for example, a concatenation of dependent resources' UpdatedAt attributes).
         /// </summary>
         [Output("changeToken")]
         public Output<string> ChangeToken { get; private set; } = null!;
 
         /// <summary>
-        /// A description of the changes made in this published version. Forwarded to PublishPortal.description.
+        /// A description of this publish request, up to 1024 characters.
         /// </summary>
         [Output("description")]
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// The ARN of the parent portal that this PortalPublication targets.
+        /// The ARN of the portal.
         /// </summary>
         [Output("portalArn")]
         public Output<string> PortalArn { get; private set; } = null!;
@@ -83,19 +83,19 @@ namespace Pulumi.AwsNative.ApiPortal
     public sealed class PortalPublicationArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Customer-supplied change-trigger string. Any change forces a republish on UpdateHandler. Customers may set this to a literal token, a CFN parameter, or a Fn::Sub-composed string (for example, a concatenation of dependent resources' UpdatedAt attributes) to chain republish through CFN's dependency graph.
+        /// Customer-supplied change-trigger string. Any change forces a republish on UpdateHandler. Customers may set this to a literal token or to a Fn::Sub-composed string (for example, a concatenation of dependent resources' UpdatedAt attributes).
         /// </summary>
         [Input("changeToken", required: true)]
         public Input<string> ChangeToken { get; set; } = null!;
 
         /// <summary>
-        /// A description of the changes made in this published version. Forwarded to PublishPortal.description.
+        /// A description of this publish request, up to 1024 characters.
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The ARN of the parent portal that this PortalPublication targets.
+        /// The ARN of the portal.
         /// </summary>
         [Input("portalArn", required: true)]
         public Input<string> PortalArn { get; set; } = null!;

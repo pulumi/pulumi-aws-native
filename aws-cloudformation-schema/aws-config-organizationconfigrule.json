@@ -31,9 +31,39 @@
     "OrganizationConfigRuleArn" : {
       "type" : "string",
       "description" : "The Amazon Resource Name (ARN) of an organization AWS Config rule."
+    },
+    "Tags" : {
+      "description" : "The tags for the organization config rule.",
+      "type" : "array",
+      "maxItems" : 50,
+      "uniqueItems" : true,
+      "insertionOrder" : false,
+      "items" : {
+        "$ref" : "#/definitions/Tag"
+      }
     }
   },
   "definitions" : {
+    "Tag" : {
+      "description" : "A key-value pair to associate with a resource.",
+      "type" : "object",
+      "additionalProperties" : false,
+      "properties" : {
+        "Key" : {
+          "type" : "string",
+          "description" : "The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:.",
+          "minLength" : 1,
+          "maxLength" : 128
+        },
+        "Value" : {
+          "type" : "string",
+          "description" : "The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:.",
+          "minLength" : 0,
+          "maxLength" : 256
+        }
+      },
+      "required" : [ "Value", "Key" ]
+    },
     "OrganizationManagedRuleMetadata" : {
       "type" : "object",
       "additionalProperties" : false,
@@ -193,18 +223,23 @@
   "primaryIdentifier" : [ "/properties/OrganizationConfigRuleName" ],
   "readOnlyProperties" : [ "/properties/OrganizationConfigRuleArn" ],
   "tagging" : {
-    "taggable" : false
+    "taggable" : true,
+    "tagOnCreate" : true,
+    "tagUpdatable" : true,
+    "cloudFormationSystemTags" : true,
+    "tagProperty" : "/properties/Tags",
+    "permissions" : [ "config:TagResource", "config:UntagResource", "config:ListTagsForResource" ]
   },
   "handlers" : {
     "create" : {
-      "permissions" : [ "config:PutOrganizationConfigRule", "config:DescribeOrganizationConfigRules", "config:DescribeOrganizationConfigRuleStatuses", "iam:CreateServiceLinkedRole", "organizations:EnableAWSServiceAccess" ],
+      "permissions" : [ "config:PutOrganizationConfigRule", "config:DescribeOrganizationConfigRules", "config:DescribeOrganizationConfigRuleStatuses", "config:TagResource", "config:ListTagsForResource", "iam:CreateServiceLinkedRole", "organizations:EnableAWSServiceAccess" ],
       "timeoutInMinutes" : 480
     },
     "read" : {
-      "permissions" : [ "config:DescribeOrganizationConfigRules", "config:GetOrganizationCustomRulePolicy" ]
+      "permissions" : [ "config:DescribeOrganizationConfigRules", "config:GetOrganizationCustomRulePolicy", "config:ListTagsForResource" ]
     },
     "update" : {
-      "permissions" : [ "config:PutOrganizationConfigRule", "config:DescribeOrganizationConfigRules", "config:DescribeOrganizationConfigRuleStatuses", "iam:CreateServiceLinkedRole", "organizations:EnableAWSServiceAccess" ],
+      "permissions" : [ "config:PutOrganizationConfigRule", "config:DescribeOrganizationConfigRules", "config:DescribeOrganizationConfigRuleStatuses", "config:TagResource", "config:UntagResource", "config:ListTagsForResource", "iam:CreateServiceLinkedRole", "organizations:EnableAWSServiceAccess" ],
       "timeoutInMinutes" : 480
     },
     "delete" : {

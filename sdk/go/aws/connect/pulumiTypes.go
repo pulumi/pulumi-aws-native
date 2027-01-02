@@ -6887,6 +6887,7 @@ type EvaluationFormTag struct {
 
 // Configuration that specifies the target for an evaluation form.
 type EvaluationFormTargetConfiguration struct {
+	AutomatedParticipantRole *EvaluationFormTargetConfigurationAutomatedParticipantRole `pulumi:"automatedParticipantRole"`
 	// The contact interaction type for this evaluation form.
 	ContactInteractionType EvaluationFormTargetConfigurationContactInteractionType `pulumi:"contactInteractionType"`
 }
@@ -6904,6 +6905,7 @@ type EvaluationFormTargetConfigurationInput interface {
 
 // Configuration that specifies the target for an evaluation form.
 type EvaluationFormTargetConfigurationArgs struct {
+	AutomatedParticipantRole EvaluationFormTargetConfigurationAutomatedParticipantRolePtrInput `pulumi:"automatedParticipantRole"`
 	// The contact interaction type for this evaluation form.
 	ContactInteractionType EvaluationFormTargetConfigurationContactInteractionTypeInput `pulumi:"contactInteractionType"`
 }
@@ -6986,6 +6988,12 @@ func (o EvaluationFormTargetConfigurationOutput) ToEvaluationFormTargetConfigura
 	}).(EvaluationFormTargetConfigurationPtrOutput)
 }
 
+func (o EvaluationFormTargetConfigurationOutput) AutomatedParticipantRole() EvaluationFormTargetConfigurationAutomatedParticipantRolePtrOutput {
+	return o.ApplyT(func(v EvaluationFormTargetConfiguration) *EvaluationFormTargetConfigurationAutomatedParticipantRole {
+		return v.AutomatedParticipantRole
+	}).(EvaluationFormTargetConfigurationAutomatedParticipantRolePtrOutput)
+}
+
 // The contact interaction type for this evaluation form.
 func (o EvaluationFormTargetConfigurationOutput) ContactInteractionType() EvaluationFormTargetConfigurationContactInteractionTypeOutput {
 	return o.ApplyT(func(v EvaluationFormTargetConfiguration) EvaluationFormTargetConfigurationContactInteractionType {
@@ -7015,6 +7023,15 @@ func (o EvaluationFormTargetConfigurationPtrOutput) Elem() EvaluationFormTargetC
 		var ret EvaluationFormTargetConfiguration
 		return ret
 	}).(EvaluationFormTargetConfigurationOutput)
+}
+
+func (o EvaluationFormTargetConfigurationPtrOutput) AutomatedParticipantRole() EvaluationFormTargetConfigurationAutomatedParticipantRolePtrOutput {
+	return o.ApplyT(func(v *EvaluationFormTargetConfiguration) *EvaluationFormTargetConfigurationAutomatedParticipantRole {
+		if v == nil {
+			return nil
+		}
+		return v.AutomatedParticipantRole
+	}).(EvaluationFormTargetConfigurationAutomatedParticipantRolePtrOutput)
 }
 
 // The contact interaction type for this evaluation form.
@@ -13310,6 +13327,185 @@ func (o RuleAssignSlaActionCaseSlaConfigurationPropertiesOutput) Type() RuleAssi
 	}).(RuleAssignSlaActionCaseSlaConfigurationPropertiesTypeOutput)
 }
 
+type RuleAutoEvaluationParticipantSelection struct {
+	// The identifiers of the participants to evaluate. Required for SPECIFIC and not allowed for ALL. Use the AI agent ID or the Lex bot alias ID, without a version qualifier.
+	ParticipantIdentifiers []string `pulumi:"participantIdentifiers"`
+	// The type of automated participant to evaluate.
+	ParticipantType RuleAutoEvaluationParticipantSelectionParticipantType `pulumi:"participantType"`
+	// Whether to evaluate all participants of the given type (ALL) or only the participants listed in ParticipantIdentifiers (SPECIFIC).
+	SelectionMode RuleAutoEvaluationParticipantSelectionSelectionMode `pulumi:"selectionMode"`
+}
+
+// RuleAutoEvaluationParticipantSelectionInput is an input type that accepts RuleAutoEvaluationParticipantSelectionArgs and RuleAutoEvaluationParticipantSelectionOutput values.
+// You can construct a concrete instance of `RuleAutoEvaluationParticipantSelectionInput` via:
+//
+//	RuleAutoEvaluationParticipantSelectionArgs{...}
+type RuleAutoEvaluationParticipantSelectionInput interface {
+	pulumi.Input
+
+	ToRuleAutoEvaluationParticipantSelectionOutput() RuleAutoEvaluationParticipantSelectionOutput
+	ToRuleAutoEvaluationParticipantSelectionOutputWithContext(context.Context) RuleAutoEvaluationParticipantSelectionOutput
+}
+
+type RuleAutoEvaluationParticipantSelectionArgs struct {
+	// The identifiers of the participants to evaluate. Required for SPECIFIC and not allowed for ALL. Use the AI agent ID or the Lex bot alias ID, without a version qualifier.
+	ParticipantIdentifiers pulumi.StringArrayInput `pulumi:"participantIdentifiers"`
+	// The type of automated participant to evaluate.
+	ParticipantType RuleAutoEvaluationParticipantSelectionParticipantTypeInput `pulumi:"participantType"`
+	// Whether to evaluate all participants of the given type (ALL) or only the participants listed in ParticipantIdentifiers (SPECIFIC).
+	SelectionMode RuleAutoEvaluationParticipantSelectionSelectionModeInput `pulumi:"selectionMode"`
+}
+
+func (RuleAutoEvaluationParticipantSelectionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RuleAutoEvaluationParticipantSelection)(nil)).Elem()
+}
+
+func (i RuleAutoEvaluationParticipantSelectionArgs) ToRuleAutoEvaluationParticipantSelectionOutput() RuleAutoEvaluationParticipantSelectionOutput {
+	return i.ToRuleAutoEvaluationParticipantSelectionOutputWithContext(context.Background())
+}
+
+func (i RuleAutoEvaluationParticipantSelectionArgs) ToRuleAutoEvaluationParticipantSelectionOutputWithContext(ctx context.Context) RuleAutoEvaluationParticipantSelectionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RuleAutoEvaluationParticipantSelectionOutput)
+}
+
+func (i RuleAutoEvaluationParticipantSelectionArgs) ToRuleAutoEvaluationParticipantSelectionPtrOutput() RuleAutoEvaluationParticipantSelectionPtrOutput {
+	return i.ToRuleAutoEvaluationParticipantSelectionPtrOutputWithContext(context.Background())
+}
+
+func (i RuleAutoEvaluationParticipantSelectionArgs) ToRuleAutoEvaluationParticipantSelectionPtrOutputWithContext(ctx context.Context) RuleAutoEvaluationParticipantSelectionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RuleAutoEvaluationParticipantSelectionOutput).ToRuleAutoEvaluationParticipantSelectionPtrOutputWithContext(ctx)
+}
+
+// RuleAutoEvaluationParticipantSelectionPtrInput is an input type that accepts RuleAutoEvaluationParticipantSelectionArgs, RuleAutoEvaluationParticipantSelectionPtr and RuleAutoEvaluationParticipantSelectionPtrOutput values.
+// You can construct a concrete instance of `RuleAutoEvaluationParticipantSelectionPtrInput` via:
+//
+//	        RuleAutoEvaluationParticipantSelectionArgs{...}
+//
+//	or:
+//
+//	        nil
+type RuleAutoEvaluationParticipantSelectionPtrInput interface {
+	pulumi.Input
+
+	ToRuleAutoEvaluationParticipantSelectionPtrOutput() RuleAutoEvaluationParticipantSelectionPtrOutput
+	ToRuleAutoEvaluationParticipantSelectionPtrOutputWithContext(context.Context) RuleAutoEvaluationParticipantSelectionPtrOutput
+}
+
+type ruleAutoEvaluationParticipantSelectionPtrType RuleAutoEvaluationParticipantSelectionArgs
+
+func RuleAutoEvaluationParticipantSelectionPtr(v *RuleAutoEvaluationParticipantSelectionArgs) RuleAutoEvaluationParticipantSelectionPtrInput {
+	return (*ruleAutoEvaluationParticipantSelectionPtrType)(v)
+}
+
+func (*ruleAutoEvaluationParticipantSelectionPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**RuleAutoEvaluationParticipantSelection)(nil)).Elem()
+}
+
+func (i *ruleAutoEvaluationParticipantSelectionPtrType) ToRuleAutoEvaluationParticipantSelectionPtrOutput() RuleAutoEvaluationParticipantSelectionPtrOutput {
+	return i.ToRuleAutoEvaluationParticipantSelectionPtrOutputWithContext(context.Background())
+}
+
+func (i *ruleAutoEvaluationParticipantSelectionPtrType) ToRuleAutoEvaluationParticipantSelectionPtrOutputWithContext(ctx context.Context) RuleAutoEvaluationParticipantSelectionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RuleAutoEvaluationParticipantSelectionPtrOutput)
+}
+
+type RuleAutoEvaluationParticipantSelectionOutput struct{ *pulumi.OutputState }
+
+func (RuleAutoEvaluationParticipantSelectionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RuleAutoEvaluationParticipantSelection)(nil)).Elem()
+}
+
+func (o RuleAutoEvaluationParticipantSelectionOutput) ToRuleAutoEvaluationParticipantSelectionOutput() RuleAutoEvaluationParticipantSelectionOutput {
+	return o
+}
+
+func (o RuleAutoEvaluationParticipantSelectionOutput) ToRuleAutoEvaluationParticipantSelectionOutputWithContext(ctx context.Context) RuleAutoEvaluationParticipantSelectionOutput {
+	return o
+}
+
+func (o RuleAutoEvaluationParticipantSelectionOutput) ToRuleAutoEvaluationParticipantSelectionPtrOutput() RuleAutoEvaluationParticipantSelectionPtrOutput {
+	return o.ToRuleAutoEvaluationParticipantSelectionPtrOutputWithContext(context.Background())
+}
+
+func (o RuleAutoEvaluationParticipantSelectionOutput) ToRuleAutoEvaluationParticipantSelectionPtrOutputWithContext(ctx context.Context) RuleAutoEvaluationParticipantSelectionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v RuleAutoEvaluationParticipantSelection) *RuleAutoEvaluationParticipantSelection {
+		return &v
+	}).(RuleAutoEvaluationParticipantSelectionPtrOutput)
+}
+
+// The identifiers of the participants to evaluate. Required for SPECIFIC and not allowed for ALL. Use the AI agent ID or the Lex bot alias ID, without a version qualifier.
+func (o RuleAutoEvaluationParticipantSelectionOutput) ParticipantIdentifiers() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v RuleAutoEvaluationParticipantSelection) []string { return v.ParticipantIdentifiers }).(pulumi.StringArrayOutput)
+}
+
+// The type of automated participant to evaluate.
+func (o RuleAutoEvaluationParticipantSelectionOutput) ParticipantType() RuleAutoEvaluationParticipantSelectionParticipantTypeOutput {
+	return o.ApplyT(func(v RuleAutoEvaluationParticipantSelection) RuleAutoEvaluationParticipantSelectionParticipantType {
+		return v.ParticipantType
+	}).(RuleAutoEvaluationParticipantSelectionParticipantTypeOutput)
+}
+
+// Whether to evaluate all participants of the given type (ALL) or only the participants listed in ParticipantIdentifiers (SPECIFIC).
+func (o RuleAutoEvaluationParticipantSelectionOutput) SelectionMode() RuleAutoEvaluationParticipantSelectionSelectionModeOutput {
+	return o.ApplyT(func(v RuleAutoEvaluationParticipantSelection) RuleAutoEvaluationParticipantSelectionSelectionMode {
+		return v.SelectionMode
+	}).(RuleAutoEvaluationParticipantSelectionSelectionModeOutput)
+}
+
+type RuleAutoEvaluationParticipantSelectionPtrOutput struct{ *pulumi.OutputState }
+
+func (RuleAutoEvaluationParticipantSelectionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**RuleAutoEvaluationParticipantSelection)(nil)).Elem()
+}
+
+func (o RuleAutoEvaluationParticipantSelectionPtrOutput) ToRuleAutoEvaluationParticipantSelectionPtrOutput() RuleAutoEvaluationParticipantSelectionPtrOutput {
+	return o
+}
+
+func (o RuleAutoEvaluationParticipantSelectionPtrOutput) ToRuleAutoEvaluationParticipantSelectionPtrOutputWithContext(ctx context.Context) RuleAutoEvaluationParticipantSelectionPtrOutput {
+	return o
+}
+
+func (o RuleAutoEvaluationParticipantSelectionPtrOutput) Elem() RuleAutoEvaluationParticipantSelectionOutput {
+	return o.ApplyT(func(v *RuleAutoEvaluationParticipantSelection) RuleAutoEvaluationParticipantSelection {
+		if v != nil {
+			return *v
+		}
+		var ret RuleAutoEvaluationParticipantSelection
+		return ret
+	}).(RuleAutoEvaluationParticipantSelectionOutput)
+}
+
+// The identifiers of the participants to evaluate. Required for SPECIFIC and not allowed for ALL. Use the AI agent ID or the Lex bot alias ID, without a version qualifier.
+func (o RuleAutoEvaluationParticipantSelectionPtrOutput) ParticipantIdentifiers() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *RuleAutoEvaluationParticipantSelection) []string {
+		if v == nil {
+			return nil
+		}
+		return v.ParticipantIdentifiers
+	}).(pulumi.StringArrayOutput)
+}
+
+// The type of automated participant to evaluate.
+func (o RuleAutoEvaluationParticipantSelectionPtrOutput) ParticipantType() RuleAutoEvaluationParticipantSelectionParticipantTypePtrOutput {
+	return o.ApplyT(func(v *RuleAutoEvaluationParticipantSelection) *RuleAutoEvaluationParticipantSelectionParticipantType {
+		if v == nil {
+			return nil
+		}
+		return &v.ParticipantType
+	}).(RuleAutoEvaluationParticipantSelectionParticipantTypePtrOutput)
+}
+
+// Whether to evaluate all participants of the given type (ALL) or only the participants listed in ParticipantIdentifiers (SPECIFIC).
+func (o RuleAutoEvaluationParticipantSelectionPtrOutput) SelectionMode() RuleAutoEvaluationParticipantSelectionSelectionModePtrOutput {
+	return o.ApplyT(func(v *RuleAutoEvaluationParticipantSelection) *RuleAutoEvaluationParticipantSelectionSelectionMode {
+		if v == nil {
+			return nil
+		}
+		return &v.SelectionMode
+	}).(RuleAutoEvaluationParticipantSelectionSelectionModePtrOutput)
+}
+
 type RuleCreateCaseAction struct {
 	Fields     []RuleField `pulumi:"fields"`
 	TemplateId string      `pulumi:"templateId"`
@@ -14942,7 +15138,8 @@ func (o RuleSlaTargetFieldValueArrayOutput) Index(i pulumi.IntInput) RuleSlaTarg
 }
 
 type RuleSubmitAutoEvaluationAction struct {
-	EvaluationFormArn string `pulumi:"evaluationFormArn"`
+	EvaluationFormArn    string                                  `pulumi:"evaluationFormArn"`
+	ParticipantSelection *RuleAutoEvaluationParticipantSelection `pulumi:"participantSelection"`
 }
 
 // RuleSubmitAutoEvaluationActionInput is an input type that accepts RuleSubmitAutoEvaluationActionArgs and RuleSubmitAutoEvaluationActionOutput values.
@@ -14957,7 +15154,8 @@ type RuleSubmitAutoEvaluationActionInput interface {
 }
 
 type RuleSubmitAutoEvaluationActionArgs struct {
-	EvaluationFormArn pulumi.StringInput `pulumi:"evaluationFormArn"`
+	EvaluationFormArn    pulumi.StringInput                             `pulumi:"evaluationFormArn"`
+	ParticipantSelection RuleAutoEvaluationParticipantSelectionPtrInput `pulumi:"participantSelection"`
 }
 
 func (RuleSubmitAutoEvaluationActionArgs) ElementType() reflect.Type {
@@ -15013,6 +15211,12 @@ func (o RuleSubmitAutoEvaluationActionOutput) ToRuleSubmitAutoEvaluationActionOu
 
 func (o RuleSubmitAutoEvaluationActionOutput) EvaluationFormArn() pulumi.StringOutput {
 	return o.ApplyT(func(v RuleSubmitAutoEvaluationAction) string { return v.EvaluationFormArn }).(pulumi.StringOutput)
+}
+
+func (o RuleSubmitAutoEvaluationActionOutput) ParticipantSelection() RuleAutoEvaluationParticipantSelectionPtrOutput {
+	return o.ApplyT(func(v RuleSubmitAutoEvaluationAction) *RuleAutoEvaluationParticipantSelection {
+		return v.ParticipantSelection
+	}).(RuleAutoEvaluationParticipantSelectionPtrOutput)
 }
 
 type RuleSubmitAutoEvaluationActionArrayOutput struct{ *pulumi.OutputState }
@@ -16988,6 +17192,8 @@ type TestCaseEntryPointVoiceCallEntryPointParametersProperties struct {
 	FlowId *string `pulumi:"flowId"`
 	// The source phonenumber of the EntryPoint
 	SourcePhoneNumber *string `pulumi:"sourcePhoneNumber"`
+	// Amazon Transcribe streaming language codes (for example en-US, zh-CN) used for transcription in the voice simulation. Multiple codes enable automatic language identification.
+	TranscriptionLanguageCodes []string `pulumi:"transcriptionLanguageCodes"`
 }
 
 // TestCaseEntryPointVoiceCallEntryPointParametersPropertiesInput is an input type that accepts TestCaseEntryPointVoiceCallEntryPointParametersPropertiesArgs and TestCaseEntryPointVoiceCallEntryPointParametersPropertiesOutput values.
@@ -17009,6 +17215,8 @@ type TestCaseEntryPointVoiceCallEntryPointParametersPropertiesArgs struct {
 	FlowId pulumi.StringPtrInput `pulumi:"flowId"`
 	// The source phonenumber of the EntryPoint
 	SourcePhoneNumber pulumi.StringPtrInput `pulumi:"sourcePhoneNumber"`
+	// Amazon Transcribe streaming language codes (for example en-US, zh-CN) used for transcription in the voice simulation. Multiple codes enable automatic language identification.
+	TranscriptionLanguageCodes pulumi.StringArrayInput `pulumi:"transcriptionLanguageCodes"`
 }
 
 func (TestCaseEntryPointVoiceCallEntryPointParametersPropertiesArgs) ElementType() reflect.Type {
@@ -17106,6 +17314,13 @@ func (o TestCaseEntryPointVoiceCallEntryPointParametersPropertiesOutput) SourceP
 	return o.ApplyT(func(v TestCaseEntryPointVoiceCallEntryPointParametersProperties) *string { return v.SourcePhoneNumber }).(pulumi.StringPtrOutput)
 }
 
+// Amazon Transcribe streaming language codes (for example en-US, zh-CN) used for transcription in the voice simulation. Multiple codes enable automatic language identification.
+func (o TestCaseEntryPointVoiceCallEntryPointParametersPropertiesOutput) TranscriptionLanguageCodes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v TestCaseEntryPointVoiceCallEntryPointParametersProperties) []string {
+		return v.TranscriptionLanguageCodes
+	}).(pulumi.StringArrayOutput)
+}
+
 type TestCaseEntryPointVoiceCallEntryPointParametersPropertiesPtrOutput struct{ *pulumi.OutputState }
 
 func (TestCaseEntryPointVoiceCallEntryPointParametersPropertiesPtrOutput) ElementType() reflect.Type {
@@ -17158,6 +17373,947 @@ func (o TestCaseEntryPointVoiceCallEntryPointParametersPropertiesPtrOutput) Sour
 		}
 		return v.SourcePhoneNumber
 	}).(pulumi.StringPtrOutput)
+}
+
+// Amazon Transcribe streaming language codes (for example en-US, zh-CN) used for transcription in the voice simulation. Multiple codes enable automatic language identification.
+func (o TestCaseEntryPointVoiceCallEntryPointParametersPropertiesPtrOutput) TranscriptionLanguageCodes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *TestCaseEntryPointVoiceCallEntryPointParametersProperties) []string {
+		if v == nil {
+			return nil
+		}
+		return v.TranscriptionLanguageCodes
+	}).(pulumi.StringArrayOutput)
+}
+
+// A named input that the synthetic customer provides when asked.
+type TestCaseScenarioKnownInput struct {
+	// The name of the input, for example ReservationId.
+	InputName string `pulumi:"inputName"`
+	// The value of the input.
+	InputValue string `pulumi:"inputValue"`
+}
+
+// TestCaseScenarioKnownInputInput is an input type that accepts TestCaseScenarioKnownInputArgs and TestCaseScenarioKnownInputOutput values.
+// You can construct a concrete instance of `TestCaseScenarioKnownInputInput` via:
+//
+//	TestCaseScenarioKnownInputArgs{...}
+type TestCaseScenarioKnownInputInput interface {
+	pulumi.Input
+
+	ToTestCaseScenarioKnownInputOutput() TestCaseScenarioKnownInputOutput
+	ToTestCaseScenarioKnownInputOutputWithContext(context.Context) TestCaseScenarioKnownInputOutput
+}
+
+// A named input that the synthetic customer provides when asked.
+type TestCaseScenarioKnownInputArgs struct {
+	// The name of the input, for example ReservationId.
+	InputName pulumi.StringInput `pulumi:"inputName"`
+	// The value of the input.
+	InputValue pulumi.StringInput `pulumi:"inputValue"`
+}
+
+func (TestCaseScenarioKnownInputArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TestCaseScenarioKnownInput)(nil)).Elem()
+}
+
+func (i TestCaseScenarioKnownInputArgs) ToTestCaseScenarioKnownInputOutput() TestCaseScenarioKnownInputOutput {
+	return i.ToTestCaseScenarioKnownInputOutputWithContext(context.Background())
+}
+
+func (i TestCaseScenarioKnownInputArgs) ToTestCaseScenarioKnownInputOutputWithContext(ctx context.Context) TestCaseScenarioKnownInputOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TestCaseScenarioKnownInputOutput)
+}
+
+// TestCaseScenarioKnownInputArrayInput is an input type that accepts TestCaseScenarioKnownInputArray and TestCaseScenarioKnownInputArrayOutput values.
+// You can construct a concrete instance of `TestCaseScenarioKnownInputArrayInput` via:
+//
+//	TestCaseScenarioKnownInputArray{ TestCaseScenarioKnownInputArgs{...} }
+type TestCaseScenarioKnownInputArrayInput interface {
+	pulumi.Input
+
+	ToTestCaseScenarioKnownInputArrayOutput() TestCaseScenarioKnownInputArrayOutput
+	ToTestCaseScenarioKnownInputArrayOutputWithContext(context.Context) TestCaseScenarioKnownInputArrayOutput
+}
+
+type TestCaseScenarioKnownInputArray []TestCaseScenarioKnownInputInput
+
+func (TestCaseScenarioKnownInputArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]TestCaseScenarioKnownInput)(nil)).Elem()
+}
+
+func (i TestCaseScenarioKnownInputArray) ToTestCaseScenarioKnownInputArrayOutput() TestCaseScenarioKnownInputArrayOutput {
+	return i.ToTestCaseScenarioKnownInputArrayOutputWithContext(context.Background())
+}
+
+func (i TestCaseScenarioKnownInputArray) ToTestCaseScenarioKnownInputArrayOutputWithContext(ctx context.Context) TestCaseScenarioKnownInputArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TestCaseScenarioKnownInputArrayOutput)
+}
+
+// A named input that the synthetic customer provides when asked.
+type TestCaseScenarioKnownInputOutput struct{ *pulumi.OutputState }
+
+func (TestCaseScenarioKnownInputOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TestCaseScenarioKnownInput)(nil)).Elem()
+}
+
+func (o TestCaseScenarioKnownInputOutput) ToTestCaseScenarioKnownInputOutput() TestCaseScenarioKnownInputOutput {
+	return o
+}
+
+func (o TestCaseScenarioKnownInputOutput) ToTestCaseScenarioKnownInputOutputWithContext(ctx context.Context) TestCaseScenarioKnownInputOutput {
+	return o
+}
+
+// The name of the input, for example ReservationId.
+func (o TestCaseScenarioKnownInputOutput) InputName() pulumi.StringOutput {
+	return o.ApplyT(func(v TestCaseScenarioKnownInput) string { return v.InputName }).(pulumi.StringOutput)
+}
+
+// The value of the input.
+func (o TestCaseScenarioKnownInputOutput) InputValue() pulumi.StringOutput {
+	return o.ApplyT(func(v TestCaseScenarioKnownInput) string { return v.InputValue }).(pulumi.StringOutput)
+}
+
+type TestCaseScenarioKnownInputArrayOutput struct{ *pulumi.OutputState }
+
+func (TestCaseScenarioKnownInputArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]TestCaseScenarioKnownInput)(nil)).Elem()
+}
+
+func (o TestCaseScenarioKnownInputArrayOutput) ToTestCaseScenarioKnownInputArrayOutput() TestCaseScenarioKnownInputArrayOutput {
+	return o
+}
+
+func (o TestCaseScenarioKnownInputArrayOutput) ToTestCaseScenarioKnownInputArrayOutputWithContext(ctx context.Context) TestCaseScenarioKnownInputArrayOutput {
+	return o
+}
+
+func (o TestCaseScenarioKnownInputArrayOutput) Index(i pulumi.IntInput) TestCaseScenarioKnownInputOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) TestCaseScenarioKnownInput {
+		return vs[0].([]TestCaseScenarioKnownInput)[vs[1].(int)]
+	}).(TestCaseScenarioKnownInputOutput)
+}
+
+// Limits that end the simulation if the expected outcome has not been reached.
+type TestCaseScenarioStopConditions struct {
+	// The maximum number of customer and agent exchanges.
+	MaxTurns *int `pulumi:"maxTurns"`
+}
+
+// TestCaseScenarioStopConditionsInput is an input type that accepts TestCaseScenarioStopConditionsArgs and TestCaseScenarioStopConditionsOutput values.
+// You can construct a concrete instance of `TestCaseScenarioStopConditionsInput` via:
+//
+//	TestCaseScenarioStopConditionsArgs{...}
+type TestCaseScenarioStopConditionsInput interface {
+	pulumi.Input
+
+	ToTestCaseScenarioStopConditionsOutput() TestCaseScenarioStopConditionsOutput
+	ToTestCaseScenarioStopConditionsOutputWithContext(context.Context) TestCaseScenarioStopConditionsOutput
+}
+
+// Limits that end the simulation if the expected outcome has not been reached.
+type TestCaseScenarioStopConditionsArgs struct {
+	// The maximum number of customer and agent exchanges.
+	MaxTurns pulumi.IntPtrInput `pulumi:"maxTurns"`
+}
+
+func (TestCaseScenarioStopConditionsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TestCaseScenarioStopConditions)(nil)).Elem()
+}
+
+func (i TestCaseScenarioStopConditionsArgs) ToTestCaseScenarioStopConditionsOutput() TestCaseScenarioStopConditionsOutput {
+	return i.ToTestCaseScenarioStopConditionsOutputWithContext(context.Background())
+}
+
+func (i TestCaseScenarioStopConditionsArgs) ToTestCaseScenarioStopConditionsOutputWithContext(ctx context.Context) TestCaseScenarioStopConditionsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TestCaseScenarioStopConditionsOutput)
+}
+
+func (i TestCaseScenarioStopConditionsArgs) ToTestCaseScenarioStopConditionsPtrOutput() TestCaseScenarioStopConditionsPtrOutput {
+	return i.ToTestCaseScenarioStopConditionsPtrOutputWithContext(context.Background())
+}
+
+func (i TestCaseScenarioStopConditionsArgs) ToTestCaseScenarioStopConditionsPtrOutputWithContext(ctx context.Context) TestCaseScenarioStopConditionsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TestCaseScenarioStopConditionsOutput).ToTestCaseScenarioStopConditionsPtrOutputWithContext(ctx)
+}
+
+// TestCaseScenarioStopConditionsPtrInput is an input type that accepts TestCaseScenarioStopConditionsArgs, TestCaseScenarioStopConditionsPtr and TestCaseScenarioStopConditionsPtrOutput values.
+// You can construct a concrete instance of `TestCaseScenarioStopConditionsPtrInput` via:
+//
+//	        TestCaseScenarioStopConditionsArgs{...}
+//
+//	or:
+//
+//	        nil
+type TestCaseScenarioStopConditionsPtrInput interface {
+	pulumi.Input
+
+	ToTestCaseScenarioStopConditionsPtrOutput() TestCaseScenarioStopConditionsPtrOutput
+	ToTestCaseScenarioStopConditionsPtrOutputWithContext(context.Context) TestCaseScenarioStopConditionsPtrOutput
+}
+
+type testCaseScenarioStopConditionsPtrType TestCaseScenarioStopConditionsArgs
+
+func TestCaseScenarioStopConditionsPtr(v *TestCaseScenarioStopConditionsArgs) TestCaseScenarioStopConditionsPtrInput {
+	return (*testCaseScenarioStopConditionsPtrType)(v)
+}
+
+func (*testCaseScenarioStopConditionsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TestCaseScenarioStopConditions)(nil)).Elem()
+}
+
+func (i *testCaseScenarioStopConditionsPtrType) ToTestCaseScenarioStopConditionsPtrOutput() TestCaseScenarioStopConditionsPtrOutput {
+	return i.ToTestCaseScenarioStopConditionsPtrOutputWithContext(context.Background())
+}
+
+func (i *testCaseScenarioStopConditionsPtrType) ToTestCaseScenarioStopConditionsPtrOutputWithContext(ctx context.Context) TestCaseScenarioStopConditionsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TestCaseScenarioStopConditionsPtrOutput)
+}
+
+// Limits that end the simulation if the expected outcome has not been reached.
+type TestCaseScenarioStopConditionsOutput struct{ *pulumi.OutputState }
+
+func (TestCaseScenarioStopConditionsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TestCaseScenarioStopConditions)(nil)).Elem()
+}
+
+func (o TestCaseScenarioStopConditionsOutput) ToTestCaseScenarioStopConditionsOutput() TestCaseScenarioStopConditionsOutput {
+	return o
+}
+
+func (o TestCaseScenarioStopConditionsOutput) ToTestCaseScenarioStopConditionsOutputWithContext(ctx context.Context) TestCaseScenarioStopConditionsOutput {
+	return o
+}
+
+func (o TestCaseScenarioStopConditionsOutput) ToTestCaseScenarioStopConditionsPtrOutput() TestCaseScenarioStopConditionsPtrOutput {
+	return o.ToTestCaseScenarioStopConditionsPtrOutputWithContext(context.Background())
+}
+
+func (o TestCaseScenarioStopConditionsOutput) ToTestCaseScenarioStopConditionsPtrOutputWithContext(ctx context.Context) TestCaseScenarioStopConditionsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TestCaseScenarioStopConditions) *TestCaseScenarioStopConditions {
+		return &v
+	}).(TestCaseScenarioStopConditionsPtrOutput)
+}
+
+// The maximum number of customer and agent exchanges.
+func (o TestCaseScenarioStopConditionsOutput) MaxTurns() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v TestCaseScenarioStopConditions) *int { return v.MaxTurns }).(pulumi.IntPtrOutput)
+}
+
+type TestCaseScenarioStopConditionsPtrOutput struct{ *pulumi.OutputState }
+
+func (TestCaseScenarioStopConditionsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TestCaseScenarioStopConditions)(nil)).Elem()
+}
+
+func (o TestCaseScenarioStopConditionsPtrOutput) ToTestCaseScenarioStopConditionsPtrOutput() TestCaseScenarioStopConditionsPtrOutput {
+	return o
+}
+
+func (o TestCaseScenarioStopConditionsPtrOutput) ToTestCaseScenarioStopConditionsPtrOutputWithContext(ctx context.Context) TestCaseScenarioStopConditionsPtrOutput {
+	return o
+}
+
+func (o TestCaseScenarioStopConditionsPtrOutput) Elem() TestCaseScenarioStopConditionsOutput {
+	return o.ApplyT(func(v *TestCaseScenarioStopConditions) TestCaseScenarioStopConditions {
+		if v != nil {
+			return *v
+		}
+		var ret TestCaseScenarioStopConditions
+		return ret
+	}).(TestCaseScenarioStopConditionsOutput)
+}
+
+// The maximum number of customer and agent exchanges.
+func (o TestCaseScenarioStopConditionsPtrOutput) MaxTurns() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *TestCaseScenarioStopConditions) *int {
+		if v == nil {
+			return nil
+		}
+		return v.MaxTurns
+	}).(pulumi.IntPtrOutput)
+}
+
+// The configuration for an AI-driven synthetic customer that simulates the customer side of the test case.
+type TestCaseSyntheticCustomerConfiguration struct {
+	// Whether the test case runs as an AI-driven synthetic customer simulation. When true, a published test case requires a Persona with a Name and a Scenario with a Name, Goal and ExpectedOutcome. When false, the test case runs from its observations.
+	Enabled  bool                               `pulumi:"enabled"`
+	Persona  *TestCaseSyntheticCustomerPersona  `pulumi:"persona"`
+	Scenario *TestCaseSyntheticCustomerScenario `pulumi:"scenario"`
+}
+
+// TestCaseSyntheticCustomerConfigurationInput is an input type that accepts TestCaseSyntheticCustomerConfigurationArgs and TestCaseSyntheticCustomerConfigurationOutput values.
+// You can construct a concrete instance of `TestCaseSyntheticCustomerConfigurationInput` via:
+//
+//	TestCaseSyntheticCustomerConfigurationArgs{...}
+type TestCaseSyntheticCustomerConfigurationInput interface {
+	pulumi.Input
+
+	ToTestCaseSyntheticCustomerConfigurationOutput() TestCaseSyntheticCustomerConfigurationOutput
+	ToTestCaseSyntheticCustomerConfigurationOutputWithContext(context.Context) TestCaseSyntheticCustomerConfigurationOutput
+}
+
+// The configuration for an AI-driven synthetic customer that simulates the customer side of the test case.
+type TestCaseSyntheticCustomerConfigurationArgs struct {
+	// Whether the test case runs as an AI-driven synthetic customer simulation. When true, a published test case requires a Persona with a Name and a Scenario with a Name, Goal and ExpectedOutcome. When false, the test case runs from its observations.
+	Enabled  pulumi.BoolInput                          `pulumi:"enabled"`
+	Persona  TestCaseSyntheticCustomerPersonaPtrInput  `pulumi:"persona"`
+	Scenario TestCaseSyntheticCustomerScenarioPtrInput `pulumi:"scenario"`
+}
+
+func (TestCaseSyntheticCustomerConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TestCaseSyntheticCustomerConfiguration)(nil)).Elem()
+}
+
+func (i TestCaseSyntheticCustomerConfigurationArgs) ToTestCaseSyntheticCustomerConfigurationOutput() TestCaseSyntheticCustomerConfigurationOutput {
+	return i.ToTestCaseSyntheticCustomerConfigurationOutputWithContext(context.Background())
+}
+
+func (i TestCaseSyntheticCustomerConfigurationArgs) ToTestCaseSyntheticCustomerConfigurationOutputWithContext(ctx context.Context) TestCaseSyntheticCustomerConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TestCaseSyntheticCustomerConfigurationOutput)
+}
+
+func (i TestCaseSyntheticCustomerConfigurationArgs) ToTestCaseSyntheticCustomerConfigurationPtrOutput() TestCaseSyntheticCustomerConfigurationPtrOutput {
+	return i.ToTestCaseSyntheticCustomerConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i TestCaseSyntheticCustomerConfigurationArgs) ToTestCaseSyntheticCustomerConfigurationPtrOutputWithContext(ctx context.Context) TestCaseSyntheticCustomerConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TestCaseSyntheticCustomerConfigurationOutput).ToTestCaseSyntheticCustomerConfigurationPtrOutputWithContext(ctx)
+}
+
+// TestCaseSyntheticCustomerConfigurationPtrInput is an input type that accepts TestCaseSyntheticCustomerConfigurationArgs, TestCaseSyntheticCustomerConfigurationPtr and TestCaseSyntheticCustomerConfigurationPtrOutput values.
+// You can construct a concrete instance of `TestCaseSyntheticCustomerConfigurationPtrInput` via:
+//
+//	        TestCaseSyntheticCustomerConfigurationArgs{...}
+//
+//	or:
+//
+//	        nil
+type TestCaseSyntheticCustomerConfigurationPtrInput interface {
+	pulumi.Input
+
+	ToTestCaseSyntheticCustomerConfigurationPtrOutput() TestCaseSyntheticCustomerConfigurationPtrOutput
+	ToTestCaseSyntheticCustomerConfigurationPtrOutputWithContext(context.Context) TestCaseSyntheticCustomerConfigurationPtrOutput
+}
+
+type testCaseSyntheticCustomerConfigurationPtrType TestCaseSyntheticCustomerConfigurationArgs
+
+func TestCaseSyntheticCustomerConfigurationPtr(v *TestCaseSyntheticCustomerConfigurationArgs) TestCaseSyntheticCustomerConfigurationPtrInput {
+	return (*testCaseSyntheticCustomerConfigurationPtrType)(v)
+}
+
+func (*testCaseSyntheticCustomerConfigurationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TestCaseSyntheticCustomerConfiguration)(nil)).Elem()
+}
+
+func (i *testCaseSyntheticCustomerConfigurationPtrType) ToTestCaseSyntheticCustomerConfigurationPtrOutput() TestCaseSyntheticCustomerConfigurationPtrOutput {
+	return i.ToTestCaseSyntheticCustomerConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i *testCaseSyntheticCustomerConfigurationPtrType) ToTestCaseSyntheticCustomerConfigurationPtrOutputWithContext(ctx context.Context) TestCaseSyntheticCustomerConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TestCaseSyntheticCustomerConfigurationPtrOutput)
+}
+
+// The configuration for an AI-driven synthetic customer that simulates the customer side of the test case.
+type TestCaseSyntheticCustomerConfigurationOutput struct{ *pulumi.OutputState }
+
+func (TestCaseSyntheticCustomerConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TestCaseSyntheticCustomerConfiguration)(nil)).Elem()
+}
+
+func (o TestCaseSyntheticCustomerConfigurationOutput) ToTestCaseSyntheticCustomerConfigurationOutput() TestCaseSyntheticCustomerConfigurationOutput {
+	return o
+}
+
+func (o TestCaseSyntheticCustomerConfigurationOutput) ToTestCaseSyntheticCustomerConfigurationOutputWithContext(ctx context.Context) TestCaseSyntheticCustomerConfigurationOutput {
+	return o
+}
+
+func (o TestCaseSyntheticCustomerConfigurationOutput) ToTestCaseSyntheticCustomerConfigurationPtrOutput() TestCaseSyntheticCustomerConfigurationPtrOutput {
+	return o.ToTestCaseSyntheticCustomerConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (o TestCaseSyntheticCustomerConfigurationOutput) ToTestCaseSyntheticCustomerConfigurationPtrOutputWithContext(ctx context.Context) TestCaseSyntheticCustomerConfigurationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TestCaseSyntheticCustomerConfiguration) *TestCaseSyntheticCustomerConfiguration {
+		return &v
+	}).(TestCaseSyntheticCustomerConfigurationPtrOutput)
+}
+
+// Whether the test case runs as an AI-driven synthetic customer simulation. When true, a published test case requires a Persona with a Name and a Scenario with a Name, Goal and ExpectedOutcome. When false, the test case runs from its observations.
+func (o TestCaseSyntheticCustomerConfigurationOutput) Enabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v TestCaseSyntheticCustomerConfiguration) bool { return v.Enabled }).(pulumi.BoolOutput)
+}
+
+func (o TestCaseSyntheticCustomerConfigurationOutput) Persona() TestCaseSyntheticCustomerPersonaPtrOutput {
+	return o.ApplyT(func(v TestCaseSyntheticCustomerConfiguration) *TestCaseSyntheticCustomerPersona { return v.Persona }).(TestCaseSyntheticCustomerPersonaPtrOutput)
+}
+
+func (o TestCaseSyntheticCustomerConfigurationOutput) Scenario() TestCaseSyntheticCustomerScenarioPtrOutput {
+	return o.ApplyT(func(v TestCaseSyntheticCustomerConfiguration) *TestCaseSyntheticCustomerScenario { return v.Scenario }).(TestCaseSyntheticCustomerScenarioPtrOutput)
+}
+
+type TestCaseSyntheticCustomerConfigurationPtrOutput struct{ *pulumi.OutputState }
+
+func (TestCaseSyntheticCustomerConfigurationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TestCaseSyntheticCustomerConfiguration)(nil)).Elem()
+}
+
+func (o TestCaseSyntheticCustomerConfigurationPtrOutput) ToTestCaseSyntheticCustomerConfigurationPtrOutput() TestCaseSyntheticCustomerConfigurationPtrOutput {
+	return o
+}
+
+func (o TestCaseSyntheticCustomerConfigurationPtrOutput) ToTestCaseSyntheticCustomerConfigurationPtrOutputWithContext(ctx context.Context) TestCaseSyntheticCustomerConfigurationPtrOutput {
+	return o
+}
+
+func (o TestCaseSyntheticCustomerConfigurationPtrOutput) Elem() TestCaseSyntheticCustomerConfigurationOutput {
+	return o.ApplyT(func(v *TestCaseSyntheticCustomerConfiguration) TestCaseSyntheticCustomerConfiguration {
+		if v != nil {
+			return *v
+		}
+		var ret TestCaseSyntheticCustomerConfiguration
+		return ret
+	}).(TestCaseSyntheticCustomerConfigurationOutput)
+}
+
+// Whether the test case runs as an AI-driven synthetic customer simulation. When true, a published test case requires a Persona with a Name and a Scenario with a Name, Goal and ExpectedOutcome. When false, the test case runs from its observations.
+func (o TestCaseSyntheticCustomerConfigurationPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *TestCaseSyntheticCustomerConfiguration) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+func (o TestCaseSyntheticCustomerConfigurationPtrOutput) Persona() TestCaseSyntheticCustomerPersonaPtrOutput {
+	return o.ApplyT(func(v *TestCaseSyntheticCustomerConfiguration) *TestCaseSyntheticCustomerPersona {
+		if v == nil {
+			return nil
+		}
+		return v.Persona
+	}).(TestCaseSyntheticCustomerPersonaPtrOutput)
+}
+
+func (o TestCaseSyntheticCustomerConfigurationPtrOutput) Scenario() TestCaseSyntheticCustomerScenarioPtrOutput {
+	return o.ApplyT(func(v *TestCaseSyntheticCustomerConfiguration) *TestCaseSyntheticCustomerScenario {
+		if v == nil {
+			return nil
+		}
+		return v.Scenario
+	}).(TestCaseSyntheticCustomerScenarioPtrOutput)
+}
+
+// Defines who the synthetic customer is.
+type TestCaseSyntheticCustomerPersona struct {
+	// How the synthetic customer speaks.
+	CommunicationStyle *TestCaseSyntheticCustomerPersonaCommunicationStyle `pulumi:"communicationStyle"`
+	// How cooperative the synthetic customer is.
+	Cooperativeness *TestCaseSyntheticCustomerPersonaCooperativeness `pulumi:"cooperativeness"`
+	// The background knowledge the synthetic customer brings to the conversation.
+	DomainKnowledge *string `pulumi:"domainKnowledge"`
+	// How the synthetic customer feels.
+	EmotionalState *TestCaseSyntheticCustomerPersonaEmotionalState `pulumi:"emotionalState"`
+	// The language the synthetic customer uses, for example en-US.
+	Language *string `pulumi:"language"`
+	// The name of the persona.
+	Name *string `pulumi:"name"`
+	// The Amazon Polly voice used for the synthetic customer, for example Joanna.
+	Voice *string `pulumi:"voice"`
+	// The Amazon Polly engine used to synthesize the synthetic customer's speech. It must be an engine that the selected Voice supports.
+	VoiceEngine *TestCaseSyntheticCustomerPersonaVoiceEngine `pulumi:"voiceEngine"`
+}
+
+// TestCaseSyntheticCustomerPersonaInput is an input type that accepts TestCaseSyntheticCustomerPersonaArgs and TestCaseSyntheticCustomerPersonaOutput values.
+// You can construct a concrete instance of `TestCaseSyntheticCustomerPersonaInput` via:
+//
+//	TestCaseSyntheticCustomerPersonaArgs{...}
+type TestCaseSyntheticCustomerPersonaInput interface {
+	pulumi.Input
+
+	ToTestCaseSyntheticCustomerPersonaOutput() TestCaseSyntheticCustomerPersonaOutput
+	ToTestCaseSyntheticCustomerPersonaOutputWithContext(context.Context) TestCaseSyntheticCustomerPersonaOutput
+}
+
+// Defines who the synthetic customer is.
+type TestCaseSyntheticCustomerPersonaArgs struct {
+	// How the synthetic customer speaks.
+	CommunicationStyle TestCaseSyntheticCustomerPersonaCommunicationStylePtrInput `pulumi:"communicationStyle"`
+	// How cooperative the synthetic customer is.
+	Cooperativeness TestCaseSyntheticCustomerPersonaCooperativenessPtrInput `pulumi:"cooperativeness"`
+	// The background knowledge the synthetic customer brings to the conversation.
+	DomainKnowledge pulumi.StringPtrInput `pulumi:"domainKnowledge"`
+	// How the synthetic customer feels.
+	EmotionalState TestCaseSyntheticCustomerPersonaEmotionalStatePtrInput `pulumi:"emotionalState"`
+	// The language the synthetic customer uses, for example en-US.
+	Language pulumi.StringPtrInput `pulumi:"language"`
+	// The name of the persona.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// The Amazon Polly voice used for the synthetic customer, for example Joanna.
+	Voice pulumi.StringPtrInput `pulumi:"voice"`
+	// The Amazon Polly engine used to synthesize the synthetic customer's speech. It must be an engine that the selected Voice supports.
+	VoiceEngine TestCaseSyntheticCustomerPersonaVoiceEnginePtrInput `pulumi:"voiceEngine"`
+}
+
+func (TestCaseSyntheticCustomerPersonaArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TestCaseSyntheticCustomerPersona)(nil)).Elem()
+}
+
+func (i TestCaseSyntheticCustomerPersonaArgs) ToTestCaseSyntheticCustomerPersonaOutput() TestCaseSyntheticCustomerPersonaOutput {
+	return i.ToTestCaseSyntheticCustomerPersonaOutputWithContext(context.Background())
+}
+
+func (i TestCaseSyntheticCustomerPersonaArgs) ToTestCaseSyntheticCustomerPersonaOutputWithContext(ctx context.Context) TestCaseSyntheticCustomerPersonaOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TestCaseSyntheticCustomerPersonaOutput)
+}
+
+func (i TestCaseSyntheticCustomerPersonaArgs) ToTestCaseSyntheticCustomerPersonaPtrOutput() TestCaseSyntheticCustomerPersonaPtrOutput {
+	return i.ToTestCaseSyntheticCustomerPersonaPtrOutputWithContext(context.Background())
+}
+
+func (i TestCaseSyntheticCustomerPersonaArgs) ToTestCaseSyntheticCustomerPersonaPtrOutputWithContext(ctx context.Context) TestCaseSyntheticCustomerPersonaPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TestCaseSyntheticCustomerPersonaOutput).ToTestCaseSyntheticCustomerPersonaPtrOutputWithContext(ctx)
+}
+
+// TestCaseSyntheticCustomerPersonaPtrInput is an input type that accepts TestCaseSyntheticCustomerPersonaArgs, TestCaseSyntheticCustomerPersonaPtr and TestCaseSyntheticCustomerPersonaPtrOutput values.
+// You can construct a concrete instance of `TestCaseSyntheticCustomerPersonaPtrInput` via:
+//
+//	        TestCaseSyntheticCustomerPersonaArgs{...}
+//
+//	or:
+//
+//	        nil
+type TestCaseSyntheticCustomerPersonaPtrInput interface {
+	pulumi.Input
+
+	ToTestCaseSyntheticCustomerPersonaPtrOutput() TestCaseSyntheticCustomerPersonaPtrOutput
+	ToTestCaseSyntheticCustomerPersonaPtrOutputWithContext(context.Context) TestCaseSyntheticCustomerPersonaPtrOutput
+}
+
+type testCaseSyntheticCustomerPersonaPtrType TestCaseSyntheticCustomerPersonaArgs
+
+func TestCaseSyntheticCustomerPersonaPtr(v *TestCaseSyntheticCustomerPersonaArgs) TestCaseSyntheticCustomerPersonaPtrInput {
+	return (*testCaseSyntheticCustomerPersonaPtrType)(v)
+}
+
+func (*testCaseSyntheticCustomerPersonaPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TestCaseSyntheticCustomerPersona)(nil)).Elem()
+}
+
+func (i *testCaseSyntheticCustomerPersonaPtrType) ToTestCaseSyntheticCustomerPersonaPtrOutput() TestCaseSyntheticCustomerPersonaPtrOutput {
+	return i.ToTestCaseSyntheticCustomerPersonaPtrOutputWithContext(context.Background())
+}
+
+func (i *testCaseSyntheticCustomerPersonaPtrType) ToTestCaseSyntheticCustomerPersonaPtrOutputWithContext(ctx context.Context) TestCaseSyntheticCustomerPersonaPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TestCaseSyntheticCustomerPersonaPtrOutput)
+}
+
+// Defines who the synthetic customer is.
+type TestCaseSyntheticCustomerPersonaOutput struct{ *pulumi.OutputState }
+
+func (TestCaseSyntheticCustomerPersonaOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TestCaseSyntheticCustomerPersona)(nil)).Elem()
+}
+
+func (o TestCaseSyntheticCustomerPersonaOutput) ToTestCaseSyntheticCustomerPersonaOutput() TestCaseSyntheticCustomerPersonaOutput {
+	return o
+}
+
+func (o TestCaseSyntheticCustomerPersonaOutput) ToTestCaseSyntheticCustomerPersonaOutputWithContext(ctx context.Context) TestCaseSyntheticCustomerPersonaOutput {
+	return o
+}
+
+func (o TestCaseSyntheticCustomerPersonaOutput) ToTestCaseSyntheticCustomerPersonaPtrOutput() TestCaseSyntheticCustomerPersonaPtrOutput {
+	return o.ToTestCaseSyntheticCustomerPersonaPtrOutputWithContext(context.Background())
+}
+
+func (o TestCaseSyntheticCustomerPersonaOutput) ToTestCaseSyntheticCustomerPersonaPtrOutputWithContext(ctx context.Context) TestCaseSyntheticCustomerPersonaPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TestCaseSyntheticCustomerPersona) *TestCaseSyntheticCustomerPersona {
+		return &v
+	}).(TestCaseSyntheticCustomerPersonaPtrOutput)
+}
+
+// How the synthetic customer speaks.
+func (o TestCaseSyntheticCustomerPersonaOutput) CommunicationStyle() TestCaseSyntheticCustomerPersonaCommunicationStylePtrOutput {
+	return o.ApplyT(func(v TestCaseSyntheticCustomerPersona) *TestCaseSyntheticCustomerPersonaCommunicationStyle {
+		return v.CommunicationStyle
+	}).(TestCaseSyntheticCustomerPersonaCommunicationStylePtrOutput)
+}
+
+// How cooperative the synthetic customer is.
+func (o TestCaseSyntheticCustomerPersonaOutput) Cooperativeness() TestCaseSyntheticCustomerPersonaCooperativenessPtrOutput {
+	return o.ApplyT(func(v TestCaseSyntheticCustomerPersona) *TestCaseSyntheticCustomerPersonaCooperativeness {
+		return v.Cooperativeness
+	}).(TestCaseSyntheticCustomerPersonaCooperativenessPtrOutput)
+}
+
+// The background knowledge the synthetic customer brings to the conversation.
+func (o TestCaseSyntheticCustomerPersonaOutput) DomainKnowledge() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TestCaseSyntheticCustomerPersona) *string { return v.DomainKnowledge }).(pulumi.StringPtrOutput)
+}
+
+// How the synthetic customer feels.
+func (o TestCaseSyntheticCustomerPersonaOutput) EmotionalState() TestCaseSyntheticCustomerPersonaEmotionalStatePtrOutput {
+	return o.ApplyT(func(v TestCaseSyntheticCustomerPersona) *TestCaseSyntheticCustomerPersonaEmotionalState {
+		return v.EmotionalState
+	}).(TestCaseSyntheticCustomerPersonaEmotionalStatePtrOutput)
+}
+
+// The language the synthetic customer uses, for example en-US.
+func (o TestCaseSyntheticCustomerPersonaOutput) Language() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TestCaseSyntheticCustomerPersona) *string { return v.Language }).(pulumi.StringPtrOutput)
+}
+
+// The name of the persona.
+func (o TestCaseSyntheticCustomerPersonaOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TestCaseSyntheticCustomerPersona) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// The Amazon Polly voice used for the synthetic customer, for example Joanna.
+func (o TestCaseSyntheticCustomerPersonaOutput) Voice() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TestCaseSyntheticCustomerPersona) *string { return v.Voice }).(pulumi.StringPtrOutput)
+}
+
+// The Amazon Polly engine used to synthesize the synthetic customer's speech. It must be an engine that the selected Voice supports.
+func (o TestCaseSyntheticCustomerPersonaOutput) VoiceEngine() TestCaseSyntheticCustomerPersonaVoiceEnginePtrOutput {
+	return o.ApplyT(func(v TestCaseSyntheticCustomerPersona) *TestCaseSyntheticCustomerPersonaVoiceEngine {
+		return v.VoiceEngine
+	}).(TestCaseSyntheticCustomerPersonaVoiceEnginePtrOutput)
+}
+
+type TestCaseSyntheticCustomerPersonaPtrOutput struct{ *pulumi.OutputState }
+
+func (TestCaseSyntheticCustomerPersonaPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TestCaseSyntheticCustomerPersona)(nil)).Elem()
+}
+
+func (o TestCaseSyntheticCustomerPersonaPtrOutput) ToTestCaseSyntheticCustomerPersonaPtrOutput() TestCaseSyntheticCustomerPersonaPtrOutput {
+	return o
+}
+
+func (o TestCaseSyntheticCustomerPersonaPtrOutput) ToTestCaseSyntheticCustomerPersonaPtrOutputWithContext(ctx context.Context) TestCaseSyntheticCustomerPersonaPtrOutput {
+	return o
+}
+
+func (o TestCaseSyntheticCustomerPersonaPtrOutput) Elem() TestCaseSyntheticCustomerPersonaOutput {
+	return o.ApplyT(func(v *TestCaseSyntheticCustomerPersona) TestCaseSyntheticCustomerPersona {
+		if v != nil {
+			return *v
+		}
+		var ret TestCaseSyntheticCustomerPersona
+		return ret
+	}).(TestCaseSyntheticCustomerPersonaOutput)
+}
+
+// How the synthetic customer speaks.
+func (o TestCaseSyntheticCustomerPersonaPtrOutput) CommunicationStyle() TestCaseSyntheticCustomerPersonaCommunicationStylePtrOutput {
+	return o.ApplyT(func(v *TestCaseSyntheticCustomerPersona) *TestCaseSyntheticCustomerPersonaCommunicationStyle {
+		if v == nil {
+			return nil
+		}
+		return v.CommunicationStyle
+	}).(TestCaseSyntheticCustomerPersonaCommunicationStylePtrOutput)
+}
+
+// How cooperative the synthetic customer is.
+func (o TestCaseSyntheticCustomerPersonaPtrOutput) Cooperativeness() TestCaseSyntheticCustomerPersonaCooperativenessPtrOutput {
+	return o.ApplyT(func(v *TestCaseSyntheticCustomerPersona) *TestCaseSyntheticCustomerPersonaCooperativeness {
+		if v == nil {
+			return nil
+		}
+		return v.Cooperativeness
+	}).(TestCaseSyntheticCustomerPersonaCooperativenessPtrOutput)
+}
+
+// The background knowledge the synthetic customer brings to the conversation.
+func (o TestCaseSyntheticCustomerPersonaPtrOutput) DomainKnowledge() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TestCaseSyntheticCustomerPersona) *string {
+		if v == nil {
+			return nil
+		}
+		return v.DomainKnowledge
+	}).(pulumi.StringPtrOutput)
+}
+
+// How the synthetic customer feels.
+func (o TestCaseSyntheticCustomerPersonaPtrOutput) EmotionalState() TestCaseSyntheticCustomerPersonaEmotionalStatePtrOutput {
+	return o.ApplyT(func(v *TestCaseSyntheticCustomerPersona) *TestCaseSyntheticCustomerPersonaEmotionalState {
+		if v == nil {
+			return nil
+		}
+		return v.EmotionalState
+	}).(TestCaseSyntheticCustomerPersonaEmotionalStatePtrOutput)
+}
+
+// The language the synthetic customer uses, for example en-US.
+func (o TestCaseSyntheticCustomerPersonaPtrOutput) Language() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TestCaseSyntheticCustomerPersona) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Language
+	}).(pulumi.StringPtrOutput)
+}
+
+// The name of the persona.
+func (o TestCaseSyntheticCustomerPersonaPtrOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TestCaseSyntheticCustomerPersona) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+// The Amazon Polly voice used for the synthetic customer, for example Joanna.
+func (o TestCaseSyntheticCustomerPersonaPtrOutput) Voice() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TestCaseSyntheticCustomerPersona) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Voice
+	}).(pulumi.StringPtrOutput)
+}
+
+// The Amazon Polly engine used to synthesize the synthetic customer's speech. It must be an engine that the selected Voice supports.
+func (o TestCaseSyntheticCustomerPersonaPtrOutput) VoiceEngine() TestCaseSyntheticCustomerPersonaVoiceEnginePtrOutput {
+	return o.ApplyT(func(v *TestCaseSyntheticCustomerPersona) *TestCaseSyntheticCustomerPersonaVoiceEngine {
+		if v == nil {
+			return nil
+		}
+		return v.VoiceEngine
+	}).(TestCaseSyntheticCustomerPersonaVoiceEnginePtrOutput)
+}
+
+// Defines the situation and goal of the synthetic customer.
+type TestCaseSyntheticCustomerScenario struct {
+	// The result that counts as success for the scenario.
+	ExpectedOutcome *string `pulumi:"expectedOutcome"`
+	// What the synthetic customer is trying to accomplish.
+	Goal *string `pulumi:"goal"`
+	// The synthetic customer's opening message.
+	InitialQuery *string `pulumi:"initialQuery"`
+	// The inputs the synthetic customer knows and provides when asked.
+	KnownInputs []TestCaseScenarioKnownInput `pulumi:"knownInputs"`
+	// The name of the scenario.
+	Name           *string                         `pulumi:"name"`
+	StopConditions *TestCaseScenarioStopConditions `pulumi:"stopConditions"`
+}
+
+// TestCaseSyntheticCustomerScenarioInput is an input type that accepts TestCaseSyntheticCustomerScenarioArgs and TestCaseSyntheticCustomerScenarioOutput values.
+// You can construct a concrete instance of `TestCaseSyntheticCustomerScenarioInput` via:
+//
+//	TestCaseSyntheticCustomerScenarioArgs{...}
+type TestCaseSyntheticCustomerScenarioInput interface {
+	pulumi.Input
+
+	ToTestCaseSyntheticCustomerScenarioOutput() TestCaseSyntheticCustomerScenarioOutput
+	ToTestCaseSyntheticCustomerScenarioOutputWithContext(context.Context) TestCaseSyntheticCustomerScenarioOutput
+}
+
+// Defines the situation and goal of the synthetic customer.
+type TestCaseSyntheticCustomerScenarioArgs struct {
+	// The result that counts as success for the scenario.
+	ExpectedOutcome pulumi.StringPtrInput `pulumi:"expectedOutcome"`
+	// What the synthetic customer is trying to accomplish.
+	Goal pulumi.StringPtrInput `pulumi:"goal"`
+	// The synthetic customer's opening message.
+	InitialQuery pulumi.StringPtrInput `pulumi:"initialQuery"`
+	// The inputs the synthetic customer knows and provides when asked.
+	KnownInputs TestCaseScenarioKnownInputArrayInput `pulumi:"knownInputs"`
+	// The name of the scenario.
+	Name           pulumi.StringPtrInput                  `pulumi:"name"`
+	StopConditions TestCaseScenarioStopConditionsPtrInput `pulumi:"stopConditions"`
+}
+
+func (TestCaseSyntheticCustomerScenarioArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TestCaseSyntheticCustomerScenario)(nil)).Elem()
+}
+
+func (i TestCaseSyntheticCustomerScenarioArgs) ToTestCaseSyntheticCustomerScenarioOutput() TestCaseSyntheticCustomerScenarioOutput {
+	return i.ToTestCaseSyntheticCustomerScenarioOutputWithContext(context.Background())
+}
+
+func (i TestCaseSyntheticCustomerScenarioArgs) ToTestCaseSyntheticCustomerScenarioOutputWithContext(ctx context.Context) TestCaseSyntheticCustomerScenarioOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TestCaseSyntheticCustomerScenarioOutput)
+}
+
+func (i TestCaseSyntheticCustomerScenarioArgs) ToTestCaseSyntheticCustomerScenarioPtrOutput() TestCaseSyntheticCustomerScenarioPtrOutput {
+	return i.ToTestCaseSyntheticCustomerScenarioPtrOutputWithContext(context.Background())
+}
+
+func (i TestCaseSyntheticCustomerScenarioArgs) ToTestCaseSyntheticCustomerScenarioPtrOutputWithContext(ctx context.Context) TestCaseSyntheticCustomerScenarioPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TestCaseSyntheticCustomerScenarioOutput).ToTestCaseSyntheticCustomerScenarioPtrOutputWithContext(ctx)
+}
+
+// TestCaseSyntheticCustomerScenarioPtrInput is an input type that accepts TestCaseSyntheticCustomerScenarioArgs, TestCaseSyntheticCustomerScenarioPtr and TestCaseSyntheticCustomerScenarioPtrOutput values.
+// You can construct a concrete instance of `TestCaseSyntheticCustomerScenarioPtrInput` via:
+//
+//	        TestCaseSyntheticCustomerScenarioArgs{...}
+//
+//	or:
+//
+//	        nil
+type TestCaseSyntheticCustomerScenarioPtrInput interface {
+	pulumi.Input
+
+	ToTestCaseSyntheticCustomerScenarioPtrOutput() TestCaseSyntheticCustomerScenarioPtrOutput
+	ToTestCaseSyntheticCustomerScenarioPtrOutputWithContext(context.Context) TestCaseSyntheticCustomerScenarioPtrOutput
+}
+
+type testCaseSyntheticCustomerScenarioPtrType TestCaseSyntheticCustomerScenarioArgs
+
+func TestCaseSyntheticCustomerScenarioPtr(v *TestCaseSyntheticCustomerScenarioArgs) TestCaseSyntheticCustomerScenarioPtrInput {
+	return (*testCaseSyntheticCustomerScenarioPtrType)(v)
+}
+
+func (*testCaseSyntheticCustomerScenarioPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TestCaseSyntheticCustomerScenario)(nil)).Elem()
+}
+
+func (i *testCaseSyntheticCustomerScenarioPtrType) ToTestCaseSyntheticCustomerScenarioPtrOutput() TestCaseSyntheticCustomerScenarioPtrOutput {
+	return i.ToTestCaseSyntheticCustomerScenarioPtrOutputWithContext(context.Background())
+}
+
+func (i *testCaseSyntheticCustomerScenarioPtrType) ToTestCaseSyntheticCustomerScenarioPtrOutputWithContext(ctx context.Context) TestCaseSyntheticCustomerScenarioPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TestCaseSyntheticCustomerScenarioPtrOutput)
+}
+
+// Defines the situation and goal of the synthetic customer.
+type TestCaseSyntheticCustomerScenarioOutput struct{ *pulumi.OutputState }
+
+func (TestCaseSyntheticCustomerScenarioOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TestCaseSyntheticCustomerScenario)(nil)).Elem()
+}
+
+func (o TestCaseSyntheticCustomerScenarioOutput) ToTestCaseSyntheticCustomerScenarioOutput() TestCaseSyntheticCustomerScenarioOutput {
+	return o
+}
+
+func (o TestCaseSyntheticCustomerScenarioOutput) ToTestCaseSyntheticCustomerScenarioOutputWithContext(ctx context.Context) TestCaseSyntheticCustomerScenarioOutput {
+	return o
+}
+
+func (o TestCaseSyntheticCustomerScenarioOutput) ToTestCaseSyntheticCustomerScenarioPtrOutput() TestCaseSyntheticCustomerScenarioPtrOutput {
+	return o.ToTestCaseSyntheticCustomerScenarioPtrOutputWithContext(context.Background())
+}
+
+func (o TestCaseSyntheticCustomerScenarioOutput) ToTestCaseSyntheticCustomerScenarioPtrOutputWithContext(ctx context.Context) TestCaseSyntheticCustomerScenarioPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TestCaseSyntheticCustomerScenario) *TestCaseSyntheticCustomerScenario {
+		return &v
+	}).(TestCaseSyntheticCustomerScenarioPtrOutput)
+}
+
+// The result that counts as success for the scenario.
+func (o TestCaseSyntheticCustomerScenarioOutput) ExpectedOutcome() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TestCaseSyntheticCustomerScenario) *string { return v.ExpectedOutcome }).(pulumi.StringPtrOutput)
+}
+
+// What the synthetic customer is trying to accomplish.
+func (o TestCaseSyntheticCustomerScenarioOutput) Goal() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TestCaseSyntheticCustomerScenario) *string { return v.Goal }).(pulumi.StringPtrOutput)
+}
+
+// The synthetic customer's opening message.
+func (o TestCaseSyntheticCustomerScenarioOutput) InitialQuery() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TestCaseSyntheticCustomerScenario) *string { return v.InitialQuery }).(pulumi.StringPtrOutput)
+}
+
+// The inputs the synthetic customer knows and provides when asked.
+func (o TestCaseSyntheticCustomerScenarioOutput) KnownInputs() TestCaseScenarioKnownInputArrayOutput {
+	return o.ApplyT(func(v TestCaseSyntheticCustomerScenario) []TestCaseScenarioKnownInput { return v.KnownInputs }).(TestCaseScenarioKnownInputArrayOutput)
+}
+
+// The name of the scenario.
+func (o TestCaseSyntheticCustomerScenarioOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TestCaseSyntheticCustomerScenario) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+func (o TestCaseSyntheticCustomerScenarioOutput) StopConditions() TestCaseScenarioStopConditionsPtrOutput {
+	return o.ApplyT(func(v TestCaseSyntheticCustomerScenario) *TestCaseScenarioStopConditions { return v.StopConditions }).(TestCaseScenarioStopConditionsPtrOutput)
+}
+
+type TestCaseSyntheticCustomerScenarioPtrOutput struct{ *pulumi.OutputState }
+
+func (TestCaseSyntheticCustomerScenarioPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TestCaseSyntheticCustomerScenario)(nil)).Elem()
+}
+
+func (o TestCaseSyntheticCustomerScenarioPtrOutput) ToTestCaseSyntheticCustomerScenarioPtrOutput() TestCaseSyntheticCustomerScenarioPtrOutput {
+	return o
+}
+
+func (o TestCaseSyntheticCustomerScenarioPtrOutput) ToTestCaseSyntheticCustomerScenarioPtrOutputWithContext(ctx context.Context) TestCaseSyntheticCustomerScenarioPtrOutput {
+	return o
+}
+
+func (o TestCaseSyntheticCustomerScenarioPtrOutput) Elem() TestCaseSyntheticCustomerScenarioOutput {
+	return o.ApplyT(func(v *TestCaseSyntheticCustomerScenario) TestCaseSyntheticCustomerScenario {
+		if v != nil {
+			return *v
+		}
+		var ret TestCaseSyntheticCustomerScenario
+		return ret
+	}).(TestCaseSyntheticCustomerScenarioOutput)
+}
+
+// The result that counts as success for the scenario.
+func (o TestCaseSyntheticCustomerScenarioPtrOutput) ExpectedOutcome() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TestCaseSyntheticCustomerScenario) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ExpectedOutcome
+	}).(pulumi.StringPtrOutput)
+}
+
+// What the synthetic customer is trying to accomplish.
+func (o TestCaseSyntheticCustomerScenarioPtrOutput) Goal() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TestCaseSyntheticCustomerScenario) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Goal
+	}).(pulumi.StringPtrOutput)
+}
+
+// The synthetic customer's opening message.
+func (o TestCaseSyntheticCustomerScenarioPtrOutput) InitialQuery() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TestCaseSyntheticCustomerScenario) *string {
+		if v == nil {
+			return nil
+		}
+		return v.InitialQuery
+	}).(pulumi.StringPtrOutput)
+}
+
+// The inputs the synthetic customer knows and provides when asked.
+func (o TestCaseSyntheticCustomerScenarioPtrOutput) KnownInputs() TestCaseScenarioKnownInputArrayOutput {
+	return o.ApplyT(func(v *TestCaseSyntheticCustomerScenario) []TestCaseScenarioKnownInput {
+		if v == nil {
+			return nil
+		}
+		return v.KnownInputs
+	}).(TestCaseScenarioKnownInputArrayOutput)
+}
+
+// The name of the scenario.
+func (o TestCaseSyntheticCustomerScenarioPtrOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TestCaseSyntheticCustomerScenario) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o TestCaseSyntheticCustomerScenarioPtrOutput) StopConditions() TestCaseScenarioStopConditionsPtrOutput {
+	return o.ApplyT(func(v *TestCaseSyntheticCustomerScenario) *TestCaseScenarioStopConditions {
+		if v == nil {
+			return nil
+		}
+		return v.StopConditions
+	}).(TestCaseScenarioStopConditionsPtrOutput)
 }
 
 // A key-value pair to associate with a resource.
@@ -22011,6 +23167,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*RuleAssignSlaActionInput)(nil)).Elem(), RuleAssignSlaActionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RuleAssignSlaActionArrayInput)(nil)).Elem(), RuleAssignSlaActionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RuleAssignSlaActionCaseSlaConfigurationPropertiesInput)(nil)).Elem(), RuleAssignSlaActionCaseSlaConfigurationPropertiesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RuleAutoEvaluationParticipantSelectionInput)(nil)).Elem(), RuleAutoEvaluationParticipantSelectionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RuleAutoEvaluationParticipantSelectionPtrInput)(nil)).Elem(), RuleAutoEvaluationParticipantSelectionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RuleCreateCaseActionInput)(nil)).Elem(), RuleCreateCaseActionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RuleCreateCaseActionArrayInput)(nil)).Elem(), RuleCreateCaseActionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RuleEndAssociatedTasksActionInput)(nil)).Elem(), RuleEndAssociatedTasksActionArgs{})
@@ -22073,6 +23231,16 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*TestCaseEntryPointChatEntryPointParametersPropertiesPtrInput)(nil)).Elem(), TestCaseEntryPointChatEntryPointParametersPropertiesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TestCaseEntryPointVoiceCallEntryPointParametersPropertiesInput)(nil)).Elem(), TestCaseEntryPointVoiceCallEntryPointParametersPropertiesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TestCaseEntryPointVoiceCallEntryPointParametersPropertiesPtrInput)(nil)).Elem(), TestCaseEntryPointVoiceCallEntryPointParametersPropertiesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TestCaseScenarioKnownInputInput)(nil)).Elem(), TestCaseScenarioKnownInputArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TestCaseScenarioKnownInputArrayInput)(nil)).Elem(), TestCaseScenarioKnownInputArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TestCaseScenarioStopConditionsInput)(nil)).Elem(), TestCaseScenarioStopConditionsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TestCaseScenarioStopConditionsPtrInput)(nil)).Elem(), TestCaseScenarioStopConditionsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TestCaseSyntheticCustomerConfigurationInput)(nil)).Elem(), TestCaseSyntheticCustomerConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TestCaseSyntheticCustomerConfigurationPtrInput)(nil)).Elem(), TestCaseSyntheticCustomerConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TestCaseSyntheticCustomerPersonaInput)(nil)).Elem(), TestCaseSyntheticCustomerPersonaArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TestCaseSyntheticCustomerPersonaPtrInput)(nil)).Elem(), TestCaseSyntheticCustomerPersonaArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TestCaseSyntheticCustomerScenarioInput)(nil)).Elem(), TestCaseSyntheticCustomerScenarioArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TestCaseSyntheticCustomerScenarioPtrInput)(nil)).Elem(), TestCaseSyntheticCustomerScenarioArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*UserAfterContactWorkConfigInput)(nil)).Elem(), UserAfterContactWorkConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*UserAfterContactWorkConfigPtrInput)(nil)).Elem(), UserAfterContactWorkConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*UserAfterContactWorkConfigPerChannelInput)(nil)).Elem(), UserAfterContactWorkConfigPerChannelArgs{})
@@ -22304,6 +23472,8 @@ func init() {
 	pulumi.RegisterOutputType(RuleAssignSlaActionOutput{})
 	pulumi.RegisterOutputType(RuleAssignSlaActionArrayOutput{})
 	pulumi.RegisterOutputType(RuleAssignSlaActionCaseSlaConfigurationPropertiesOutput{})
+	pulumi.RegisterOutputType(RuleAutoEvaluationParticipantSelectionOutput{})
+	pulumi.RegisterOutputType(RuleAutoEvaluationParticipantSelectionPtrOutput{})
 	pulumi.RegisterOutputType(RuleCreateCaseActionOutput{})
 	pulumi.RegisterOutputType(RuleCreateCaseActionArrayOutput{})
 	pulumi.RegisterOutputType(RuleEndAssociatedTasksActionOutput{})
@@ -22366,6 +23536,16 @@ func init() {
 	pulumi.RegisterOutputType(TestCaseEntryPointChatEntryPointParametersPropertiesPtrOutput{})
 	pulumi.RegisterOutputType(TestCaseEntryPointVoiceCallEntryPointParametersPropertiesOutput{})
 	pulumi.RegisterOutputType(TestCaseEntryPointVoiceCallEntryPointParametersPropertiesPtrOutput{})
+	pulumi.RegisterOutputType(TestCaseScenarioKnownInputOutput{})
+	pulumi.RegisterOutputType(TestCaseScenarioKnownInputArrayOutput{})
+	pulumi.RegisterOutputType(TestCaseScenarioStopConditionsOutput{})
+	pulumi.RegisterOutputType(TestCaseScenarioStopConditionsPtrOutput{})
+	pulumi.RegisterOutputType(TestCaseSyntheticCustomerConfigurationOutput{})
+	pulumi.RegisterOutputType(TestCaseSyntheticCustomerConfigurationPtrOutput{})
+	pulumi.RegisterOutputType(TestCaseSyntheticCustomerPersonaOutput{})
+	pulumi.RegisterOutputType(TestCaseSyntheticCustomerPersonaPtrOutput{})
+	pulumi.RegisterOutputType(TestCaseSyntheticCustomerScenarioOutput{})
+	pulumi.RegisterOutputType(TestCaseSyntheticCustomerScenarioPtrOutput{})
 	pulumi.RegisterOutputType(UserAfterContactWorkConfigOutput{})
 	pulumi.RegisterOutputType(UserAfterContactWorkConfigPtrOutput{})
 	pulumi.RegisterOutputType(UserAfterContactWorkConfigPerChannelOutput{})

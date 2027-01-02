@@ -100,6 +100,10 @@ namespace Pulumi.AwsNative.Connect
         /// </summary>
         public readonly Pulumi.AwsNative.Connect.TestCaseStatus? Status;
         /// <summary>
+        /// The configuration for an AI-driven synthetic customer simulation.
+        /// </summary>
+        public readonly Outputs.TestCaseSyntheticCustomerConfiguration? SyntheticCustomerConfiguration;
+        /// <summary>
         /// One or more tags.
         /// </summary>
         public readonly ImmutableArray<Pulumi.AwsNative.Outputs.Tag> Tags;
@@ -128,6 +132,8 @@ namespace Pulumi.AwsNative.Connect
 
             Pulumi.AwsNative.Connect.TestCaseStatus? status,
 
+            Outputs.TestCaseSyntheticCustomerConfiguration? syntheticCustomerConfiguration,
+
             ImmutableArray<Pulumi.AwsNative.Outputs.Tag> tags,
 
             string? testCaseArn)
@@ -141,6 +147,7 @@ namespace Pulumi.AwsNative.Connect
             LastModifiedTime = lastModifiedTime;
             Name = name;
             Status = status;
+            SyntheticCustomerConfiguration = syntheticCustomerConfiguration;
             Tags = tags;
             TestCaseArn = testCaseArn;
         }

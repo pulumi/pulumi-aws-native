@@ -83,6 +83,10 @@ namespace Pulumi.AwsNative.Configuration
         /// This object specifies organization managed rule metadata such as resource type and ID of AWS resource along with the rule identifier.
         /// </summary>
         public readonly Outputs.OrganizationConfigRuleOrganizationManagedRuleMetadata? OrganizationManagedRuleMetadata;
+        /// <summary>
+        /// The tags for the organization config rule.
+        /// </summary>
+        public readonly ImmutableArray<Pulumi.AwsNative.Outputs.Tag> Tags;
 
         [OutputConstructor]
         private GetOrganizationConfigRuleResult(
@@ -94,13 +98,16 @@ namespace Pulumi.AwsNative.Configuration
 
             Outputs.OrganizationConfigRuleOrganizationCustomRuleMetadata? organizationCustomRuleMetadata,
 
-            Outputs.OrganizationConfigRuleOrganizationManagedRuleMetadata? organizationManagedRuleMetadata)
+            Outputs.OrganizationConfigRuleOrganizationManagedRuleMetadata? organizationManagedRuleMetadata,
+
+            ImmutableArray<Pulumi.AwsNative.Outputs.Tag> tags)
         {
             ExcludedAccounts = excludedAccounts;
             OrganizationConfigRuleArn = organizationConfigRuleArn;
             OrganizationCustomPolicyRuleMetadata = organizationCustomPolicyRuleMetadata;
             OrganizationCustomRuleMetadata = organizationCustomRuleMetadata;
             OrganizationManagedRuleMetadata = organizationManagedRuleMetadata;
+            Tags = tags;
         }
     }
 }

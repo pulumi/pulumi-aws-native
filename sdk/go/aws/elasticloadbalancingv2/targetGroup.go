@@ -44,6 +44,10 @@ type TargetGroup struct {
 	Protocol pulumi.StringPtrOutput `pulumi:"protocol"`
 	// [HTTP/HTTPS protocol] The protocol version. The possible values are GRPC, HTTP1, and HTTP2.
 	ProtocolVersion pulumi.StringPtrOutput `pulumi:"protocolVersion"`
+	// The QUIC CID encryption state for the target group. Present only when encryption is enabled.
+	QuicCidEncryption TargetGroupQuicCidEncryptionPtrOutput `pulumi:"quicCidEncryption"`
+	// Indicates whether QUIC CID encryption is enabled for the target group. Applies to QUIC and TCP_QUIC target groups only. Set at target group creation and can't be changed afterward.
+	QuicCidEncryptionEnabled pulumi.BoolPtrOutput `pulumi:"quicCidEncryptionEnabled"`
 	// The tags.
 	Tags aws.TagArrayOutput `pulumi:"tags"`
 	// The port that the target control agent uses to communicate the available capacity of targets to the load balancer.
@@ -79,6 +83,7 @@ func NewTargetGroup(ctx *pulumi.Context,
 		"port",
 		"protocol",
 		"protocolVersion",
+		"quicCidEncryptionEnabled",
 		"targetType",
 		"vpcId",
 	})
@@ -148,6 +153,10 @@ type targetGroupArgs struct {
 	Protocol *string `pulumi:"protocol"`
 	// [HTTP/HTTPS protocol] The protocol version. The possible values are GRPC, HTTP1, and HTTP2.
 	ProtocolVersion *string `pulumi:"protocolVersion"`
+	// The QUIC CID encryption state for the target group. Present only when encryption is enabled.
+	QuicCidEncryption *TargetGroupQuicCidEncryption `pulumi:"quicCidEncryption"`
+	// Indicates whether QUIC CID encryption is enabled for the target group. Applies to QUIC and TCP_QUIC target groups only. Set at target group creation and can't be changed afterward.
+	QuicCidEncryptionEnabled *bool `pulumi:"quicCidEncryptionEnabled"`
 	// The tags.
 	Tags []aws.Tag `pulumi:"tags"`
 	// The port that the target control agent uses to communicate the available capacity of targets to the load balancer.
@@ -192,6 +201,10 @@ type TargetGroupArgs struct {
 	Protocol pulumi.StringPtrInput
 	// [HTTP/HTTPS protocol] The protocol version. The possible values are GRPC, HTTP1, and HTTP2.
 	ProtocolVersion pulumi.StringPtrInput
+	// The QUIC CID encryption state for the target group. Present only when encryption is enabled.
+	QuicCidEncryption TargetGroupQuicCidEncryptionPtrInput
+	// Indicates whether QUIC CID encryption is enabled for the target group. Applies to QUIC and TCP_QUIC target groups only. Set at target group creation and can't be changed afterward.
+	QuicCidEncryptionEnabled pulumi.BoolPtrInput
 	// The tags.
 	Tags aws.TagArrayInput
 	// The port that the target control agent uses to communicate the available capacity of targets to the load balancer.
@@ -313,6 +326,16 @@ func (o TargetGroupOutput) Protocol() pulumi.StringPtrOutput {
 // [HTTP/HTTPS protocol] The protocol version. The possible values are GRPC, HTTP1, and HTTP2.
 func (o TargetGroupOutput) ProtocolVersion() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *TargetGroup) pulumi.StringPtrOutput { return v.ProtocolVersion }).(pulumi.StringPtrOutput)
+}
+
+// The QUIC CID encryption state for the target group. Present only when encryption is enabled.
+func (o TargetGroupOutput) QuicCidEncryption() TargetGroupQuicCidEncryptionPtrOutput {
+	return o.ApplyT(func(v *TargetGroup) TargetGroupQuicCidEncryptionPtrOutput { return v.QuicCidEncryption }).(TargetGroupQuicCidEncryptionPtrOutput)
+}
+
+// Indicates whether QUIC CID encryption is enabled for the target group. Applies to QUIC and TCP_QUIC target groups only. Set at target group creation and can't be changed afterward.
+func (o TargetGroupOutput) QuicCidEncryptionEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *TargetGroup) pulumi.BoolPtrOutput { return v.QuicCidEncryptionEnabled }).(pulumi.BoolPtrOutput)
 }
 
 // The tags.

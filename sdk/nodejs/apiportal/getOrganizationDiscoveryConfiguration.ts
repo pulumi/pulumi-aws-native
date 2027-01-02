@@ -8,7 +8,7 @@ import * as enums from "../types/enums";
 import * as utilities from "../utilities";
 
 /**
- * Resource Type definition for AWS::APIPortal::OrganizationDiscoveryConfiguration. Organization-wide singleton that configures API discovery across an organization.
+ * Resource Type definition for AWS::APIPortal::OrganizationDiscoveryConfiguration
  */
 export function getOrganizationDiscoveryConfiguration(args: GetOrganizationDiscoveryConfigurationArgs, opts?: pulumi.InvokeOptions): Promise<GetOrganizationDiscoveryConfigurationResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -30,7 +30,7 @@ export interface GetOrganizationDiscoveryConfigurationResult {
      */
     readonly arn?: string;
     /**
-     * The timestamp when the organization discovery configuration was created.
+     * When the resource was created.
      */
     readonly createdAt?: string;
     /**
@@ -41,9 +41,12 @@ export interface GetOrganizationDiscoveryConfigurationResult {
      * Optional discovery capabilities to enable.
      */
     readonly discoveryFeatures?: enums.apiportal.OrganizationDiscoveryConfigurationDiscoveryFeature[];
+    /**
+     * The accounts or organizational units included in or excluded from discovery.
+     */
     readonly discoveryFilters?: outputs.apiportal.OrganizationDiscoveryConfigurationDiscoveryFilters;
     /**
-     * The AWS services whose resources are scanned to discover APIs.
+     * The sources APIs are discovered from.
      */
     readonly discoverySources?: enums.apiportal.OrganizationDiscoveryConfigurationDiscoverySource[];
     /**
@@ -51,12 +54,12 @@ export interface GetOrganizationDiscoveryConfigurationResult {
      */
     readonly tags?: outputs.Tag[];
     /**
-     * The timestamp when the organization discovery configuration was last modified.
+     * When the resource was last updated.
      */
     readonly updatedAt?: string;
 }
 /**
- * Resource Type definition for AWS::APIPortal::OrganizationDiscoveryConfiguration. Organization-wide singleton that configures API discovery across an organization.
+ * Resource Type definition for AWS::APIPortal::OrganizationDiscoveryConfiguration
  */
 export function getOrganizationDiscoveryConfigurationOutput(args: GetOrganizationDiscoveryConfigurationOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetOrganizationDiscoveryConfigurationResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});

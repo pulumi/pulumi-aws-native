@@ -48,15 +48,15 @@ export class Product extends pulumi.CustomResource {
     }
 
     /**
-     * Configuration controlling how APIs are selected for the product.
+     * How Managed APIs are selected for a product. With CUSTOM, you associate APIs yourself. With RULE_BASED, the APIs that match RuleFilters are selected.
      */
     declare public readonly apiSelectionConfiguration: pulumi.Output<outputs.apiportal.ProductApiSelectionConfiguration | undefined>;
     /**
-     * A description of the product.
+     * A description of the product, up to 1024 characters.
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * The display name of the product.
+     * The name of the product, from 1 to 255 characters.
      */
     declare public readonly displayName: pulumi.Output<string>;
     /**
@@ -64,15 +64,19 @@ export class Product extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly productArn: pulumi.Output<string>;
     /**
-     * The product identifier.
+     * The identifier of the product.
      */
     declare public /*out*/ readonly productId: pulumi.Output<string>;
+    /**
+     * Whether the product's member APIs match its ApiSelectionConfiguration.
+     */
+    declare public /*out*/ readonly status: pulumi.Output<enums.apiportal.ProductStatus>;
     /**
      * The tags associated with the product.
      */
     declare public readonly tags: pulumi.Output<outputs.Tag[] | undefined>;
     /**
-     * The timestamp when the product was last modified.
+     * When the resource was last updated.
      */
     declare public /*out*/ readonly updatedAt: pulumi.Output<string>;
 
@@ -96,6 +100,7 @@ export class Product extends pulumi.CustomResource {
             resourceInputs["tags"] = args?.tags;
             resourceInputs["productArn"] = undefined /*out*/;
             resourceInputs["productId"] = undefined /*out*/;
+            resourceInputs["status"] = undefined /*out*/;
             resourceInputs["updatedAt"] = undefined /*out*/;
         } else {
             resourceInputs["apiSelectionConfiguration"] = undefined /*out*/;
@@ -103,6 +108,7 @@ export class Product extends pulumi.CustomResource {
             resourceInputs["displayName"] = undefined /*out*/;
             resourceInputs["productArn"] = undefined /*out*/;
             resourceInputs["productId"] = undefined /*out*/;
+            resourceInputs["status"] = undefined /*out*/;
             resourceInputs["tags"] = undefined /*out*/;
             resourceInputs["updatedAt"] = undefined /*out*/;
         }
@@ -118,15 +124,15 @@ export class Product extends pulumi.CustomResource {
  */
 export interface ProductArgs {
     /**
-     * Configuration controlling how APIs are selected for the product.
+     * How Managed APIs are selected for a product. With CUSTOM, you associate APIs yourself. With RULE_BASED, the APIs that match RuleFilters are selected.
      */
     apiSelectionConfiguration?: pulumi.Input<inputs.apiportal.ProductApiSelectionConfigurationArgs | undefined>;
     /**
-     * A description of the product.
+     * A description of the product, up to 1024 characters.
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The display name of the product.
+     * The name of the product, from 1 to 255 characters.
      */
     displayName: pulumi.Input<string>;
     /**

@@ -5,7 +5,7 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
 /**
- * Resource Type definition for AWS::APIPortal::ProductManagedApiAssociation. Associates a set of AWS::APIPortal::ManagedApi resources with an AWS::APIPortal::Product. The resource owns all of the product's Managed API associations.
+ * Resource Type definition for AWS::APIPortal::ProductManagedApiAssociation
  */
 export class ProductManagedApiAssociation extends pulumi.CustomResource {
     /**
@@ -49,7 +49,7 @@ export class ProductManagedApiAssociation extends pulumi.CustomResource {
      */
     declare public readonly managedApiIds: pulumi.Output<string[]>;
     /**
-     * The identifier of the product. The product must use CUSTOM API selection.
+     * The identifier of the product to associate the Managed APIs with.
      */
     declare public readonly productId: pulumi.Output<string>;
 
@@ -92,7 +92,7 @@ export interface ProductManagedApiAssociationArgs {
      */
     managedApiIds: pulumi.Input<pulumi.Input<string>[]>;
     /**
-     * The identifier of the product. The product must use CUSTOM API selection.
+     * The identifier of the product to associate the Managed APIs with.
      */
     productId: pulumi.Input<string>;
 }

@@ -25,13 +25,16 @@ export interface GetProductPageArgs {
 }
 
 export interface GetProductPageResult {
+    /**
+     * The title and body of the page.
+     */
     readonly displayContent?: outputs.apiportal.ProductPageDisplayContent;
     /**
      * The ARN of the product page.
      */
     readonly productPageArn?: string;
     /**
-     * The product page identifier.
+     * The identifier of the product page.
      */
     readonly productPageId?: string;
     /**
@@ -39,7 +42,7 @@ export interface GetProductPageResult {
      */
     readonly tags?: outputs.Tag[];
     /**
-     * The timestamp when the product page was last modified.
+     * When the resource was last updated.
      */
     readonly updatedAt?: string;
 }

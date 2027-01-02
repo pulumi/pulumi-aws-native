@@ -67,6 +67,7 @@ export interface GetNamespaceResult {
      * The snapshot copy configurations for the namespace.
      */
     readonly snapshotCopyConfigurations?: outputs.redshiftserverless.NamespaceSnapshotCopyConfiguration[];
+    readonly systemTableIntegration?: outputs.redshiftserverless.NamespaceSystemTableIntegration;
     /**
      * The list of tags for the namespace.
      */

@@ -2806,6 +2806,354 @@ func (o MediaPipelineKinesisVideoStreamPoolPoolStatusPtrOutput) ToStringPtrOutpu
 	}).(pulumi.StringPtrOutput)
 }
 
+// The AWS Region in which the Voice Connector is created.
+type VoiceConnectorAwsRegion string
+
+const (
+	VoiceConnectorAwsRegionUsEast1      = VoiceConnectorAwsRegion("us-east-1")
+	VoiceConnectorAwsRegionUsWest2      = VoiceConnectorAwsRegion("us-west-2")
+	VoiceConnectorAwsRegionCaCentral1   = VoiceConnectorAwsRegion("ca-central-1")
+	VoiceConnectorAwsRegionEuCentral1   = VoiceConnectorAwsRegion("eu-central-1")
+	VoiceConnectorAwsRegionEuWest1      = VoiceConnectorAwsRegion("eu-west-1")
+	VoiceConnectorAwsRegionEuWest2      = VoiceConnectorAwsRegion("eu-west-2")
+	VoiceConnectorAwsRegionApNortheast2 = VoiceConnectorAwsRegion("ap-northeast-2")
+	VoiceConnectorAwsRegionApNortheast1 = VoiceConnectorAwsRegion("ap-northeast-1")
+	VoiceConnectorAwsRegionApSoutheast1 = VoiceConnectorAwsRegion("ap-southeast-1")
+	VoiceConnectorAwsRegionApSoutheast2 = VoiceConnectorAwsRegion("ap-southeast-2")
+)
+
+func (VoiceConnectorAwsRegion) ElementType() reflect.Type {
+	return reflect.TypeOf((*VoiceConnectorAwsRegion)(nil)).Elem()
+}
+
+func (e VoiceConnectorAwsRegion) ToVoiceConnectorAwsRegionOutput() VoiceConnectorAwsRegionOutput {
+	return pulumi.ToOutput(e).(VoiceConnectorAwsRegionOutput)
+}
+
+func (e VoiceConnectorAwsRegion) ToVoiceConnectorAwsRegionOutputWithContext(ctx context.Context) VoiceConnectorAwsRegionOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(VoiceConnectorAwsRegionOutput)
+}
+
+func (e VoiceConnectorAwsRegion) ToVoiceConnectorAwsRegionPtrOutput() VoiceConnectorAwsRegionPtrOutput {
+	return e.ToVoiceConnectorAwsRegionPtrOutputWithContext(context.Background())
+}
+
+func (e VoiceConnectorAwsRegion) ToVoiceConnectorAwsRegionPtrOutputWithContext(ctx context.Context) VoiceConnectorAwsRegionPtrOutput {
+	return VoiceConnectorAwsRegion(e).ToVoiceConnectorAwsRegionOutputWithContext(ctx).ToVoiceConnectorAwsRegionPtrOutputWithContext(ctx)
+}
+
+func (e VoiceConnectorAwsRegion) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e VoiceConnectorAwsRegion) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e VoiceConnectorAwsRegion) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e VoiceConnectorAwsRegion) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type VoiceConnectorAwsRegionOutput struct{ *pulumi.OutputState }
+
+func (VoiceConnectorAwsRegionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*VoiceConnectorAwsRegion)(nil)).Elem()
+}
+
+func (o VoiceConnectorAwsRegionOutput) ToVoiceConnectorAwsRegionOutput() VoiceConnectorAwsRegionOutput {
+	return o
+}
+
+func (o VoiceConnectorAwsRegionOutput) ToVoiceConnectorAwsRegionOutputWithContext(ctx context.Context) VoiceConnectorAwsRegionOutput {
+	return o
+}
+
+func (o VoiceConnectorAwsRegionOutput) ToVoiceConnectorAwsRegionPtrOutput() VoiceConnectorAwsRegionPtrOutput {
+	return o.ToVoiceConnectorAwsRegionPtrOutputWithContext(context.Background())
+}
+
+func (o VoiceConnectorAwsRegionOutput) ToVoiceConnectorAwsRegionPtrOutputWithContext(ctx context.Context) VoiceConnectorAwsRegionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v VoiceConnectorAwsRegion) *VoiceConnectorAwsRegion {
+		return &v
+	}).(VoiceConnectorAwsRegionPtrOutput)
+}
+
+func (o VoiceConnectorAwsRegionOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o VoiceConnectorAwsRegionOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e VoiceConnectorAwsRegion) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o VoiceConnectorAwsRegionOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o VoiceConnectorAwsRegionOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e VoiceConnectorAwsRegion) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type VoiceConnectorAwsRegionPtrOutput struct{ *pulumi.OutputState }
+
+func (VoiceConnectorAwsRegionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**VoiceConnectorAwsRegion)(nil)).Elem()
+}
+
+func (o VoiceConnectorAwsRegionPtrOutput) ToVoiceConnectorAwsRegionPtrOutput() VoiceConnectorAwsRegionPtrOutput {
+	return o
+}
+
+func (o VoiceConnectorAwsRegionPtrOutput) ToVoiceConnectorAwsRegionPtrOutputWithContext(ctx context.Context) VoiceConnectorAwsRegionPtrOutput {
+	return o
+}
+
+func (o VoiceConnectorAwsRegionPtrOutput) Elem() VoiceConnectorAwsRegionOutput {
+	return o.ApplyT(func(v *VoiceConnectorAwsRegion) VoiceConnectorAwsRegion {
+		if v != nil {
+			return *v
+		}
+		var ret VoiceConnectorAwsRegion
+		return ret
+	}).(VoiceConnectorAwsRegionOutput)
+}
+
+func (o VoiceConnectorAwsRegionPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o VoiceConnectorAwsRegionPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *VoiceConnectorAwsRegion) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// VoiceConnectorAwsRegionInput is an input type that accepts values of the VoiceConnectorAwsRegion enum
+// A concrete instance of `VoiceConnectorAwsRegionInput` can be one of the following:
+//
+//	VoiceConnectorAwsRegionUsEast1
+//	VoiceConnectorAwsRegionUsWest2
+//	VoiceConnectorAwsRegionCaCentral1
+//	VoiceConnectorAwsRegionEuCentral1
+//	VoiceConnectorAwsRegionEuWest1
+//	VoiceConnectorAwsRegionEuWest2
+//	VoiceConnectorAwsRegionApNortheast2
+//	VoiceConnectorAwsRegionApNortheast1
+//	VoiceConnectorAwsRegionApSoutheast1
+//	VoiceConnectorAwsRegionApSoutheast2
+type VoiceConnectorAwsRegionInput interface {
+	pulumi.Input
+
+	ToVoiceConnectorAwsRegionOutput() VoiceConnectorAwsRegionOutput
+	ToVoiceConnectorAwsRegionOutputWithContext(context.Context) VoiceConnectorAwsRegionOutput
+}
+
+var voiceConnectorAwsRegionPtrType = reflect.TypeOf((**VoiceConnectorAwsRegion)(nil)).Elem()
+
+type VoiceConnectorAwsRegionPtrInput interface {
+	pulumi.Input
+
+	ToVoiceConnectorAwsRegionPtrOutput() VoiceConnectorAwsRegionPtrOutput
+	ToVoiceConnectorAwsRegionPtrOutputWithContext(context.Context) VoiceConnectorAwsRegionPtrOutput
+}
+
+type voiceConnectorAwsRegionPtr string
+
+func VoiceConnectorAwsRegionPtr(v string) VoiceConnectorAwsRegionPtrInput {
+	return (*voiceConnectorAwsRegionPtr)(&v)
+}
+
+func (*voiceConnectorAwsRegionPtr) ElementType() reflect.Type {
+	return voiceConnectorAwsRegionPtrType
+}
+
+func (in *voiceConnectorAwsRegionPtr) ToVoiceConnectorAwsRegionPtrOutput() VoiceConnectorAwsRegionPtrOutput {
+	return pulumi.ToOutput(in).(VoiceConnectorAwsRegionPtrOutput)
+}
+
+func (in *voiceConnectorAwsRegionPtr) ToVoiceConnectorAwsRegionPtrOutputWithContext(ctx context.Context) VoiceConnectorAwsRegionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(VoiceConnectorAwsRegionPtrOutput)
+}
+
+// The type of network for the Voice Connector.
+type VoiceConnectorNetworkType string
+
+const (
+	VoiceConnectorNetworkTypeIpv4Only  = VoiceConnectorNetworkType("IPV4_ONLY")
+	VoiceConnectorNetworkTypeDualStack = VoiceConnectorNetworkType("DUAL_STACK")
+)
+
+func (VoiceConnectorNetworkType) ElementType() reflect.Type {
+	return reflect.TypeOf((*VoiceConnectorNetworkType)(nil)).Elem()
+}
+
+func (e VoiceConnectorNetworkType) ToVoiceConnectorNetworkTypeOutput() VoiceConnectorNetworkTypeOutput {
+	return pulumi.ToOutput(e).(VoiceConnectorNetworkTypeOutput)
+}
+
+func (e VoiceConnectorNetworkType) ToVoiceConnectorNetworkTypeOutputWithContext(ctx context.Context) VoiceConnectorNetworkTypeOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(VoiceConnectorNetworkTypeOutput)
+}
+
+func (e VoiceConnectorNetworkType) ToVoiceConnectorNetworkTypePtrOutput() VoiceConnectorNetworkTypePtrOutput {
+	return e.ToVoiceConnectorNetworkTypePtrOutputWithContext(context.Background())
+}
+
+func (e VoiceConnectorNetworkType) ToVoiceConnectorNetworkTypePtrOutputWithContext(ctx context.Context) VoiceConnectorNetworkTypePtrOutput {
+	return VoiceConnectorNetworkType(e).ToVoiceConnectorNetworkTypeOutputWithContext(ctx).ToVoiceConnectorNetworkTypePtrOutputWithContext(ctx)
+}
+
+func (e VoiceConnectorNetworkType) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e VoiceConnectorNetworkType) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e VoiceConnectorNetworkType) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e VoiceConnectorNetworkType) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type VoiceConnectorNetworkTypeOutput struct{ *pulumi.OutputState }
+
+func (VoiceConnectorNetworkTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*VoiceConnectorNetworkType)(nil)).Elem()
+}
+
+func (o VoiceConnectorNetworkTypeOutput) ToVoiceConnectorNetworkTypeOutput() VoiceConnectorNetworkTypeOutput {
+	return o
+}
+
+func (o VoiceConnectorNetworkTypeOutput) ToVoiceConnectorNetworkTypeOutputWithContext(ctx context.Context) VoiceConnectorNetworkTypeOutput {
+	return o
+}
+
+func (o VoiceConnectorNetworkTypeOutput) ToVoiceConnectorNetworkTypePtrOutput() VoiceConnectorNetworkTypePtrOutput {
+	return o.ToVoiceConnectorNetworkTypePtrOutputWithContext(context.Background())
+}
+
+func (o VoiceConnectorNetworkTypeOutput) ToVoiceConnectorNetworkTypePtrOutputWithContext(ctx context.Context) VoiceConnectorNetworkTypePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v VoiceConnectorNetworkType) *VoiceConnectorNetworkType {
+		return &v
+	}).(VoiceConnectorNetworkTypePtrOutput)
+}
+
+func (o VoiceConnectorNetworkTypeOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o VoiceConnectorNetworkTypeOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e VoiceConnectorNetworkType) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o VoiceConnectorNetworkTypeOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o VoiceConnectorNetworkTypeOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e VoiceConnectorNetworkType) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type VoiceConnectorNetworkTypePtrOutput struct{ *pulumi.OutputState }
+
+func (VoiceConnectorNetworkTypePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**VoiceConnectorNetworkType)(nil)).Elem()
+}
+
+func (o VoiceConnectorNetworkTypePtrOutput) ToVoiceConnectorNetworkTypePtrOutput() VoiceConnectorNetworkTypePtrOutput {
+	return o
+}
+
+func (o VoiceConnectorNetworkTypePtrOutput) ToVoiceConnectorNetworkTypePtrOutputWithContext(ctx context.Context) VoiceConnectorNetworkTypePtrOutput {
+	return o
+}
+
+func (o VoiceConnectorNetworkTypePtrOutput) Elem() VoiceConnectorNetworkTypeOutput {
+	return o.ApplyT(func(v *VoiceConnectorNetworkType) VoiceConnectorNetworkType {
+		if v != nil {
+			return *v
+		}
+		var ret VoiceConnectorNetworkType
+		return ret
+	}).(VoiceConnectorNetworkTypeOutput)
+}
+
+func (o VoiceConnectorNetworkTypePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o VoiceConnectorNetworkTypePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *VoiceConnectorNetworkType) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// VoiceConnectorNetworkTypeInput is an input type that accepts values of the VoiceConnectorNetworkType enum
+// A concrete instance of `VoiceConnectorNetworkTypeInput` can be one of the following:
+//
+//	VoiceConnectorNetworkTypeIpv4Only
+//	VoiceConnectorNetworkTypeDualStack
+type VoiceConnectorNetworkTypeInput interface {
+	pulumi.Input
+
+	ToVoiceConnectorNetworkTypeOutput() VoiceConnectorNetworkTypeOutput
+	ToVoiceConnectorNetworkTypeOutputWithContext(context.Context) VoiceConnectorNetworkTypeOutput
+}
+
+var voiceConnectorNetworkTypePtrType = reflect.TypeOf((**VoiceConnectorNetworkType)(nil)).Elem()
+
+type VoiceConnectorNetworkTypePtrInput interface {
+	pulumi.Input
+
+	ToVoiceConnectorNetworkTypePtrOutput() VoiceConnectorNetworkTypePtrOutput
+	ToVoiceConnectorNetworkTypePtrOutputWithContext(context.Context) VoiceConnectorNetworkTypePtrOutput
+}
+
+type voiceConnectorNetworkTypePtr string
+
+func VoiceConnectorNetworkTypePtr(v string) VoiceConnectorNetworkTypePtrInput {
+	return (*voiceConnectorNetworkTypePtr)(&v)
+}
+
+func (*voiceConnectorNetworkTypePtr) ElementType() reflect.Type {
+	return voiceConnectorNetworkTypePtrType
+}
+
+func (in *voiceConnectorNetworkTypePtr) ToVoiceConnectorNetworkTypePtrOutput() VoiceConnectorNetworkTypePtrOutput {
+	return pulumi.ToOutput(in).(VoiceConnectorNetworkTypePtrOutput)
+}
+
+func (in *voiceConnectorNetworkTypePtr) ToVoiceConnectorNetworkTypePtrOutputWithContext(ctx context.Context) VoiceConnectorNetworkTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(VoiceConnectorNetworkTypePtrOutput)
+}
+
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*MediaInsightsPipelineConfigurationAmazonTranscribeCallAnalyticsProcessorConfigurationContentIdentificationTypeInput)(nil)).Elem(), MediaInsightsPipelineConfigurationAmazonTranscribeCallAnalyticsProcessorConfigurationContentIdentificationType("PII"))
 	pulumi.RegisterInputType(reflect.TypeOf((*MediaInsightsPipelineConfigurationAmazonTranscribeCallAnalyticsProcessorConfigurationContentIdentificationTypePtrInput)(nil)).Elem(), MediaInsightsPipelineConfigurationAmazonTranscribeCallAnalyticsProcessorConfigurationContentIdentificationType("PII"))
@@ -2839,6 +3187,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*MediaInsightsPipelineConfigurationS3RecordingSinkConfigurationRecordingFileFormatPtrInput)(nil)).Elem(), MediaInsightsPipelineConfigurationS3RecordingSinkConfigurationRecordingFileFormat("Wav"))
 	pulumi.RegisterInputType(reflect.TypeOf((*MediaInsightsPipelineConfigurationSentimentConfigurationSentimentTypeInput)(nil)).Elem(), MediaInsightsPipelineConfigurationSentimentConfigurationSentimentType("NEGATIVE"))
 	pulumi.RegisterInputType(reflect.TypeOf((*MediaInsightsPipelineConfigurationSentimentConfigurationSentimentTypePtrInput)(nil)).Elem(), MediaInsightsPipelineConfigurationSentimentConfigurationSentimentType("NEGATIVE"))
+	pulumi.RegisterInputType(reflect.TypeOf((*VoiceConnectorAwsRegionInput)(nil)).Elem(), VoiceConnectorAwsRegion("us-east-1"))
+	pulumi.RegisterInputType(reflect.TypeOf((*VoiceConnectorAwsRegionPtrInput)(nil)).Elem(), VoiceConnectorAwsRegion("us-east-1"))
+	pulumi.RegisterInputType(reflect.TypeOf((*VoiceConnectorNetworkTypeInput)(nil)).Elem(), VoiceConnectorNetworkType("IPV4_ONLY"))
+	pulumi.RegisterInputType(reflect.TypeOf((*VoiceConnectorNetworkTypePtrInput)(nil)).Elem(), VoiceConnectorNetworkType("IPV4_ONLY"))
 	pulumi.RegisterOutputType(MediaInsightsPipelineConfigurationAmazonTranscribeCallAnalyticsProcessorConfigurationContentIdentificationTypeOutput{})
 	pulumi.RegisterOutputType(MediaInsightsPipelineConfigurationAmazonTranscribeCallAnalyticsProcessorConfigurationContentIdentificationTypePtrOutput{})
 	pulumi.RegisterOutputType(MediaInsightsPipelineConfigurationAmazonTranscribeCallAnalyticsProcessorConfigurationContentRedactionTypeOutput{})
@@ -2873,4 +3225,8 @@ func init() {
 	pulumi.RegisterOutputType(MediaInsightsPipelineConfigurationSentimentConfigurationSentimentTypePtrOutput{})
 	pulumi.RegisterOutputType(MediaPipelineKinesisVideoStreamPoolPoolStatusOutput{})
 	pulumi.RegisterOutputType(MediaPipelineKinesisVideoStreamPoolPoolStatusPtrOutput{})
+	pulumi.RegisterOutputType(VoiceConnectorAwsRegionOutput{})
+	pulumi.RegisterOutputType(VoiceConnectorAwsRegionPtrOutput{})
+	pulumi.RegisterOutputType(VoiceConnectorNetworkTypeOutput{})
+	pulumi.RegisterOutputType(VoiceConnectorNetworkTypePtrOutput{})
 }

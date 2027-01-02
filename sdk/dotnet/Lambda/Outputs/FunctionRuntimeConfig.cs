@@ -13,13 +13,7 @@ namespace Pulumi.AwsNative.Lambda.Outputs
     [OutputType]
     public sealed class FunctionRuntimeConfig
     {
-        /// <summary>
-        /// The name of the runtime alias that controls the function's runtime update cadence (for example, stable or latest).
-        /// </summary>
         public readonly string RuntimeAlias;
-        /// <summary>
-        /// The Amazon Resource Name (ARN) of the runtime that the function uses.
-        /// </summary>
         public readonly string RuntimeArn;
 
         [OutputConstructor]

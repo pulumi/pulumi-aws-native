@@ -4337,6 +4337,165 @@ func (o StackUserSettingArrayOutput) Index(i pulumi.IntInput) StackUserSettingOu
 	}).(StackUserSettingOutput)
 }
 
+// The WebAuthn redirection settings for the stack.
+type StackWebAuthnRedirection struct {
+	// Specifies whether WebAuthn redirection is enabled for the stack.
+	Enabled *bool `pulumi:"enabled"`
+	// The list of process executable names for which you enable WebAuthn redirection. For example, chrome.exe.
+	ProcessCompatibilityList []string `pulumi:"processCompatibilityList"`
+}
+
+// StackWebAuthnRedirectionInput is an input type that accepts StackWebAuthnRedirectionArgs and StackWebAuthnRedirectionOutput values.
+// You can construct a concrete instance of `StackWebAuthnRedirectionInput` via:
+//
+//	StackWebAuthnRedirectionArgs{...}
+type StackWebAuthnRedirectionInput interface {
+	pulumi.Input
+
+	ToStackWebAuthnRedirectionOutput() StackWebAuthnRedirectionOutput
+	ToStackWebAuthnRedirectionOutputWithContext(context.Context) StackWebAuthnRedirectionOutput
+}
+
+// The WebAuthn redirection settings for the stack.
+type StackWebAuthnRedirectionArgs struct {
+	// Specifies whether WebAuthn redirection is enabled for the stack.
+	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
+	// The list of process executable names for which you enable WebAuthn redirection. For example, chrome.exe.
+	ProcessCompatibilityList pulumi.StringArrayInput `pulumi:"processCompatibilityList"`
+}
+
+func (StackWebAuthnRedirectionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*StackWebAuthnRedirection)(nil)).Elem()
+}
+
+func (i StackWebAuthnRedirectionArgs) ToStackWebAuthnRedirectionOutput() StackWebAuthnRedirectionOutput {
+	return i.ToStackWebAuthnRedirectionOutputWithContext(context.Background())
+}
+
+func (i StackWebAuthnRedirectionArgs) ToStackWebAuthnRedirectionOutputWithContext(ctx context.Context) StackWebAuthnRedirectionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(StackWebAuthnRedirectionOutput)
+}
+
+func (i StackWebAuthnRedirectionArgs) ToStackWebAuthnRedirectionPtrOutput() StackWebAuthnRedirectionPtrOutput {
+	return i.ToStackWebAuthnRedirectionPtrOutputWithContext(context.Background())
+}
+
+func (i StackWebAuthnRedirectionArgs) ToStackWebAuthnRedirectionPtrOutputWithContext(ctx context.Context) StackWebAuthnRedirectionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(StackWebAuthnRedirectionOutput).ToStackWebAuthnRedirectionPtrOutputWithContext(ctx)
+}
+
+// StackWebAuthnRedirectionPtrInput is an input type that accepts StackWebAuthnRedirectionArgs, StackWebAuthnRedirectionPtr and StackWebAuthnRedirectionPtrOutput values.
+// You can construct a concrete instance of `StackWebAuthnRedirectionPtrInput` via:
+//
+//	        StackWebAuthnRedirectionArgs{...}
+//
+//	or:
+//
+//	        nil
+type StackWebAuthnRedirectionPtrInput interface {
+	pulumi.Input
+
+	ToStackWebAuthnRedirectionPtrOutput() StackWebAuthnRedirectionPtrOutput
+	ToStackWebAuthnRedirectionPtrOutputWithContext(context.Context) StackWebAuthnRedirectionPtrOutput
+}
+
+type stackWebAuthnRedirectionPtrType StackWebAuthnRedirectionArgs
+
+func StackWebAuthnRedirectionPtr(v *StackWebAuthnRedirectionArgs) StackWebAuthnRedirectionPtrInput {
+	return (*stackWebAuthnRedirectionPtrType)(v)
+}
+
+func (*stackWebAuthnRedirectionPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**StackWebAuthnRedirection)(nil)).Elem()
+}
+
+func (i *stackWebAuthnRedirectionPtrType) ToStackWebAuthnRedirectionPtrOutput() StackWebAuthnRedirectionPtrOutput {
+	return i.ToStackWebAuthnRedirectionPtrOutputWithContext(context.Background())
+}
+
+func (i *stackWebAuthnRedirectionPtrType) ToStackWebAuthnRedirectionPtrOutputWithContext(ctx context.Context) StackWebAuthnRedirectionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(StackWebAuthnRedirectionPtrOutput)
+}
+
+// The WebAuthn redirection settings for the stack.
+type StackWebAuthnRedirectionOutput struct{ *pulumi.OutputState }
+
+func (StackWebAuthnRedirectionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*StackWebAuthnRedirection)(nil)).Elem()
+}
+
+func (o StackWebAuthnRedirectionOutput) ToStackWebAuthnRedirectionOutput() StackWebAuthnRedirectionOutput {
+	return o
+}
+
+func (o StackWebAuthnRedirectionOutput) ToStackWebAuthnRedirectionOutputWithContext(ctx context.Context) StackWebAuthnRedirectionOutput {
+	return o
+}
+
+func (o StackWebAuthnRedirectionOutput) ToStackWebAuthnRedirectionPtrOutput() StackWebAuthnRedirectionPtrOutput {
+	return o.ToStackWebAuthnRedirectionPtrOutputWithContext(context.Background())
+}
+
+func (o StackWebAuthnRedirectionOutput) ToStackWebAuthnRedirectionPtrOutputWithContext(ctx context.Context) StackWebAuthnRedirectionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v StackWebAuthnRedirection) *StackWebAuthnRedirection {
+		return &v
+	}).(StackWebAuthnRedirectionPtrOutput)
+}
+
+// Specifies whether WebAuthn redirection is enabled for the stack.
+func (o StackWebAuthnRedirectionOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v StackWebAuthnRedirection) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
+// The list of process executable names for which you enable WebAuthn redirection. For example, chrome.exe.
+func (o StackWebAuthnRedirectionOutput) ProcessCompatibilityList() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v StackWebAuthnRedirection) []string { return v.ProcessCompatibilityList }).(pulumi.StringArrayOutput)
+}
+
+type StackWebAuthnRedirectionPtrOutput struct{ *pulumi.OutputState }
+
+func (StackWebAuthnRedirectionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**StackWebAuthnRedirection)(nil)).Elem()
+}
+
+func (o StackWebAuthnRedirectionPtrOutput) ToStackWebAuthnRedirectionPtrOutput() StackWebAuthnRedirectionPtrOutput {
+	return o
+}
+
+func (o StackWebAuthnRedirectionPtrOutput) ToStackWebAuthnRedirectionPtrOutputWithContext(ctx context.Context) StackWebAuthnRedirectionPtrOutput {
+	return o
+}
+
+func (o StackWebAuthnRedirectionPtrOutput) Elem() StackWebAuthnRedirectionOutput {
+	return o.ApplyT(func(v *StackWebAuthnRedirection) StackWebAuthnRedirection {
+		if v != nil {
+			return *v
+		}
+		var ret StackWebAuthnRedirection
+		return ret
+	}).(StackWebAuthnRedirectionOutput)
+}
+
+// Specifies whether WebAuthn redirection is enabled for the stack.
+func (o StackWebAuthnRedirectionPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *StackWebAuthnRedirection) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// The list of process executable names for which you enable WebAuthn redirection. For example, chrome.exe.
+func (o StackWebAuthnRedirectionPtrOutput) ProcessCompatibilityList() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *StackWebAuthnRedirection) []string {
+		if v == nil {
+			return nil
+		}
+		return v.ProcessCompatibilityList
+	}).(pulumi.StringArrayOutput)
+}
+
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*AppBlockBuilderAccessEndpointInput)(nil)).Elem(), AppBlockBuilderAccessEndpointArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppBlockBuilderAccessEndpointArrayInput)(nil)).Elem(), AppBlockBuilderAccessEndpointArray{})
@@ -4395,6 +4554,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*StackUrlRedirectionConfigPtrInput)(nil)).Elem(), StackUrlRedirectionConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*StackUserSettingInput)(nil)).Elem(), StackUserSettingArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*StackUserSettingArrayInput)(nil)).Elem(), StackUserSettingArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*StackWebAuthnRedirectionInput)(nil)).Elem(), StackWebAuthnRedirectionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*StackWebAuthnRedirectionPtrInput)(nil)).Elem(), StackWebAuthnRedirectionArgs{})
 	pulumi.RegisterOutputType(AppBlockBuilderAccessEndpointOutput{})
 	pulumi.RegisterOutputType(AppBlockBuilderAccessEndpointArrayOutput{})
 	pulumi.RegisterOutputType(AppBlockBuilderVpcConfigOutput{})
@@ -4455,4 +4616,6 @@ func init() {
 	pulumi.RegisterOutputType(StackUrlRedirectionConfigPtrOutput{})
 	pulumi.RegisterOutputType(StackUserSettingOutput{})
 	pulumi.RegisterOutputType(StackUserSettingArrayOutput{})
+	pulumi.RegisterOutputType(StackWebAuthnRedirectionOutput{})
+	pulumi.RegisterOutputType(StackWebAuthnRedirectionPtrOutput{})
 }

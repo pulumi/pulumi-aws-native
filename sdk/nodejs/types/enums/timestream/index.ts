@@ -158,7 +158,7 @@ export const InfluxDbClusterFailoverMode = {
  */
 export type InfluxDbClusterFailoverMode = (typeof InfluxDbClusterFailoverMode)[keyof typeof InfluxDbClusterFailoverMode];
 
-export const InfluxDbClusterMemberModeCountMode = {
+export const InfluxDbClusterInstanceMode = {
     Primary: "PRIMARY",
     Standby: "STANDBY",
     Replica: "REPLICA",
@@ -169,9 +169,9 @@ export const InfluxDbClusterMemberModeCountMode = {
 } as const;
 
 /**
- * The instance mode reported by DB cluster members.
+ * A role performed by a Timestream for InfluxDB DB cluster member.
  */
-export type InfluxDbClusterMemberModeCountMode = (typeof InfluxDbClusterMemberModeCountMode)[keyof typeof InfluxDbClusterMemberModeCountMode];
+export type InfluxDbClusterInstanceMode = (typeof InfluxDbClusterInstanceMode)[keyof typeof InfluxDbClusterInstanceMode];
 
 export const InfluxDbClusterNetworkType = {
     Ipv4: "IPV4",
@@ -182,6 +182,23 @@ export const InfluxDbClusterNetworkType = {
  * Network type of the InfluxDB cluster.
  */
 export type InfluxDbClusterNetworkType = (typeof InfluxDbClusterNetworkType)[keyof typeof InfluxDbClusterNetworkType];
+
+export const InfluxDbClusterNodeGroupInstanceType = {
+    DbInfluxMedium: "db.influx.medium",
+    DbInfluxLarge: "db.influx.large",
+    DbInfluxXlarge: "db.influx.xlarge",
+    DbInflux2xlarge: "db.influx.2xlarge",
+    DbInflux4xlarge: "db.influx.4xlarge",
+    DbInflux8xlarge: "db.influx.8xlarge",
+    DbInflux12xlarge: "db.influx.12xlarge",
+    DbInflux16xlarge: "db.influx.16xlarge",
+    DbInflux24xlarge: "db.influx.24xlarge",
+} as const;
+
+/**
+ * The compute instance type used by nodes in this group.
+ */
+export type InfluxDbClusterNodeGroupInstanceType = (typeof InfluxDbClusterNodeGroupInstanceType)[keyof typeof InfluxDbClusterNodeGroupInstanceType];
 
 export const InfluxDbClusterStatus = {
     Creating: "CREATING",

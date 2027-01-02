@@ -18,6 +18,10 @@ from ._enums import *
 __all__ = [
     'ContainerAssociationContainerAttributeArgs',
     'ContainerAssociationContainerAttributeArgsDict',
+    'ContainerAssociationContainerAttributeFilterGroupArgs',
+    'ContainerAssociationContainerAttributeFilterGroupArgsDict',
+    'ContainerAssociationContainerAttributePredicateArgs',
+    'ContainerAssociationContainerAttributePredicateArgsDict',
     'ContainerAssociationContainerMonitoringConfigurationArgs',
     'ContainerAssociationContainerMonitoringConfigurationArgsDict',
     'FirewallAvailabilityZoneMappingArgs',
@@ -136,15 +140,15 @@ __all__ = [
 
 class ContainerAssociationContainerAttributeArgsDict(TypedDict):
     """
-    A key-value filter pair used in container association monitoring configurations to narrow which containers are tracked.
+    A key-value filter pair used in container association monitoring configurations to narrow which containers are tracked. The key must match exactly, except that the Amazon EKS key namespace isn't case sensitive. The value can be an exact value or a wildcard pattern.
     """
     key: pulumi.Input[_builtins.str]
     """
-    The attribute key to filter on.
+    The attribute key to filter on. For Amazon EKS, specify namespace to filter by namespace, or specify a Kubernetes label key. The key namespace isn't case sensitive, and label keys are case sensitive. For Amazon ECS, specify a container instance attribute name. Keys don't support wildcards. The key can be 1-256 characters. Valid characters are letters (A-Z, a-z), numbers, hyphens (-), underscores (_), periods (.), and forward slashes (/).
     """
     value: pulumi.Input[_builtins.str]
     """
-    The attribute value to match.
+    The attribute value to match. You can specify an exact value, such as payments-api, or a wildcard pattern, such as payments-*. The value can be 1-256 characters. Valid characters are letters (A-Z, a-z), numbers, hyphens (-), underscores (_), periods (.), forward slashes (/), colons (:), asterisks (*), and backslashes (\\). An asterisk matches zero or more characters, and the pattern must match the entire value. Matching is case sensitive. To match a literal asterisk, use \\*. To match a literal backslash, use \\\\. A value can contain at most 10 unescaped asterisks and can't end with a single unescaped backslash.
     """
 
 @pulumi.input_type
@@ -153,10 +157,10 @@ class ContainerAssociationContainerAttributeArgs:
                  key: pulumi.Input[_builtins.str],
                  value: pulumi.Input[_builtins.str]):
         """
-        A key-value filter pair used in container association monitoring configurations to narrow which containers are tracked.
+        A key-value filter pair used in container association monitoring configurations to narrow which containers are tracked. The key must match exactly, except that the Amazon EKS key namespace isn't case sensitive. The value can be an exact value or a wildcard pattern.
 
-        :param pulumi.Input[_builtins.str] key: The attribute key to filter on.
-        :param pulumi.Input[_builtins.str] value: The attribute value to match.
+        :param pulumi.Input[_builtins.str] key: The attribute key to filter on. For Amazon EKS, specify namespace to filter by namespace, or specify a Kubernetes label key. The key namespace isn't case sensitive, and label keys are case sensitive. For Amazon ECS, specify a container instance attribute name. Keys don't support wildcards. The key can be 1-256 characters. Valid characters are letters (A-Z, a-z), numbers, hyphens (-), underscores (_), periods (.), and forward slashes (/).
+        :param pulumi.Input[_builtins.str] value: The attribute value to match. You can specify an exact value, such as payments-api, or a wildcard pattern, such as payments-*. The value can be 1-256 characters. Valid characters are letters (A-Z, a-z), numbers, hyphens (-), underscores (_), periods (.), forward slashes (/), colons (:), asterisks (*), and backslashes (\\). An asterisk matches zero or more characters, and the pattern must match the entire value. Matching is case sensitive. To match a literal asterisk, use \\*. To match a literal backslash, use \\\\. A value can contain at most 10 unescaped asterisks and can't end with a single unescaped backslash.
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "value", value)
@@ -165,7 +169,7 @@ class ContainerAssociationContainerAttributeArgs:
     @pulumi.getter
     def key(self) -> pulumi.Input[_builtins.str]:
         """
-        The attribute key to filter on.
+        The attribute key to filter on. For Amazon EKS, specify namespace to filter by namespace, or specify a Kubernetes label key. The key namespace isn't case sensitive, and label keys are case sensitive. For Amazon ECS, specify a container instance attribute name. Keys don't support wildcards. The key can be 1-256 characters. Valid characters are letters (A-Z, a-z), numbers, hyphens (-), underscores (_), periods (.), and forward slashes (/).
         """
         return pulumi.get(self, "key")
 
@@ -177,7 +181,7 @@ class ContainerAssociationContainerAttributeArgs:
     @pulumi.getter
     def value(self) -> pulumi.Input[_builtins.str]:
         """
-        The attribute value to match.
+        The attribute value to match. You can specify an exact value, such as payments-api, or a wildcard pattern, such as payments-*. The value can be 1-256 characters. Valid characters are letters (A-Z, a-z), numbers, hyphens (-), underscores (_), periods (.), forward slashes (/), colons (:), asterisks (*), and backslashes (\\). An asterisk matches zero or more characters, and the pattern must match the entire value. Matching is case sensitive. To match a literal asterisk, use \\*. To match a literal backslash, use \\\\. A value can contain at most 10 unescaped asterisks and can't end with a single unescaped backslash.
         """
         return pulumi.get(self, "value")
 
@@ -186,31 +190,145 @@ class ContainerAssociationContainerAttributeArgs:
         pulumi.set(self, "value", value)
 
 
+class ContainerAssociationContainerAttributeFilterGroupArgsDict(TypedDict):
+    """
+    A group of key-value filters used to narrow which containers are tracked. A container matches the group only if it matches every filter in the group.
+    """
+    attribute_filters: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['ContainerAssociationContainerAttributePredicateArgsDict']]]]]
+    """
+    The filters in this group. A container matches the group only if it matches every filter in the list. You can specify 1 to 10 filters.
+    """
+
+@pulumi.input_type
+class ContainerAssociationContainerAttributeFilterGroupArgs:
+    def __init__(__self__, *,
+                 attribute_filters: pulumi.Input[Optional[Sequence[pulumi.Input['ContainerAssociationContainerAttributePredicateArgs']]]] = None):
+        """
+        A group of key-value filters used to narrow which containers are tracked. A container matches the group only if it matches every filter in the group.
+
+        :param pulumi.Input[Sequence[pulumi.Input['ContainerAssociationContainerAttributePredicateArgs']]] attribute_filters: The filters in this group. A container matches the group only if it matches every filter in the list. You can specify 1 to 10 filters.
+        """
+        if attribute_filters is not None:
+            pulumi.set(__self__, "attribute_filters", attribute_filters)
+
+    @_builtins.property
+    @pulumi.getter(name="attributeFilters")
+    def attribute_filters(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ContainerAssociationContainerAttributePredicateArgs']]]]:
+        """
+        The filters in this group. A container matches the group only if it matches every filter in the list. You can specify 1 to 10 filters.
+        """
+        return pulumi.get(self, "attribute_filters")
+
+    @attribute_filters.setter
+    def attribute_filters(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ContainerAssociationContainerAttributePredicateArgs']]]]):
+        pulumi.set(self, "attribute_filters", value)
+
+
+class ContainerAssociationContainerAttributePredicateArgsDict(TypedDict):
+    """
+    A key-value filter pair used in attribute filter groups to narrow which containers are tracked. The key must match exactly, except that the Amazon EKS key namespace isn't case sensitive. The value can be an exact value or a wildcard pattern. To exclude containers that match the value, set Negated to true.
+    """
+    key: pulumi.Input[_builtins.str]
+    """
+    The attribute key to filter on. For Amazon EKS, specify namespace to filter by namespace, or specify a Kubernetes label key. The key namespace isn't case sensitive, and label keys are case sensitive. For Amazon ECS, specify a container instance attribute name. Keys don't support wildcards. The key can be 1-256 characters. Valid characters are letters (A-Z, a-z), numbers, hyphens (-), underscores (_), periods (.), and forward slashes (/).
+    """
+    value: pulumi.Input[_builtins.str]
+    """
+    The attribute value to match. You can specify an exact value, such as payments-api, or a wildcard pattern, such as payments-*. The value can be 1-256 characters. Valid characters are letters (A-Z, a-z), numbers, hyphens (-), underscores (_), periods (.), forward slashes (/), colons (:), asterisks (*), and backslashes (\\). An asterisk matches zero or more characters, and the pattern must match the entire value. Matching is case sensitive. To match a literal asterisk, use \\*. To match a literal backslash, use \\\\. A value can contain at most 10 unescaped asterisks and can't end with a single unescaped backslash.
+    """
+    negated: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Specifies whether to exclude containers that match the filter. If true, a container matches when it has the attribute key and its value doesn't match Value. The default is false. A container that doesn't have the attribute key never matches the filter, whether or not it is negated.
+    """
+
+@pulumi.input_type
+class ContainerAssociationContainerAttributePredicateArgs:
+    def __init__(__self__, *,
+                 key: pulumi.Input[_builtins.str],
+                 value: pulumi.Input[_builtins.str],
+                 negated: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        A key-value filter pair used in attribute filter groups to narrow which containers are tracked. The key must match exactly, except that the Amazon EKS key namespace isn't case sensitive. The value can be an exact value or a wildcard pattern. To exclude containers that match the value, set Negated to true.
+
+        :param pulumi.Input[_builtins.str] key: The attribute key to filter on. For Amazon EKS, specify namespace to filter by namespace, or specify a Kubernetes label key. The key namespace isn't case sensitive, and label keys are case sensitive. For Amazon ECS, specify a container instance attribute name. Keys don't support wildcards. The key can be 1-256 characters. Valid characters are letters (A-Z, a-z), numbers, hyphens (-), underscores (_), periods (.), and forward slashes (/).
+        :param pulumi.Input[_builtins.str] value: The attribute value to match. You can specify an exact value, such as payments-api, or a wildcard pattern, such as payments-*. The value can be 1-256 characters. Valid characters are letters (A-Z, a-z), numbers, hyphens (-), underscores (_), periods (.), forward slashes (/), colons (:), asterisks (*), and backslashes (\\). An asterisk matches zero or more characters, and the pattern must match the entire value. Matching is case sensitive. To match a literal asterisk, use \\*. To match a literal backslash, use \\\\. A value can contain at most 10 unescaped asterisks and can't end with a single unescaped backslash.
+        :param pulumi.Input[_builtins.bool] negated: Specifies whether to exclude containers that match the filter. If true, a container matches when it has the attribute key and its value doesn't match Value. The default is false. A container that doesn't have the attribute key never matches the filter, whether or not it is negated.
+        """
+        pulumi.set(__self__, "key", key)
+        pulumi.set(__self__, "value", value)
+        if negated is not None:
+            pulumi.set(__self__, "negated", negated)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> pulumi.Input[_builtins.str]:
+        """
+        The attribute key to filter on. For Amazon EKS, specify namespace to filter by namespace, or specify a Kubernetes label key. The key namespace isn't case sensitive, and label keys are case sensitive. For Amazon ECS, specify a container instance attribute name. Keys don't support wildcards. The key can be 1-256 characters. Valid characters are letters (A-Z, a-z), numbers, hyphens (-), underscores (_), periods (.), and forward slashes (/).
+        """
+        return pulumi.get(self, "key")
+
+    @key.setter
+    def key(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "key", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input[_builtins.str]:
+        """
+        The attribute value to match. You can specify an exact value, such as payments-api, or a wildcard pattern, such as payments-*. The value can be 1-256 characters. Valid characters are letters (A-Z, a-z), numbers, hyphens (-), underscores (_), periods (.), forward slashes (/), colons (:), asterisks (*), and backslashes (\\). An asterisk matches zero or more characters, and the pattern must match the entire value. Matching is case sensitive. To match a literal asterisk, use \\*. To match a literal backslash, use \\\\. A value can contain at most 10 unescaped asterisks and can't end with a single unescaped backslash.
+        """
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def negated(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Specifies whether to exclude containers that match the filter. If true, a container matches when it has the attribute key and its value doesn't match Value. The default is false. A container that doesn't have the attribute key never matches the filter, whether or not it is negated.
+        """
+        return pulumi.get(self, "negated")
+
+    @negated.setter
+    def negated(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "negated", value)
+
+
 class ContainerAssociationContainerMonitoringConfigurationArgsDict(TypedDict):
     """
-    Contains the monitoring configuration for a single cluster in a container association. Specifies the cluster ARN and optional attribute filters to narrow which containers are tracked.
+    Contains the monitoring configuration for a single cluster in a container association. Specifies the cluster ARN and either optional attribute filters or optional attribute filter groups to narrow which containers are tracked.
     """
     cluster_arn: pulumi.Input[_builtins.str]
     """
     The ARN of the Amazon ECS or Amazon EKS cluster to monitor. The cluster must be in the same Region and account as the container association.
     """
+    attribute_filter_groups: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['ContainerAssociationContainerAttributeFilterGroupArgsDict']]]]]
+    """
+    Groups of key-value filters that select which containers are tracked. A container is tracked if it matches every filter in at least one group. You can specify up to 10 groups. You can specify either AttributeFilters or AttributeFilterGroups, but not both. For Amazon EKS, you can filter by namespace and Kubernetes labels. For Amazon ECS, you can filter by container instance attributes (EC2 launch type only).
+    """
     attribute_filters: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['ContainerAssociationContainerAttributeArgsDict']]]]]
     """
-    Key-value pairs that filter which containers are tracked. For Amazon EKS, you can filter by namespace and Kubernetes labels. For Amazon ECS, you can filter by container instance attributes (EC2 launch type only).
+    Key-value pairs that filter which containers are tracked. A container is tracked only if it matches every filter in the list. You can specify either AttributeFilters or AttributeFilterGroups, but not both. For Amazon EKS, you can filter by namespace and Kubernetes labels. For Amazon ECS, you can filter by container instance attributes (EC2 launch type only).
     """
 
 @pulumi.input_type
 class ContainerAssociationContainerMonitoringConfigurationArgs:
     def __init__(__self__, *,
                  cluster_arn: pulumi.Input[_builtins.str],
+                 attribute_filter_groups: pulumi.Input[Optional[Sequence[pulumi.Input['ContainerAssociationContainerAttributeFilterGroupArgs']]]] = None,
                  attribute_filters: pulumi.Input[Optional[Sequence[pulumi.Input['ContainerAssociationContainerAttributeArgs']]]] = None):
         """
-        Contains the monitoring configuration for a single cluster in a container association. Specifies the cluster ARN and optional attribute filters to narrow which containers are tracked.
+        Contains the monitoring configuration for a single cluster in a container association. Specifies the cluster ARN and either optional attribute filters or optional attribute filter groups to narrow which containers are tracked.
 
         :param pulumi.Input[_builtins.str] cluster_arn: The ARN of the Amazon ECS or Amazon EKS cluster to monitor. The cluster must be in the same Region and account as the container association.
-        :param pulumi.Input[Sequence[pulumi.Input['ContainerAssociationContainerAttributeArgs']]] attribute_filters: Key-value pairs that filter which containers are tracked. For Amazon EKS, you can filter by namespace and Kubernetes labels. For Amazon ECS, you can filter by container instance attributes (EC2 launch type only).
+        :param pulumi.Input[Sequence[pulumi.Input['ContainerAssociationContainerAttributeFilterGroupArgs']]] attribute_filter_groups: Groups of key-value filters that select which containers are tracked. A container is tracked if it matches every filter in at least one group. You can specify up to 10 groups. You can specify either AttributeFilters or AttributeFilterGroups, but not both. For Amazon EKS, you can filter by namespace and Kubernetes labels. For Amazon ECS, you can filter by container instance attributes (EC2 launch type only).
+        :param pulumi.Input[Sequence[pulumi.Input['ContainerAssociationContainerAttributeArgs']]] attribute_filters: Key-value pairs that filter which containers are tracked. A container is tracked only if it matches every filter in the list. You can specify either AttributeFilters or AttributeFilterGroups, but not both. For Amazon EKS, you can filter by namespace and Kubernetes labels. For Amazon ECS, you can filter by container instance attributes (EC2 launch type only).
         """
         pulumi.set(__self__, "cluster_arn", cluster_arn)
+        if attribute_filter_groups is not None:
+            pulumi.set(__self__, "attribute_filter_groups", attribute_filter_groups)
         if attribute_filters is not None:
             pulumi.set(__self__, "attribute_filters", attribute_filters)
 
@@ -227,10 +345,22 @@ class ContainerAssociationContainerMonitoringConfigurationArgs:
         pulumi.set(self, "cluster_arn", value)
 
     @_builtins.property
+    @pulumi.getter(name="attributeFilterGroups")
+    def attribute_filter_groups(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ContainerAssociationContainerAttributeFilterGroupArgs']]]]:
+        """
+        Groups of key-value filters that select which containers are tracked. A container is tracked if it matches every filter in at least one group. You can specify up to 10 groups. You can specify either AttributeFilters or AttributeFilterGroups, but not both. For Amazon EKS, you can filter by namespace and Kubernetes labels. For Amazon ECS, you can filter by container instance attributes (EC2 launch type only).
+        """
+        return pulumi.get(self, "attribute_filter_groups")
+
+    @attribute_filter_groups.setter
+    def attribute_filter_groups(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ContainerAssociationContainerAttributeFilterGroupArgs']]]]):
+        pulumi.set(self, "attribute_filter_groups", value)
+
+    @_builtins.property
     @pulumi.getter(name="attributeFilters")
     def attribute_filters(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ContainerAssociationContainerAttributeArgs']]]]:
         """
-        Key-value pairs that filter which containers are tracked. For Amazon EKS, you can filter by namespace and Kubernetes labels. For Amazon ECS, you can filter by container instance attributes (EC2 launch type only).
+        Key-value pairs that filter which containers are tracked. A container is tracked only if it matches every filter in the list. You can specify either AttributeFilters or AttributeFilterGroups, but not both. For Amazon EKS, you can filter by namespace and Kubernetes labels. For Amazon ECS, you can filter by container instance attributes (EC2 launch type only).
         """
         return pulumi.get(self, "attribute_filters")
 

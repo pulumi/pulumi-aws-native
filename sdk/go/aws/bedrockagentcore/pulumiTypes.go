@@ -36152,6 +36152,7 @@ type OAuth2CredentialProviderCustomOauth2ProviderConfigInput struct {
 	// A list of private endpoint overrides. Each override maps a specific domain to a private endpoint, enabling secure connectivity through VPC Lattice resource configurations.
 	PrivateEndpointOverrides []OAuth2CredentialProviderPrivateEndpointOverride `pulumi:"privateEndpointOverrides"`
 	PrivateKeyJwtConfig      *OAuth2CredentialProviderPrivateKeyJwtConfig      `pulumi:"privateKeyJwtConfig"`
+	TokenRefreshConfig       *OAuth2CredentialProviderTokenRefreshConfig       `pulumi:"tokenRefreshConfig"`
 }
 
 // OAuth2CredentialProviderCustomOauth2ProviderConfigInputInput is an input type that accepts OAuth2CredentialProviderCustomOauth2ProviderConfigInputArgs and OAuth2CredentialProviderCustomOauth2ProviderConfigInputOutput values.
@@ -36183,6 +36184,7 @@ type OAuth2CredentialProviderCustomOauth2ProviderConfigInputArgs struct {
 	// A list of private endpoint overrides. Each override maps a specific domain to a private endpoint, enabling secure connectivity through VPC Lattice resource configurations.
 	PrivateEndpointOverrides OAuth2CredentialProviderPrivateEndpointOverrideArrayInput `pulumi:"privateEndpointOverrides"`
 	PrivateKeyJwtConfig      OAuth2CredentialProviderPrivateKeyJwtConfigPtrInput       `pulumi:"privateKeyJwtConfig"`
+	TokenRefreshConfig       OAuth2CredentialProviderTokenRefreshConfigPtrInput        `pulumi:"tokenRefreshConfig"`
 }
 
 func (OAuth2CredentialProviderCustomOauth2ProviderConfigInputArgs) ElementType() reflect.Type {
@@ -36330,6 +36332,12 @@ func (o OAuth2CredentialProviderCustomOauth2ProviderConfigInputOutput) PrivateKe
 	}).(OAuth2CredentialProviderPrivateKeyJwtConfigPtrOutput)
 }
 
+func (o OAuth2CredentialProviderCustomOauth2ProviderConfigInputOutput) TokenRefreshConfig() OAuth2CredentialProviderTokenRefreshConfigPtrOutput {
+	return o.ApplyT(func(v OAuth2CredentialProviderCustomOauth2ProviderConfigInput) *OAuth2CredentialProviderTokenRefreshConfig {
+		return v.TokenRefreshConfig
+	}).(OAuth2CredentialProviderTokenRefreshConfigPtrOutput)
+}
+
 type OAuth2CredentialProviderCustomOauth2ProviderConfigInputPtrOutput struct{ *pulumi.OutputState }
 
 func (OAuth2CredentialProviderCustomOauth2ProviderConfigInputPtrOutput) ElementType() reflect.Type {
@@ -36456,6 +36464,15 @@ func (o OAuth2CredentialProviderCustomOauth2ProviderConfigInputPtrOutput) Privat
 		}
 		return v.PrivateKeyJwtConfig
 	}).(OAuth2CredentialProviderPrivateKeyJwtConfigPtrOutput)
+}
+
+func (o OAuth2CredentialProviderCustomOauth2ProviderConfigInputPtrOutput) TokenRefreshConfig() OAuth2CredentialProviderTokenRefreshConfigPtrOutput {
+	return o.ApplyT(func(v *OAuth2CredentialProviderCustomOauth2ProviderConfigInput) *OAuth2CredentialProviderTokenRefreshConfig {
+		if v == nil {
+			return nil
+		}
+		return v.TokenRefreshConfig
+	}).(OAuth2CredentialProviderTokenRefreshConfigPtrOutput)
 }
 
 // Input configuration for a GitHub OAuth2 provider
@@ -38480,6 +38497,7 @@ type OAuth2CredentialProviderOauth2ProviderConfigOutput struct {
 	// The list of private endpoint overrides for the OAuth2 provider. Each override maps a specific domain to a private endpoint, enabling secure connectivity through VPC Lattice resource configurations.
 	PrivateEndpointOverrides []OAuth2CredentialProviderPrivateEndpointOverride `pulumi:"privateEndpointOverrides"`
 	PrivateKeyJwtConfig      *OAuth2CredentialProviderPrivateKeyJwtConfig      `pulumi:"privateKeyJwtConfig"`
+	TokenRefreshConfig       *OAuth2CredentialProviderTokenRefreshConfig       `pulumi:"tokenRefreshConfig"`
 }
 
 // Output configuration for an OAuth2 provider
@@ -38543,6 +38561,12 @@ func (o OAuth2CredentialProviderOauth2ProviderConfigOutputOutput) PrivateKeyJwtC
 	return o.ApplyT(func(v OAuth2CredentialProviderOauth2ProviderConfigOutput) *OAuth2CredentialProviderPrivateKeyJwtConfig {
 		return v.PrivateKeyJwtConfig
 	}).(OAuth2CredentialProviderPrivateKeyJwtConfigPtrOutput)
+}
+
+func (o OAuth2CredentialProviderOauth2ProviderConfigOutputOutput) TokenRefreshConfig() OAuth2CredentialProviderTokenRefreshConfigPtrOutput {
+	return o.ApplyT(func(v OAuth2CredentialProviderOauth2ProviderConfigOutput) *OAuth2CredentialProviderTokenRefreshConfig {
+		return v.TokenRefreshConfig
+	}).(OAuth2CredentialProviderTokenRefreshConfigPtrOutput)
 }
 
 type OAuth2CredentialProviderOauth2ProviderConfigOutputPtrOutput struct{ *pulumi.OutputState }
@@ -38643,11 +38667,163 @@ func (o OAuth2CredentialProviderOauth2ProviderConfigOutputPtrOutput) PrivateKeyJ
 	}).(OAuth2CredentialProviderPrivateKeyJwtConfigPtrOutput)
 }
 
+func (o OAuth2CredentialProviderOauth2ProviderConfigOutputPtrOutput) TokenRefreshConfig() OAuth2CredentialProviderTokenRefreshConfigPtrOutput {
+	return o.ApplyT(func(v *OAuth2CredentialProviderOauth2ProviderConfigOutput) *OAuth2CredentialProviderTokenRefreshConfig {
+		if v == nil {
+			return nil
+		}
+		return v.TokenRefreshConfig
+	}).(OAuth2CredentialProviderTokenRefreshConfigPtrOutput)
+}
+
+// Specifies the client authentication method to use for the on-behalf-of token exchange. Overrides the provider level client authentication method for the on-behalf-of exchange with the identity provider. If not specified, the provider level client authentication method is used.
+type OAuth2CredentialProviderOnBehalfOfAuthenticationConfig struct {
+	// The client authentication method to use during the on-behalf-of token exchange. NO_CLIENT omits the clientId and clientSecret during the on-behalf-of token exchange with the identity provider.
+	ClientAuthenticationMethod OAuth2CredentialProviderOnBehalfOfAuthenticationConfigClientAuthenticationMethod `pulumi:"clientAuthenticationMethod"`
+}
+
+// OAuth2CredentialProviderOnBehalfOfAuthenticationConfigInput is an input type that accepts OAuth2CredentialProviderOnBehalfOfAuthenticationConfigArgs and OAuth2CredentialProviderOnBehalfOfAuthenticationConfigOutput values.
+// You can construct a concrete instance of `OAuth2CredentialProviderOnBehalfOfAuthenticationConfigInput` via:
+//
+//	OAuth2CredentialProviderOnBehalfOfAuthenticationConfigArgs{...}
+type OAuth2CredentialProviderOnBehalfOfAuthenticationConfigInput interface {
+	pulumi.Input
+
+	ToOAuth2CredentialProviderOnBehalfOfAuthenticationConfigOutput() OAuth2CredentialProviderOnBehalfOfAuthenticationConfigOutput
+	ToOAuth2CredentialProviderOnBehalfOfAuthenticationConfigOutputWithContext(context.Context) OAuth2CredentialProviderOnBehalfOfAuthenticationConfigOutput
+}
+
+// Specifies the client authentication method to use for the on-behalf-of token exchange. Overrides the provider level client authentication method for the on-behalf-of exchange with the identity provider. If not specified, the provider level client authentication method is used.
+type OAuth2CredentialProviderOnBehalfOfAuthenticationConfigArgs struct {
+	// The client authentication method to use during the on-behalf-of token exchange. NO_CLIENT omits the clientId and clientSecret during the on-behalf-of token exchange with the identity provider.
+	ClientAuthenticationMethod OAuth2CredentialProviderOnBehalfOfAuthenticationConfigClientAuthenticationMethodInput `pulumi:"clientAuthenticationMethod"`
+}
+
+func (OAuth2CredentialProviderOnBehalfOfAuthenticationConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*OAuth2CredentialProviderOnBehalfOfAuthenticationConfig)(nil)).Elem()
+}
+
+func (i OAuth2CredentialProviderOnBehalfOfAuthenticationConfigArgs) ToOAuth2CredentialProviderOnBehalfOfAuthenticationConfigOutput() OAuth2CredentialProviderOnBehalfOfAuthenticationConfigOutput {
+	return i.ToOAuth2CredentialProviderOnBehalfOfAuthenticationConfigOutputWithContext(context.Background())
+}
+
+func (i OAuth2CredentialProviderOnBehalfOfAuthenticationConfigArgs) ToOAuth2CredentialProviderOnBehalfOfAuthenticationConfigOutputWithContext(ctx context.Context) OAuth2CredentialProviderOnBehalfOfAuthenticationConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OAuth2CredentialProviderOnBehalfOfAuthenticationConfigOutput)
+}
+
+func (i OAuth2CredentialProviderOnBehalfOfAuthenticationConfigArgs) ToOAuth2CredentialProviderOnBehalfOfAuthenticationConfigPtrOutput() OAuth2CredentialProviderOnBehalfOfAuthenticationConfigPtrOutput {
+	return i.ToOAuth2CredentialProviderOnBehalfOfAuthenticationConfigPtrOutputWithContext(context.Background())
+}
+
+func (i OAuth2CredentialProviderOnBehalfOfAuthenticationConfigArgs) ToOAuth2CredentialProviderOnBehalfOfAuthenticationConfigPtrOutputWithContext(ctx context.Context) OAuth2CredentialProviderOnBehalfOfAuthenticationConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OAuth2CredentialProviderOnBehalfOfAuthenticationConfigOutput).ToOAuth2CredentialProviderOnBehalfOfAuthenticationConfigPtrOutputWithContext(ctx)
+}
+
+// OAuth2CredentialProviderOnBehalfOfAuthenticationConfigPtrInput is an input type that accepts OAuth2CredentialProviderOnBehalfOfAuthenticationConfigArgs, OAuth2CredentialProviderOnBehalfOfAuthenticationConfigPtr and OAuth2CredentialProviderOnBehalfOfAuthenticationConfigPtrOutput values.
+// You can construct a concrete instance of `OAuth2CredentialProviderOnBehalfOfAuthenticationConfigPtrInput` via:
+//
+//	        OAuth2CredentialProviderOnBehalfOfAuthenticationConfigArgs{...}
+//
+//	or:
+//
+//	        nil
+type OAuth2CredentialProviderOnBehalfOfAuthenticationConfigPtrInput interface {
+	pulumi.Input
+
+	ToOAuth2CredentialProviderOnBehalfOfAuthenticationConfigPtrOutput() OAuth2CredentialProviderOnBehalfOfAuthenticationConfigPtrOutput
+	ToOAuth2CredentialProviderOnBehalfOfAuthenticationConfigPtrOutputWithContext(context.Context) OAuth2CredentialProviderOnBehalfOfAuthenticationConfigPtrOutput
+}
+
+type oauth2CredentialProviderOnBehalfOfAuthenticationConfigPtrType OAuth2CredentialProviderOnBehalfOfAuthenticationConfigArgs
+
+func OAuth2CredentialProviderOnBehalfOfAuthenticationConfigPtr(v *OAuth2CredentialProviderOnBehalfOfAuthenticationConfigArgs) OAuth2CredentialProviderOnBehalfOfAuthenticationConfigPtrInput {
+	return (*oauth2CredentialProviderOnBehalfOfAuthenticationConfigPtrType)(v)
+}
+
+func (*oauth2CredentialProviderOnBehalfOfAuthenticationConfigPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**OAuth2CredentialProviderOnBehalfOfAuthenticationConfig)(nil)).Elem()
+}
+
+func (i *oauth2CredentialProviderOnBehalfOfAuthenticationConfigPtrType) ToOAuth2CredentialProviderOnBehalfOfAuthenticationConfigPtrOutput() OAuth2CredentialProviderOnBehalfOfAuthenticationConfigPtrOutput {
+	return i.ToOAuth2CredentialProviderOnBehalfOfAuthenticationConfigPtrOutputWithContext(context.Background())
+}
+
+func (i *oauth2CredentialProviderOnBehalfOfAuthenticationConfigPtrType) ToOAuth2CredentialProviderOnBehalfOfAuthenticationConfigPtrOutputWithContext(ctx context.Context) OAuth2CredentialProviderOnBehalfOfAuthenticationConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OAuth2CredentialProviderOnBehalfOfAuthenticationConfigPtrOutput)
+}
+
+// Specifies the client authentication method to use for the on-behalf-of token exchange. Overrides the provider level client authentication method for the on-behalf-of exchange with the identity provider. If not specified, the provider level client authentication method is used.
+type OAuth2CredentialProviderOnBehalfOfAuthenticationConfigOutput struct{ *pulumi.OutputState }
+
+func (OAuth2CredentialProviderOnBehalfOfAuthenticationConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OAuth2CredentialProviderOnBehalfOfAuthenticationConfig)(nil)).Elem()
+}
+
+func (o OAuth2CredentialProviderOnBehalfOfAuthenticationConfigOutput) ToOAuth2CredentialProviderOnBehalfOfAuthenticationConfigOutput() OAuth2CredentialProviderOnBehalfOfAuthenticationConfigOutput {
+	return o
+}
+
+func (o OAuth2CredentialProviderOnBehalfOfAuthenticationConfigOutput) ToOAuth2CredentialProviderOnBehalfOfAuthenticationConfigOutputWithContext(ctx context.Context) OAuth2CredentialProviderOnBehalfOfAuthenticationConfigOutput {
+	return o
+}
+
+func (o OAuth2CredentialProviderOnBehalfOfAuthenticationConfigOutput) ToOAuth2CredentialProviderOnBehalfOfAuthenticationConfigPtrOutput() OAuth2CredentialProviderOnBehalfOfAuthenticationConfigPtrOutput {
+	return o.ToOAuth2CredentialProviderOnBehalfOfAuthenticationConfigPtrOutputWithContext(context.Background())
+}
+
+func (o OAuth2CredentialProviderOnBehalfOfAuthenticationConfigOutput) ToOAuth2CredentialProviderOnBehalfOfAuthenticationConfigPtrOutputWithContext(ctx context.Context) OAuth2CredentialProviderOnBehalfOfAuthenticationConfigPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v OAuth2CredentialProviderOnBehalfOfAuthenticationConfig) *OAuth2CredentialProviderOnBehalfOfAuthenticationConfig {
+		return &v
+	}).(OAuth2CredentialProviderOnBehalfOfAuthenticationConfigPtrOutput)
+}
+
+// The client authentication method to use during the on-behalf-of token exchange. NO_CLIENT omits the clientId and clientSecret during the on-behalf-of token exchange with the identity provider.
+func (o OAuth2CredentialProviderOnBehalfOfAuthenticationConfigOutput) ClientAuthenticationMethod() OAuth2CredentialProviderOnBehalfOfAuthenticationConfigClientAuthenticationMethodOutput {
+	return o.ApplyT(func(v OAuth2CredentialProviderOnBehalfOfAuthenticationConfig) OAuth2CredentialProviderOnBehalfOfAuthenticationConfigClientAuthenticationMethod {
+		return v.ClientAuthenticationMethod
+	}).(OAuth2CredentialProviderOnBehalfOfAuthenticationConfigClientAuthenticationMethodOutput)
+}
+
+type OAuth2CredentialProviderOnBehalfOfAuthenticationConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (OAuth2CredentialProviderOnBehalfOfAuthenticationConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**OAuth2CredentialProviderOnBehalfOfAuthenticationConfig)(nil)).Elem()
+}
+
+func (o OAuth2CredentialProviderOnBehalfOfAuthenticationConfigPtrOutput) ToOAuth2CredentialProviderOnBehalfOfAuthenticationConfigPtrOutput() OAuth2CredentialProviderOnBehalfOfAuthenticationConfigPtrOutput {
+	return o
+}
+
+func (o OAuth2CredentialProviderOnBehalfOfAuthenticationConfigPtrOutput) ToOAuth2CredentialProviderOnBehalfOfAuthenticationConfigPtrOutputWithContext(ctx context.Context) OAuth2CredentialProviderOnBehalfOfAuthenticationConfigPtrOutput {
+	return o
+}
+
+func (o OAuth2CredentialProviderOnBehalfOfAuthenticationConfigPtrOutput) Elem() OAuth2CredentialProviderOnBehalfOfAuthenticationConfigOutput {
+	return o.ApplyT(func(v *OAuth2CredentialProviderOnBehalfOfAuthenticationConfig) OAuth2CredentialProviderOnBehalfOfAuthenticationConfig {
+		if v != nil {
+			return *v
+		}
+		var ret OAuth2CredentialProviderOnBehalfOfAuthenticationConfig
+		return ret
+	}).(OAuth2CredentialProviderOnBehalfOfAuthenticationConfigOutput)
+}
+
+// The client authentication method to use during the on-behalf-of token exchange. NO_CLIENT omits the clientId and clientSecret during the on-behalf-of token exchange with the identity provider.
+func (o OAuth2CredentialProviderOnBehalfOfAuthenticationConfigPtrOutput) ClientAuthenticationMethod() OAuth2CredentialProviderOnBehalfOfAuthenticationConfigClientAuthenticationMethodPtrOutput {
+	return o.ApplyT(func(v *OAuth2CredentialProviderOnBehalfOfAuthenticationConfig) *OAuth2CredentialProviderOnBehalfOfAuthenticationConfigClientAuthenticationMethod {
+		if v == nil {
+			return nil
+		}
+		return &v.ClientAuthenticationMethod
+	}).(OAuth2CredentialProviderOnBehalfOfAuthenticationConfigClientAuthenticationMethodPtrOutput)
+}
+
 // Configuration for on-behalf-of token exchange
 type OAuth2CredentialProviderOnBehalfOfTokenExchangeConfig struct {
 	// The grant type for on-behalf-of token exchange
-	GrantType                    OAuth2CredentialProviderOnBehalfOfTokenExchangeConfigGrantType `pulumi:"grantType"`
-	TokenExchangeGrantTypeConfig *OAuth2CredentialProviderTokenExchangeGrantTypeConfig          `pulumi:"tokenExchangeGrantTypeConfig"`
+	GrantType                      OAuth2CredentialProviderOnBehalfOfTokenExchangeConfigGrantType `pulumi:"grantType"`
+	OnBehalfOfAuthenticationConfig *OAuth2CredentialProviderOnBehalfOfAuthenticationConfig        `pulumi:"onBehalfOfAuthenticationConfig"`
+	TokenExchangeGrantTypeConfig   *OAuth2CredentialProviderTokenExchangeGrantTypeConfig          `pulumi:"tokenExchangeGrantTypeConfig"`
 }
 
 // OAuth2CredentialProviderOnBehalfOfTokenExchangeConfigInput is an input type that accepts OAuth2CredentialProviderOnBehalfOfTokenExchangeConfigArgs and OAuth2CredentialProviderOnBehalfOfTokenExchangeConfigOutput values.
@@ -38664,8 +38840,9 @@ type OAuth2CredentialProviderOnBehalfOfTokenExchangeConfigInput interface {
 // Configuration for on-behalf-of token exchange
 type OAuth2CredentialProviderOnBehalfOfTokenExchangeConfigArgs struct {
 	// The grant type for on-behalf-of token exchange
-	GrantType                    OAuth2CredentialProviderOnBehalfOfTokenExchangeConfigGrantTypeInput `pulumi:"grantType"`
-	TokenExchangeGrantTypeConfig OAuth2CredentialProviderTokenExchangeGrantTypeConfigPtrInput        `pulumi:"tokenExchangeGrantTypeConfig"`
+	GrantType                      OAuth2CredentialProviderOnBehalfOfTokenExchangeConfigGrantTypeInput `pulumi:"grantType"`
+	OnBehalfOfAuthenticationConfig OAuth2CredentialProviderOnBehalfOfAuthenticationConfigPtrInput      `pulumi:"onBehalfOfAuthenticationConfig"`
+	TokenExchangeGrantTypeConfig   OAuth2CredentialProviderTokenExchangeGrantTypeConfigPtrInput        `pulumi:"tokenExchangeGrantTypeConfig"`
 }
 
 func (OAuth2CredentialProviderOnBehalfOfTokenExchangeConfigArgs) ElementType() reflect.Type {
@@ -38753,6 +38930,12 @@ func (o OAuth2CredentialProviderOnBehalfOfTokenExchangeConfigOutput) GrantType()
 	}).(OAuth2CredentialProviderOnBehalfOfTokenExchangeConfigGrantTypeOutput)
 }
 
+func (o OAuth2CredentialProviderOnBehalfOfTokenExchangeConfigOutput) OnBehalfOfAuthenticationConfig() OAuth2CredentialProviderOnBehalfOfAuthenticationConfigPtrOutput {
+	return o.ApplyT(func(v OAuth2CredentialProviderOnBehalfOfTokenExchangeConfig) *OAuth2CredentialProviderOnBehalfOfAuthenticationConfig {
+		return v.OnBehalfOfAuthenticationConfig
+	}).(OAuth2CredentialProviderOnBehalfOfAuthenticationConfigPtrOutput)
+}
+
 func (o OAuth2CredentialProviderOnBehalfOfTokenExchangeConfigOutput) TokenExchangeGrantTypeConfig() OAuth2CredentialProviderTokenExchangeGrantTypeConfigPtrOutput {
 	return o.ApplyT(func(v OAuth2CredentialProviderOnBehalfOfTokenExchangeConfig) *OAuth2CredentialProviderTokenExchangeGrantTypeConfig {
 		return v.TokenExchangeGrantTypeConfig
@@ -38791,6 +38974,15 @@ func (o OAuth2CredentialProviderOnBehalfOfTokenExchangeConfigPtrOutput) GrantTyp
 		}
 		return &v.GrantType
 	}).(OAuth2CredentialProviderOnBehalfOfTokenExchangeConfigGrantTypePtrOutput)
+}
+
+func (o OAuth2CredentialProviderOnBehalfOfTokenExchangeConfigPtrOutput) OnBehalfOfAuthenticationConfig() OAuth2CredentialProviderOnBehalfOfAuthenticationConfigPtrOutput {
+	return o.ApplyT(func(v *OAuth2CredentialProviderOnBehalfOfTokenExchangeConfig) *OAuth2CredentialProviderOnBehalfOfAuthenticationConfig {
+		if v == nil {
+			return nil
+		}
+		return v.OnBehalfOfAuthenticationConfig
+	}).(OAuth2CredentialProviderOnBehalfOfAuthenticationConfigPtrOutput)
 }
 
 func (o OAuth2CredentialProviderOnBehalfOfTokenExchangeConfigPtrOutput) TokenExchangeGrantTypeConfig() OAuth2CredentialProviderTokenExchangeGrantTypeConfigPtrOutput {
@@ -40528,6 +40720,146 @@ func (o OAuth2CredentialProviderTokenExchangeGrantTypeConfigPtrOutput) ActorToke
 		}
 		return v.ActorTokenScopes
 	}).(pulumi.StringArrayOutput)
+}
+
+// Configuration for access token refresh
+type OAuth2CredentialProviderTokenRefreshConfig struct {
+	// The number of seconds before the access token expires at which AgentCore Identity attempts to obtain a new access token. When the remaining lifetime of a stored access token is at or below this value, the stored token is no longer returned from the token vault and a new access token is requested.
+	RefreshBeforeExpirySeconds int `pulumi:"refreshBeforeExpirySeconds"`
+}
+
+// OAuth2CredentialProviderTokenRefreshConfigInput is an input type that accepts OAuth2CredentialProviderTokenRefreshConfigArgs and OAuth2CredentialProviderTokenRefreshConfigOutput values.
+// You can construct a concrete instance of `OAuth2CredentialProviderTokenRefreshConfigInput` via:
+//
+//	OAuth2CredentialProviderTokenRefreshConfigArgs{...}
+type OAuth2CredentialProviderTokenRefreshConfigInput interface {
+	pulumi.Input
+
+	ToOAuth2CredentialProviderTokenRefreshConfigOutput() OAuth2CredentialProviderTokenRefreshConfigOutput
+	ToOAuth2CredentialProviderTokenRefreshConfigOutputWithContext(context.Context) OAuth2CredentialProviderTokenRefreshConfigOutput
+}
+
+// Configuration for access token refresh
+type OAuth2CredentialProviderTokenRefreshConfigArgs struct {
+	// The number of seconds before the access token expires at which AgentCore Identity attempts to obtain a new access token. When the remaining lifetime of a stored access token is at or below this value, the stored token is no longer returned from the token vault and a new access token is requested.
+	RefreshBeforeExpirySeconds pulumi.IntInput `pulumi:"refreshBeforeExpirySeconds"`
+}
+
+func (OAuth2CredentialProviderTokenRefreshConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*OAuth2CredentialProviderTokenRefreshConfig)(nil)).Elem()
+}
+
+func (i OAuth2CredentialProviderTokenRefreshConfigArgs) ToOAuth2CredentialProviderTokenRefreshConfigOutput() OAuth2CredentialProviderTokenRefreshConfigOutput {
+	return i.ToOAuth2CredentialProviderTokenRefreshConfigOutputWithContext(context.Background())
+}
+
+func (i OAuth2CredentialProviderTokenRefreshConfigArgs) ToOAuth2CredentialProviderTokenRefreshConfigOutputWithContext(ctx context.Context) OAuth2CredentialProviderTokenRefreshConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OAuth2CredentialProviderTokenRefreshConfigOutput)
+}
+
+func (i OAuth2CredentialProviderTokenRefreshConfigArgs) ToOAuth2CredentialProviderTokenRefreshConfigPtrOutput() OAuth2CredentialProviderTokenRefreshConfigPtrOutput {
+	return i.ToOAuth2CredentialProviderTokenRefreshConfigPtrOutputWithContext(context.Background())
+}
+
+func (i OAuth2CredentialProviderTokenRefreshConfigArgs) ToOAuth2CredentialProviderTokenRefreshConfigPtrOutputWithContext(ctx context.Context) OAuth2CredentialProviderTokenRefreshConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OAuth2CredentialProviderTokenRefreshConfigOutput).ToOAuth2CredentialProviderTokenRefreshConfigPtrOutputWithContext(ctx)
+}
+
+// OAuth2CredentialProviderTokenRefreshConfigPtrInput is an input type that accepts OAuth2CredentialProviderTokenRefreshConfigArgs, OAuth2CredentialProviderTokenRefreshConfigPtr and OAuth2CredentialProviderTokenRefreshConfigPtrOutput values.
+// You can construct a concrete instance of `OAuth2CredentialProviderTokenRefreshConfigPtrInput` via:
+//
+//	        OAuth2CredentialProviderTokenRefreshConfigArgs{...}
+//
+//	or:
+//
+//	        nil
+type OAuth2CredentialProviderTokenRefreshConfigPtrInput interface {
+	pulumi.Input
+
+	ToOAuth2CredentialProviderTokenRefreshConfigPtrOutput() OAuth2CredentialProviderTokenRefreshConfigPtrOutput
+	ToOAuth2CredentialProviderTokenRefreshConfigPtrOutputWithContext(context.Context) OAuth2CredentialProviderTokenRefreshConfigPtrOutput
+}
+
+type oauth2CredentialProviderTokenRefreshConfigPtrType OAuth2CredentialProviderTokenRefreshConfigArgs
+
+func OAuth2CredentialProviderTokenRefreshConfigPtr(v *OAuth2CredentialProviderTokenRefreshConfigArgs) OAuth2CredentialProviderTokenRefreshConfigPtrInput {
+	return (*oauth2CredentialProviderTokenRefreshConfigPtrType)(v)
+}
+
+func (*oauth2CredentialProviderTokenRefreshConfigPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**OAuth2CredentialProviderTokenRefreshConfig)(nil)).Elem()
+}
+
+func (i *oauth2CredentialProviderTokenRefreshConfigPtrType) ToOAuth2CredentialProviderTokenRefreshConfigPtrOutput() OAuth2CredentialProviderTokenRefreshConfigPtrOutput {
+	return i.ToOAuth2CredentialProviderTokenRefreshConfigPtrOutputWithContext(context.Background())
+}
+
+func (i *oauth2CredentialProviderTokenRefreshConfigPtrType) ToOAuth2CredentialProviderTokenRefreshConfigPtrOutputWithContext(ctx context.Context) OAuth2CredentialProviderTokenRefreshConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OAuth2CredentialProviderTokenRefreshConfigPtrOutput)
+}
+
+// Configuration for access token refresh
+type OAuth2CredentialProviderTokenRefreshConfigOutput struct{ *pulumi.OutputState }
+
+func (OAuth2CredentialProviderTokenRefreshConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OAuth2CredentialProviderTokenRefreshConfig)(nil)).Elem()
+}
+
+func (o OAuth2CredentialProviderTokenRefreshConfigOutput) ToOAuth2CredentialProviderTokenRefreshConfigOutput() OAuth2CredentialProviderTokenRefreshConfigOutput {
+	return o
+}
+
+func (o OAuth2CredentialProviderTokenRefreshConfigOutput) ToOAuth2CredentialProviderTokenRefreshConfigOutputWithContext(ctx context.Context) OAuth2CredentialProviderTokenRefreshConfigOutput {
+	return o
+}
+
+func (o OAuth2CredentialProviderTokenRefreshConfigOutput) ToOAuth2CredentialProviderTokenRefreshConfigPtrOutput() OAuth2CredentialProviderTokenRefreshConfigPtrOutput {
+	return o.ToOAuth2CredentialProviderTokenRefreshConfigPtrOutputWithContext(context.Background())
+}
+
+func (o OAuth2CredentialProviderTokenRefreshConfigOutput) ToOAuth2CredentialProviderTokenRefreshConfigPtrOutputWithContext(ctx context.Context) OAuth2CredentialProviderTokenRefreshConfigPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v OAuth2CredentialProviderTokenRefreshConfig) *OAuth2CredentialProviderTokenRefreshConfig {
+		return &v
+	}).(OAuth2CredentialProviderTokenRefreshConfigPtrOutput)
+}
+
+// The number of seconds before the access token expires at which AgentCore Identity attempts to obtain a new access token. When the remaining lifetime of a stored access token is at or below this value, the stored token is no longer returned from the token vault and a new access token is requested.
+func (o OAuth2CredentialProviderTokenRefreshConfigOutput) RefreshBeforeExpirySeconds() pulumi.IntOutput {
+	return o.ApplyT(func(v OAuth2CredentialProviderTokenRefreshConfig) int { return v.RefreshBeforeExpirySeconds }).(pulumi.IntOutput)
+}
+
+type OAuth2CredentialProviderTokenRefreshConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (OAuth2CredentialProviderTokenRefreshConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**OAuth2CredentialProviderTokenRefreshConfig)(nil)).Elem()
+}
+
+func (o OAuth2CredentialProviderTokenRefreshConfigPtrOutput) ToOAuth2CredentialProviderTokenRefreshConfigPtrOutput() OAuth2CredentialProviderTokenRefreshConfigPtrOutput {
+	return o
+}
+
+func (o OAuth2CredentialProviderTokenRefreshConfigPtrOutput) ToOAuth2CredentialProviderTokenRefreshConfigPtrOutputWithContext(ctx context.Context) OAuth2CredentialProviderTokenRefreshConfigPtrOutput {
+	return o
+}
+
+func (o OAuth2CredentialProviderTokenRefreshConfigPtrOutput) Elem() OAuth2CredentialProviderTokenRefreshConfigOutput {
+	return o.ApplyT(func(v *OAuth2CredentialProviderTokenRefreshConfig) OAuth2CredentialProviderTokenRefreshConfig {
+		if v != nil {
+			return *v
+		}
+		var ret OAuth2CredentialProviderTokenRefreshConfig
+		return ret
+	}).(OAuth2CredentialProviderTokenRefreshConfigOutput)
+}
+
+// The number of seconds before the access token expires at which AgentCore Identity attempts to obtain a new access token. When the remaining lifetime of a stored access token is at or below this value, the stored token is no longer returned from the token vault and a new access token is requested.
+func (o OAuth2CredentialProviderTokenRefreshConfigPtrOutput) RefreshBeforeExpirySeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *OAuth2CredentialProviderTokenRefreshConfig) *int {
+		if v == nil {
+			return nil
+		}
+		return &v.RefreshBeforeExpirySeconds
+	}).(pulumi.IntPtrOutput)
 }
 
 // The configuration for reading agent traces from CloudWatch logs.
@@ -52202,6 +52534,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*OAuth2CredentialProviderOauth2DiscoveryPtrInput)(nil)).Elem(), OAuth2CredentialProviderOauth2DiscoveryArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OAuth2CredentialProviderOauth2ProviderConfigInputInput)(nil)).Elem(), OAuth2CredentialProviderOauth2ProviderConfigInputArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OAuth2CredentialProviderOauth2ProviderConfigInputPtrInput)(nil)).Elem(), OAuth2CredentialProviderOauth2ProviderConfigInputArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OAuth2CredentialProviderOnBehalfOfAuthenticationConfigInput)(nil)).Elem(), OAuth2CredentialProviderOnBehalfOfAuthenticationConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OAuth2CredentialProviderOnBehalfOfAuthenticationConfigPtrInput)(nil)).Elem(), OAuth2CredentialProviderOnBehalfOfAuthenticationConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OAuth2CredentialProviderOnBehalfOfTokenExchangeConfigInput)(nil)).Elem(), OAuth2CredentialProviderOnBehalfOfTokenExchangeConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OAuth2CredentialProviderOnBehalfOfTokenExchangeConfigPtrInput)(nil)).Elem(), OAuth2CredentialProviderOnBehalfOfTokenExchangeConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OAuth2CredentialProviderPrivateEndpointInput)(nil)).Elem(), OAuth2CredentialProviderPrivateEndpointArgs{})
@@ -52226,6 +52560,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*OAuth2CredentialProviderSlackOauth2ProviderConfigInputPtrInput)(nil)).Elem(), OAuth2CredentialProviderSlackOauth2ProviderConfigInputArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OAuth2CredentialProviderTokenExchangeGrantTypeConfigInput)(nil)).Elem(), OAuth2CredentialProviderTokenExchangeGrantTypeConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OAuth2CredentialProviderTokenExchangeGrantTypeConfigPtrInput)(nil)).Elem(), OAuth2CredentialProviderTokenExchangeGrantTypeConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OAuth2CredentialProviderTokenRefreshConfigInput)(nil)).Elem(), OAuth2CredentialProviderTokenRefreshConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OAuth2CredentialProviderTokenRefreshConfigPtrInput)(nil)).Elem(), OAuth2CredentialProviderTokenRefreshConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OnlineEvaluationConfigCloudWatchLogsInputConfigInput)(nil)).Elem(), OnlineEvaluationConfigCloudWatchLogsInputConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OnlineEvaluationConfigCloudWatchOutputConfigInput)(nil)).Elem(), OnlineEvaluationConfigCloudWatchOutputConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OnlineEvaluationConfigCloudWatchOutputConfigPtrInput)(nil)).Elem(), OnlineEvaluationConfigCloudWatchOutputConfigArgs{})
@@ -52906,6 +53242,8 @@ func init() {
 	pulumi.RegisterOutputType(OAuth2CredentialProviderOauth2ProviderConfigInputPtrOutput{})
 	pulumi.RegisterOutputType(OAuth2CredentialProviderOauth2ProviderConfigOutputOutput{})
 	pulumi.RegisterOutputType(OAuth2CredentialProviderOauth2ProviderConfigOutputPtrOutput{})
+	pulumi.RegisterOutputType(OAuth2CredentialProviderOnBehalfOfAuthenticationConfigOutput{})
+	pulumi.RegisterOutputType(OAuth2CredentialProviderOnBehalfOfAuthenticationConfigPtrOutput{})
 	pulumi.RegisterOutputType(OAuth2CredentialProviderOnBehalfOfTokenExchangeConfigOutput{})
 	pulumi.RegisterOutputType(OAuth2CredentialProviderOnBehalfOfTokenExchangeConfigPtrOutput{})
 	pulumi.RegisterOutputType(OAuth2CredentialProviderPrivateEndpointOutput{})
@@ -52930,6 +53268,8 @@ func init() {
 	pulumi.RegisterOutputType(OAuth2CredentialProviderSlackOauth2ProviderConfigInputPtrOutput{})
 	pulumi.RegisterOutputType(OAuth2CredentialProviderTokenExchangeGrantTypeConfigOutput{})
 	pulumi.RegisterOutputType(OAuth2CredentialProviderTokenExchangeGrantTypeConfigPtrOutput{})
+	pulumi.RegisterOutputType(OAuth2CredentialProviderTokenRefreshConfigOutput{})
+	pulumi.RegisterOutputType(OAuth2CredentialProviderTokenRefreshConfigPtrOutput{})
 	pulumi.RegisterOutputType(OnlineEvaluationConfigCloudWatchLogsInputConfigOutput{})
 	pulumi.RegisterOutputType(OnlineEvaluationConfigCloudWatchLogsInputConfigPtrOutput{})
 	pulumi.RegisterOutputType(OnlineEvaluationConfigCloudWatchOutputConfigOutput{})

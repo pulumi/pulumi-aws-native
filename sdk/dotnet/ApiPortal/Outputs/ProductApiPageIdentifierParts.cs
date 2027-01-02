@@ -10,19 +10,22 @@ using Pulumi.Serialization;
 namespace Pulumi.AwsNative.ApiPortal.Outputs
 {
 
+    /// <summary>
+    /// The parts that together identify an API.
+    /// </summary>
     [OutputType]
     public sealed class ProductApiPageIdentifierParts
     {
         /// <summary>
-        /// The HTTP method of the route.
+        /// The HTTP method of the API.
         /// </summary>
         public readonly string Method;
         /// <summary>
-        /// The route path within the source-service resource.
+        /// The request path of the API.
         /// </summary>
         public readonly string Path;
         /// <summary>
-        /// ARN of the source-service resource (API Gateway RestApi+Stage, ALB, or CloudFront distribution).
+        /// The ARN of the resource that serves the API.
         /// </summary>
         public readonly string ResourceArn;
 

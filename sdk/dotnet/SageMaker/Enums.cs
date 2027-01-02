@@ -417,7 +417,7 @@ namespace Pulumi.AwsNative.SageMaker
     }
 
     /// <summary>
-    /// The patching strategy that determines when and how instances are patched. WhenIdle patches instances as they become idle. WhenAllIdle patches all instances when they are all idle.
+    /// The patching strategy that determines when and how instances are patched. WhenIdle patches instances as they become idle. WhenAllIdle patches all instances when they are all idle. DrainFirst evicts the running pods and then patches instances in batches; it requires MaximumBatchSize in DeploymentConfig and is available only for clusters that use Amazon EKS as the orchestrator.
     /// </summary>
     [EnumType]
     public readonly struct ClusterAutoPatchConfigPatchingStrategy : IEquatable<ClusterAutoPatchConfigPatchingStrategy>
@@ -431,6 +431,7 @@ namespace Pulumi.AwsNative.SageMaker
 
         public static ClusterAutoPatchConfigPatchingStrategy WhenIdle { get; } = new ClusterAutoPatchConfigPatchingStrategy("WhenIdle");
         public static ClusterAutoPatchConfigPatchingStrategy WhenAllIdle { get; } = new ClusterAutoPatchConfigPatchingStrategy("WhenAllIdle");
+        public static ClusterAutoPatchConfigPatchingStrategy DrainFirst { get; } = new ClusterAutoPatchConfigPatchingStrategy("DrainFirst");
 
         public static bool operator ==(ClusterAutoPatchConfigPatchingStrategy left, ClusterAutoPatchConfigPatchingStrategy right) => left.Equals(right);
         public static bool operator !=(ClusterAutoPatchConfigPatchingStrategy left, ClusterAutoPatchConfigPatchingStrategy right) => !left.Equals(right);
@@ -533,6 +534,37 @@ namespace Pulumi.AwsNative.SageMaker
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override bool Equals(object? obj) => obj is ClusterDeepHealthCheckType other && Equals(other);
         public bool Equals(ClusterDeepHealthCheckType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The action to take if the pods on an instance don't drain within DrainTimeoutInSeconds. Skip leaves the instance on the previous AMI version. Force deletes the remaining pods without respecting Pod Disruption Budgets, and then patches the instance. The default is Skip.
+    /// </summary>
+    [EnumType]
+    public readonly struct ClusterDrainPolicyOnDrainTimeout : IEquatable<ClusterDrainPolicyOnDrainTimeout>
+    {
+        private readonly string _value;
+
+        private ClusterDrainPolicyOnDrainTimeout(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static ClusterDrainPolicyOnDrainTimeout Skip { get; } = new ClusterDrainPolicyOnDrainTimeout("Skip");
+        public static ClusterDrainPolicyOnDrainTimeout Force { get; } = new ClusterDrainPolicyOnDrainTimeout("Force");
+
+        public static bool operator ==(ClusterDrainPolicyOnDrainTimeout left, ClusterDrainPolicyOnDrainTimeout right) => left.Equals(right);
+        public static bool operator !=(ClusterDrainPolicyOnDrainTimeout left, ClusterDrainPolicyOnDrainTimeout right) => !left.Equals(right);
+
+        public static explicit operator string(ClusterDrainPolicyOnDrainTimeout value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is ClusterDrainPolicyOnDrainTimeout other && Equals(other);
+        public bool Equals(ClusterDrainPolicyOnDrainTimeout other) => string.Equals(_value, other._value, StringComparison.Ordinal);
 
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override int GetHashCode() => _value?.GetHashCode() ?? 0;
@@ -1454,6 +1486,12 @@ namespace Pulumi.AwsNative.SageMaker
         public static DomainAppInstanceType MlR6id32xlarge { get; } = new DomainAppInstanceType("ml.r6id.32xlarge");
         public static DomainAppInstanceType MlP54xlarge { get; } = new DomainAppInstanceType("ml.p5.4xlarge");
         public static DomainAppInstanceType MlP6b20048xlarge { get; } = new DomainAppInstanceType("ml.p6-b200.48xlarge");
+        public static DomainAppInstanceType MlG72xlarge { get; } = new DomainAppInstanceType("ml.g7.2xlarge");
+        public static DomainAppInstanceType MlG74xlarge { get; } = new DomainAppInstanceType("ml.g7.4xlarge");
+        public static DomainAppInstanceType MlG78xlarge { get; } = new DomainAppInstanceType("ml.g7.8xlarge");
+        public static DomainAppInstanceType MlG712xlarge { get; } = new DomainAppInstanceType("ml.g7.12xlarge");
+        public static DomainAppInstanceType MlG724xlarge { get; } = new DomainAppInstanceType("ml.g7.24xlarge");
+        public static DomainAppInstanceType MlG748xlarge { get; } = new DomainAppInstanceType("ml.g7.48xlarge");
         public static DomainAppInstanceType MlG7e2xlarge { get; } = new DomainAppInstanceType("ml.g7e.2xlarge");
         public static DomainAppInstanceType MlG7e4xlarge { get; } = new DomainAppInstanceType("ml.g7e.4xlarge");
         public static DomainAppInstanceType MlG7e8xlarge { get; } = new DomainAppInstanceType("ml.g7e.8xlarge");

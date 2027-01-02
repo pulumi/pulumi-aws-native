@@ -45,7 +45,7 @@ class ProjectArgs:
         :param pulumi.Input[_builtins.str] name: The name of the Amazon DataZone project.
         :param pulumi.Input[_builtins.str] project_category: The project category.
         :param pulumi.Input[_builtins.str] project_execution_role: The project execution role ARN.
-        :param pulumi.Input[_builtins.str] project_profile_id: The project profile ID.
+        :param pulumi.Input[_builtins.str] project_profile_id: The project profile ID. Removing this property on update disassociates the project from its project profile. Adding it to, or changing it on, an existing project replaces the project.
         :param pulumi.Input[_builtins.str] project_profile_version: The project profile version to which the project should be updated. You can only specify the following string for this parameter: latest.
         :param pulumi.Input[Sequence[pulumi.Input['ProjectResourceTagArgs']]] resource_tags: The resource tags of the project.
         :param pulumi.Input[Sequence[pulumi.Input['ProjectEnvironmentConfigurationUserParameterArgs']]] user_parameters: The user parameters of the project.
@@ -174,7 +174,7 @@ class ProjectArgs:
     @pulumi.getter(name="projectProfileId")
     def project_profile_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The project profile ID.
+        The project profile ID. Removing this property on update disassociates the project from its project profile. Adding it to, or changing it on, an existing project replaces the project.
         """
         return pulumi.get(self, "project_profile_id")
 
@@ -251,7 +251,7 @@ class Project(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] name: The name of the Amazon DataZone project.
         :param pulumi.Input[_builtins.str] project_category: The project category.
         :param pulumi.Input[_builtins.str] project_execution_role: The project execution role ARN.
-        :param pulumi.Input[_builtins.str] project_profile_id: The project profile ID.
+        :param pulumi.Input[_builtins.str] project_profile_id: The project profile ID. Removing this property on update disassociates the project from its project profile. Adding it to, or changing it on, an existing project replaces the project.
         :param pulumi.Input[_builtins.str] project_profile_version: The project profile version to which the project should be updated. You can only specify the following string for this parameter: latest.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ProjectResourceTagArgs', 'ProjectResourceTagArgsDict', 'outputs.ProjectResourceTag']]]] resource_tags: The resource tags of the project.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ProjectEnvironmentConfigurationUserParameterArgs', 'ProjectEnvironmentConfigurationUserParameterArgsDict', 'outputs.ProjectEnvironmentConfigurationUserParameter']]]] user_parameters: The user parameters of the project.
@@ -321,7 +321,7 @@ class Project(pulumi.CustomResource):
             __props__.__dict__["domain_id"] = None
             __props__.__dict__["last_updated_at"] = None
             __props__.__dict__["project_status"] = None
-        replace_on_changes = pulumi.ResourceOptions(replace_on_changes=["domainIdentifier", "membershipAssignments[*]", "projectCategory", "projectExecutionRole", "projectProfileId"])
+        replace_on_changes = pulumi.ResourceOptions(replace_on_changes=["domainIdentifier", "membershipAssignments[*]", "projectCategory", "projectExecutionRole"])
         opts = pulumi.ResourceOptions.merge(opts, replace_on_changes)
         super(Project, __self__).__init__(
             'aws-native:datazone:Project',
@@ -479,7 +479,7 @@ class Project(pulumi.CustomResource):
     @pulumi.getter(name="projectProfileId")
     def project_profile_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The project profile ID.
+        The project profile ID. Removing this property on update disassociates the project from its project profile. Adding it to, or changing it on, an existing project replaces the project.
         """
         return pulumi.get(self, "project_profile_id")
 

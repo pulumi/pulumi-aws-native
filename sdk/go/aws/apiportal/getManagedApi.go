@@ -24,20 +24,20 @@ func LookupManagedApi(ctx *pulumi.Context, args *LookupManagedApiArgs, opts ...p
 }
 
 type LookupManagedApiArgs struct {
-	// The ARN of the managed API.
+	// The ARN of the Managed API.
 	ManagedApiArn string `pulumi:"managedApiArn"`
 }
 
 type LookupManagedApiResult struct {
-	// The timestamp when the managed API was created.
+	// When the resource was created.
 	CreatedAt *string `pulumi:"createdAt"`
-	// The ARN of the managed API.
+	// The ARN of the Managed API.
 	ManagedApiArn *string `pulumi:"managedApiArn"`
-	// The managed API identifier.
+	// The identifier of the Managed API.
 	ManagedApiId *string `pulumi:"managedApiId"`
 	// The tags associated with the managed API.
 	Tags []aws.Tag `pulumi:"tags"`
-	// The timestamp when the managed API was last modified.
+	// When the resource was last updated.
 	UpdatedAt *string `pulumi:"updatedAt"`
 }
 
@@ -47,7 +47,7 @@ func LookupManagedApiOutput(ctx *pulumi.Context, args LookupManagedApiOutputArgs
 }
 
 type LookupManagedApiOutputArgs struct {
-	// The ARN of the managed API.
+	// The ARN of the Managed API.
 	ManagedApiArn pulumi.StringInput `pulumi:"managedApiArn"`
 }
 
@@ -69,17 +69,17 @@ func (o LookupManagedApiResultOutput) ToLookupManagedApiResultOutputWithContext(
 	return o
 }
 
-// The timestamp when the managed API was created.
+// When the resource was created.
 func (o LookupManagedApiResultOutput) CreatedAt() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupManagedApiResult) *string { return v.CreatedAt }).(pulumi.StringPtrOutput)
 }
 
-// The ARN of the managed API.
+// The ARN of the Managed API.
 func (o LookupManagedApiResultOutput) ManagedApiArn() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupManagedApiResult) *string { return v.ManagedApiArn }).(pulumi.StringPtrOutput)
 }
 
-// The managed API identifier.
+// The identifier of the Managed API.
 func (o LookupManagedApiResultOutput) ManagedApiId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupManagedApiResult) *string { return v.ManagedApiId }).(pulumi.StringPtrOutput)
 }
@@ -89,7 +89,7 @@ func (o LookupManagedApiResultOutput) Tags() aws.TagArrayOutput {
 	return o.ApplyT(func(v LookupManagedApiResult) []aws.Tag { return v.Tags }).(aws.TagArrayOutput)
 }
 
-// The timestamp when the managed API was last modified.
+// When the resource was last updated.
 func (o LookupManagedApiResultOutput) UpdatedAt() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupManagedApiResult) *string { return v.UpdatedAt }).(pulumi.StringPtrOutput)
 }

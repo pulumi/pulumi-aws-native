@@ -12,19 +12,19 @@ namespace Pulumi.AwsNative.ApiPortal
     public static class GetProductSharingPolicy
     {
         /// <summary>
-        /// Resource Type definition for AWS::APIPortal::ProductSharingPolicy. Singleton sub-property of an AWS::APIPortal::Product capturing the resource-based sharing policy attached via RAM.
+        /// Resource Type definition for AWS::APIPortal::ProductSharingPolicy
         /// </summary>
         public static Task<GetProductSharingPolicyResult> InvokeAsync(GetProductSharingPolicyArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetProductSharingPolicyResult>("aws-native:apiportal:getProductSharingPolicy", args ?? new GetProductSharingPolicyArgs(), options.WithDefaults());
 
         /// <summary>
-        /// Resource Type definition for AWS::APIPortal::ProductSharingPolicy. Singleton sub-property of an AWS::APIPortal::Product capturing the resource-based sharing policy attached via RAM.
+        /// Resource Type definition for AWS::APIPortal::ProductSharingPolicy
         /// </summary>
         public static Output<GetProductSharingPolicyResult> Invoke(GetProductSharingPolicyInvokeArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetProductSharingPolicyResult>("aws-native:apiportal:getProductSharingPolicy", args ?? new GetProductSharingPolicyInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// Resource Type definition for AWS::APIPortal::ProductSharingPolicy. Singleton sub-property of an AWS::APIPortal::Product capturing the resource-based sharing policy attached via RAM.
+        /// Resource Type definition for AWS::APIPortal::ProductSharingPolicy
         /// </summary>
         public static Output<GetProductSharingPolicyResult> Invoke(GetProductSharingPolicyInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetProductSharingPolicyResult>("aws-native:apiportal:getProductSharingPolicy", args ?? new GetProductSharingPolicyInvokeArgs(), options.WithDefaults());
@@ -34,7 +34,7 @@ namespace Pulumi.AwsNative.ApiPortal
     public sealed class GetProductSharingPolicyArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// The identifier of the parent Product. Singleton key for this CFN type.
+        /// The identifier of the product.
         /// </summary>
         [Input("productId", required: true)]
         public string ProductId { get; set; } = null!;
@@ -48,7 +48,7 @@ namespace Pulumi.AwsNative.ApiPortal
     public sealed class GetProductSharingPolicyInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// The identifier of the parent Product. Singleton key for this CFN type.
+        /// The identifier of the product.
         /// </summary>
         [Input("productId", required: true)]
         public Input<string> ProductId { get; set; } = null!;
@@ -64,7 +64,7 @@ namespace Pulumi.AwsNative.ApiPortal
     public sealed class GetProductSharingPolicyResult
     {
         /// <summary>
-        /// JSON IAM-style resource-based policy document. Size limit raised to 409,600 chars per RAM's recommended public-policy onboarding guidance.
+        /// The sharing policy as a JSON resource policy document.
         /// </summary>
         public readonly string? PolicyDocument;
         /// <summary>

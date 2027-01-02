@@ -26,7 +26,7 @@ __all__ = [
 
 @pulumi.output_type
 class GetTestCaseResult:
-    def __init__(__self__, content=None, description=None, entry_point=None, initialization_data=None, instance_arn=None, last_modified_region=None, last_modified_time=None, name=None, status=None, tags=None, test_case_arn=None):
+    def __init__(__self__, content=None, description=None, entry_point=None, initialization_data=None, instance_arn=None, last_modified_region=None, last_modified_time=None, name=None, status=None, synthetic_customer_configuration=None, tags=None, test_case_arn=None):
         if content and not isinstance(content, str):
             raise TypeError("Expected argument 'content' to be a str")
         pulumi.set(__self__, "content", content)
@@ -54,6 +54,9 @@ class GetTestCaseResult:
         if status and not isinstance(status, str):
             raise TypeError("Expected argument 'status' to be a str")
         pulumi.set(__self__, "status", status)
+        if synthetic_customer_configuration and not isinstance(synthetic_customer_configuration, dict):
+            raise TypeError("Expected argument 'synthetic_customer_configuration' to be a dict")
+        pulumi.set(__self__, "synthetic_customer_configuration", synthetic_customer_configuration)
         if tags and not isinstance(tags, list):
             raise TypeError("Expected argument 'tags' to be a list")
         pulumi.set(__self__, "tags", tags)
@@ -134,6 +137,14 @@ class GetTestCaseResult:
         return pulumi.get(self, "status")
 
     @_builtins.property
+    @pulumi.getter(name="syntheticCustomerConfiguration")
+    def synthetic_customer_configuration(self) -> Optional['outputs.TestCaseSyntheticCustomerConfiguration']:
+        """
+        The configuration for an AI-driven synthetic customer simulation.
+        """
+        return pulumi.get(self, "synthetic_customer_configuration")
+
+    @_builtins.property
     @pulumi.getter
     def tags(self) -> Optional[Sequence['_root_outputs.Tag']]:
         """
@@ -165,6 +176,7 @@ class AwaitableGetTestCaseResult(GetTestCaseResult):
             last_modified_time=self.last_modified_time,
             name=self.name,
             status=self.status,
+            synthetic_customer_configuration=self.synthetic_customer_configuration,
             tags=self.tags,
             test_case_arn=self.test_case_arn)
 
@@ -191,6 +203,7 @@ def get_test_case(test_case_arn: Optional[_builtins.str] = None,
         last_modified_time=pulumi.get(__ret__, 'last_modified_time'),
         name=pulumi.get(__ret__, 'name'),
         status=pulumi.get(__ret__, 'status'),
+        synthetic_customer_configuration=pulumi.get(__ret__, 'synthetic_customer_configuration'),
         tags=pulumi.get(__ret__, 'tags'),
         test_case_arn=pulumi.get(__ret__, 'test_case_arn'))
 def get_test_case_output(test_case_arn: pulumi.Input[Optional[_builtins.str]] = None,
@@ -214,5 +227,6 @@ def get_test_case_output(test_case_arn: pulumi.Input[Optional[_builtins.str]] = 
         last_modified_time=pulumi.get(__response__, 'last_modified_time'),
         name=pulumi.get(__response__, 'name'),
         status=pulumi.get(__response__, 'status'),
+        synthetic_customer_configuration=pulumi.get(__response__, 'synthetic_customer_configuration'),
         tags=pulumi.get(__response__, 'tags'),
         test_case_arn=pulumi.get(__response__, 'test_case_arn')))

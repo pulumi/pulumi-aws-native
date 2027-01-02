@@ -71,6 +71,10 @@ export class OrganizationConfigRule extends pulumi.CustomResource {
      * This object specifies organization managed rule metadata such as resource type and ID of AWS resource along with the rule identifier.
      */
     declare public readonly organizationManagedRuleMetadata: pulumi.Output<outputs.configuration.OrganizationConfigRuleOrganizationManagedRuleMetadata | undefined>;
+    /**
+     * The tags for the organization config rule.
+     */
+    declare public readonly tags: pulumi.Output<outputs.Tag[] | undefined>;
 
     /**
      * Create a OrganizationConfigRule resource with the given unique name, arguments, and options.
@@ -88,6 +92,7 @@ export class OrganizationConfigRule extends pulumi.CustomResource {
             resourceInputs["organizationCustomPolicyRuleMetadata"] = args?.organizationCustomPolicyRuleMetadata;
             resourceInputs["organizationCustomRuleMetadata"] = args?.organizationCustomRuleMetadata;
             resourceInputs["organizationManagedRuleMetadata"] = args?.organizationManagedRuleMetadata;
+            resourceInputs["tags"] = args?.tags;
             resourceInputs["organizationConfigRuleArn"] = undefined /*out*/;
         } else {
             resourceInputs["excludedAccounts"] = undefined /*out*/;
@@ -96,6 +101,7 @@ export class OrganizationConfigRule extends pulumi.CustomResource {
             resourceInputs["organizationCustomPolicyRuleMetadata"] = undefined /*out*/;
             resourceInputs["organizationCustomRuleMetadata"] = undefined /*out*/;
             resourceInputs["organizationManagedRuleMetadata"] = undefined /*out*/;
+            resourceInputs["tags"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         const replaceOnChanges = { replaceOnChanges: ["organizationConfigRuleName"] };
@@ -128,4 +134,8 @@ export interface OrganizationConfigRuleArgs {
      * This object specifies organization managed rule metadata such as resource type and ID of AWS resource along with the rule identifier.
      */
     organizationManagedRuleMetadata?: pulumi.Input<inputs.configuration.OrganizationConfigRuleOrganizationManagedRuleMetadataArgs | undefined>;
+    /**
+     * The tags for the organization config rule.
+     */
+    tags?: pulumi.Input<pulumi.Input<inputs.TagArgs>[] | undefined>;
 }

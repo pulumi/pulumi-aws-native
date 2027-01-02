@@ -28,6 +28,10 @@ namespace Pulumi.AwsNative.Connect.Outputs
         /// The source phonenumber of the EntryPoint
         /// </summary>
         public readonly string? SourcePhoneNumber;
+        /// <summary>
+        /// Amazon Transcribe streaming language codes (for example en-US, zh-CN) used for transcription in the voice simulation. Multiple codes enable automatic language identification.
+        /// </summary>
+        public readonly ImmutableArray<string> TranscriptionLanguageCodes;
 
         [OutputConstructor]
         private TestCaseEntryPointVoiceCallEntryPointParametersProperties(
@@ -35,11 +39,14 @@ namespace Pulumi.AwsNative.Connect.Outputs
 
             string? flowId,
 
-            string? sourcePhoneNumber)
+            string? sourcePhoneNumber,
+
+            ImmutableArray<string> transcriptionLanguageCodes)
         {
             DestinationPhoneNumber = destinationPhoneNumber;
             FlowId = flowId;
             SourcePhoneNumber = sourcePhoneNumber;
+            TranscriptionLanguageCodes = transcriptionLanguageCodes;
         }
     }
 }

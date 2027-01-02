@@ -38,6 +38,29 @@
   "additionalProperties" : false,
   "primaryIdentifier" : [ "/properties/Id" ],
   "definitions" : {
+    "InstanceMode" : {
+      "description" : "A role performed by a Timestream for InfluxDB DB cluster member.",
+      "type" : "string",
+      "enum" : [ "PRIMARY", "STANDBY", "REPLICA", "INGEST", "QUERY", "COMPACT", "PROCESS" ]
+    },
+    "InfluxDBv3EnterpriseDeploymentConfiguration" : {
+      "description" : "The node-group topology for an InfluxDB V3 Enterprise cluster.",
+      "additionalProperties" : false,
+      "type" : "object",
+      "properties" : {
+        "NodeGroups" : {
+          "minItems" : 1,
+          "maxItems" : 10,
+          "uniqueItems" : true,
+          "insertionOrder" : false,
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/definitions/NodeGroup"
+          }
+        }
+      },
+      "required" : [ "NodeGroups" ]
+    },
     "Tag" : {
       "description" : "A key-value pair to associate with a resource.",
       "additionalProperties" : false,
@@ -65,8 +88,7 @@
       "properties" : {
         "Mode" : {
           "description" : "The instance mode reported by DB cluster members.",
-          "type" : "string",
-          "enum" : [ "PRIMARY", "STANDBY", "REPLICA", "INGEST", "QUERY", "COMPACT", "PROCESS" ]
+          "$ref" : "#/definitions/InstanceMode"
         },
         "Count" : {
           "description" : "The number of DB cluster members reporting this instance mode.",
@@ -97,6 +119,47 @@
         }
       },
       "required" : [ "Timezone", "PreferredMaintenanceWindow" ]
+    },
+    "DeploymentConfiguration" : {
+      "description" : "The deployment topology for the InfluxDB cluster.",
+      "additionalProperties" : false,
+      "type" : "object",
+      "properties" : {
+        "InfluxDBv3Enterprise" : {
+          "$ref" : "#/definitions/InfluxDBv3EnterpriseDeploymentConfiguration"
+        }
+      },
+      "required" : [ "InfluxDBv3Enterprise" ]
+    },
+    "NodeGroup" : {
+      "description" : "A group of InfluxDB nodes with the same modes and instance type.",
+      "additionalProperties" : false,
+      "type" : "object",
+      "properties" : {
+        "InstanceModes" : {
+          "minItems" : 1,
+          "maxItems" : 4,
+          "uniqueItems" : true,
+          "description" : "The modes performed by nodes in this group.",
+          "insertionOrder" : false,
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/definitions/InstanceMode"
+          }
+        },
+        "Count" : {
+          "maximum" : 13,
+          "description" : "The number of nodes in this group.",
+          "type" : "integer",
+          "minimum" : 1
+        },
+        "InstanceType" : {
+          "description" : "The compute instance type used by nodes in this group.",
+          "type" : "string",
+          "enum" : [ "db.influx.medium", "db.influx.large", "db.influx.xlarge", "db.influx.2xlarge", "db.influx.4xlarge", "db.influx.8xlarge", "db.influx.12xlarge", "db.influx.16xlarge", "db.influx.24xlarge" ]
+        }
+      },
+      "required" : [ "InstanceModes", "InstanceType", "Count" ]
     }
   },
   "properties" : {
@@ -313,6 +376,10 @@
     "MaintenanceSchedule" : {
       "description" : "The maintenance schedule for the InfluxDB cluster.",
       "$ref" : "#/definitions/MaintenanceSchedule"
+    },
+    "DeploymentConfiguration" : {
+      "description" : "The node-group topology for an InfluxDB V3 Enterprise cluster.",
+      "$ref" : "#/definitions/DeploymentConfiguration"
     }
   }
 }

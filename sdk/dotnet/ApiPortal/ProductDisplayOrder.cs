@@ -10,32 +10,26 @@ using Pulumi.Serialization;
 namespace Pulumi.AwsNative.ApiPortal
 {
     /// <summary>
-    /// Resource Type definition for AWS::APIPortal::ProductDisplayOrder. Singleton sub-property of an AWS::APIPortal::Product capturing its display layout (overview page, top-level ProductPage ordering, and sectioned ProductApiPage arrangement).
+    /// Resource Type definition for AWS::APIPortal::ProductDisplayOrder
     /// </summary>
     [AwsNativeResourceType("aws-native:apiportal:ProductDisplayOrder")]
     public partial class ProductDisplayOrder : global::Pulumi.CustomResource
     {
-        /// <summary>
-        /// Sectioned arrangement of ProductApiPage ARNs.
-        /// </summary>
         [Output("contents")]
         public Output<ImmutableArray<Outputs.ProductDisplayOrderSection>> Contents { get; private set; } = null!;
 
         /// <summary>
-        /// ARN of the ProductPage rendered as the overview/landing page.
+        /// The ARN of the product page shown as the product overview.
         /// </summary>
         [Output("overviewPageArn")]
         public Output<string?> OverviewPageArn { get; private set; } = null!;
 
         /// <summary>
-        /// The identifier of the parent Product. Singleton key for this CFN type.
+        /// The identifier of the product.
         /// </summary>
         [Output("productId")]
         public Output<string> ProductId { get; private set; } = null!;
 
-        /// <summary>
-        /// Top-level ProductPage ARNs in display order.
-        /// </summary>
         [Output("productPageArns")]
         public Output<ImmutableArray<string>> ProductPageArns { get; private set; } = null!;
 
@@ -90,10 +84,6 @@ namespace Pulumi.AwsNative.ApiPortal
     {
         [Input("contents")]
         private InputList<Inputs.ProductDisplayOrderSectionArgs>? _contents;
-
-        /// <summary>
-        /// Sectioned arrangement of ProductApiPage ARNs.
-        /// </summary>
         public InputList<Inputs.ProductDisplayOrderSectionArgs> Contents
         {
             get => _contents ?? (_contents = new InputList<Inputs.ProductDisplayOrderSectionArgs>());
@@ -101,23 +91,19 @@ namespace Pulumi.AwsNative.ApiPortal
         }
 
         /// <summary>
-        /// ARN of the ProductPage rendered as the overview/landing page.
+        /// The ARN of the product page shown as the product overview.
         /// </summary>
         [Input("overviewPageArn")]
         public Input<string>? OverviewPageArn { get; set; }
 
         /// <summary>
-        /// The identifier of the parent Product. Singleton key for this CFN type.
+        /// The identifier of the product.
         /// </summary>
         [Input("productId", required: true)]
         public Input<string> ProductId { get; set; } = null!;
 
         [Input("productPageArns")]
         private InputList<string>? _productPageArns;
-
-        /// <summary>
-        /// Top-level ProductPage ARNs in display order.
-        /// </summary>
         public InputList<string> ProductPageArns
         {
             get => _productPageArns ?? (_productPageArns = new InputList<string>());

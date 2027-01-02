@@ -1023,6 +1023,172 @@ func (o NamespaceStatusPtrOutput) ToStringPtrOutputWithContext(ctx context.Conte
 	}).(pulumi.StringPtrOutput)
 }
 
+// Where published rows are stored. namespace (default) gives this namespace its own tables. account shares tables with other data warehouses in the same account and Region.
+type NamespaceSystemTableIntegrationGranularity string
+
+const (
+	NamespaceSystemTableIntegrationGranularityNamespace = NamespaceSystemTableIntegrationGranularity("namespace")
+	NamespaceSystemTableIntegrationGranularityAccount   = NamespaceSystemTableIntegrationGranularity("account")
+)
+
+func (NamespaceSystemTableIntegrationGranularity) ElementType() reflect.Type {
+	return reflect.TypeOf((*NamespaceSystemTableIntegrationGranularity)(nil)).Elem()
+}
+
+func (e NamespaceSystemTableIntegrationGranularity) ToNamespaceSystemTableIntegrationGranularityOutput() NamespaceSystemTableIntegrationGranularityOutput {
+	return pulumi.ToOutput(e).(NamespaceSystemTableIntegrationGranularityOutput)
+}
+
+func (e NamespaceSystemTableIntegrationGranularity) ToNamespaceSystemTableIntegrationGranularityOutputWithContext(ctx context.Context) NamespaceSystemTableIntegrationGranularityOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(NamespaceSystemTableIntegrationGranularityOutput)
+}
+
+func (e NamespaceSystemTableIntegrationGranularity) ToNamespaceSystemTableIntegrationGranularityPtrOutput() NamespaceSystemTableIntegrationGranularityPtrOutput {
+	return e.ToNamespaceSystemTableIntegrationGranularityPtrOutputWithContext(context.Background())
+}
+
+func (e NamespaceSystemTableIntegrationGranularity) ToNamespaceSystemTableIntegrationGranularityPtrOutputWithContext(ctx context.Context) NamespaceSystemTableIntegrationGranularityPtrOutput {
+	return NamespaceSystemTableIntegrationGranularity(e).ToNamespaceSystemTableIntegrationGranularityOutputWithContext(ctx).ToNamespaceSystemTableIntegrationGranularityPtrOutputWithContext(ctx)
+}
+
+func (e NamespaceSystemTableIntegrationGranularity) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e NamespaceSystemTableIntegrationGranularity) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e NamespaceSystemTableIntegrationGranularity) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e NamespaceSystemTableIntegrationGranularity) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type NamespaceSystemTableIntegrationGranularityOutput struct{ *pulumi.OutputState }
+
+func (NamespaceSystemTableIntegrationGranularityOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NamespaceSystemTableIntegrationGranularity)(nil)).Elem()
+}
+
+func (o NamespaceSystemTableIntegrationGranularityOutput) ToNamespaceSystemTableIntegrationGranularityOutput() NamespaceSystemTableIntegrationGranularityOutput {
+	return o
+}
+
+func (o NamespaceSystemTableIntegrationGranularityOutput) ToNamespaceSystemTableIntegrationGranularityOutputWithContext(ctx context.Context) NamespaceSystemTableIntegrationGranularityOutput {
+	return o
+}
+
+func (o NamespaceSystemTableIntegrationGranularityOutput) ToNamespaceSystemTableIntegrationGranularityPtrOutput() NamespaceSystemTableIntegrationGranularityPtrOutput {
+	return o.ToNamespaceSystemTableIntegrationGranularityPtrOutputWithContext(context.Background())
+}
+
+func (o NamespaceSystemTableIntegrationGranularityOutput) ToNamespaceSystemTableIntegrationGranularityPtrOutputWithContext(ctx context.Context) NamespaceSystemTableIntegrationGranularityPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NamespaceSystemTableIntegrationGranularity) *NamespaceSystemTableIntegrationGranularity {
+		return &v
+	}).(NamespaceSystemTableIntegrationGranularityPtrOutput)
+}
+
+func (o NamespaceSystemTableIntegrationGranularityOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o NamespaceSystemTableIntegrationGranularityOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e NamespaceSystemTableIntegrationGranularity) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o NamespaceSystemTableIntegrationGranularityOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o NamespaceSystemTableIntegrationGranularityOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e NamespaceSystemTableIntegrationGranularity) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type NamespaceSystemTableIntegrationGranularityPtrOutput struct{ *pulumi.OutputState }
+
+func (NamespaceSystemTableIntegrationGranularityPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NamespaceSystemTableIntegrationGranularity)(nil)).Elem()
+}
+
+func (o NamespaceSystemTableIntegrationGranularityPtrOutput) ToNamespaceSystemTableIntegrationGranularityPtrOutput() NamespaceSystemTableIntegrationGranularityPtrOutput {
+	return o
+}
+
+func (o NamespaceSystemTableIntegrationGranularityPtrOutput) ToNamespaceSystemTableIntegrationGranularityPtrOutputWithContext(ctx context.Context) NamespaceSystemTableIntegrationGranularityPtrOutput {
+	return o
+}
+
+func (o NamespaceSystemTableIntegrationGranularityPtrOutput) Elem() NamespaceSystemTableIntegrationGranularityOutput {
+	return o.ApplyT(func(v *NamespaceSystemTableIntegrationGranularity) NamespaceSystemTableIntegrationGranularity {
+		if v != nil {
+			return *v
+		}
+		var ret NamespaceSystemTableIntegrationGranularity
+		return ret
+	}).(NamespaceSystemTableIntegrationGranularityOutput)
+}
+
+func (o NamespaceSystemTableIntegrationGranularityPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o NamespaceSystemTableIntegrationGranularityPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *NamespaceSystemTableIntegrationGranularity) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// NamespaceSystemTableIntegrationGranularityInput is an input type that accepts values of the NamespaceSystemTableIntegrationGranularity enum
+// A concrete instance of `NamespaceSystemTableIntegrationGranularityInput` can be one of the following:
+//
+//	NamespaceSystemTableIntegrationGranularityNamespace
+//	NamespaceSystemTableIntegrationGranularityAccount
+type NamespaceSystemTableIntegrationGranularityInput interface {
+	pulumi.Input
+
+	ToNamespaceSystemTableIntegrationGranularityOutput() NamespaceSystemTableIntegrationGranularityOutput
+	ToNamespaceSystemTableIntegrationGranularityOutputWithContext(context.Context) NamespaceSystemTableIntegrationGranularityOutput
+}
+
+var namespaceSystemTableIntegrationGranularityPtrType = reflect.TypeOf((**NamespaceSystemTableIntegrationGranularity)(nil)).Elem()
+
+type NamespaceSystemTableIntegrationGranularityPtrInput interface {
+	pulumi.Input
+
+	ToNamespaceSystemTableIntegrationGranularityPtrOutput() NamespaceSystemTableIntegrationGranularityPtrOutput
+	ToNamespaceSystemTableIntegrationGranularityPtrOutputWithContext(context.Context) NamespaceSystemTableIntegrationGranularityPtrOutput
+}
+
+type namespaceSystemTableIntegrationGranularityPtr string
+
+func NamespaceSystemTableIntegrationGranularityPtr(v string) NamespaceSystemTableIntegrationGranularityPtrInput {
+	return (*namespaceSystemTableIntegrationGranularityPtr)(&v)
+}
+
+func (*namespaceSystemTableIntegrationGranularityPtr) ElementType() reflect.Type {
+	return namespaceSystemTableIntegrationGranularityPtrType
+}
+
+func (in *namespaceSystemTableIntegrationGranularityPtr) ToNamespaceSystemTableIntegrationGranularityPtrOutput() NamespaceSystemTableIntegrationGranularityPtrOutput {
+	return pulumi.ToOutput(in).(NamespaceSystemTableIntegrationGranularityPtrOutput)
+}
+
+func (in *namespaceSystemTableIntegrationGranularityPtr) ToNamespaceSystemTableIntegrationGranularityPtrOutputWithContext(ctx context.Context) NamespaceSystemTableIntegrationGranularityPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(NamespaceSystemTableIntegrationGranularityPtrOutput)
+}
+
 type SnapshotStatus string
 
 const (
@@ -1464,6 +1630,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*NamespaceLogExportInput)(nil)).Elem(), NamespaceLogExport("useractivitylog"))
 	pulumi.RegisterInputType(reflect.TypeOf((*NamespaceLogExportPtrInput)(nil)).Elem(), NamespaceLogExport("useractivitylog"))
 	pulumi.RegisterInputType(reflect.TypeOf((*NamespaceLogExportArrayInput)(nil)).Elem(), NamespaceLogExportArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NamespaceSystemTableIntegrationGranularityInput)(nil)).Elem(), NamespaceSystemTableIntegrationGranularity("namespace"))
+	pulumi.RegisterInputType(reflect.TypeOf((*NamespaceSystemTableIntegrationGranularityPtrInput)(nil)).Elem(), NamespaceSystemTableIntegrationGranularity("namespace"))
 	pulumi.RegisterInputType(reflect.TypeOf((*WorkgroupPerformanceTargetStatusInput)(nil)).Elem(), WorkgroupPerformanceTargetStatus("ENABLED"))
 	pulumi.RegisterInputType(reflect.TypeOf((*WorkgroupPerformanceTargetStatusPtrInput)(nil)).Elem(), WorkgroupPerformanceTargetStatus("ENABLED"))
 	pulumi.RegisterInputType(reflect.TypeOf((*WorkgroupStatusInput)(nil)).Elem(), WorkgroupStatus("CREATING"))
@@ -1482,6 +1650,8 @@ func init() {
 	pulumi.RegisterOutputType(NamespaceLogExportArrayOutput{})
 	pulumi.RegisterOutputType(NamespaceStatusOutput{})
 	pulumi.RegisterOutputType(NamespaceStatusPtrOutput{})
+	pulumi.RegisterOutputType(NamespaceSystemTableIntegrationGranularityOutput{})
+	pulumi.RegisterOutputType(NamespaceSystemTableIntegrationGranularityPtrOutput{})
 	pulumi.RegisterOutputType(SnapshotStatusOutput{})
 	pulumi.RegisterOutputType(SnapshotStatusPtrOutput{})
 	pulumi.RegisterOutputType(WorkgroupPerformanceTargetStatusOutput{})

@@ -25,7 +25,7 @@ class ProductManagedApiAssociationArgs:
         The set of arguments for constructing a ProductManagedApiAssociation resource.
 
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] managed_api_ids: The identifiers of the Managed APIs to associate with the product.
-        :param pulumi.Input[_builtins.str] product_id: The identifier of the product. The product must use CUSTOM API selection.
+        :param pulumi.Input[_builtins.str] product_id: The identifier of the product to associate the Managed APIs with.
         """
         pulumi.set(__self__, "managed_api_ids", managed_api_ids)
         pulumi.set(__self__, "product_id", product_id)
@@ -46,7 +46,7 @@ class ProductManagedApiAssociationArgs:
     @pulumi.getter(name="productId")
     def product_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The identifier of the product. The product must use CUSTOM API selection.
+        The identifier of the product to associate the Managed APIs with.
         """
         return pulumi.get(self, "product_id")
 
@@ -65,12 +65,12 @@ class ProductManagedApiAssociation(pulumi.CustomResource):
                  product_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Resource Type definition for AWS::APIPortal::ProductManagedApiAssociation. Associates a set of AWS::APIPortal::ManagedApi resources with an AWS::APIPortal::Product. The resource owns all of the product's Managed API associations.
+        Resource Type definition for AWS::APIPortal::ProductManagedApiAssociation
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] managed_api_ids: The identifiers of the Managed APIs to associate with the product.
-        :param pulumi.Input[_builtins.str] product_id: The identifier of the product. The product must use CUSTOM API selection.
+        :param pulumi.Input[_builtins.str] product_id: The identifier of the product to associate the Managed APIs with.
         """
         ...
     @overload
@@ -79,7 +79,7 @@ class ProductManagedApiAssociation(pulumi.CustomResource):
                  args: ProductManagedApiAssociationArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Resource Type definition for AWS::APIPortal::ProductManagedApiAssociation. Associates a set of AWS::APIPortal::ManagedApi resources with an AWS::APIPortal::Product. The resource owns all of the product's Managed API associations.
+        Resource Type definition for AWS::APIPortal::ProductManagedApiAssociation
 
         :param str resource_name: The name of the resource.
         :param ProductManagedApiAssociationArgs args: The arguments to use to populate this resource's properties.
@@ -159,7 +159,7 @@ class ProductManagedApiAssociation(pulumi.CustomResource):
     @pulumi.getter(name="productId")
     def product_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The identifier of the product. The product must use CUSTOM API selection.
+        The identifier of the product to associate the Managed APIs with.
         """
         return pulumi.get(self, "product_id")
 

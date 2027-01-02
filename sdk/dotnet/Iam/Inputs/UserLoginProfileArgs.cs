@@ -15,6 +15,9 @@ namespace Pulumi.AwsNative.Iam.Inputs
     /// </summary>
     public sealed class UserLoginProfileArgs : global::Pulumi.ResourceArgs
     {
+        [Input("maxSigninSessionDuration")]
+        public Input<int>? MaxSigninSessionDuration { get; set; }
+
         /// <summary>
         /// The user's password.
         /// </summary>

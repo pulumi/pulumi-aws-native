@@ -24,15 +24,19 @@ namespace Pulumi.AwsNative.Ses.Outputs
         /// The https policy to use for tracking open and click events.
         /// </summary>
         public readonly string? HttpsPolicy;
+        public readonly Outputs.ConfigurationSetMessageThreading? MessageThreading;
 
         [OutputConstructor]
         private ConfigurationSetTrackingOptions(
             string? customRedirectDomain,
 
-            string? httpsPolicy)
+            string? httpsPolicy,
+
+            Outputs.ConfigurationSetMessageThreading? messageThreading)
         {
             CustomRedirectDomain = customRedirectDomain;
             HttpsPolicy = httpsPolicy;
+            MessageThreading = messageThreading;
         }
     }
 }

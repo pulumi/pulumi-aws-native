@@ -9,6 +9,7 @@ from enum import Enum
 __all__ = [
     'PermissionAssociationAssociationStatus',
     'PermissionAssociationFeatureSet',
+    'PermissionTemplateParameterDeclarationType',
     'PrincipalAssociationStatus',
     'ResourceAssociationStatus',
     'ResourceShareFeatureSet',
@@ -40,6 +41,15 @@ class PermissionAssociationFeatureSet(_builtins.str, Enum):
     STANDARD = "STANDARD"
     CREATED_FROM_POLICY = "CREATED_FROM_POLICY"
     PROMOTING_TO_STANDARD = "PROMOTING_TO_STANDARD"
+
+
+@pulumi.type_token("aws-native:ram:PermissionTemplateParameterDeclarationType")
+class PermissionTemplateParameterDeclarationType(_builtins.str, Enum):
+    """
+    The type of the template parameter. STRING substitutes a single string value directly into the template; STRING_LIST expands one or more string values to an array in the rendered policy.
+    """
+    STRING = "STRING"
+    STRING_LIST = "STRING_LIST"
 
 
 @pulumi.type_token("aws-native:ram:PrincipalAssociationStatus")

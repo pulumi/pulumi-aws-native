@@ -26,7 +26,7 @@ __all__ = [
 
 @pulumi.output_type
 class GetInfluxDbClusterResult:
-    def __init__(__self__, arn=None, db_instance_type=None, db_parameter_group_identifier=None, effective_db_parameter_group_identifier=None, endpoint=None, engine_type=None, failover_mode=None, id=None, influx_auth_parameters_secret_arn=None, log_delivery_configuration=None, maintenance_schedule=None, member_count=None, member_mode_counts=None, next_maintenance_time=None, port=None, reader_endpoint=None, status=None, tags=None):
+    def __init__(__self__, arn=None, db_instance_type=None, db_parameter_group_identifier=None, deployment_configuration=None, effective_db_parameter_group_identifier=None, endpoint=None, engine_type=None, failover_mode=None, id=None, influx_auth_parameters_secret_arn=None, log_delivery_configuration=None, maintenance_schedule=None, member_count=None, member_mode_counts=None, next_maintenance_time=None, port=None, reader_endpoint=None, status=None, tags=None):
         if arn and not isinstance(arn, str):
             raise TypeError("Expected argument 'arn' to be a str")
         pulumi.set(__self__, "arn", arn)
@@ -36,6 +36,9 @@ class GetInfluxDbClusterResult:
         if db_parameter_group_identifier and not isinstance(db_parameter_group_identifier, str):
             raise TypeError("Expected argument 'db_parameter_group_identifier' to be a str")
         pulumi.set(__self__, "db_parameter_group_identifier", db_parameter_group_identifier)
+        if deployment_configuration and not isinstance(deployment_configuration, dict):
+            raise TypeError("Expected argument 'deployment_configuration' to be a dict")
+        pulumi.set(__self__, "deployment_configuration", deployment_configuration)
         if effective_db_parameter_group_identifier and not isinstance(effective_db_parameter_group_identifier, str):
             raise TypeError("Expected argument 'effective_db_parameter_group_identifier' to be a str")
         pulumi.set(__self__, "effective_db_parameter_group_identifier", effective_db_parameter_group_identifier)
@@ -105,6 +108,14 @@ class GetInfluxDbClusterResult:
         The name of an existing InfluxDB parameter group.
         """
         return pulumi.get(self, "db_parameter_group_identifier")
+
+    @_builtins.property
+    @pulumi.getter(name="deploymentConfiguration")
+    def deployment_configuration(self) -> Optional['outputs.InfluxDbClusterDeploymentConfiguration']:
+        """
+        The node-group topology for an InfluxDB V3 Enterprise cluster.
+        """
+        return pulumi.get(self, "deployment_configuration")
 
     @_builtins.property
     @pulumi.getter(name="effectiveDbParameterGroupIdentifier")
@@ -236,6 +247,7 @@ class AwaitableGetInfluxDbClusterResult(GetInfluxDbClusterResult):
             arn=self.arn,
             db_instance_type=self.db_instance_type,
             db_parameter_group_identifier=self.db_parameter_group_identifier,
+            deployment_configuration=self.deployment_configuration,
             effective_db_parameter_group_identifier=self.effective_db_parameter_group_identifier,
             endpoint=self.endpoint,
             engine_type=self.engine_type,
@@ -269,6 +281,7 @@ def get_influx_db_cluster(id: Optional[_builtins.str] = None,
         arn=pulumi.get(__ret__, 'arn'),
         db_instance_type=pulumi.get(__ret__, 'db_instance_type'),
         db_parameter_group_identifier=pulumi.get(__ret__, 'db_parameter_group_identifier'),
+        deployment_configuration=pulumi.get(__ret__, 'deployment_configuration'),
         effective_db_parameter_group_identifier=pulumi.get(__ret__, 'effective_db_parameter_group_identifier'),
         endpoint=pulumi.get(__ret__, 'endpoint'),
         engine_type=pulumi.get(__ret__, 'engine_type'),
@@ -299,6 +312,7 @@ def get_influx_db_cluster_output(id: pulumi.Input[Optional[_builtins.str]] = Non
         arn=pulumi.get(__response__, 'arn'),
         db_instance_type=pulumi.get(__response__, 'db_instance_type'),
         db_parameter_group_identifier=pulumi.get(__response__, 'db_parameter_group_identifier'),
+        deployment_configuration=pulumi.get(__response__, 'deployment_configuration'),
         effective_db_parameter_group_identifier=pulumi.get(__response__, 'effective_db_parameter_group_identifier'),
         endpoint=pulumi.get(__response__, 'endpoint'),
         engine_type=pulumi.get(__response__, 'engine_type'),

@@ -28,6 +28,45 @@ export const PolicyMultiRegionTargetsDisasterRecoveryApproach = {
  */
 export type PolicyMultiRegionTargetsDisasterRecoveryApproach = (typeof PolicyMultiRegionTargetsDisasterRecoveryApproach)[keyof typeof PolicyMultiRegionTargetsDisasterRecoveryApproach];
 
+export const ScoringConfigurationScope = {
+    Account: "ACCOUNT",
+    OrgStandard: "ORG_STANDARD",
+} as const;
+
+/**
+ * ACCOUNT applies to this account. ORG_STANDARD applies to every account of the Organization and can be set only by the management account or the delegated administrator. If you don't specify a scope, ACCOUNT is used.
+ */
+export type ScoringConfigurationScope = (typeof ScoringConfigurationScope)[keyof typeof ScoringConfigurationScope];
+
+export const ScoringConfigurationSignalStatus = {
+    Enabled: "ENABLED",
+    Disabled: "DISABLED",
+} as const;
+
+/**
+ * Whether the signal counts in the score.
+ */
+export type ScoringConfigurationSignalStatus = (typeof ScoringConfigurationSignalStatus)[keyof typeof ScoringConfigurationSignalStatus];
+
+export const ScoringConfigurationSource = {
+    Self: "SELF",
+    Org: "ORG",
+} as const;
+
+/**
+ * SELF if the account set the configuration, ORG if it is the standard another account of the Organization requires. An ORG configuration can't be created, updated or deleted from this account.
+ */
+export type ScoringConfigurationSource = (typeof ScoringConfigurationSource)[keyof typeof ScoringConfigurationSource];
+
+export const ScoringConfigurationStatus = {
+    Enabled: "ENABLED",
+} as const;
+
+/**
+ * Whether scoring is on. Always ENABLED while the resource exists: to turn scoring off, delete the resource.
+ */
+export type ScoringConfigurationStatus = (typeof ScoringConfigurationStatus)[keyof typeof ScoringConfigurationStatus];
+
 export const ServiceDependencyDiscovery = {
     Enabled: "ENABLED",
     Disabled: "DISABLED",
@@ -70,3 +109,24 @@ export const ServiceFunctionSource = {
  * The source of the service function.
  */
 export type ServiceFunctionSource = (typeof ServiceFunctionSource)[keyof typeof ServiceFunctionSource];
+
+export const TestTemplateEvaluationCriteria = {
+    Rto: "RTO",
+    SustainedHealth: "SUSTAINED_HEALTH",
+} as const;
+
+/**
+ * How a test run created from the template is evaluated.
+ */
+export type TestTemplateEvaluationCriteria = (typeof TestTemplateEvaluationCriteria)[keyof typeof TestTemplateEvaluationCriteria];
+
+export const TestTemplateTestBoundary = {
+    AvailabilityZone: "AVAILABILITY_ZONE",
+    Region: "REGION",
+    MultiRegion: "MULTI_REGION",
+} as const;
+
+/**
+ * The boundary of the tests created from the template.
+ */
+export type TestTemplateTestBoundary = (typeof TestTemplateTestBoundary)[keyof typeof TestTemplateTestBoundary];

@@ -451,6 +451,64 @@ namespace Pulumi.AwsNative.CloudWatch
         public override string ToString() => _value;
     }
 
+    [EnumType]
+    public readonly struct AnomalyDetectorMetricConfigurationAdaptationSpeed : IEquatable<AnomalyDetectorMetricConfigurationAdaptationSpeed>
+    {
+        private readonly string _value;
+
+        private AnomalyDetectorMetricConfigurationAdaptationSpeed(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static AnomalyDetectorMetricConfigurationAdaptationSpeed Fast { get; } = new AnomalyDetectorMetricConfigurationAdaptationSpeed("FAST");
+        public static AnomalyDetectorMetricConfigurationAdaptationSpeed Normal { get; } = new AnomalyDetectorMetricConfigurationAdaptationSpeed("NORMAL");
+        public static AnomalyDetectorMetricConfigurationAdaptationSpeed Slow { get; } = new AnomalyDetectorMetricConfigurationAdaptationSpeed("SLOW");
+
+        public static bool operator ==(AnomalyDetectorMetricConfigurationAdaptationSpeed left, AnomalyDetectorMetricConfigurationAdaptationSpeed right) => left.Equals(right);
+        public static bool operator !=(AnomalyDetectorMetricConfigurationAdaptationSpeed left, AnomalyDetectorMetricConfigurationAdaptationSpeed right) => !left.Equals(right);
+
+        public static explicit operator string(AnomalyDetectorMetricConfigurationAdaptationSpeed value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is AnomalyDetectorMetricConfigurationAdaptationSpeed other && Equals(other);
+        public bool Equals(AnomalyDetectorMetricConfigurationAdaptationSpeed other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    [EnumType]
+    public readonly struct AnomalyDetectorMetricConfigurationOutlierFilteringStrength : IEquatable<AnomalyDetectorMetricConfigurationOutlierFilteringStrength>
+    {
+        private readonly string _value;
+
+        private AnomalyDetectorMetricConfigurationOutlierFilteringStrength(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static AnomalyDetectorMetricConfigurationOutlierFilteringStrength Minimal { get; } = new AnomalyDetectorMetricConfigurationOutlierFilteringStrength("MINIMAL");
+        public static AnomalyDetectorMetricConfigurationOutlierFilteringStrength Moderate { get; } = new AnomalyDetectorMetricConfigurationOutlierFilteringStrength("MODERATE");
+        public static AnomalyDetectorMetricConfigurationOutlierFilteringStrength Strict { get; } = new AnomalyDetectorMetricConfigurationOutlierFilteringStrength("STRICT");
+
+        public static bool operator ==(AnomalyDetectorMetricConfigurationOutlierFilteringStrength left, AnomalyDetectorMetricConfigurationOutlierFilteringStrength right) => left.Equals(right);
+        public static bool operator !=(AnomalyDetectorMetricConfigurationOutlierFilteringStrength left, AnomalyDetectorMetricConfigurationOutlierFilteringStrength right) => !left.Equals(right);
+
+        public static explicit operator string(AnomalyDetectorMetricConfigurationOutlierFilteringStrength value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is AnomalyDetectorMetricConfigurationOutlierFilteringStrength other && Equals(other);
+        public bool Equals(AnomalyDetectorMetricConfigurationOutlierFilteringStrength other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
     /// <summary>
     /// Who manages the grant.
     /// </summary>

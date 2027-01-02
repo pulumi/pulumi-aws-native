@@ -11,19 +11,22 @@ namespace Pulumi.AwsNative.ApiPortal.Outputs
 {
 
     /// <summary>
-    /// Contains the content that is visible to portal consumers including the themes, display names, and description.
+    /// The display settings of a portal.
     /// </summary>
     [OutputType]
     public sealed class PortalContent
     {
         /// <summary>
-        /// A description of the portal.
+        /// A description of the portal, up to 1024 characters.
         /// </summary>
         public readonly string? Description;
         /// <summary>
-        /// The display name for the portal.
+        /// The name shown in the portal, from 3 to 255 characters.
         /// </summary>
         public readonly string DisplayName;
+        /// <summary>
+        /// The colors and logo of the portal.
+        /// </summary>
         public readonly Outputs.PortalTheme Theme;
 
         [OutputConstructor]

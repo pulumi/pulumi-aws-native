@@ -14,6 +14,7 @@ else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from .. import _utilities
 from . import outputs
+from .. import outputs as _root_outputs
 
 __all__ = [
     'GetOrganizationConfigRuleResult',
@@ -24,7 +25,7 @@ __all__ = [
 
 @pulumi.output_type
 class GetOrganizationConfigRuleResult:
-    def __init__(__self__, excluded_accounts=None, organization_config_rule_arn=None, organization_custom_policy_rule_metadata=None, organization_custom_rule_metadata=None, organization_managed_rule_metadata=None):
+    def __init__(__self__, excluded_accounts=None, organization_config_rule_arn=None, organization_custom_policy_rule_metadata=None, organization_custom_rule_metadata=None, organization_managed_rule_metadata=None, tags=None):
         if excluded_accounts and not isinstance(excluded_accounts, list):
             raise TypeError("Expected argument 'excluded_accounts' to be a list")
         pulumi.set(__self__, "excluded_accounts", excluded_accounts)
@@ -40,6 +41,9 @@ class GetOrganizationConfigRuleResult:
         if organization_managed_rule_metadata and not isinstance(organization_managed_rule_metadata, dict):
             raise TypeError("Expected argument 'organization_managed_rule_metadata' to be a dict")
         pulumi.set(__self__, "organization_managed_rule_metadata", organization_managed_rule_metadata)
+        if tags and not isinstance(tags, list):
+            raise TypeError("Expected argument 'tags' to be a list")
+        pulumi.set(__self__, "tags", tags)
 
     @_builtins.property
     @pulumi.getter(name="excludedAccounts")
@@ -81,6 +85,14 @@ class GetOrganizationConfigRuleResult:
         """
         return pulumi.get(self, "organization_managed_rule_metadata")
 
+    @_builtins.property
+    @pulumi.getter
+    def tags(self) -> Optional[Sequence['_root_outputs.Tag']]:
+        """
+        The tags for the organization config rule.
+        """
+        return pulumi.get(self, "tags")
+
 
 class AwaitableGetOrganizationConfigRuleResult(GetOrganizationConfigRuleResult):
     # pylint: disable=using-constant-test
@@ -92,7 +104,8 @@ class AwaitableGetOrganizationConfigRuleResult(GetOrganizationConfigRuleResult):
             organization_config_rule_arn=self.organization_config_rule_arn,
             organization_custom_policy_rule_metadata=self.organization_custom_policy_rule_metadata,
             organization_custom_rule_metadata=self.organization_custom_rule_metadata,
-            organization_managed_rule_metadata=self.organization_managed_rule_metadata)
+            organization_managed_rule_metadata=self.organization_managed_rule_metadata,
+            tags=self.tags)
 
 
 def get_organization_config_rule(organization_config_rule_name: Optional[_builtins.str] = None,
@@ -112,7 +125,8 @@ def get_organization_config_rule(organization_config_rule_name: Optional[_builti
         organization_config_rule_arn=pulumi.get(__ret__, 'organization_config_rule_arn'),
         organization_custom_policy_rule_metadata=pulumi.get(__ret__, 'organization_custom_policy_rule_metadata'),
         organization_custom_rule_metadata=pulumi.get(__ret__, 'organization_custom_rule_metadata'),
-        organization_managed_rule_metadata=pulumi.get(__ret__, 'organization_managed_rule_metadata'))
+        organization_managed_rule_metadata=pulumi.get(__ret__, 'organization_managed_rule_metadata'),
+        tags=pulumi.get(__ret__, 'tags'))
 def get_organization_config_rule_output(organization_config_rule_name: pulumi.Input[Optional[_builtins.str]] = None,
                                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOrganizationConfigRuleResult]:
     """
@@ -129,4 +143,5 @@ def get_organization_config_rule_output(organization_config_rule_name: pulumi.In
         organization_config_rule_arn=pulumi.get(__response__, 'organization_config_rule_arn'),
         organization_custom_policy_rule_metadata=pulumi.get(__response__, 'organization_custom_policy_rule_metadata'),
         organization_custom_rule_metadata=pulumi.get(__response__, 'organization_custom_rule_metadata'),
-        organization_managed_rule_metadata=pulumi.get(__response__, 'organization_managed_rule_metadata')))
+        organization_managed_rule_metadata=pulumi.get(__response__, 'organization_managed_rule_metadata'),
+        tags=pulumi.get(__response__, 'tags')))

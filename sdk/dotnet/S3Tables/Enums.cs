@@ -222,6 +222,37 @@ namespace Pulumi.AwsNative.S3Tables
     }
 
     /// <summary>
+    /// The status of the replication metrics configuration.
+    /// </summary>
+    [EnumType]
+    public readonly struct TableBucketReplicationMetricsStatus : IEquatable<TableBucketReplicationMetricsStatus>
+    {
+        private readonly string _value;
+
+        private TableBucketReplicationMetricsStatus(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static TableBucketReplicationMetricsStatus Enabled { get; } = new TableBucketReplicationMetricsStatus("enabled");
+        public static TableBucketReplicationMetricsStatus Disabled { get; } = new TableBucketReplicationMetricsStatus("disabled");
+
+        public static bool operator ==(TableBucketReplicationMetricsStatus left, TableBucketReplicationMetricsStatus right) => left.Equals(right);
+        public static bool operator !=(TableBucketReplicationMetricsStatus left, TableBucketReplicationMetricsStatus right) => !left.Equals(right);
+
+        public static explicit operator string(TableBucketReplicationMetricsStatus value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is TableBucketReplicationMetricsStatus other && Equals(other);
+        public bool Equals(TableBucketReplicationMetricsStatus other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
     /// The storage class for the table bucket
     /// </summary>
     [EnumType]

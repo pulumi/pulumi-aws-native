@@ -227,11 +227,13 @@ export class DbCluster extends pulumi.CustomResource {
      *  Valid for: Aurora DB clusters only
      */
     declare public readonly enableIamDatabaseAuthentication: pulumi.Output<boolean | undefined>;
+    declare public readonly enableInternetAccessGateway: pulumi.Output<boolean | undefined>;
     /**
      * Specifies whether read replicas can forward write operations to the writer DB instance in the DB cluster. By default, write operations aren't allowed on reader DB instances.
      *  Valid for: Aurora DB clusters only
      */
     declare public readonly enableLocalWriteForwarding: pulumi.Output<boolean | undefined>;
+    declare public readonly enableVpcNetworking: pulumi.Output<boolean | undefined>;
     declare public /*out*/ readonly endpoint: pulumi.Output<outputs.rds.DbClusterEndpoint>;
     /**
      * The name of the database engine to be used for this DB cluster.
@@ -570,6 +572,14 @@ export class DbCluster extends pulumi.CustomResource {
      *  Valid for: Aurora DB clusters and Multi-AZ DB clusters
      */
     declare public readonly vpcSecurityGroupIds: pulumi.Output<string[] | undefined>;
+    /**
+     * Specifies whether Amazon RDS creates the DB cluster with express configuration.
+     *  Valid for Cluster Type: Aurora DB clusters
+     *  Express configuration creates a writer DB instance and sets defaults for the remaining properties. For more information about express configuration, see [Create with express configuration](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_GettingStartedAurora.AuroraPostgreSQL.ExpressConfig.html) in the *Amazon Aurora User Guide*.
+     *  CloudFormation doesn't manage the writer DB instance. To manage it, import it into your stack as an ``AWS::RDS::DBInstance`` resource. For more information about importing resources, see [Import existing resources into a CloudFormation stack](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/import-resources.html) in the *CloudFormation User Guide*.
+     *   Only Aurora PostgreSQL DB clusters support this setting.
+     *    When CloudFormation deletes the DB cluster, it also deletes the writer DB instance.
+     */
     declare public readonly withExpressConfiguration: pulumi.Output<boolean | undefined>;
 
     /**
@@ -607,7 +617,9 @@ export class DbCluster extends pulumi.CustomResource {
             resourceInputs["enableGlobalWriteForwarding"] = args?.enableGlobalWriteForwarding;
             resourceInputs["enableHttpEndpoint"] = args?.enableHttpEndpoint;
             resourceInputs["enableIamDatabaseAuthentication"] = args?.enableIamDatabaseAuthentication;
+            resourceInputs["enableInternetAccessGateway"] = args?.enableInternetAccessGateway;
             resourceInputs["enableLocalWriteForwarding"] = args?.enableLocalWriteForwarding;
+            resourceInputs["enableVpcNetworking"] = args?.enableVpcNetworking;
             resourceInputs["engine"] = args?.engine;
             resourceInputs["engineLifecycleSupport"] = args?.engineLifecycleSupport;
             resourceInputs["engineMode"] = args?.engineMode;
@@ -678,7 +690,9 @@ export class DbCluster extends pulumi.CustomResource {
             resourceInputs["enableGlobalWriteForwarding"] = undefined /*out*/;
             resourceInputs["enableHttpEndpoint"] = undefined /*out*/;
             resourceInputs["enableIamDatabaseAuthentication"] = undefined /*out*/;
+            resourceInputs["enableInternetAccessGateway"] = undefined /*out*/;
             resourceInputs["enableLocalWriteForwarding"] = undefined /*out*/;
+            resourceInputs["enableVpcNetworking"] = undefined /*out*/;
             resourceInputs["endpoint"] = undefined /*out*/;
             resourceInputs["engine"] = undefined /*out*/;
             resourceInputs["engineLifecycleSupport"] = undefined /*out*/;
@@ -888,11 +902,13 @@ export interface DbClusterArgs {
      *  Valid for: Aurora DB clusters only
      */
     enableIamDatabaseAuthentication?: pulumi.Input<boolean | undefined>;
+    enableInternetAccessGateway?: pulumi.Input<boolean | undefined>;
     /**
      * Specifies whether read replicas can forward write operations to the writer DB instance in the DB cluster. By default, write operations aren't allowed on reader DB instances.
      *  Valid for: Aurora DB clusters only
      */
     enableLocalWriteForwarding?: pulumi.Input<boolean | undefined>;
+    enableVpcNetworking?: pulumi.Input<boolean | undefined>;
     /**
      * The name of the database engine to be used for this DB cluster.
      *  Valid Values:
@@ -1222,5 +1238,13 @@ export interface DbClusterArgs {
      *  Valid for: Aurora DB clusters and Multi-AZ DB clusters
      */
     vpcSecurityGroupIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Specifies whether Amazon RDS creates the DB cluster with express configuration.
+     *  Valid for Cluster Type: Aurora DB clusters
+     *  Express configuration creates a writer DB instance and sets defaults for the remaining properties. For more information about express configuration, see [Create with express configuration](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_GettingStartedAurora.AuroraPostgreSQL.ExpressConfig.html) in the *Amazon Aurora User Guide*.
+     *  CloudFormation doesn't manage the writer DB instance. To manage it, import it into your stack as an ``AWS::RDS::DBInstance`` resource. For more information about importing resources, see [Import existing resources into a CloudFormation stack](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/import-resources.html) in the *CloudFormation User Guide*.
+     *   Only Aurora PostgreSQL DB clusters support this setting.
+     *    When CloudFormation deletes the DB cluster, it also deletes the writer DB instance.
+     */
     withExpressConfiguration?: pulumi.Input<boolean | undefined>;
 }

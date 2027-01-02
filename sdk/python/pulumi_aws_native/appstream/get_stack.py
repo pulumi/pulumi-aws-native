@@ -25,7 +25,7 @@ __all__ = [
 
 @pulumi.output_type
 class GetStackResult:
-    def __init__(__self__, access_endpoints=None, agent_access_config=None, application_settings=None, content_redirection=None, description=None, display_name=None, embed_host_domains=None, feedback_url=None, redirect_url=None, storage_connector_authentication=None, storage_connectors=None, streaming_experience_settings=None, tags=None, user_settings=None):
+    def __init__(__self__, access_endpoints=None, agent_access_config=None, application_settings=None, content_redirection=None, description=None, display_name=None, embed_host_domains=None, feedback_url=None, redirect_url=None, storage_connector_authentication=None, storage_connectors=None, streaming_experience_settings=None, tags=None, user_settings=None, web_authn_redirection=None):
         if access_endpoints and not isinstance(access_endpoints, list):
             raise TypeError("Expected argument 'access_endpoints' to be a list")
         pulumi.set(__self__, "access_endpoints", access_endpoints)
@@ -68,6 +68,9 @@ class GetStackResult:
         if user_settings and not isinstance(user_settings, list):
             raise TypeError("Expected argument 'user_settings' to be a list")
         pulumi.set(__self__, "user_settings", user_settings)
+        if web_authn_redirection and not isinstance(web_authn_redirection, dict):
+            raise TypeError("Expected argument 'web_authn_redirection' to be a dict")
+        pulumi.set(__self__, "web_authn_redirection", web_authn_redirection)
 
     @_builtins.property
     @pulumi.getter(name="accessEndpoints")
@@ -181,6 +184,14 @@ class GetStackResult:
         """
         return pulumi.get(self, "user_settings")
 
+    @_builtins.property
+    @pulumi.getter(name="webAuthnRedirection")
+    def web_authn_redirection(self) -> Optional['outputs.StackWebAuthnRedirection']:
+        """
+        The WebAuthn redirection settings for the stack. With WebAuthn redirection, your users can complete passkey and security-key authentication from a streaming session by using an authenticator attached to their local device.
+        """
+        return pulumi.get(self, "web_authn_redirection")
+
 
 class AwaitableGetStackResult(GetStackResult):
     # pylint: disable=using-constant-test
@@ -201,7 +212,8 @@ class AwaitableGetStackResult(GetStackResult):
             storage_connectors=self.storage_connectors,
             streaming_experience_settings=self.streaming_experience_settings,
             tags=self.tags,
-            user_settings=self.user_settings)
+            user_settings=self.user_settings,
+            web_authn_redirection=self.web_authn_redirection)
 
 
 def get_stack(name: Optional[_builtins.str] = None,
@@ -230,7 +242,8 @@ def get_stack(name: Optional[_builtins.str] = None,
         storage_connectors=pulumi.get(__ret__, 'storage_connectors'),
         streaming_experience_settings=pulumi.get(__ret__, 'streaming_experience_settings'),
         tags=pulumi.get(__ret__, 'tags'),
-        user_settings=pulumi.get(__ret__, 'user_settings'))
+        user_settings=pulumi.get(__ret__, 'user_settings'),
+        web_authn_redirection=pulumi.get(__ret__, 'web_authn_redirection'))
 def get_stack_output(name: pulumi.Input[Optional[_builtins.str]] = None,
                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetStackResult]:
     """
@@ -256,4 +269,5 @@ def get_stack_output(name: pulumi.Input[Optional[_builtins.str]] = None,
         storage_connectors=pulumi.get(__response__, 'storage_connectors'),
         streaming_experience_settings=pulumi.get(__response__, 'streaming_experience_settings'),
         tags=pulumi.get(__response__, 'tags'),
-        user_settings=pulumi.get(__response__, 'user_settings')))
+        user_settings=pulumi.get(__response__, 'user_settings'),
+        web_authn_redirection=pulumi.get(__response__, 'web_authn_redirection')))

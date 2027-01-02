@@ -32,10 +32,11 @@ class ProductApiPageArgs:
         """
         The set of arguments for constructing a ProductApiPage resource.
 
-        :param pulumi.Input[_builtins.str] product_id: The identifier of the parent Product.
-        :param pulumi.Input[_builtins.str] managed_api_id: Identifier of the Managed API this page documents.
+        :param pulumi.Input[_builtins.str] product_id: The identifier of the product.
+        :param pulumi.Input['ProductApiPageDisplayContentArgs'] display_content: The content shown on the page.
+        :param pulumi.Input[_builtins.str] managed_api_id: The identifier of the Managed API.
         :param pulumi.Input[Sequence[pulumi.Input['_root_inputs.TagArgs']]] tags: The tags associated with the product API page.
-        :param pulumi.Input['ProductApiPageTryItState'] try_it_state: Whether the interactive TryIt UI is enabled for this API.
+        :param pulumi.Input['ProductApiPageTryItState'] try_it_state: Whether Try-It is enabled on the page.
         """
         pulumi.set(__self__, "product_id", product_id)
         if display_content is not None:
@@ -51,7 +52,7 @@ class ProductApiPageArgs:
     @pulumi.getter(name="productId")
     def product_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The identifier of the parent Product.
+        The identifier of the product.
         """
         return pulumi.get(self, "product_id")
 
@@ -62,6 +63,9 @@ class ProductApiPageArgs:
     @_builtins.property
     @pulumi.getter(name="displayContent")
     def display_content(self) -> pulumi.Input[Optional['ProductApiPageDisplayContentArgs']]:
+        """
+        The content shown on the page.
+        """
         return pulumi.get(self, "display_content")
 
     @display_content.setter
@@ -72,7 +76,7 @@ class ProductApiPageArgs:
     @pulumi.getter(name="managedApiId")
     def managed_api_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Identifier of the Managed API this page documents.
+        The identifier of the Managed API.
         """
         return pulumi.get(self, "managed_api_id")
 
@@ -96,7 +100,7 @@ class ProductApiPageArgs:
     @pulumi.getter(name="tryItState")
     def try_it_state(self) -> pulumi.Input[Optional['ProductApiPageTryItState']]:
         """
-        Whether the interactive TryIt UI is enabled for this API.
+        Whether Try-It is enabled on the page.
         """
         return pulumi.get(self, "try_it_state")
 
@@ -122,10 +126,11 @@ class ProductApiPage(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] managed_api_id: Identifier of the Managed API this page documents.
-        :param pulumi.Input[_builtins.str] product_id: The identifier of the parent Product.
+        :param pulumi.Input[Union['ProductApiPageDisplayContentArgs', 'ProductApiPageDisplayContentArgsDict', 'outputs.ProductApiPageDisplayContent']] display_content: The content shown on the page.
+        :param pulumi.Input[_builtins.str] managed_api_id: The identifier of the Managed API.
+        :param pulumi.Input[_builtins.str] product_id: The identifier of the product.
         :param pulumi.Input[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]] tags: The tags associated with the product API page.
-        :param pulumi.Input['ProductApiPageTryItState'] try_it_state: Whether the interactive TryIt UI is enabled for this API.
+        :param pulumi.Input['ProductApiPageTryItState'] try_it_state: Whether Try-It is enabled on the page.
         """
         ...
     @overload
@@ -224,18 +229,24 @@ class ProductApiPage(pulumi.CustomResource):
     @_builtins.property
     @pulumi.getter(name="apiId")
     def api_id(self) -> pulumi.Output['outputs.ProductApiPageApiId']:
+        """
+        The API the page documents.
+        """
         return pulumi.get(self, "api_id")
 
     @_builtins.property
     @pulumi.getter(name="displayContent")
     def display_content(self) -> pulumi.Output[Optional['outputs.ProductApiPageDisplayContent']]:
+        """
+        The content shown on the page.
+        """
         return pulumi.get(self, "display_content")
 
     @_builtins.property
     @pulumi.getter(name="managedApiId")
     def managed_api_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Identifier of the Managed API this page documents.
+        The identifier of the Managed API.
         """
         return pulumi.get(self, "managed_api_id")
 
@@ -243,7 +254,7 @@ class ProductApiPage(pulumi.CustomResource):
     @pulumi.getter(name="productApiPageArn")
     def product_api_page_arn(self) -> pulumi.Output[_builtins.str]:
         """
-        The ARN of the product API page.
+        The ARN of the API page.
         """
         return pulumi.get(self, "product_api_page_arn")
 
@@ -251,7 +262,7 @@ class ProductApiPage(pulumi.CustomResource):
     @pulumi.getter(name="productApiPageId")
     def product_api_page_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The product API page identifier.
+        The identifier of the API page.
         """
         return pulumi.get(self, "product_api_page_id")
 
@@ -259,7 +270,7 @@ class ProductApiPage(pulumi.CustomResource):
     @pulumi.getter(name="productId")
     def product_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The identifier of the parent Product.
+        The identifier of the product.
         """
         return pulumi.get(self, "product_id")
 
@@ -267,7 +278,7 @@ class ProductApiPage(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output['ProductApiPageStatus']:
         """
-        Provisioning status of the API documentation.
+        The status of the page content: IN_PROGRESS while it is generated, then AVAILABLE or FAILED.
         """
         return pulumi.get(self, "status")
 
@@ -288,7 +299,7 @@ class ProductApiPage(pulumi.CustomResource):
     @pulumi.getter(name="tryItState")
     def try_it_state(self) -> pulumi.Output[Optional['ProductApiPageTryItState']]:
         """
-        Whether the interactive TryIt UI is enabled for this API.
+        Whether Try-It is enabled on the page.
         """
         return pulumi.get(self, "try_it_state")
 
@@ -296,7 +307,7 @@ class ProductApiPage(pulumi.CustomResource):
     @pulumi.getter(name="updatedAt")
     def updated_at(self) -> pulumi.Output[_builtins.str]:
         """
-        The timestamp when the product API page was last modified.
+        When the resource was last updated.
         """
         return pulumi.get(self, "updated_at")
 

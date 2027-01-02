@@ -12,6 +12,9 @@ namespace Pulumi.AwsNative.DataZone.Inputs
 
     public sealed class ProjectEnvironmentConfigurationUserParameterArgs : global::Pulumi.ResourceArgs
     {
+        [Input("environmentBlueprintId")]
+        public Input<string>? EnvironmentBlueprintId { get; set; }
+
         /// <summary>
         /// The environment configuration name.
         /// </summary>
@@ -35,6 +38,9 @@ namespace Pulumi.AwsNative.DataZone.Inputs
             get => _environmentParameters ?? (_environmentParameters = new InputList<Inputs.ProjectEnvironmentParameterArgs>());
             set => _environmentParameters = value;
         }
+
+        [Input("environmentResolvedAccount")]
+        public Input<Inputs.ProjectEnvironmentResolvedAccountArgs>? EnvironmentResolvedAccount { get; set; }
 
         public ProjectEnvironmentConfigurationUserParameterArgs()
         {

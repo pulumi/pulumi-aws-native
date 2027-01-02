@@ -25,7 +25,7 @@ __all__ = [
 
 @pulumi.output_type
 class GetEnvironmentResult:
-    def __init__(__self__, airflow_configuration_options=None, airflow_version=None, arn=None, celery_executor_queue=None, dag_s3_path=None, database_vpc_endpoint_service=None, environment_class=None, execution_role_arn=None, logging_configuration=None, max_webservers=None, max_workers=None, min_webservers=None, min_workers=None, network_configuration=None, plugins_s3_object_version=None, plugins_s3_path=None, requirements_s3_object_version=None, requirements_s3_path=None, schedulers=None, source_bucket_arn=None, startup_script_s3_object_version=None, startup_script_s3_path=None, tags=None, webserver_access_mode=None, webserver_url=None, webserver_vpc_endpoint_service=None, weekly_maintenance_window_start=None):
+    def __init__(__self__, airflow_configuration_options=None, airflow_version=None, arn=None, celery_executor_queue=None, dag_s3_path=None, database_vpc_endpoint_service=None, environment_class=None, execution_role_arn=None, identity_center_configuration=None, logging_configuration=None, max_webservers=None, max_workers=None, min_webservers=None, min_workers=None, network_configuration=None, plugins_s3_object_version=None, plugins_s3_path=None, requirements_s3_object_version=None, requirements_s3_path=None, schedulers=None, source_bucket_arn=None, startup_script_s3_object_version=None, startup_script_s3_path=None, tags=None, teams=None, webserver_access_mode=None, webserver_url=None, webserver_vpc_endpoint_service=None, weekly_maintenance_window_start=None):
         if airflow_configuration_options and not isinstance(airflow_configuration_options, dict):
             raise TypeError("Expected argument 'airflow_configuration_options' to be a dict")
         pulumi.set(__self__, "airflow_configuration_options", airflow_configuration_options)
@@ -50,6 +50,9 @@ class GetEnvironmentResult:
         if execution_role_arn and not isinstance(execution_role_arn, str):
             raise TypeError("Expected argument 'execution_role_arn' to be a str")
         pulumi.set(__self__, "execution_role_arn", execution_role_arn)
+        if identity_center_configuration and not isinstance(identity_center_configuration, dict):
+            raise TypeError("Expected argument 'identity_center_configuration' to be a dict")
+        pulumi.set(__self__, "identity_center_configuration", identity_center_configuration)
         if logging_configuration and not isinstance(logging_configuration, dict):
             raise TypeError("Expected argument 'logging_configuration' to be a dict")
         pulumi.set(__self__, "logging_configuration", logging_configuration)
@@ -95,6 +98,9 @@ class GetEnvironmentResult:
         if tags and not isinstance(tags, dict):
             raise TypeError("Expected argument 'tags' to be a dict")
         pulumi.set(__self__, "tags", tags)
+        if teams and not isinstance(teams, dict):
+            raise TypeError("Expected argument 'teams' to be a dict")
+        pulumi.set(__self__, "teams", teams)
         if webserver_access_mode and not isinstance(webserver_access_mode, str):
             raise TypeError("Expected argument 'webserver_access_mode' to be a str")
         pulumi.set(__self__, "webserver_access_mode", webserver_access_mode)
@@ -185,6 +191,11 @@ class GetEnvironmentResult:
         The Amazon Resource Name (ARN) of the execution role in IAM that allows MWAA to access AWS resources in your environment. For example, `arn:aws:iam::123456789:role/my-execution-role` . To learn more, see [Amazon MWAA Execution role](https://docs.aws.amazon.com/mwaa/latest/userguide/mwaa-create-role.html) .
         """
         return pulumi.get(self, "execution_role_arn")
+
+    @_builtins.property
+    @pulumi.getter(name="identityCenterConfiguration")
+    def identity_center_configuration(self) -> Optional['outputs.EnvironmentIdentityCenterConfiguration']:
+        return pulumi.get(self, "identity_center_configuration")
 
     @_builtins.property
     @pulumi.getter(name="loggingConfiguration")
@@ -324,6 +335,14 @@ class GetEnvironmentResult:
         return pulumi.get(self, "tags")
 
     @_builtins.property
+    @pulumi.getter
+    def teams(self) -> Optional[Mapping[str, 'outputs.EnvironmentTeamConfig']]:
+        """
+        A map of team names to their configuration, for multi-team environments (1 to 20 teams). Team names must be 3 to 50 characters, alphanumeric with hyphens and underscores.
+        """
+        return pulumi.get(self, "teams")
+
+    @_builtins.property
     @pulumi.getter(name="webserverAccessMode")
     def webserver_access_mode(self) -> Optional['EnvironmentWebserverAccessMode']:
         """
@@ -372,6 +391,7 @@ class AwaitableGetEnvironmentResult(GetEnvironmentResult):
             database_vpc_endpoint_service=self.database_vpc_endpoint_service,
             environment_class=self.environment_class,
             execution_role_arn=self.execution_role_arn,
+            identity_center_configuration=self.identity_center_configuration,
             logging_configuration=self.logging_configuration,
             max_webservers=self.max_webservers,
             max_workers=self.max_workers,
@@ -387,6 +407,7 @@ class AwaitableGetEnvironmentResult(GetEnvironmentResult):
             startup_script_s3_object_version=self.startup_script_s3_object_version,
             startup_script_s3_path=self.startup_script_s3_path,
             tags=self.tags,
+            teams=self.teams,
             webserver_access_mode=self.webserver_access_mode,
             webserver_url=self.webserver_url,
             webserver_vpc_endpoint_service=self.webserver_vpc_endpoint_service,
@@ -414,6 +435,7 @@ def get_environment(name: Optional[_builtins.str] = None,
         database_vpc_endpoint_service=pulumi.get(__ret__, 'database_vpc_endpoint_service'),
         environment_class=pulumi.get(__ret__, 'environment_class'),
         execution_role_arn=pulumi.get(__ret__, 'execution_role_arn'),
+        identity_center_configuration=pulumi.get(__ret__, 'identity_center_configuration'),
         logging_configuration=pulumi.get(__ret__, 'logging_configuration'),
         max_webservers=pulumi.get(__ret__, 'max_webservers'),
         max_workers=pulumi.get(__ret__, 'max_workers'),
@@ -429,6 +451,7 @@ def get_environment(name: Optional[_builtins.str] = None,
         startup_script_s3_object_version=pulumi.get(__ret__, 'startup_script_s3_object_version'),
         startup_script_s3_path=pulumi.get(__ret__, 'startup_script_s3_path'),
         tags=pulumi.get(__ret__, 'tags'),
+        teams=pulumi.get(__ret__, 'teams'),
         webserver_access_mode=pulumi.get(__ret__, 'webserver_access_mode'),
         webserver_url=pulumi.get(__ret__, 'webserver_url'),
         webserver_vpc_endpoint_service=pulumi.get(__ret__, 'webserver_vpc_endpoint_service'),
@@ -453,6 +476,7 @@ def get_environment_output(name: pulumi.Input[Optional[_builtins.str]] = None,
         database_vpc_endpoint_service=pulumi.get(__response__, 'database_vpc_endpoint_service'),
         environment_class=pulumi.get(__response__, 'environment_class'),
         execution_role_arn=pulumi.get(__response__, 'execution_role_arn'),
+        identity_center_configuration=pulumi.get(__response__, 'identity_center_configuration'),
         logging_configuration=pulumi.get(__response__, 'logging_configuration'),
         max_webservers=pulumi.get(__response__, 'max_webservers'),
         max_workers=pulumi.get(__response__, 'max_workers'),
@@ -468,6 +492,7 @@ def get_environment_output(name: pulumi.Input[Optional[_builtins.str]] = None,
         startup_script_s3_object_version=pulumi.get(__response__, 'startup_script_s3_object_version'),
         startup_script_s3_path=pulumi.get(__response__, 'startup_script_s3_path'),
         tags=pulumi.get(__response__, 'tags'),
+        teams=pulumi.get(__response__, 'teams'),
         webserver_access_mode=pulumi.get(__response__, 'webserver_access_mode'),
         webserver_url=pulumi.get(__response__, 'webserver_url'),
         webserver_vpc_endpoint_service=pulumi.get(__response__, 'webserver_vpc_endpoint_service'),

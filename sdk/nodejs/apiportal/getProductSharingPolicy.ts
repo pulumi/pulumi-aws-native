@@ -8,7 +8,7 @@ import * as enums from "../types/enums";
 import * as utilities from "../utilities";
 
 /**
- * Resource Type definition for AWS::APIPortal::ProductSharingPolicy. Singleton sub-property of an AWS::APIPortal::Product capturing the resource-based sharing policy attached via RAM.
+ * Resource Type definition for AWS::APIPortal::ProductSharingPolicy
  */
 export function getProductSharingPolicy(args: GetProductSharingPolicyArgs, opts?: pulumi.InvokeOptions): Promise<GetProductSharingPolicyResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -19,14 +19,14 @@ export function getProductSharingPolicy(args: GetProductSharingPolicyArgs, opts?
 
 export interface GetProductSharingPolicyArgs {
     /**
-     * The identifier of the parent Product. Singleton key for this CFN type.
+     * The identifier of the product.
      */
     productId: string;
 }
 
 export interface GetProductSharingPolicyResult {
     /**
-     * JSON IAM-style resource-based policy document. Size limit raised to 409,600 chars per RAM's recommended public-policy onboarding guidance.
+     * The sharing policy as a JSON resource policy document.
      */
     readonly policyDocument?: string;
     /**
@@ -35,7 +35,7 @@ export interface GetProductSharingPolicyResult {
     readonly tags?: outputs.Tag[];
 }
 /**
- * Resource Type definition for AWS::APIPortal::ProductSharingPolicy. Singleton sub-property of an AWS::APIPortal::Product capturing the resource-based sharing policy attached via RAM.
+ * Resource Type definition for AWS::APIPortal::ProductSharingPolicy
  */
 export function getProductSharingPolicyOutput(args: GetProductSharingPolicyOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetProductSharingPolicyResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -46,7 +46,7 @@ export function getProductSharingPolicyOutput(args: GetProductSharingPolicyOutpu
 
 export interface GetProductSharingPolicyOutputArgs {
     /**
-     * The identifier of the parent Product. Singleton key for this CFN type.
+     * The identifier of the product.
      */
     productId: pulumi.Input<string>;
 }

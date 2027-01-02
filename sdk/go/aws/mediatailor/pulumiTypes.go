@@ -1614,6 +1614,201 @@ func (o FunctionCustomOutputConfigurationPtrOutput) Runtime() FunctionRuntimeTyp
 	}).(FunctionRuntimeTypePtrOutput)
 }
 
+// The configuration for an HLS_TAG_PROCESSOR function. It evaluates output expressions for matching HLS tags and can update, remove, or pass through each tag.
+type FunctionHlsTagProcessorConfiguration struct {
+	// A map of output bindings. The tag binding must return exactly one tag action: $updateTag, $removeTag, or $passthroughTag.
+	Output map[string]string `pulumi:"output"`
+	// An optional JSONata expression that must evaluate to true for the processor to run.
+	RunCondition *string             `pulumi:"runCondition"`
+	Runtime      FunctionRuntimeType `pulumi:"runtime"`
+	// The HLS tag names that trigger function evaluation.
+	TagFilter []FunctionHlsTagProcessorConfigurationTagFilterItem `pulumi:"tagFilter"`
+}
+
+// FunctionHlsTagProcessorConfigurationInput is an input type that accepts FunctionHlsTagProcessorConfigurationArgs and FunctionHlsTagProcessorConfigurationOutput values.
+// You can construct a concrete instance of `FunctionHlsTagProcessorConfigurationInput` via:
+//
+//	FunctionHlsTagProcessorConfigurationArgs{...}
+type FunctionHlsTagProcessorConfigurationInput interface {
+	pulumi.Input
+
+	ToFunctionHlsTagProcessorConfigurationOutput() FunctionHlsTagProcessorConfigurationOutput
+	ToFunctionHlsTagProcessorConfigurationOutputWithContext(context.Context) FunctionHlsTagProcessorConfigurationOutput
+}
+
+// The configuration for an HLS_TAG_PROCESSOR function. It evaluates output expressions for matching HLS tags and can update, remove, or pass through each tag.
+type FunctionHlsTagProcessorConfigurationArgs struct {
+	// A map of output bindings. The tag binding must return exactly one tag action: $updateTag, $removeTag, or $passthroughTag.
+	Output pulumi.StringMapInput `pulumi:"output"`
+	// An optional JSONata expression that must evaluate to true for the processor to run.
+	RunCondition pulumi.StringPtrInput    `pulumi:"runCondition"`
+	Runtime      FunctionRuntimeTypeInput `pulumi:"runtime"`
+	// The HLS tag names that trigger function evaluation.
+	TagFilter FunctionHlsTagProcessorConfigurationTagFilterItemArrayInput `pulumi:"tagFilter"`
+}
+
+func (FunctionHlsTagProcessorConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*FunctionHlsTagProcessorConfiguration)(nil)).Elem()
+}
+
+func (i FunctionHlsTagProcessorConfigurationArgs) ToFunctionHlsTagProcessorConfigurationOutput() FunctionHlsTagProcessorConfigurationOutput {
+	return i.ToFunctionHlsTagProcessorConfigurationOutputWithContext(context.Background())
+}
+
+func (i FunctionHlsTagProcessorConfigurationArgs) ToFunctionHlsTagProcessorConfigurationOutputWithContext(ctx context.Context) FunctionHlsTagProcessorConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FunctionHlsTagProcessorConfigurationOutput)
+}
+
+func (i FunctionHlsTagProcessorConfigurationArgs) ToFunctionHlsTagProcessorConfigurationPtrOutput() FunctionHlsTagProcessorConfigurationPtrOutput {
+	return i.ToFunctionHlsTagProcessorConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i FunctionHlsTagProcessorConfigurationArgs) ToFunctionHlsTagProcessorConfigurationPtrOutputWithContext(ctx context.Context) FunctionHlsTagProcessorConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FunctionHlsTagProcessorConfigurationOutput).ToFunctionHlsTagProcessorConfigurationPtrOutputWithContext(ctx)
+}
+
+// FunctionHlsTagProcessorConfigurationPtrInput is an input type that accepts FunctionHlsTagProcessorConfigurationArgs, FunctionHlsTagProcessorConfigurationPtr and FunctionHlsTagProcessorConfigurationPtrOutput values.
+// You can construct a concrete instance of `FunctionHlsTagProcessorConfigurationPtrInput` via:
+//
+//	        FunctionHlsTagProcessorConfigurationArgs{...}
+//
+//	or:
+//
+//	        nil
+type FunctionHlsTagProcessorConfigurationPtrInput interface {
+	pulumi.Input
+
+	ToFunctionHlsTagProcessorConfigurationPtrOutput() FunctionHlsTagProcessorConfigurationPtrOutput
+	ToFunctionHlsTagProcessorConfigurationPtrOutputWithContext(context.Context) FunctionHlsTagProcessorConfigurationPtrOutput
+}
+
+type functionHlsTagProcessorConfigurationPtrType FunctionHlsTagProcessorConfigurationArgs
+
+func FunctionHlsTagProcessorConfigurationPtr(v *FunctionHlsTagProcessorConfigurationArgs) FunctionHlsTagProcessorConfigurationPtrInput {
+	return (*functionHlsTagProcessorConfigurationPtrType)(v)
+}
+
+func (*functionHlsTagProcessorConfigurationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**FunctionHlsTagProcessorConfiguration)(nil)).Elem()
+}
+
+func (i *functionHlsTagProcessorConfigurationPtrType) ToFunctionHlsTagProcessorConfigurationPtrOutput() FunctionHlsTagProcessorConfigurationPtrOutput {
+	return i.ToFunctionHlsTagProcessorConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i *functionHlsTagProcessorConfigurationPtrType) ToFunctionHlsTagProcessorConfigurationPtrOutputWithContext(ctx context.Context) FunctionHlsTagProcessorConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FunctionHlsTagProcessorConfigurationPtrOutput)
+}
+
+// The configuration for an HLS_TAG_PROCESSOR function. It evaluates output expressions for matching HLS tags and can update, remove, or pass through each tag.
+type FunctionHlsTagProcessorConfigurationOutput struct{ *pulumi.OutputState }
+
+func (FunctionHlsTagProcessorConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*FunctionHlsTagProcessorConfiguration)(nil)).Elem()
+}
+
+func (o FunctionHlsTagProcessorConfigurationOutput) ToFunctionHlsTagProcessorConfigurationOutput() FunctionHlsTagProcessorConfigurationOutput {
+	return o
+}
+
+func (o FunctionHlsTagProcessorConfigurationOutput) ToFunctionHlsTagProcessorConfigurationOutputWithContext(ctx context.Context) FunctionHlsTagProcessorConfigurationOutput {
+	return o
+}
+
+func (o FunctionHlsTagProcessorConfigurationOutput) ToFunctionHlsTagProcessorConfigurationPtrOutput() FunctionHlsTagProcessorConfigurationPtrOutput {
+	return o.ToFunctionHlsTagProcessorConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (o FunctionHlsTagProcessorConfigurationOutput) ToFunctionHlsTagProcessorConfigurationPtrOutputWithContext(ctx context.Context) FunctionHlsTagProcessorConfigurationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v FunctionHlsTagProcessorConfiguration) *FunctionHlsTagProcessorConfiguration {
+		return &v
+	}).(FunctionHlsTagProcessorConfigurationPtrOutput)
+}
+
+// A map of output bindings. The tag binding must return exactly one tag action: $updateTag, $removeTag, or $passthroughTag.
+func (o FunctionHlsTagProcessorConfigurationOutput) Output() pulumi.StringMapOutput {
+	return o.ApplyT(func(v FunctionHlsTagProcessorConfiguration) map[string]string { return v.Output }).(pulumi.StringMapOutput)
+}
+
+// An optional JSONata expression that must evaluate to true for the processor to run.
+func (o FunctionHlsTagProcessorConfigurationOutput) RunCondition() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FunctionHlsTagProcessorConfiguration) *string { return v.RunCondition }).(pulumi.StringPtrOutput)
+}
+
+func (o FunctionHlsTagProcessorConfigurationOutput) Runtime() FunctionRuntimeTypeOutput {
+	return o.ApplyT(func(v FunctionHlsTagProcessorConfiguration) FunctionRuntimeType { return v.Runtime }).(FunctionRuntimeTypeOutput)
+}
+
+// The HLS tag names that trigger function evaluation.
+func (o FunctionHlsTagProcessorConfigurationOutput) TagFilter() FunctionHlsTagProcessorConfigurationTagFilterItemArrayOutput {
+	return o.ApplyT(func(v FunctionHlsTagProcessorConfiguration) []FunctionHlsTagProcessorConfigurationTagFilterItem {
+		return v.TagFilter
+	}).(FunctionHlsTagProcessorConfigurationTagFilterItemArrayOutput)
+}
+
+type FunctionHlsTagProcessorConfigurationPtrOutput struct{ *pulumi.OutputState }
+
+func (FunctionHlsTagProcessorConfigurationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**FunctionHlsTagProcessorConfiguration)(nil)).Elem()
+}
+
+func (o FunctionHlsTagProcessorConfigurationPtrOutput) ToFunctionHlsTagProcessorConfigurationPtrOutput() FunctionHlsTagProcessorConfigurationPtrOutput {
+	return o
+}
+
+func (o FunctionHlsTagProcessorConfigurationPtrOutput) ToFunctionHlsTagProcessorConfigurationPtrOutputWithContext(ctx context.Context) FunctionHlsTagProcessorConfigurationPtrOutput {
+	return o
+}
+
+func (o FunctionHlsTagProcessorConfigurationPtrOutput) Elem() FunctionHlsTagProcessorConfigurationOutput {
+	return o.ApplyT(func(v *FunctionHlsTagProcessorConfiguration) FunctionHlsTagProcessorConfiguration {
+		if v != nil {
+			return *v
+		}
+		var ret FunctionHlsTagProcessorConfiguration
+		return ret
+	}).(FunctionHlsTagProcessorConfigurationOutput)
+}
+
+// A map of output bindings. The tag binding must return exactly one tag action: $updateTag, $removeTag, or $passthroughTag.
+func (o FunctionHlsTagProcessorConfigurationPtrOutput) Output() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *FunctionHlsTagProcessorConfiguration) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.Output
+	}).(pulumi.StringMapOutput)
+}
+
+// An optional JSONata expression that must evaluate to true for the processor to run.
+func (o FunctionHlsTagProcessorConfigurationPtrOutput) RunCondition() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *FunctionHlsTagProcessorConfiguration) *string {
+		if v == nil {
+			return nil
+		}
+		return v.RunCondition
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o FunctionHlsTagProcessorConfigurationPtrOutput) Runtime() FunctionRuntimeTypePtrOutput {
+	return o.ApplyT(func(v *FunctionHlsTagProcessorConfiguration) *FunctionRuntimeType {
+		if v == nil {
+			return nil
+		}
+		return &v.Runtime
+	}).(FunctionRuntimeTypePtrOutput)
+}
+
+// The HLS tag names that trigger function evaluation.
+func (o FunctionHlsTagProcessorConfigurationPtrOutput) TagFilter() FunctionHlsTagProcessorConfigurationTagFilterItemArrayOutput {
+	return o.ApplyT(func(v *FunctionHlsTagProcessorConfiguration) []FunctionHlsTagProcessorConfigurationTagFilterItem {
+		if v == nil {
+			return nil
+		}
+		return v.TagFilter
+	}).(FunctionHlsTagProcessorConfigurationTagFilterItemArrayOutput)
+}
+
 // The optional response-caching configuration shared by the HTTP-based function types (HTTP_REQUEST, AWS_SERVICE_REQUEST, and VAST_REQUEST). When you provide this configuration, MediaTailor caches function responses with HTTP status codes 200, 203, 204, 404, 405, 410, 414, or 501. For a cacheable response, MediaTailor uses the Cache-Control max-age directive limited to the range between TtlMinimumSeconds and TtlMaximumSeconds. If no max-age directive is present, MediaTailor uses TtlMinimumSeconds. Cached HTTP responses are scoped per playback configuration, not per function.
 type FunctionHttpRequestCacheConfiguration struct {
 	// A JSONata expression that MediaTailor evaluates to a custom cache key. By default, the cache key is a hash of the HTTP URL, request body, and HTTP method; request headers are not included. The evaluated key must be smaller than 1 KB.
@@ -5584,7 +5779,9 @@ func (o PlaybackConfigurationManifestProcessingRulesPtrOutput) AdMarkerPassthrou
 
 type PlaybackConfigurationManifestServiceInteractionLog struct {
 	// Indicates that MediaTailor won't emit the selected events in the logs for playback sessions that are initialized with this configuration.
-	ExcludeEventTypes []string `pulumi:"excludeEventTypes"`
+	ExcludeEventTypes []PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem `pulumi:"excludeEventTypes"`
+	// The event types that MediaTailor emits only when explicitly enabled.
+	PublishOptInEventTypes []PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem `pulumi:"publishOptInEventTypes"`
 }
 
 // PlaybackConfigurationManifestServiceInteractionLogInput is an input type that accepts PlaybackConfigurationManifestServiceInteractionLogArgs and PlaybackConfigurationManifestServiceInteractionLogOutput values.
@@ -5600,7 +5797,9 @@ type PlaybackConfigurationManifestServiceInteractionLogInput interface {
 
 type PlaybackConfigurationManifestServiceInteractionLogArgs struct {
 	// Indicates that MediaTailor won't emit the selected events in the logs for playback sessions that are initialized with this configuration.
-	ExcludeEventTypes pulumi.StringArrayInput `pulumi:"excludeEventTypes"`
+	ExcludeEventTypes PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemArrayInput `pulumi:"excludeEventTypes"`
+	// The event types that MediaTailor emits only when explicitly enabled.
+	PublishOptInEventTypes PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemArrayInput `pulumi:"publishOptInEventTypes"`
 }
 
 func (PlaybackConfigurationManifestServiceInteractionLogArgs) ElementType() reflect.Type {
@@ -5681,8 +5880,17 @@ func (o PlaybackConfigurationManifestServiceInteractionLogOutput) ToPlaybackConf
 }
 
 // Indicates that MediaTailor won't emit the selected events in the logs for playback sessions that are initialized with this configuration.
-func (o PlaybackConfigurationManifestServiceInteractionLogOutput) ExcludeEventTypes() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v PlaybackConfigurationManifestServiceInteractionLog) []string { return v.ExcludeEventTypes }).(pulumi.StringArrayOutput)
+func (o PlaybackConfigurationManifestServiceInteractionLogOutput) ExcludeEventTypes() PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemArrayOutput {
+	return o.ApplyT(func(v PlaybackConfigurationManifestServiceInteractionLog) []PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem {
+		return v.ExcludeEventTypes
+	}).(PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemArrayOutput)
+}
+
+// The event types that MediaTailor emits only when explicitly enabled.
+func (o PlaybackConfigurationManifestServiceInteractionLogOutput) PublishOptInEventTypes() PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemArrayOutput {
+	return o.ApplyT(func(v PlaybackConfigurationManifestServiceInteractionLog) []PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem {
+		return v.PublishOptInEventTypes
+	}).(PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemArrayOutput)
 }
 
 type PlaybackConfigurationManifestServiceInteractionLogPtrOutput struct{ *pulumi.OutputState }
@@ -5710,13 +5918,23 @@ func (o PlaybackConfigurationManifestServiceInteractionLogPtrOutput) Elem() Play
 }
 
 // Indicates that MediaTailor won't emit the selected events in the logs for playback sessions that are initialized with this configuration.
-func (o PlaybackConfigurationManifestServiceInteractionLogPtrOutput) ExcludeEventTypes() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v *PlaybackConfigurationManifestServiceInteractionLog) []string {
+func (o PlaybackConfigurationManifestServiceInteractionLogPtrOutput) ExcludeEventTypes() PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemArrayOutput {
+	return o.ApplyT(func(v *PlaybackConfigurationManifestServiceInteractionLog) []PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem {
 		if v == nil {
 			return nil
 		}
 		return v.ExcludeEventTypes
-	}).(pulumi.StringArrayOutput)
+	}).(PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemArrayOutput)
+}
+
+// The event types that MediaTailor emits only when explicitly enabled.
+func (o PlaybackConfigurationManifestServiceInteractionLogPtrOutput) PublishOptInEventTypes() PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemArrayOutput {
+	return o.ApplyT(func(v *PlaybackConfigurationManifestServiceInteractionLog) []PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem {
+		if v == nil {
+			return nil
+		}
+		return v.PublishOptInEventTypes
+	}).(PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemArrayOutput)
 }
 
 // The configuration for the request to the pre-roll Ad Decision Server.
@@ -10072,6 +10290,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*FunctionConcurrentExecutorConfigurationPtrInput)(nil)).Elem(), FunctionConcurrentExecutorConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FunctionCustomOutputConfigurationInput)(nil)).Elem(), FunctionCustomOutputConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FunctionCustomOutputConfigurationPtrInput)(nil)).Elem(), FunctionCustomOutputConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FunctionHlsTagProcessorConfigurationInput)(nil)).Elem(), FunctionHlsTagProcessorConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FunctionHlsTagProcessorConfigurationPtrInput)(nil)).Elem(), FunctionHlsTagProcessorConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FunctionHttpRequestCacheConfigurationInput)(nil)).Elem(), FunctionHttpRequestCacheConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FunctionHttpRequestCacheConfigurationPtrInput)(nil)).Elem(), FunctionHttpRequestCacheConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FunctionHttpRequestConfigurationInput)(nil)).Elem(), FunctionHttpRequestConfigurationArgs{})
@@ -10193,6 +10413,8 @@ func init() {
 	pulumi.RegisterOutputType(FunctionConcurrentExecutorConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(FunctionCustomOutputConfigurationOutput{})
 	pulumi.RegisterOutputType(FunctionCustomOutputConfigurationPtrOutput{})
+	pulumi.RegisterOutputType(FunctionHlsTagProcessorConfigurationOutput{})
+	pulumi.RegisterOutputType(FunctionHlsTagProcessorConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(FunctionHttpRequestCacheConfigurationOutput{})
 	pulumi.RegisterOutputType(FunctionHttpRequestCacheConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(FunctionHttpRequestConfigurationOutput{})

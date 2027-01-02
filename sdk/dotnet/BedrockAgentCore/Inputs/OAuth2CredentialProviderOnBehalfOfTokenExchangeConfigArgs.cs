@@ -21,6 +21,9 @@ namespace Pulumi.AwsNative.BedrockAgentCore.Inputs
         [Input("grantType", required: true)]
         public Input<Pulumi.AwsNative.BedrockAgentCore.OAuth2CredentialProviderOnBehalfOfTokenExchangeConfigGrantType> GrantType { get; set; } = null!;
 
+        [Input("onBehalfOfAuthenticationConfig")]
+        public Input<Inputs.OAuth2CredentialProviderOnBehalfOfAuthenticationConfigArgs>? OnBehalfOfAuthenticationConfig { get; set; }
+
         [Input("tokenExchangeGrantTypeConfig")]
         public Input<Inputs.OAuth2CredentialProviderTokenExchangeGrantTypeConfigArgs>? TokenExchangeGrantTypeConfig { get; set; }
 

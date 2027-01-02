@@ -63,35 +63,44 @@ namespace Pulumi.AwsNative.ApiPortal
     [OutputType]
     public sealed class GetPortalResult
     {
+        /// <summary>
+        /// How readers sign in to the portal, and whether fine-grained access control is on.
+        /// </summary>
         public readonly Outputs.PortalAuthorization? Authorization;
+        /// <summary>
+        /// The domain configuration of the portal.
+        /// </summary>
         public readonly Outputs.PortalEndpointConfiguration? EndpointConfiguration;
         /// <summary>
-        /// The ARNs of the products included in the portal.
+        /// The ARNs of the products the portal includes.
         /// </summary>
         public readonly ImmutableArray<string> IncludedProductArns;
         /// <summary>
         /// The ARN of the portal.
         /// </summary>
         public readonly string? PortalArn;
+        /// <summary>
+        /// The portal's display name, description, and theme.
+        /// </summary>
         public readonly Outputs.PortalContent? PortalContent;
         /// <summary>
-        /// The portal identifier.
+        /// The identifier of the portal.
         /// </summary>
         public readonly string? PortalId;
         /// <summary>
-        /// A user-written description of the changes made in the last published version of the portal.
+        /// The description supplied with the most recent publish request.
         /// </summary>
         public readonly string? PublishDescription;
         /// <summary>
-        /// The current publishing status of the portal.
+        /// The publish status of the portal. Absent if the portal has never been published.
         /// </summary>
         public readonly Pulumi.AwsNative.ApiPortal.PortalPublishStatus? PublishStatus;
         /// <summary>
-        /// The timestamp when the portal was last published.
+        /// When the portal was last published.
         /// </summary>
         public readonly string? PublishedAt;
         /// <summary>
-        /// The name of the Amazon CloudWatch RUM app monitor.
+        /// The name of the CloudWatch RUM app monitor that collects reader telemetry for the portal.
         /// </summary>
         public readonly string? RumAppMonitorName;
         public readonly Outputs.PortalStatusException? StatusException;
@@ -100,7 +109,7 @@ namespace Pulumi.AwsNative.ApiPortal
         /// </summary>
         public readonly ImmutableArray<Pulumi.AwsNative.Outputs.Tag> Tags;
         /// <summary>
-        /// The timestamp when the portal configuration was last modified.
+        /// When the resource was last updated.
         /// </summary>
         public readonly string? UpdatedAt;
 

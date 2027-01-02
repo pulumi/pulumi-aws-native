@@ -100,6 +100,18 @@ namespace Pulumi.AwsNative.ElasticLoadBalancingV2
         public Output<string?> ProtocolVersion { get; private set; } = null!;
 
         /// <summary>
+        /// The QUIC CID encryption state for the target group. Present only when encryption is enabled.
+        /// </summary>
+        [Output("quicCidEncryption")]
+        public Output<Outputs.TargetGroupQuicCidEncryption?> QuicCidEncryption { get; private set; } = null!;
+
+        /// <summary>
+        /// Indicates whether QUIC CID encryption is enabled for the target group. Applies to QUIC and TCP_QUIC target groups only. Set at target group creation and can't be changed afterward.
+        /// </summary>
+        [Output("quicCidEncryptionEnabled")]
+        public Output<bool?> QuicCidEncryptionEnabled { get; private set; } = null!;
+
+        /// <summary>
         /// The tags.
         /// </summary>
         [Output("tags")]
@@ -189,6 +201,7 @@ namespace Pulumi.AwsNative.ElasticLoadBalancingV2
                     "port",
                     "protocol",
                     "protocolVersion",
+                    "quicCidEncryptionEnabled",
                     "targetType",
                     "vpcId",
                 },
@@ -291,6 +304,18 @@ namespace Pulumi.AwsNative.ElasticLoadBalancingV2
         /// </summary>
         [Input("protocolVersion")]
         public Input<string>? ProtocolVersion { get; set; }
+
+        /// <summary>
+        /// The QUIC CID encryption state for the target group. Present only when encryption is enabled.
+        /// </summary>
+        [Input("quicCidEncryption")]
+        public Input<Inputs.TargetGroupQuicCidEncryptionArgs>? QuicCidEncryption { get; set; }
+
+        /// <summary>
+        /// Indicates whether QUIC CID encryption is enabled for the target group. Applies to QUIC and TCP_QUIC target groups only. Set at target group creation and can't be changed afterward.
+        /// </summary>
+        [Input("quicCidEncryptionEnabled")]
+        public Input<bool>? QuicCidEncryptionEnabled { get; set; }
 
         [Input("tags")]
         private InputList<Pulumi.AwsNative.Inputs.TagArgs>? _tags;

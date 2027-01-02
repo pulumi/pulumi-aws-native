@@ -28,7 +28,9 @@ type Function struct {
 	// The unique identifier for the function.
 	FunctionId pulumi.StringOutput `pulumi:"functionId"`
 	// The type of the function. Determines which configuration object is used.
-	FunctionType                    FunctionTypeOutput                               `pulumi:"functionType"`
+	FunctionType FunctionTypeOutput `pulumi:"functionType"`
+	// The configuration for an HLS_TAG_PROCESSOR function. Required when FunctionType is HLS_TAG_PROCESSOR.
+	HlsTagProcessorConfiguration    FunctionHlsTagProcessorConfigurationPtrOutput    `pulumi:"hlsTagProcessorConfiguration"`
 	HttpRequestConfiguration        FunctionHttpRequestConfigurationPtrOutput        `pulumi:"httpRequestConfiguration"`
 	SequentialExecutorConfiguration FunctionSequentialExecutorConfigurationPtrOutput `pulumi:"sequentialExecutorConfiguration"`
 	// The tags to assign to the function resource.
@@ -101,7 +103,9 @@ type functionArgs struct {
 	// The unique identifier for the function.
 	FunctionId string `pulumi:"functionId"`
 	// The type of the function. Determines which configuration object is used.
-	FunctionType                    FunctionType                             `pulumi:"functionType"`
+	FunctionType FunctionType `pulumi:"functionType"`
+	// The configuration for an HLS_TAG_PROCESSOR function. Required when FunctionType is HLS_TAG_PROCESSOR.
+	HlsTagProcessorConfiguration    *FunctionHlsTagProcessorConfiguration    `pulumi:"hlsTagProcessorConfiguration"`
 	HttpRequestConfiguration        *FunctionHttpRequestConfiguration        `pulumi:"httpRequestConfiguration"`
 	SequentialExecutorConfiguration *FunctionSequentialExecutorConfiguration `pulumi:"sequentialExecutorConfiguration"`
 	// The tags to assign to the function resource.
@@ -120,7 +124,9 @@ type FunctionArgs struct {
 	// The unique identifier for the function.
 	FunctionId pulumi.StringInput
 	// The type of the function. Determines which configuration object is used.
-	FunctionType                    FunctionTypeInput
+	FunctionType FunctionTypeInput
+	// The configuration for an HLS_TAG_PROCESSOR function. Required when FunctionType is HLS_TAG_PROCESSOR.
+	HlsTagProcessorConfiguration    FunctionHlsTagProcessorConfigurationPtrInput
 	HttpRequestConfiguration        FunctionHttpRequestConfigurationPtrInput
 	SequentialExecutorConfiguration FunctionSequentialExecutorConfigurationPtrInput
 	// The tags to assign to the function resource.
@@ -200,6 +206,11 @@ func (o FunctionOutput) FunctionId() pulumi.StringOutput {
 // The type of the function. Determines which configuration object is used.
 func (o FunctionOutput) FunctionType() FunctionTypeOutput {
 	return o.ApplyT(func(v *Function) FunctionTypeOutput { return v.FunctionType }).(FunctionTypeOutput)
+}
+
+// The configuration for an HLS_TAG_PROCESSOR function. Required when FunctionType is HLS_TAG_PROCESSOR.
+func (o FunctionOutput) HlsTagProcessorConfiguration() FunctionHlsTagProcessorConfigurationPtrOutput {
+	return o.ApplyT(func(v *Function) FunctionHlsTagProcessorConfigurationPtrOutput { return v.HlsTagProcessorConfiguration }).(FunctionHlsTagProcessorConfigurationPtrOutput)
 }
 
 func (o FunctionOutput) HttpRequestConfiguration() FunctionHttpRequestConfigurationPtrOutput {

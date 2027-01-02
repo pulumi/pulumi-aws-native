@@ -34,7 +34,7 @@ namespace Pulumi.AwsNative.ApiPortal
     public sealed class GetProductApiPageArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// The ARN of the product API page.
+        /// The ARN of the API page.
         /// </summary>
         [Input("productApiPageArn", required: true)]
         public string ProductApiPageArn { get; set; } = null!;
@@ -48,7 +48,7 @@ namespace Pulumi.AwsNative.ApiPortal
     public sealed class GetProductApiPageInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// The ARN of the product API page.
+        /// The ARN of the API page.
         /// </summary>
         [Input("productApiPageArn", required: true)]
         public Input<string> ProductApiPageArn { get; set; } = null!;
@@ -63,18 +63,24 @@ namespace Pulumi.AwsNative.ApiPortal
     [OutputType]
     public sealed class GetProductApiPageResult
     {
+        /// <summary>
+        /// The API the page documents.
+        /// </summary>
         public readonly Outputs.ProductApiPageApiId? ApiId;
+        /// <summary>
+        /// The content shown on the page.
+        /// </summary>
         public readonly Outputs.ProductApiPageDisplayContent? DisplayContent;
         /// <summary>
-        /// The ARN of the product API page.
+        /// The ARN of the API page.
         /// </summary>
         public readonly string? ProductApiPageArn;
         /// <summary>
-        /// The product API page identifier.
+        /// The identifier of the API page.
         /// </summary>
         public readonly string? ProductApiPageId;
         /// <summary>
-        /// Provisioning status of the API documentation.
+        /// The status of the page content: IN_PROGRESS while it is generated, then AVAILABLE or FAILED.
         /// </summary>
         public readonly Pulumi.AwsNative.ApiPortal.ProductApiPageStatus? Status;
         public readonly Outputs.ProductApiPageStatusException? StatusException;
@@ -83,11 +89,11 @@ namespace Pulumi.AwsNative.ApiPortal
         /// </summary>
         public readonly ImmutableArray<Pulumi.AwsNative.Outputs.Tag> Tags;
         /// <summary>
-        /// Whether the interactive TryIt UI is enabled for this API.
+        /// Whether Try-It is enabled on the page.
         /// </summary>
         public readonly Pulumi.AwsNative.ApiPortal.ProductApiPageTryItState? TryItState;
         /// <summary>
-        /// The timestamp when the product API page was last modified.
+        /// When the resource was last updated.
         /// </summary>
         public readonly string? UpdatedAt;
 

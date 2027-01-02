@@ -8,7 +8,7 @@ import * as enums from "../types/enums";
 import * as utilities from "../utilities";
 
 /**
- * Resource Type definition for AWS::APIPortal::ProductSharingPolicy. Singleton sub-property of an AWS::APIPortal::Product capturing the resource-based sharing policy attached via RAM.
+ * Resource Type definition for AWS::APIPortal::ProductSharingPolicy
  */
 export class ProductSharingPolicy extends pulumi.CustomResource {
     /**
@@ -48,11 +48,11 @@ export class ProductSharingPolicy extends pulumi.CustomResource {
     }
 
     /**
-     * JSON IAM-style resource-based policy document. Size limit raised to 409,600 chars per RAM's recommended public-policy onboarding guidance.
+     * The sharing policy as a JSON resource policy document.
      */
     declare public readonly policyDocument: pulumi.Output<string>;
     /**
-     * The identifier of the parent Product. Singleton key for this CFN type.
+     * The identifier of the product.
      */
     declare public readonly productId: pulumi.Output<string>;
     /**
@@ -97,11 +97,11 @@ export class ProductSharingPolicy extends pulumi.CustomResource {
  */
 export interface ProductSharingPolicyArgs {
     /**
-     * JSON IAM-style resource-based policy document. Size limit raised to 409,600 chars per RAM's recommended public-policy onboarding guidance.
+     * The sharing policy as a JSON resource policy document.
      */
     policyDocument: pulumi.Input<string>;
     /**
-     * The identifier of the parent Product. Singleton key for this CFN type.
+     * The identifier of the product.
      */
     productId: pulumi.Input<string>;
     /**

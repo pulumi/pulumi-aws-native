@@ -17,19 +17,19 @@ import (
 type IntermediateTable struct {
 	pulumi.CustomResourceState
 
-	AnalysisRules                   IntermediateTableAnalysisRuleArrayOutput               `pulumi:"analysisRules"`
-	Arn                             pulumi.StringOutput                                    `pulumi:"arn"`
-	CollaborationArn                pulumi.StringOutput                                    `pulumi:"collaborationArn"`
-	CollaborationIdentifier         pulumi.StringOutput                                    `pulumi:"collaborationIdentifier"`
-	Description                     pulumi.StringPtrOutput                                 `pulumi:"description"`
-	IntermediateTableIdentifier     pulumi.StringOutput                                    `pulumi:"intermediateTableIdentifier"`
-	KmsKeyArn                       pulumi.StringPtrOutput                                 `pulumi:"kmsKeyArn"`
-	MembershipArn                   pulumi.StringOutput                                    `pulumi:"membershipArn"`
-	MembershipIdentifier            pulumi.StringOutput                                    `pulumi:"membershipIdentifier"`
-	Name                            pulumi.StringOutput                                    `pulumi:"name"`
-	PopulationAnalysisConfiguration IntermediateTablePopulationAnalysisConfigurationOutput `pulumi:"populationAnalysisConfiguration"`
-	Status                          IntermediateTableStatusOutput                          `pulumi:"status"`
-	Tags                            aws.TagArrayOutput                                     `pulumi:"tags"`
+	AnalysisRules                   IntermediateTableAnalysisRuleArrayOutput `pulumi:"analysisRules"`
+	Arn                             pulumi.StringOutput                      `pulumi:"arn"`
+	CollaborationArn                pulumi.StringOutput                      `pulumi:"collaborationArn"`
+	CollaborationIdentifier         pulumi.StringOutput                      `pulumi:"collaborationIdentifier"`
+	Description                     pulumi.StringPtrOutput                   `pulumi:"description"`
+	IntermediateTableIdentifier     pulumi.StringOutput                      `pulumi:"intermediateTableIdentifier"`
+	KmsKeyArn                       pulumi.StringPtrOutput                   `pulumi:"kmsKeyArn"`
+	MembershipArn                   pulumi.StringOutput                      `pulumi:"membershipArn"`
+	MembershipIdentifier            pulumi.StringOutput                      `pulumi:"membershipIdentifier"`
+	Name                            pulumi.StringOutput                      `pulumi:"name"`
+	PopulationAnalysisConfiguration pulumi.AnyOutput                         `pulumi:"populationAnalysisConfiguration"`
+	Status                          IntermediateTableStatusOutput            `pulumi:"status"`
+	Tags                            aws.TagArrayOutput                       `pulumi:"tags"`
 }
 
 // NewIntermediateTable registers a new resource with the given unique name, arguments, and options.
@@ -90,13 +90,13 @@ func IntermediateTableExists(ctx *pulumi.Context,
 }
 
 type intermediateTableArgs struct {
-	AnalysisRules                   []IntermediateTableAnalysisRule                  `pulumi:"analysisRules"`
-	Description                     *string                                          `pulumi:"description"`
-	KmsKeyArn                       *string                                          `pulumi:"kmsKeyArn"`
-	MembershipIdentifier            string                                           `pulumi:"membershipIdentifier"`
-	Name                            *string                                          `pulumi:"name"`
-	PopulationAnalysisConfiguration IntermediateTablePopulationAnalysisConfiguration `pulumi:"populationAnalysisConfiguration"`
-	Tags                            []aws.Tag                                        `pulumi:"tags"`
+	AnalysisRules                   []IntermediateTableAnalysisRule `pulumi:"analysisRules"`
+	Description                     *string                         `pulumi:"description"`
+	KmsKeyArn                       *string                         `pulumi:"kmsKeyArn"`
+	MembershipIdentifier            string                          `pulumi:"membershipIdentifier"`
+	Name                            *string                         `pulumi:"name"`
+	PopulationAnalysisConfiguration interface{}                     `pulumi:"populationAnalysisConfiguration"`
+	Tags                            []aws.Tag                       `pulumi:"tags"`
 }
 
 // The set of arguments for constructing a IntermediateTable resource.
@@ -106,7 +106,7 @@ type IntermediateTableArgs struct {
 	KmsKeyArn                       pulumi.StringPtrInput
 	MembershipIdentifier            pulumi.StringInput
 	Name                            pulumi.StringPtrInput
-	PopulationAnalysisConfiguration IntermediateTablePopulationAnalysisConfigurationInput
+	PopulationAnalysisConfiguration pulumi.Input
 	Tags                            aws.TagArrayInput
 }
 
@@ -187,10 +187,8 @@ func (o IntermediateTableOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *IntermediateTable) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-func (o IntermediateTableOutput) PopulationAnalysisConfiguration() IntermediateTablePopulationAnalysisConfigurationOutput {
-	return o.ApplyT(func(v *IntermediateTable) IntermediateTablePopulationAnalysisConfigurationOutput {
-		return v.PopulationAnalysisConfiguration
-	}).(IntermediateTablePopulationAnalysisConfigurationOutput)
+func (o IntermediateTableOutput) PopulationAnalysisConfiguration() pulumi.AnyOutput {
+	return o.ApplyT(func(v *IntermediateTable) pulumi.AnyOutput { return v.PopulationAnalysisConfiguration }).(pulumi.AnyOutput)
 }
 
 func (o IntermediateTableOutput) Status() IntermediateTableStatusOutput {

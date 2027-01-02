@@ -15,11 +15,14 @@ namespace Pulumi.AwsNative.ApiPortal
     [AwsNativeResourceType("aws-native:apiportal:ProductPage")]
     public partial class ProductPage : global::Pulumi.CustomResource
     {
+        /// <summary>
+        /// The title and body of the page.
+        /// </summary>
         [Output("displayContent")]
         public Output<Outputs.ProductPageDisplayContent> DisplayContent { get; private set; } = null!;
 
         /// <summary>
-        /// The identifier of the parent Product.
+        /// The identifier of the product.
         /// </summary>
         [Output("productId")]
         public Output<string> ProductId { get; private set; } = null!;
@@ -31,7 +34,7 @@ namespace Pulumi.AwsNative.ApiPortal
         public Output<string> ProductPageArn { get; private set; } = null!;
 
         /// <summary>
-        /// The product page identifier.
+        /// The identifier of the product page.
         /// </summary>
         [Output("productPageId")]
         public Output<string> ProductPageId { get; private set; } = null!;
@@ -43,7 +46,7 @@ namespace Pulumi.AwsNative.ApiPortal
         public Output<ImmutableArray<Pulumi.AwsNative.Outputs.Tag>> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// The timestamp when the product page was last modified.
+        /// When the resource was last updated.
         /// </summary>
         [Output("updatedAt")]
         public Output<string> UpdatedAt { get; private set; } = null!;
@@ -97,11 +100,14 @@ namespace Pulumi.AwsNative.ApiPortal
 
     public sealed class ProductPageArgs : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// The title and body of the page.
+        /// </summary>
         [Input("displayContent", required: true)]
         public Input<Inputs.ProductPageDisplayContentArgs> DisplayContent { get; set; } = null!;
 
         /// <summary>
-        /// The identifier of the parent Product.
+        /// The identifier of the product.
         /// </summary>
         [Input("productId", required: true)]
         public Input<string> ProductId { get; set; } = null!;

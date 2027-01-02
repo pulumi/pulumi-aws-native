@@ -22,6 +22,10 @@ namespace Pulumi.AwsNative.SageMaker.Outputs
         /// The number of instances that are currently in the instance group of a SageMaker HyperPod cluster.
         /// </summary>
         public readonly int? CurrentCount;
+        /// <summary>
+        /// The deployment configuration that SageMaker uses to update the instance group when its ImageId or ImageReleaseVersion changes in a stack update. It is passed to the UpdateClusterSoftware call, which then updates instances in batches and can roll back on CloudWatch alarms. Without it, all instances in the group are updated at once. Instance groups whose AMI changes in the same stack update must use the same DeploymentConfig. Not applied when the cluster or instance group is created.
+        /// </summary>
+        public readonly Outputs.ClusterDeploymentConfig? DeploymentConfig;
         public readonly string ExecutionRole;
         public readonly string? ImageId;
         /// <summary>
@@ -64,6 +68,8 @@ namespace Pulumi.AwsNative.SageMaker.Outputs
 
             int? currentCount,
 
+            Outputs.ClusterDeploymentConfig? deploymentConfig,
+
             string executionRole,
 
             string? imageId,
@@ -103,6 +109,7 @@ namespace Pulumi.AwsNative.SageMaker.Outputs
             AutoPatchConfig = autoPatchConfig;
             CapacityRequirements = capacityRequirements;
             CurrentCount = currentCount;
+            DeploymentConfig = deploymentConfig;
             ExecutionRole = executionRole;
             ImageId = imageId;
             ImageReleaseVersion = imageReleaseVersion;

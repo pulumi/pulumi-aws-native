@@ -96,6 +96,10 @@ namespace Pulumi.AwsNative.VpcLattice
         /// </summary>
         public readonly string? LastUpdatedAt;
         /// <summary>
+        /// The maximum amount of time, in seconds, that a request to the service can take, including a streamed response, before VPC Lattice ends it. Applies to HTTP and HTTPS listeners. Removing this property doesn't reset the value.
+        /// </summary>
+        public readonly int? MaxRequestDurationSeconds;
+        /// <summary>
         /// The status of the service.
         /// </summary>
         public readonly Pulumi.AwsNative.VpcLattice.ServiceStatus? Status;
@@ -122,6 +126,8 @@ namespace Pulumi.AwsNative.VpcLattice
 
             string? lastUpdatedAt,
 
+            int? maxRequestDurationSeconds,
+
             Pulumi.AwsNative.VpcLattice.ServiceStatus? status,
 
             ImmutableArray<Pulumi.AwsNative.Outputs.Tag> tags)
@@ -134,6 +140,7 @@ namespace Pulumi.AwsNative.VpcLattice
             Id = id;
             IdleTimeoutSeconds = idleTimeoutSeconds;
             LastUpdatedAt = lastUpdatedAt;
+            MaxRequestDurationSeconds = maxRequestDurationSeconds;
             Status = status;
             Tags = tags;
         }

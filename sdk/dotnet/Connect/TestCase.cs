@@ -70,6 +70,12 @@ namespace Pulumi.AwsNative.Connect
         public Output<Pulumi.AwsNative.Connect.TestCaseStatus?> Status { get; private set; } = null!;
 
         /// <summary>
+        /// The configuration for an AI-driven synthetic customer simulation.
+        /// </summary>
+        [Output("syntheticCustomerConfiguration")]
+        public Output<Outputs.TestCaseSyntheticCustomerConfiguration?> SyntheticCustomerConfiguration { get; private set; } = null!;
+
+        /// <summary>
         /// One or more tags.
         /// </summary>
         [Output("tags")]
@@ -167,6 +173,12 @@ namespace Pulumi.AwsNative.Connect
         /// </summary>
         [Input("status")]
         public Input<Pulumi.AwsNative.Connect.TestCaseStatus>? Status { get; set; }
+
+        /// <summary>
+        /// The configuration for an AI-driven synthetic customer simulation.
+        /// </summary>
+        [Input("syntheticCustomerConfiguration")]
+        public Input<Inputs.TestCaseSyntheticCustomerConfigurationArgs>? SyntheticCustomerConfiguration { get; set; }
 
         [Input("tags")]
         private InputList<Pulumi.AwsNative.Inputs.TagArgs>? _tags;

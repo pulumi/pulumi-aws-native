@@ -13,6 +13,7 @@ __all__ = [
     'ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularity',
     'NamespaceLogExport',
     'NamespaceStatus',
+    'NamespaceSystemTableIntegrationGranularity',
     'SnapshotStatus',
     'WorkgroupPerformanceTargetStatus',
     'WorkgroupStatus',
@@ -65,6 +66,15 @@ class NamespaceStatus(_builtins.str, Enum):
     AVAILABLE = "AVAILABLE"
     MODIFYING = "MODIFYING"
     DELETING = "DELETING"
+
+
+@pulumi.type_token("aws-native:redshiftserverless:NamespaceSystemTableIntegrationGranularity")
+class NamespaceSystemTableIntegrationGranularity(_builtins.str, Enum):
+    """
+    Where published rows are stored. namespace (default) gives this namespace its own tables. account shares tables with other data warehouses in the same account and Region.
+    """
+    NAMESPACE = "namespace"
+    ACCOUNT = "account"
 
 
 @pulumi.type_token("aws-native:redshiftserverless:SnapshotStatus")

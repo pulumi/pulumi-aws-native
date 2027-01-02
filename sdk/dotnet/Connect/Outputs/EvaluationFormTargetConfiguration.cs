@@ -16,14 +16,19 @@ namespace Pulumi.AwsNative.Connect.Outputs
     [OutputType]
     public sealed class EvaluationFormTargetConfiguration
     {
+        public readonly Pulumi.AwsNative.Connect.EvaluationFormTargetConfigurationAutomatedParticipantRole? AutomatedParticipantRole;
         /// <summary>
         /// The contact interaction type for this evaluation form.
         /// </summary>
         public readonly Pulumi.AwsNative.Connect.EvaluationFormTargetConfigurationContactInteractionType ContactInteractionType;
 
         [OutputConstructor]
-        private EvaluationFormTargetConfiguration(Pulumi.AwsNative.Connect.EvaluationFormTargetConfigurationContactInteractionType contactInteractionType)
+        private EvaluationFormTargetConfiguration(
+            Pulumi.AwsNative.Connect.EvaluationFormTargetConfigurationAutomatedParticipantRole? automatedParticipantRole,
+
+            Pulumi.AwsNative.Connect.EvaluationFormTargetConfigurationContactInteractionType contactInteractionType)
         {
+            AutomatedParticipantRole = automatedParticipantRole;
             ContactInteractionType = contactInteractionType;
         }
     }

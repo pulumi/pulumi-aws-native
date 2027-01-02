@@ -12,17 +12,15 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Resource Type definition for AWS::APIPortal::ProductDisplayOrder. Singleton sub-property of an AWS::APIPortal::Product capturing its display layout (overview page, top-level ProductPage ordering, and sectioned ProductApiPage arrangement).
+// Resource Type definition for AWS::APIPortal::ProductDisplayOrder
 type ProductDisplayOrder struct {
 	pulumi.CustomResourceState
 
-	// Sectioned arrangement of ProductApiPage ARNs.
 	Contents ProductDisplayOrderSectionArrayOutput `pulumi:"contents"`
-	// ARN of the ProductPage rendered as the overview/landing page.
+	// The ARN of the product page shown as the product overview.
 	OverviewPageArn pulumi.StringPtrOutput `pulumi:"overviewPageArn"`
-	// The identifier of the parent Product. Singleton key for this CFN type.
-	ProductId pulumi.StringOutput `pulumi:"productId"`
-	// Top-level ProductPage ARNs in display order.
+	// The identifier of the product.
+	ProductId       pulumi.StringOutput      `pulumi:"productId"`
 	ProductPageArns pulumi.StringArrayOutput `pulumi:"productPageArns"`
 }
 
@@ -79,25 +77,21 @@ func ProductDisplayOrderExists(ctx *pulumi.Context,
 }
 
 type productDisplayOrderArgs struct {
-	// Sectioned arrangement of ProductApiPage ARNs.
 	Contents []ProductDisplayOrderSection `pulumi:"contents"`
-	// ARN of the ProductPage rendered as the overview/landing page.
+	// The ARN of the product page shown as the product overview.
 	OverviewPageArn *string `pulumi:"overviewPageArn"`
-	// The identifier of the parent Product. Singleton key for this CFN type.
-	ProductId string `pulumi:"productId"`
-	// Top-level ProductPage ARNs in display order.
+	// The identifier of the product.
+	ProductId       string   `pulumi:"productId"`
 	ProductPageArns []string `pulumi:"productPageArns"`
 }
 
 // The set of arguments for constructing a ProductDisplayOrder resource.
 type ProductDisplayOrderArgs struct {
-	// Sectioned arrangement of ProductApiPage ARNs.
 	Contents ProductDisplayOrderSectionArrayInput
-	// ARN of the ProductPage rendered as the overview/landing page.
+	// The ARN of the product page shown as the product overview.
 	OverviewPageArn pulumi.StringPtrInput
-	// The identifier of the parent Product. Singleton key for this CFN type.
-	ProductId pulumi.StringInput
-	// Top-level ProductPage ARNs in display order.
+	// The identifier of the product.
+	ProductId       pulumi.StringInput
 	ProductPageArns pulumi.StringArrayInput
 }
 
@@ -138,22 +132,20 @@ func (o ProductDisplayOrderOutput) ToProductDisplayOrderOutputWithContext(ctx co
 	return o
 }
 
-// Sectioned arrangement of ProductApiPage ARNs.
 func (o ProductDisplayOrderOutput) Contents() ProductDisplayOrderSectionArrayOutput {
 	return o.ApplyT(func(v *ProductDisplayOrder) ProductDisplayOrderSectionArrayOutput { return v.Contents }).(ProductDisplayOrderSectionArrayOutput)
 }
 
-// ARN of the ProductPage rendered as the overview/landing page.
+// The ARN of the product page shown as the product overview.
 func (o ProductDisplayOrderOutput) OverviewPageArn() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ProductDisplayOrder) pulumi.StringPtrOutput { return v.OverviewPageArn }).(pulumi.StringPtrOutput)
 }
 
-// The identifier of the parent Product. Singleton key for this CFN type.
+// The identifier of the product.
 func (o ProductDisplayOrderOutput) ProductId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ProductDisplayOrder) pulumi.StringOutput { return v.ProductId }).(pulumi.StringOutput)
 }
 
-// Top-level ProductPage ARNs in display order.
 func (o ProductDisplayOrderOutput) ProductPageArns() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *ProductDisplayOrder) pulumi.StringArrayOutput { return v.ProductPageArns }).(pulumi.StringArrayOutput)
 }

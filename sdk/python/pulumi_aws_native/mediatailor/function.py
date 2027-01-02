@@ -30,6 +30,7 @@ class FunctionArgs:
                  concurrent_executor_configuration: pulumi.Input[Optional['FunctionConcurrentExecutorConfigurationArgs']] = None,
                  custom_output_configuration: pulumi.Input[Optional['FunctionCustomOutputConfigurationArgs']] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
+                 hls_tag_processor_configuration: pulumi.Input[Optional['FunctionHlsTagProcessorConfigurationArgs']] = None,
                  http_request_configuration: pulumi.Input[Optional['FunctionHttpRequestConfigurationArgs']] = None,
                  sequential_executor_configuration: pulumi.Input[Optional['FunctionSequentialExecutorConfigurationArgs']] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input['_root_inputs.TagArgs']]]] = None,
@@ -41,6 +42,7 @@ class FunctionArgs:
         :param pulumi.Input['FunctionType'] function_type: The type of the function. Determines which configuration object is used.
         :param pulumi.Input['FunctionConcurrentExecutorConfigurationArgs'] concurrent_executor_configuration: The configuration for a CONCURRENT_EXECUTOR function. Required when FunctionType is CONCURRENT_EXECUTOR.
         :param pulumi.Input[_builtins.str] description: A description of the function.
+        :param pulumi.Input['FunctionHlsTagProcessorConfigurationArgs'] hls_tag_processor_configuration: The configuration for an HLS_TAG_PROCESSOR function. Required when FunctionType is HLS_TAG_PROCESSOR.
         :param pulumi.Input[Sequence[pulumi.Input['_root_inputs.TagArgs']]] tags: The tags to assign to the function resource.
         """
         pulumi.set(__self__, "function_id", function_id)
@@ -53,6 +55,8 @@ class FunctionArgs:
             pulumi.set(__self__, "custom_output_configuration", custom_output_configuration)
         if description is not None:
             pulumi.set(__self__, "description", description)
+        if hls_tag_processor_configuration is not None:
+            pulumi.set(__self__, "hls_tag_processor_configuration", hls_tag_processor_configuration)
         if http_request_configuration is not None:
             pulumi.set(__self__, "http_request_configuration", http_request_configuration)
         if sequential_executor_configuration is not None:
@@ -129,6 +133,18 @@ class FunctionArgs:
         pulumi.set(self, "description", value)
 
     @_builtins.property
+    @pulumi.getter(name="hlsTagProcessorConfiguration")
+    def hls_tag_processor_configuration(self) -> pulumi.Input[Optional['FunctionHlsTagProcessorConfigurationArgs']]:
+        """
+        The configuration for an HLS_TAG_PROCESSOR function. Required when FunctionType is HLS_TAG_PROCESSOR.
+        """
+        return pulumi.get(self, "hls_tag_processor_configuration")
+
+    @hls_tag_processor_configuration.setter
+    def hls_tag_processor_configuration(self, value: pulumi.Input[Optional['FunctionHlsTagProcessorConfigurationArgs']]):
+        pulumi.set(self, "hls_tag_processor_configuration", value)
+
+    @_builtins.property
     @pulumi.getter(name="httpRequestConfiguration")
     def http_request_configuration(self) -> pulumi.Input[Optional['FunctionHttpRequestConfigurationArgs']]:
         return pulumi.get(self, "http_request_configuration")
@@ -180,6 +196,7 @@ class Function(pulumi.CustomResource):
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  function_id: pulumi.Input[Optional[_builtins.str]] = None,
                  function_type: pulumi.Input[Optional['FunctionType']] = None,
+                 hls_tag_processor_configuration: pulumi.Input[Optional[Union['FunctionHlsTagProcessorConfigurationArgs', 'FunctionHlsTagProcessorConfigurationArgsDict', 'outputs.FunctionHlsTagProcessorConfiguration']]] = None,
                  http_request_configuration: pulumi.Input[Optional[Union['FunctionHttpRequestConfigurationArgs', 'FunctionHttpRequestConfigurationArgsDict', 'outputs.FunctionHttpRequestConfiguration']]] = None,
                  sequential_executor_configuration: pulumi.Input[Optional[Union['FunctionSequentialExecutorConfigurationArgs', 'FunctionSequentialExecutorConfigurationArgsDict', 'outputs.FunctionSequentialExecutorConfiguration']]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]]] = None,
@@ -194,6 +211,7 @@ class Function(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] description: A description of the function.
         :param pulumi.Input[_builtins.str] function_id: The unique identifier for the function.
         :param pulumi.Input['FunctionType'] function_type: The type of the function. Determines which configuration object is used.
+        :param pulumi.Input[Union['FunctionHlsTagProcessorConfigurationArgs', 'FunctionHlsTagProcessorConfigurationArgsDict', 'outputs.FunctionHlsTagProcessorConfiguration']] hls_tag_processor_configuration: The configuration for an HLS_TAG_PROCESSOR function. Required when FunctionType is HLS_TAG_PROCESSOR.
         :param pulumi.Input[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]] tags: The tags to assign to the function resource.
         """
         ...
@@ -226,6 +244,7 @@ class Function(pulumi.CustomResource):
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  function_id: pulumi.Input[Optional[_builtins.str]] = None,
                  function_type: pulumi.Input[Optional['FunctionType']] = None,
+                 hls_tag_processor_configuration: pulumi.Input[Optional[Union['FunctionHlsTagProcessorConfigurationArgs', 'FunctionHlsTagProcessorConfigurationArgsDict', 'outputs.FunctionHlsTagProcessorConfiguration']]] = None,
                  http_request_configuration: pulumi.Input[Optional[Union['FunctionHttpRequestConfigurationArgs', 'FunctionHttpRequestConfigurationArgsDict', 'outputs.FunctionHttpRequestConfiguration']]] = None,
                  sequential_executor_configuration: pulumi.Input[Optional[Union['FunctionSequentialExecutorConfigurationArgs', 'FunctionSequentialExecutorConfigurationArgsDict', 'outputs.FunctionSequentialExecutorConfiguration']]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]]] = None,
@@ -249,6 +268,7 @@ class Function(pulumi.CustomResource):
             if function_type is None and not opts.urn:
                 raise TypeError("Missing required property 'function_type'")
             __props__.__dict__["function_type"] = function_type
+            __props__.__dict__["hls_tag_processor_configuration"] = hls_tag_processor_configuration
             __props__.__dict__["http_request_configuration"] = http_request_configuration
             __props__.__dict__["sequential_executor_configuration"] = sequential_executor_configuration
             __props__.__dict__["tags"] = tags
@@ -285,6 +305,7 @@ class Function(pulumi.CustomResource):
         __props__.__dict__["description"] = None
         __props__.__dict__["function_id"] = None
         __props__.__dict__["function_type"] = None
+        __props__.__dict__["hls_tag_processor_configuration"] = None
         __props__.__dict__["http_request_configuration"] = None
         __props__.__dict__["sequential_executor_configuration"] = None
         __props__.__dict__["tags"] = None
@@ -346,6 +367,14 @@ class Function(pulumi.CustomResource):
         The type of the function. Determines which configuration object is used.
         """
         return pulumi.get(self, "function_type")
+
+    @_builtins.property
+    @pulumi.getter(name="hlsTagProcessorConfiguration")
+    def hls_tag_processor_configuration(self) -> pulumi.Output[Optional['outputs.FunctionHlsTagProcessorConfiguration']]:
+        """
+        The configuration for an HLS_TAG_PROCESSOR function. Required when FunctionType is HLS_TAG_PROCESSOR.
+        """
+        return pulumi.get(self, "hls_tag_processor_configuration")
 
     @_builtins.property
     @pulumi.getter(name="httpRequestConfiguration")

@@ -70,18 +70,24 @@ class GetPortalResult:
     @_builtins.property
     @pulumi.getter
     def authorization(self) -> Optional['outputs.PortalAuthorization']:
+        """
+        How readers sign in to the portal, and whether fine-grained access control is on.
+        """
         return pulumi.get(self, "authorization")
 
     @_builtins.property
     @pulumi.getter(name="endpointConfiguration")
     def endpoint_configuration(self) -> Optional['outputs.PortalEndpointConfiguration']:
+        """
+        The domain configuration of the portal.
+        """
         return pulumi.get(self, "endpoint_configuration")
 
     @_builtins.property
     @pulumi.getter(name="includedProductArns")
     def included_product_arns(self) -> Optional[Sequence[_builtins.str]]:
         """
-        The ARNs of the products included in the portal.
+        The ARNs of the products the portal includes.
         """
         return pulumi.get(self, "included_product_arns")
 
@@ -96,13 +102,16 @@ class GetPortalResult:
     @_builtins.property
     @pulumi.getter(name="portalContent")
     def portal_content(self) -> Optional['outputs.PortalContent']:
+        """
+        The portal's display name, description, and theme.
+        """
         return pulumi.get(self, "portal_content")
 
     @_builtins.property
     @pulumi.getter(name="portalId")
     def portal_id(self) -> Optional[_builtins.str]:
         """
-        The portal identifier.
+        The identifier of the portal.
         """
         return pulumi.get(self, "portal_id")
 
@@ -110,7 +119,7 @@ class GetPortalResult:
     @pulumi.getter(name="publishDescription")
     def publish_description(self) -> Optional[_builtins.str]:
         """
-        A user-written description of the changes made in the last published version of the portal.
+        The description supplied with the most recent publish request.
         """
         return pulumi.get(self, "publish_description")
 
@@ -118,7 +127,7 @@ class GetPortalResult:
     @pulumi.getter(name="publishStatus")
     def publish_status(self) -> Optional['PortalPublishStatus']:
         """
-        The current publishing status of the portal.
+        The publish status of the portal. Absent if the portal has never been published.
         """
         return pulumi.get(self, "publish_status")
 
@@ -126,7 +135,7 @@ class GetPortalResult:
     @pulumi.getter(name="publishedAt")
     def published_at(self) -> Optional[_builtins.str]:
         """
-        The timestamp when the portal was last published.
+        When the portal was last published.
         """
         return pulumi.get(self, "published_at")
 
@@ -134,7 +143,7 @@ class GetPortalResult:
     @pulumi.getter(name="rumAppMonitorName")
     def rum_app_monitor_name(self) -> Optional[_builtins.str]:
         """
-        The name of the Amazon CloudWatch RUM app monitor.
+        The name of the CloudWatch RUM app monitor that collects reader telemetry for the portal.
         """
         return pulumi.get(self, "rum_app_monitor_name")
 
@@ -155,7 +164,7 @@ class GetPortalResult:
     @pulumi.getter(name="updatedAt")
     def updated_at(self) -> Optional[_builtins.str]:
         """
-        The timestamp when the portal configuration was last modified.
+        When the resource was last updated.
         """
         return pulumi.get(self, "updated_at")
 

@@ -10,7 +10,7 @@ using Pulumi.Serialization;
 namespace Pulumi.AwsNative.ApiPortal
 {
     /// <summary>
-    /// Resource Type definition for AWS::APIPortal::DiscoveryConfiguration. Represents an API discovery configuration that controls how APIs are discovered in the account
+    /// Resource Type definition for AWS::APIPortal::DiscoveryConfiguration
     /// </summary>
     [AwsNativeResourceType("aws-native:apiportal:DiscoveryConfiguration")]
     public partial class DiscoveryConfiguration : global::Pulumi.CustomResource
@@ -22,7 +22,7 @@ namespace Pulumi.AwsNative.ApiPortal
         public Output<string> Arn { get; private set; } = null!;
 
         /// <summary>
-        /// The timestamp when the discovery configuration was created.
+        /// When the resource was created.
         /// </summary>
         [Output("createdAt")]
         public Output<string> CreatedAt { get; private set; } = null!;
@@ -40,13 +40,13 @@ namespace Pulumi.AwsNative.ApiPortal
         public Output<ImmutableArray<Pulumi.AwsNative.ApiPortal.DiscoveryConfigurationDiscoveryFeature>> DiscoveryFeatures { get; private set; } = null!;
 
         /// <summary>
-        /// The AWS services whose resources are scanned to discover APIs.
+        /// The sources APIs are discovered from.
         /// </summary>
         [Output("discoverySources")]
         public Output<ImmutableArray<Pulumi.AwsNative.ApiPortal.DiscoveryConfigurationDiscoverySource>> DiscoverySources { get; private set; } = null!;
 
         /// <summary>
-        /// ARNs of resources to exclude from discovery.
+        /// The ARNs of resources left out of discovery.
         /// </summary>
         [Output("excludedResources")]
         public Output<ImmutableArray<string>> ExcludedResources { get; private set; } = null!;
@@ -58,7 +58,7 @@ namespace Pulumi.AwsNative.ApiPortal
         public Output<ImmutableArray<Pulumi.AwsNative.Outputs.Tag>> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// The timestamp when the discovery configuration was last modified.
+        /// When the resource was last updated.
         /// </summary>
         [Output("updatedAt")]
         public Output<string> UpdatedAt { get; private set; } = null!;
@@ -124,7 +124,7 @@ namespace Pulumi.AwsNative.ApiPortal
         private InputList<Pulumi.AwsNative.ApiPortal.DiscoveryConfigurationDiscoverySource>? _discoverySources;
 
         /// <summary>
-        /// The AWS services whose resources are scanned to discover APIs.
+        /// The sources APIs are discovered from.
         /// </summary>
         public InputList<Pulumi.AwsNative.ApiPortal.DiscoveryConfigurationDiscoverySource> DiscoverySources
         {
@@ -136,7 +136,7 @@ namespace Pulumi.AwsNative.ApiPortal
         private InputList<string>? _excludedResources;
 
         /// <summary>
-        /// ARNs of resources to exclude from discovery.
+        /// The ARNs of resources left out of discovery.
         /// </summary>
         public InputList<string> ExcludedResources
         {

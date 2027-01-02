@@ -142,6 +142,10 @@
           },
           "uniqueItems" : true,
           "insertionOrder" : false
+        },
+        "MultiRegionEnabled" : {
+          "description" : "Set to true to create a multi-Region cluster.",
+          "type" : "boolean"
         }
       }
     },
@@ -225,7 +229,7 @@
   "primaryIdentifier" : [ "/properties/Identifier" ],
   "readOnlyProperties" : [ "/properties/ResourceArn", "/properties/Identifier", "/properties/CreationTime", "/properties/Status", "/properties/VpcEndpointServiceName", "/properties/EncryptionDetails", "/properties/PolicyVersion", "/properties/Endpoint", "/properties/VpcEndpoint" ],
   "createOnlyProperties" : [ "/properties/Source" ],
-  "writeOnlyProperties" : [ "/properties/KmsEncryptionKey", "/properties/Source" ],
+  "writeOnlyProperties" : [ "/properties/KmsEncryptionKey", "/properties/Source", "/properties/MultiRegionProperties/MultiRegionEnabled" ],
   "handlers" : {
     "create" : {
       "permissions" : [ "dsql:CreateCluster", "dsql:CreateClusterFromSource", "dsql:UpdateCluster", "dsql:UpdateClusterRecoveryConfiguration", "dsql:GetCluster", "dsql:GetClusterPolicy", "dsql:TagResource", "dsql:UntagResource", "dsql:GetVpcEndpointServiceName", "dsql:ListTagsForResource", "iam:CreateServiceLinkedRole", "dsql:PutMultiRegionProperties", "dsql:AddPeerCluster", "dsql:PutClusterPolicy", "dsql:DeleteClusterPolicy", "dsql:PutWitnessRegion", "kms:Decrypt", "kms:Encrypt", "kms:GenerateDataKey", "kms:DescribeKey" ]

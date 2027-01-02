@@ -31,6 +31,7 @@ class TestCaseArgs:
                  initialization_data: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  status: pulumi.Input[Optional['TestCaseStatus']] = None,
+                 synthetic_customer_configuration: pulumi.Input[Optional['TestCaseSyntheticCustomerConfigurationArgs']] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input['_root_inputs.TagArgs']]]] = None):
         """
         The set of arguments for constructing a TestCase resource.
@@ -42,6 +43,7 @@ class TestCaseArgs:
         :param pulumi.Input[_builtins.str] initialization_data: The initialization data of the test case.
         :param pulumi.Input[_builtins.str] name: The name of the test case.
         :param pulumi.Input['TestCaseStatus'] status: The status of the test case.
+        :param pulumi.Input['TestCaseSyntheticCustomerConfigurationArgs'] synthetic_customer_configuration: The configuration for an AI-driven synthetic customer simulation.
         :param pulumi.Input[Sequence[pulumi.Input['_root_inputs.TagArgs']]] tags: One or more tags.
         """
         pulumi.set(__self__, "content", content)
@@ -56,6 +58,8 @@ class TestCaseArgs:
             pulumi.set(__self__, "name", name)
         if status is not None:
             pulumi.set(__self__, "status", status)
+        if synthetic_customer_configuration is not None:
+            pulumi.set(__self__, "synthetic_customer_configuration", synthetic_customer_configuration)
         if tags is not None:
             pulumi.set(__self__, "tags", tags)
 
@@ -144,6 +148,18 @@ class TestCaseArgs:
         pulumi.set(self, "status", value)
 
     @_builtins.property
+    @pulumi.getter(name="syntheticCustomerConfiguration")
+    def synthetic_customer_configuration(self) -> pulumi.Input[Optional['TestCaseSyntheticCustomerConfigurationArgs']]:
+        """
+        The configuration for an AI-driven synthetic customer simulation.
+        """
+        return pulumi.get(self, "synthetic_customer_configuration")
+
+    @synthetic_customer_configuration.setter
+    def synthetic_customer_configuration(self, value: pulumi.Input[Optional['TestCaseSyntheticCustomerConfigurationArgs']]):
+        pulumi.set(self, "synthetic_customer_configuration", value)
+
+    @_builtins.property
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['_root_inputs.TagArgs']]]]:
         """
@@ -169,6 +185,7 @@ class TestCase(pulumi.CustomResource):
                  instance_arn: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  status: pulumi.Input[Optional['TestCaseStatus']] = None,
+                 synthetic_customer_configuration: pulumi.Input[Optional[Union['TestCaseSyntheticCustomerConfigurationArgs', 'TestCaseSyntheticCustomerConfigurationArgsDict', 'outputs.TestCaseSyntheticCustomerConfiguration']]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]]] = None,
                  __props__=None):
         """
@@ -183,6 +200,7 @@ class TestCase(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] instance_arn: The identifier of the Amazon Connect instance.
         :param pulumi.Input[_builtins.str] name: The name of the test case.
         :param pulumi.Input['TestCaseStatus'] status: The status of the test case.
+        :param pulumi.Input[Union['TestCaseSyntheticCustomerConfigurationArgs', 'TestCaseSyntheticCustomerConfigurationArgsDict', 'outputs.TestCaseSyntheticCustomerConfiguration']] synthetic_customer_configuration: The configuration for an AI-driven synthetic customer simulation.
         :param pulumi.Input[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]] tags: One or more tags.
         """
         ...
@@ -216,6 +234,7 @@ class TestCase(pulumi.CustomResource):
                  instance_arn: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  status: pulumi.Input[Optional['TestCaseStatus']] = None,
+                 synthetic_customer_configuration: pulumi.Input[Optional[Union['TestCaseSyntheticCustomerConfigurationArgs', 'TestCaseSyntheticCustomerConfigurationArgsDict', 'outputs.TestCaseSyntheticCustomerConfiguration']]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
@@ -237,6 +256,7 @@ class TestCase(pulumi.CustomResource):
             __props__.__dict__["instance_arn"] = instance_arn
             __props__.__dict__["name"] = name
             __props__.__dict__["status"] = status
+            __props__.__dict__["synthetic_customer_configuration"] = synthetic_customer_configuration
             __props__.__dict__["tags"] = tags
             __props__.__dict__["last_modified_region"] = None
             __props__.__dict__["last_modified_time"] = None
@@ -272,6 +292,7 @@ class TestCase(pulumi.CustomResource):
         __props__.__dict__["last_modified_time"] = None
         __props__.__dict__["name"] = None
         __props__.__dict__["status"] = None
+        __props__.__dict__["synthetic_customer_configuration"] = None
         __props__.__dict__["tags"] = None
         __props__.__dict__["test_case_arn"] = None
         return TestCase(resource_name, opts=opts, __props__=__props__)
@@ -353,6 +374,14 @@ class TestCase(pulumi.CustomResource):
         The status of the test case.
         """
         return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter(name="syntheticCustomerConfiguration")
+    def synthetic_customer_configuration(self) -> pulumi.Output[Optional['outputs.TestCaseSyntheticCustomerConfiguration']]:
+        """
+        The configuration for an AI-driven synthetic customer simulation.
+        """
+        return pulumi.get(self, "synthetic_customer_configuration")
 
     @_builtins.property
     @pulumi.getter

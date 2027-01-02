@@ -11,14 +11,14 @@ namespace Pulumi.AwsNative.ApiPortal.Outputs
 {
 
     /// <summary>
-    /// Represents an authorization configuration for a portal.
+    /// How readers sign in to a portal.
     /// </summary>
     [OutputType]
     public sealed class PortalAuthorization
     {
         public readonly Outputs.PortalAuthorizationConfig AuthorizationConfig;
         /// <summary>
-        /// Whether fine-grained access control is enforced for the portal. No default: the template states the posture explicitly.
+        /// Whether access to individual products in the portal is controlled per reader.
         /// </summary>
         public readonly Pulumi.AwsNative.ApiPortal.PortalAuthorizationFineGrainedAccessControl FineGrainedAccessControl;
 

@@ -167,11 +167,13 @@ export interface GetDbClusterResult {
      *  Valid for: Aurora DB clusters only
      */
     readonly enableIamDatabaseAuthentication?: boolean;
+    readonly enableInternetAccessGateway?: boolean;
     /**
      * Specifies whether read replicas can forward write operations to the writer DB instance in the DB cluster. By default, write operations aren't allowed on reader DB instances.
      *  Valid for: Aurora DB clusters only
      */
     readonly enableLocalWriteForwarding?: boolean;
+    readonly enableVpcNetworking?: boolean;
     readonly endpoint?: outputs.rds.DbClusterEndpoint;
     /**
      * The name of the database engine to be used for this DB cluster.

@@ -1,0 +1,224 @@
+{
+  "typeName" : "AWS::ResilienceHubV2::ScoringConfiguration",
+  "description" : "Resource Type definition for AWS::ResilienceHubV2::ScoringConfiguration, the resilience score configuration of the account in the Region. There is one per account and Region, so declare it in one stack of its own. Creating it fails if scoring is already on for the account, including under an organization standard; to manage an existing configuration, import it into a stack. Deleting it turns scoring off; deleting an ORG_STANDARD configuration lifts the standard for every account of the Organization. While an organization standard is active, the other accounts of the Organization can't create, update or delete it.",
+  "additionalProperties" : false,
+  "properties" : {
+    "AccountId" : {
+      "type" : "string",
+      "description" : "The ID of the account the configuration belongs to.",
+      "pattern" : "^[0-9]{12}$"
+    },
+    "Status" : {
+      "type" : "string",
+      "description" : "Whether scoring is on. Always ENABLED while the resource exists: to turn scoring off, delete the resource.",
+      "enum" : [ "ENABLED" ]
+    },
+    "Scope" : {
+      "type" : "string",
+      "description" : "ACCOUNT applies to this account. ORG_STANDARD applies to every account of the Organization and can be set only by the management account or the delegated administrator. If you don't specify a scope, ACCOUNT is used.",
+      "enum" : [ "ACCOUNT", "ORG_STANDARD" ]
+    },
+    "Signals" : {
+      "description" : "The signals that make up the score.",
+      "$ref" : "#/definitions/Signals"
+    },
+    "ScoreThresholds" : {
+      "description" : "The minimum scores of the GOOD and FAIR bands.",
+      "$ref" : "#/definitions/Thresholds"
+    },
+    "Source" : {
+      "type" : "string",
+      "description" : "SELF if the account set the configuration, ORG if it is the standard another account of the Organization requires. An ORG configuration can't be created, updated or deleted from this account.",
+      "enum" : [ "SELF", "ORG" ]
+    },
+    "UpdatedAt" : {
+      "type" : "string",
+      "description" : "The timestamp when the configuration was last updated.",
+      "format" : "date-time"
+    }
+  },
+  "definitions" : {
+    "Signals" : {
+      "type" : "object",
+      "description" : "The signals that make up the score.",
+      "additionalProperties" : false,
+      "properties" : {
+        "FailureModeAssessment" : {
+          "description" : "The signals from failure mode assessments.",
+          "$ref" : "#/definitions/FailureModeAssessment"
+        },
+        "ResilienceTesting" : {
+          "description" : "The signals from resilience tests.",
+          "$ref" : "#/definitions/ResilienceTesting"
+        }
+      }
+    },
+    "FailureModeAssessment" : {
+      "type" : "object",
+      "description" : "The signals from failure mode assessments.",
+      "additionalProperties" : false,
+      "properties" : {
+        "FailureModeFindingSeverity" : {
+          "description" : "How severe the open failure mode findings are.",
+          "$ref" : "#/definitions/FailureModeFindingSeverity"
+        },
+        "FailureModeFindingResolutionRate" : {
+          "description" : "How many findings are resolved within the target time.",
+          "$ref" : "#/definitions/FailureModeFindingResolutionRate"
+        },
+        "PolicyAchievability" : {
+          "description" : "How achievable the policy is.",
+          "$ref" : "#/definitions/PolicyAchievability"
+        },
+        "FailureModeAssessmentRecency" : {
+          "description" : "How recent the latest failure mode assessment is.",
+          "$ref" : "#/definitions/FailureModeAssessmentRecency"
+        }
+      }
+    },
+    "ResilienceTesting" : {
+      "type" : "object",
+      "description" : "The signals from resilience tests.",
+      "additionalProperties" : false,
+      "properties" : {
+        "TestRunSuccessRate" : {
+          "description" : "The success rate of test runs.",
+          "$ref" : "#/definitions/TestRunSuccessRate"
+        }
+      }
+    },
+    "FailureModeFindingSeverity" : {
+      "type" : "object",
+      "description" : "How severe the open failure mode findings are.",
+      "additionalProperties" : false,
+      "properties" : {
+        "Status" : {
+          "$ref" : "#/definitions/SignalStatus"
+        },
+        "Weight" : {
+          "$ref" : "#/definitions/SignalWeight"
+        }
+      }
+    },
+    "FailureModeFindingResolutionRate" : {
+      "type" : "object",
+      "description" : "How many findings are resolved within the target time.",
+      "additionalProperties" : false,
+      "properties" : {
+        "Status" : {
+          "$ref" : "#/definitions/SignalStatus"
+        },
+        "Weight" : {
+          "$ref" : "#/definitions/SignalWeight"
+        },
+        "ResolutionTargetDays" : {
+          "type" : "integer",
+          "description" : "The number of days within which a finding should be resolved.",
+          "minimum" : 1,
+          "maximum" : 90
+        }
+      }
+    },
+    "PolicyAchievability" : {
+      "type" : "object",
+      "description" : "How achievable the policy is.",
+      "additionalProperties" : false,
+      "properties" : {
+        "Status" : {
+          "$ref" : "#/definitions/SignalStatus"
+        },
+        "Weight" : {
+          "$ref" : "#/definitions/SignalWeight"
+        }
+      }
+    },
+    "FailureModeAssessmentRecency" : {
+      "type" : "object",
+      "description" : "How recent the latest failure mode assessment is.",
+      "additionalProperties" : false,
+      "properties" : {
+        "Status" : {
+          "$ref" : "#/definitions/SignalStatus"
+        },
+        "Weight" : {
+          "$ref" : "#/definitions/SignalWeight"
+        },
+        "StalenessThresholdDays" : {
+          "type" : "integer",
+          "description" : "The number of days after which an assessment counts as stale.",
+          "minimum" : 1,
+          "maximum" : 90
+        }
+      }
+    },
+    "TestRunSuccessRate" : {
+      "type" : "object",
+      "description" : "The success rate of test runs.",
+      "additionalProperties" : false,
+      "properties" : {
+        "Status" : {
+          "$ref" : "#/definitions/SignalStatus"
+        },
+        "Weight" : {
+          "$ref" : "#/definitions/SignalWeight"
+        }
+      }
+    },
+    "SignalStatus" : {
+      "type" : "string",
+      "description" : "Whether the signal counts in the score.",
+      "enum" : [ "ENABLED", "DISABLED" ]
+    },
+    "SignalWeight" : {
+      "type" : "integer",
+      "description" : "The weight of the signal. The weights of the enabled signals must add up to 100.",
+      "minimum" : 0,
+      "maximum" : 100
+    },
+    "Thresholds" : {
+      "type" : "object",
+      "description" : "The minimum scores of the GOOD and FAIR bands. Good must be greater than Fair.",
+      "additionalProperties" : false,
+      "properties" : {
+        "Good" : {
+          "type" : "integer",
+          "description" : "The minimum score of the GOOD band.",
+          "minimum" : 0,
+          "maximum" : 100
+        },
+        "Fair" : {
+          "type" : "integer",
+          "description" : "The minimum score of the FAIR band.",
+          "minimum" : 0,
+          "maximum" : 100
+        }
+      }
+    }
+  },
+  "required" : [ "Signals", "ScoreThresholds" ],
+  "readOnlyProperties" : [ "/properties/AccountId", "/properties/Status", "/properties/Source", "/properties/UpdatedAt" ],
+  "primaryIdentifier" : [ "/properties/AccountId" ],
+  "tagging" : {
+    "taggable" : false,
+    "tagOnCreate" : false,
+    "tagUpdatable" : false,
+    "cloudFormationSystemTags" : false
+  },
+  "handlers" : {
+    "create" : {
+      "permissions" : [ "resiliencehub:GetScoringConfiguration", "resiliencehub:PutScoringConfiguration" ]
+    },
+    "read" : {
+      "permissions" : [ "resiliencehub:GetScoringConfiguration" ]
+    },
+    "update" : {
+      "permissions" : [ "resiliencehub:GetScoringConfiguration", "resiliencehub:PutScoringConfiguration" ]
+    },
+    "delete" : {
+      "permissions" : [ "resiliencehub:GetScoringConfiguration", "resiliencehub:PutScoringConfiguration" ]
+    },
+    "list" : {
+      "permissions" : [ "resiliencehub:GetScoringConfiguration" ]
+    }
+  }
+}

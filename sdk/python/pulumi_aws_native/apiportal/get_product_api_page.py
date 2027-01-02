@@ -58,18 +58,24 @@ class GetProductApiPageResult:
     @_builtins.property
     @pulumi.getter(name="apiId")
     def api_id(self) -> Optional['outputs.ProductApiPageApiId']:
+        """
+        The API the page documents.
+        """
         return pulumi.get(self, "api_id")
 
     @_builtins.property
     @pulumi.getter(name="displayContent")
     def display_content(self) -> Optional['outputs.ProductApiPageDisplayContent']:
+        """
+        The content shown on the page.
+        """
         return pulumi.get(self, "display_content")
 
     @_builtins.property
     @pulumi.getter(name="productApiPageArn")
     def product_api_page_arn(self) -> Optional[_builtins.str]:
         """
-        The ARN of the product API page.
+        The ARN of the API page.
         """
         return pulumi.get(self, "product_api_page_arn")
 
@@ -77,7 +83,7 @@ class GetProductApiPageResult:
     @pulumi.getter(name="productApiPageId")
     def product_api_page_id(self) -> Optional[_builtins.str]:
         """
-        The product API page identifier.
+        The identifier of the API page.
         """
         return pulumi.get(self, "product_api_page_id")
 
@@ -85,7 +91,7 @@ class GetProductApiPageResult:
     @pulumi.getter
     def status(self) -> Optional['ProductApiPageStatus']:
         """
-        Provisioning status of the API documentation.
+        The status of the page content: IN_PROGRESS while it is generated, then AVAILABLE or FAILED.
         """
         return pulumi.get(self, "status")
 
@@ -106,7 +112,7 @@ class GetProductApiPageResult:
     @pulumi.getter(name="tryItState")
     def try_it_state(self) -> Optional['ProductApiPageTryItState']:
         """
-        Whether the interactive TryIt UI is enabled for this API.
+        Whether Try-It is enabled on the page.
         """
         return pulumi.get(self, "try_it_state")
 
@@ -114,7 +120,7 @@ class GetProductApiPageResult:
     @pulumi.getter(name="updatedAt")
     def updated_at(self) -> Optional[_builtins.str]:
         """
-        The timestamp when the product API page was last modified.
+        When the resource was last updated.
         """
         return pulumi.get(self, "updated_at")
 
@@ -141,7 +147,7 @@ def get_product_api_page(product_api_page_arn: Optional[_builtins.str] = None,
     """
     Resource Type definition for AWS::APIPortal::ProductApiPage. Per-API documentation page attached to an AWS::APIPortal::Product.
 
-    :param _builtins.str product_api_page_arn: The ARN of the product API page.
+    :param _builtins.str product_api_page_arn: The ARN of the API page.
     """
     __args__ = dict()
     __args__['productApiPageArn'] = product_api_page_arn
@@ -163,7 +169,7 @@ def get_product_api_page_output(product_api_page_arn: pulumi.Input[Optional[_bui
     """
     Resource Type definition for AWS::APIPortal::ProductApiPage. Per-API documentation page attached to an AWS::APIPortal::Product.
 
-    :param _builtins.str product_api_page_arn: The ARN of the product API page.
+    :param _builtins.str product_api_page_arn: The ARN of the API page.
     """
     __args__ = dict()
     __args__['productApiPageArn'] = product_api_page_arn

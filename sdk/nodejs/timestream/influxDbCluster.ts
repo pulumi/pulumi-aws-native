@@ -76,6 +76,10 @@ export class InfluxDbCluster extends pulumi.CustomResource {
      */
     declare public readonly dbStorageType: pulumi.Output<enums.timestream.InfluxDbClusterDbStorageType | undefined>;
     /**
+     * The node-group topology for an InfluxDB V3 Enterprise cluster.
+     */
+    declare public readonly deploymentConfiguration: pulumi.Output<outputs.timestream.InfluxDbClusterDeploymentConfiguration | undefined>;
+    /**
      * Deployment type of the InfluxDB cluster.
      */
     declare public readonly deploymentType: pulumi.Output<enums.timestream.InfluxDbClusterDeploymentType | undefined>;
@@ -188,6 +192,7 @@ export class InfluxDbCluster extends pulumi.CustomResource {
             resourceInputs["dbInstanceType"] = args?.dbInstanceType;
             resourceInputs["dbParameterGroupIdentifier"] = args?.dbParameterGroupIdentifier;
             resourceInputs["dbStorageType"] = args?.dbStorageType;
+            resourceInputs["deploymentConfiguration"] = args?.deploymentConfiguration;
             resourceInputs["deploymentType"] = args?.deploymentType;
             resourceInputs["failoverMode"] = args?.failoverMode;
             resourceInputs["kmsKeyId"] = args?.kmsKeyId;
@@ -222,6 +227,7 @@ export class InfluxDbCluster extends pulumi.CustomResource {
             resourceInputs["dbInstanceType"] = undefined /*out*/;
             resourceInputs["dbParameterGroupIdentifier"] = undefined /*out*/;
             resourceInputs["dbStorageType"] = undefined /*out*/;
+            resourceInputs["deploymentConfiguration"] = undefined /*out*/;
             resourceInputs["deploymentType"] = undefined /*out*/;
             resourceInputs["effectiveDbParameterGroupIdentifier"] = undefined /*out*/;
             resourceInputs["endpoint"] = undefined /*out*/;
@@ -278,6 +284,10 @@ export interface InfluxDbClusterArgs {
      * The storage type of the InfluxDB cluster.
      */
     dbStorageType?: pulumi.Input<enums.timestream.InfluxDbClusterDbStorageType | undefined>;
+    /**
+     * The node-group topology for an InfluxDB V3 Enterprise cluster.
+     */
+    deploymentConfiguration?: pulumi.Input<inputs.timestream.InfluxDbClusterDeploymentConfigurationArgs | undefined>;
     /**
      * Deployment type of the InfluxDB cluster.
      */

@@ -218,6 +218,37 @@ namespace Pulumi.AwsNative.ObservabilityAdmin
     }
 
     /// <summary>
+    /// Specifies whether this centralization rule centralizes log events with data protection applied. When ENABLED, the rule centralizes the masked log events, and you can't unmask them in the destination account. When not specified or DISABLED, the rule centralizes the original log events. The setting applies only to log events centralized after you enable it.
+    /// </summary>
+    [EnumType]
+    public readonly struct OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtection : IEquatable<OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtection>
+    {
+        private readonly string _value;
+
+        private OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtection(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtection Enabled { get; } = new OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtection("ENABLED");
+        public static OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtection Disabled { get; } = new OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtection("DISABLED");
+
+        public static bool operator ==(OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtection left, OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtection right) => left.Equals(right);
+        public static bool operator !=(OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtection left, OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtection right) => !left.Equals(right);
+
+        public static explicit operator string(OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtection value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtection other && Equals(other);
+        public bool Equals(OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtection other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
     /// A strategy determining whether to centralize source log groups that are encrypted with customer managed KMS keys (CMK). ALLOW will consider CMK encrypted source log groups for centralization while SKIP will skip CMK encrypted source log groups from centralization.
     /// </summary>
     [EnumType]
@@ -497,6 +528,8 @@ namespace Pulumi.AwsNative.ObservabilityAdmin
         public static OrganizationTelemetryRuleResourceType AwsCloudFrontDistribution { get; } = new OrganizationTelemetryRuleResourceType("AWS::CloudFront::Distribution");
         public static OrganizationTelemetryRuleResourceType AwsCloudWatchOTelEnrichment { get; } = new OrganizationTelemetryRuleResourceType("AWS::CloudWatch::OTelEnrichment");
         public static OrganizationTelemetryRuleResourceType AwsxRayTransactionSearchConfig { get; } = new OrganizationTelemetryRuleResourceType("AWS::XRay::TransactionSearchConfig");
+        public static OrganizationTelemetryRuleResourceType AwsCloudWatchOmni { get; } = new OrganizationTelemetryRuleResourceType("AWS::CloudWatchOmni");
+        public static OrganizationTelemetryRuleResourceType AwsConfigConfigurationRecorder { get; } = new OrganizationTelemetryRuleResourceType("AWS::Config::ConfigurationRecorder");
 
         public static bool operator ==(OrganizationTelemetryRuleResourceType left, OrganizationTelemetryRuleResourceType right) => left.Equals(right);
         public static bool operator !=(OrganizationTelemetryRuleResourceType left, OrganizationTelemetryRuleResourceType right) => !left.Equals(right);
@@ -530,6 +563,7 @@ namespace Pulumi.AwsNative.ObservabilityAdmin
         public static OrganizationTelemetryRuleTelemetryDestinationConfigurationLogDeliveryParametersPropertiesLogTypesItem AlbAccessLogs { get; } = new OrganizationTelemetryRuleTelemetryDestinationConfigurationLogDeliveryParametersPropertiesLogTypesItem("ALB_ACCESS_LOGS");
         public static OrganizationTelemetryRuleTelemetryDestinationConfigurationLogDeliveryParametersPropertiesLogTypesItem AlbConnectionLogs { get; } = new OrganizationTelemetryRuleTelemetryDestinationConfigurationLogDeliveryParametersPropertiesLogTypesItem("ALB_CONNECTION_LOGS");
         public static OrganizationTelemetryRuleTelemetryDestinationConfigurationLogDeliveryParametersPropertiesLogTypesItem AlbHealthCheckLogs { get; } = new OrganizationTelemetryRuleTelemetryDestinationConfigurationLogDeliveryParametersPropertiesLogTypesItem("ALB_HEALTH_CHECK_LOGS");
+        public static OrganizationTelemetryRuleTelemetryDestinationConfigurationLogDeliveryParametersPropertiesLogTypesItem AwsConfigConfigurationItemLogs { get; } = new OrganizationTelemetryRuleTelemetryDestinationConfigurationLogDeliveryParametersPropertiesLogTypesItem("AWS_CONFIG_CONFIGURATION_ITEM_LOGS");
 
         public static bool operator ==(OrganizationTelemetryRuleTelemetryDestinationConfigurationLogDeliveryParametersPropertiesLogTypesItem left, OrganizationTelemetryRuleTelemetryDestinationConfigurationLogDeliveryParametersPropertiesLogTypesItem right) => left.Equals(right);
         public static bool operator !=(OrganizationTelemetryRuleTelemetryDestinationConfigurationLogDeliveryParametersPropertiesLogTypesItem left, OrganizationTelemetryRuleTelemetryDestinationConfigurationLogDeliveryParametersPropertiesLogTypesItem right) => !left.Equals(right);
@@ -995,6 +1029,8 @@ namespace Pulumi.AwsNative.ObservabilityAdmin
         public static TelemetryRuleResourceType AwsBedrockAgentCoreWorkloadIdentity { get; } = new TelemetryRuleResourceType("AWS::BedrockAgentCore::WorkloadIdentity");
         public static TelemetryRuleResourceType AwsBedrockAgentCorePaymentManager { get; } = new TelemetryRuleResourceType("AWS::BedrockAgentCore::PaymentManager");
         public static TelemetryRuleResourceType AwsxRayTransactionSearchConfig { get; } = new TelemetryRuleResourceType("AWS::XRay::TransactionSearchConfig");
+        public static TelemetryRuleResourceType AwsCloudWatchOmni { get; } = new TelemetryRuleResourceType("AWS::CloudWatchOmni");
+        public static TelemetryRuleResourceType AwsConfigConfigurationRecorder { get; } = new TelemetryRuleResourceType("AWS::Config::ConfigurationRecorder");
 
         public static bool operator ==(TelemetryRuleResourceType left, TelemetryRuleResourceType right) => left.Equals(right);
         public static bool operator !=(TelemetryRuleResourceType left, TelemetryRuleResourceType right) => !left.Equals(right);
@@ -1030,6 +1066,7 @@ namespace Pulumi.AwsNative.ObservabilityAdmin
         public static TelemetryRuleTelemetryDestinationConfigurationLogDeliveryParametersPropertiesLogTypesItem AlbAccessLogs { get; } = new TelemetryRuleTelemetryDestinationConfigurationLogDeliveryParametersPropertiesLogTypesItem("ALB_ACCESS_LOGS");
         public static TelemetryRuleTelemetryDestinationConfigurationLogDeliveryParametersPropertiesLogTypesItem AlbConnectionLogs { get; } = new TelemetryRuleTelemetryDestinationConfigurationLogDeliveryParametersPropertiesLogTypesItem("ALB_CONNECTION_LOGS");
         public static TelemetryRuleTelemetryDestinationConfigurationLogDeliveryParametersPropertiesLogTypesItem AlbHealthCheckLogs { get; } = new TelemetryRuleTelemetryDestinationConfigurationLogDeliveryParametersPropertiesLogTypesItem("ALB_HEALTH_CHECK_LOGS");
+        public static TelemetryRuleTelemetryDestinationConfigurationLogDeliveryParametersPropertiesLogTypesItem AwsConfigConfigurationItemLogs { get; } = new TelemetryRuleTelemetryDestinationConfigurationLogDeliveryParametersPropertiesLogTypesItem("AWS_CONFIG_CONFIGURATION_ITEM_LOGS");
 
         public static bool operator ==(TelemetryRuleTelemetryDestinationConfigurationLogDeliveryParametersPropertiesLogTypesItem left, TelemetryRuleTelemetryDestinationConfigurationLogDeliveryParametersPropertiesLogTypesItem right) => left.Equals(right);
         public static bool operator !=(TelemetryRuleTelemetryDestinationConfigurationLogDeliveryParametersPropertiesLogTypesItem left, TelemetryRuleTelemetryDestinationConfigurationLogDeliveryParametersPropertiesLogTypesItem right) => !left.Equals(right);

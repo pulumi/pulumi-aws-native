@@ -63,7 +63,7 @@ class GetDiscoveryConfigurationResult:
     @pulumi.getter(name="createdAt")
     def created_at(self) -> Optional[_builtins.str]:
         """
-        The timestamp when the discovery configuration was created.
+        When the resource was created.
         """
         return pulumi.get(self, "created_at")
 
@@ -87,7 +87,7 @@ class GetDiscoveryConfigurationResult:
     @pulumi.getter(name="discoverySources")
     def discovery_sources(self) -> Optional[Sequence['DiscoveryConfigurationDiscoverySource']]:
         """
-        The AWS services whose resources are scanned to discover APIs.
+        The sources APIs are discovered from.
         """
         return pulumi.get(self, "discovery_sources")
 
@@ -95,7 +95,7 @@ class GetDiscoveryConfigurationResult:
     @pulumi.getter(name="excludedResources")
     def excluded_resources(self) -> Optional[Sequence[_builtins.str]]:
         """
-        ARNs of resources to exclude from discovery.
+        The ARNs of resources left out of discovery.
         """
         return pulumi.get(self, "excluded_resources")
 
@@ -111,7 +111,7 @@ class GetDiscoveryConfigurationResult:
     @pulumi.getter(name="updatedAt")
     def updated_at(self) -> Optional[_builtins.str]:
         """
-        The timestamp when the discovery configuration was last modified.
+        When the resource was last updated.
         """
         return pulumi.get(self, "updated_at")
 
@@ -135,7 +135,7 @@ class AwaitableGetDiscoveryConfigurationResult(GetDiscoveryConfigurationResult):
 def get_discovery_configuration(arn: Optional[_builtins.str] = None,
                                 opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetDiscoveryConfigurationResult:
     """
-    Resource Type definition for AWS::APIPortal::DiscoveryConfiguration. Represents an API discovery configuration that controls how APIs are discovered in the account
+    Resource Type definition for AWS::APIPortal::DiscoveryConfiguration
 
     :param _builtins.str arn: The ARN of the discovery configuration.
     """
@@ -156,7 +156,7 @@ def get_discovery_configuration(arn: Optional[_builtins.str] = None,
 def get_discovery_configuration_output(arn: pulumi.Input[Optional[_builtins.str]] = None,
                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDiscoveryConfigurationResult]:
     """
-    Resource Type definition for AWS::APIPortal::DiscoveryConfiguration. Represents an API discovery configuration that controls how APIs are discovered in the account
+    Resource Type definition for AWS::APIPortal::DiscoveryConfiguration
 
     :param _builtins.str arn: The ARN of the discovery configuration.
     """

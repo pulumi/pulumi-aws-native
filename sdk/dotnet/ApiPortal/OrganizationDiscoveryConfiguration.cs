@@ -10,7 +10,7 @@ using Pulumi.Serialization;
 namespace Pulumi.AwsNative.ApiPortal
 {
     /// <summary>
-    /// Resource Type definition for AWS::APIPortal::OrganizationDiscoveryConfiguration. Organization-wide singleton that configures API discovery across an organization.
+    /// Resource Type definition for AWS::APIPortal::OrganizationDiscoveryConfiguration
     /// </summary>
     [AwsNativeResourceType("aws-native:apiportal:OrganizationDiscoveryConfiguration")]
     public partial class OrganizationDiscoveryConfiguration : global::Pulumi.CustomResource
@@ -22,7 +22,7 @@ namespace Pulumi.AwsNative.ApiPortal
         public Output<string> Arn { get; private set; } = null!;
 
         /// <summary>
-        /// The timestamp when the organization discovery configuration was created.
+        /// When the resource was created.
         /// </summary>
         [Output("createdAt")]
         public Output<string> CreatedAt { get; private set; } = null!;
@@ -39,11 +39,14 @@ namespace Pulumi.AwsNative.ApiPortal
         [Output("discoveryFeatures")]
         public Output<ImmutableArray<Pulumi.AwsNative.ApiPortal.OrganizationDiscoveryConfigurationDiscoveryFeature>> DiscoveryFeatures { get; private set; } = null!;
 
+        /// <summary>
+        /// The accounts or organizational units included in or excluded from discovery.
+        /// </summary>
         [Output("discoveryFilters")]
         public Output<Outputs.OrganizationDiscoveryConfigurationDiscoveryFilters?> DiscoveryFilters { get; private set; } = null!;
 
         /// <summary>
-        /// The AWS services whose resources are scanned to discover APIs.
+        /// The sources APIs are discovered from.
         /// </summary>
         [Output("discoverySources")]
         public Output<ImmutableArray<Pulumi.AwsNative.ApiPortal.OrganizationDiscoveryConfigurationDiscoverySource>> DiscoverySources { get; private set; } = null!;
@@ -55,7 +58,7 @@ namespace Pulumi.AwsNative.ApiPortal
         public Output<ImmutableArray<Pulumi.AwsNative.Outputs.Tag>> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// The timestamp when the organization discovery configuration was last modified.
+        /// When the resource was last updated.
         /// </summary>
         [Output("updatedAt")]
         public Output<string> UpdatedAt { get; private set; } = null!;
@@ -117,6 +120,9 @@ namespace Pulumi.AwsNative.ApiPortal
             set => _discoveryFeatures = value;
         }
 
+        /// <summary>
+        /// The accounts or organizational units included in or excluded from discovery.
+        /// </summary>
         [Input("discoveryFilters")]
         public Input<Inputs.OrganizationDiscoveryConfigurationDiscoveryFiltersArgs>? DiscoveryFilters { get; set; }
 
@@ -124,7 +130,7 @@ namespace Pulumi.AwsNative.ApiPortal
         private InputList<Pulumi.AwsNative.ApiPortal.OrganizationDiscoveryConfigurationDiscoverySource>? _discoverySources;
 
         /// <summary>
-        /// The AWS services whose resources are scanned to discover APIs.
+        /// The sources APIs are discovered from.
         /// </summary>
         public InputList<Pulumi.AwsNative.ApiPortal.OrganizationDiscoveryConfigurationDiscoverySource> DiscoverySources
         {

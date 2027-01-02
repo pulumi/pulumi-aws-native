@@ -40,6 +40,12 @@ namespace Pulumi.AwsNative.Ec2
         public Output<string?> GroupName { get; private set; } = null!;
 
         /// <summary>
+        /// Overrides the account-level quota for the maximum number of inbound or outbound rules in this security group.
+        /// </summary>
+        [Output("maxRules")]
+        public Output<int?> MaxRules { get; private set; } = null!;
+
+        /// <summary>
         /// [VPC only] The outbound rules associated with the security group. There is a short interruption during which you cannot connect to the security group.
         /// </summary>
         [Output("securityGroupEgress")]
@@ -125,6 +131,12 @@ namespace Pulumi.AwsNative.Ec2
         /// </summary>
         [Input("groupName")]
         public Input<string>? GroupName { get; set; }
+
+        /// <summary>
+        /// Overrides the account-level quota for the maximum number of inbound or outbound rules in this security group.
+        /// </summary>
+        [Input("maxRules")]
+        public Input<int>? MaxRules { get; set; }
 
         [Input("securityGroupEgress")]
         private InputList<Inputs.SecurityGroupEgressArgs>? _securityGroupEgress;

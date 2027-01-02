@@ -51,6 +51,12 @@ namespace Pulumi.AwsNative.MediaTailor
         [Output("functionType")]
         public Output<Pulumi.AwsNative.MediaTailor.FunctionType> FunctionType { get; private set; } = null!;
 
+        /// <summary>
+        /// The configuration for an HLS_TAG_PROCESSOR function. Required when FunctionType is HLS_TAG_PROCESSOR.
+        /// </summary>
+        [Output("hlsTagProcessorConfiguration")]
+        public Output<Outputs.FunctionHlsTagProcessorConfiguration?> HlsTagProcessorConfiguration { get; private set; } = null!;
+
         [Output("httpRequestConfiguration")]
         public Output<Outputs.FunctionHttpRequestConfiguration?> HttpRequestConfiguration { get; private set; } = null!;
 
@@ -144,6 +150,12 @@ namespace Pulumi.AwsNative.MediaTailor
         /// </summary>
         [Input("functionType", required: true)]
         public Input<Pulumi.AwsNative.MediaTailor.FunctionType> FunctionType { get; set; } = null!;
+
+        /// <summary>
+        /// The configuration for an HLS_TAG_PROCESSOR function. Required when FunctionType is HLS_TAG_PROCESSOR.
+        /// </summary>
+        [Input("hlsTagProcessorConfiguration")]
+        public Input<Inputs.FunctionHlsTagProcessorConfigurationArgs>? HlsTagProcessorConfiguration { get; set; }
 
         [Input("httpRequestConfiguration")]
         public Input<Inputs.FunctionHttpRequestConfigurationArgs>? HttpRequestConfiguration { get; set; }

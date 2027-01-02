@@ -21,6 +21,7 @@ __all__ = [
     'ProductApiPageTryItState',
     'ProductApiSelectionConfigurationApiSelectionMode',
     'ProductRuleFilterKey',
+    'ProductStatus',
 ]
 
 
@@ -98,7 +99,7 @@ class OrganizationDiscoveryConfigurationDiscoverySource(_builtins.str, Enum):
 @pulumi.type_token("aws-native:apiportal:PortalAuthorizationFineGrainedAccessControl")
 class PortalAuthorizationFineGrainedAccessControl(_builtins.str, Enum):
     """
-    Whether fine-grained access control is enforced for the portal. No default: the template states the posture explicitly.
+    Whether access to individual products in the portal is controlled per reader.
     """
     ENABLED = "ENABLED"
     DISABLED = "DISABLED"
@@ -107,7 +108,7 @@ class PortalAuthorizationFineGrainedAccessControl(_builtins.str, Enum):
 @pulumi.type_token("aws-native:apiportal:PortalPublishStatus")
 class PortalPublishStatus(_builtins.str, Enum):
     """
-    The current publishing status of the portal.
+    The publish status of the portal. Absent if the portal has never been published.
     """
     PUBLISHED = "PUBLISHED"
     PUBLISH_IN_PROGRESS = "PUBLISH_IN_PROGRESS"
@@ -131,7 +132,7 @@ class PortalStatusExceptionException(_builtins.str, Enum):
 @pulumi.type_token("aws-native:apiportal:ProductApiPageStatus")
 class ProductApiPageStatus(_builtins.str, Enum):
     """
-    Provisioning status of the API documentation.
+    The status of the page content: IN_PROGRESS while it is generated, then AVAILABLE or FAILED.
     """
     AVAILABLE = "AVAILABLE"
     IN_PROGRESS = "IN_PROGRESS"
@@ -141,7 +142,7 @@ class ProductApiPageStatus(_builtins.str, Enum):
 @pulumi.type_token("aws-native:apiportal:ProductApiPageTryItState")
 class ProductApiPageTryItState(_builtins.str, Enum):
     """
-    Whether the interactive TryIt UI is enabled for this API.
+    Whether Try-It is enabled on the page.
     """
     ENABLED = "ENABLED"
     DISABLED = "DISABLED"
@@ -167,3 +168,13 @@ class ProductRuleFilterKey(_builtins.str, Enum):
     PATH = "PATH"
     PORT = "PORT"
     ACCOUNT = "ACCOUNT"
+
+
+@pulumi.type_token("aws-native:apiportal:ProductStatus")
+class ProductStatus(_builtins.str, Enum):
+    """
+    Whether the product's member APIs match its ApiSelectionConfiguration.
+    """
+    ACTIVE = "ACTIVE"
+    IN_PROGRESS = "IN_PROGRESS"
+    FAILED = "FAILED"

@@ -45,7 +45,7 @@ class GetManagedApiResult:
     @pulumi.getter(name="createdAt")
     def created_at(self) -> Optional[_builtins.str]:
         """
-        The timestamp when the managed API was created.
+        When the resource was created.
         """
         return pulumi.get(self, "created_at")
 
@@ -53,7 +53,7 @@ class GetManagedApiResult:
     @pulumi.getter(name="managedApiArn")
     def managed_api_arn(self) -> Optional[_builtins.str]:
         """
-        The ARN of the managed API.
+        The ARN of the Managed API.
         """
         return pulumi.get(self, "managed_api_arn")
 
@@ -61,7 +61,7 @@ class GetManagedApiResult:
     @pulumi.getter(name="managedApiId")
     def managed_api_id(self) -> Optional[_builtins.str]:
         """
-        The managed API identifier.
+        The identifier of the Managed API.
         """
         return pulumi.get(self, "managed_api_id")
 
@@ -77,7 +77,7 @@ class GetManagedApiResult:
     @pulumi.getter(name="updatedAt")
     def updated_at(self) -> Optional[_builtins.str]:
         """
-        The timestamp when the managed API was last modified.
+        When the resource was last updated.
         """
         return pulumi.get(self, "updated_at")
 
@@ -100,7 +100,7 @@ def get_managed_api(managed_api_arn: Optional[_builtins.str] = None,
     """
     Resource Type definition for AWS::APIPortal::ManagedApi. Promotes an API discovered in the API inventory into the managed API list.
 
-    :param _builtins.str managed_api_arn: The ARN of the managed API.
+    :param _builtins.str managed_api_arn: The ARN of the Managed API.
     """
     __args__ = dict()
     __args__['managedApiArn'] = managed_api_arn
@@ -118,7 +118,7 @@ def get_managed_api_output(managed_api_arn: pulumi.Input[Optional[_builtins.str]
     """
     Resource Type definition for AWS::APIPortal::ManagedApi. Promotes an API discovered in the API inventory into the managed API list.
 
-    :param _builtins.str managed_api_arn: The ARN of the managed API.
+    :param _builtins.str managed_api_arn: The ARN of the Managed API.
     """
     __args__ = dict()
     __args__['managedApiArn'] = managed_api_arn

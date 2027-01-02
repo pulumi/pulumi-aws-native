@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Resource Type definition for AWS::APIPortal::ProductSharingPolicy. Singleton sub-property of an AWS::APIPortal::Product capturing the resource-based sharing policy attached via RAM.
+// Resource Type definition for AWS::APIPortal::ProductSharingPolicy
 func LookupProductSharingPolicy(ctx *pulumi.Context, args *LookupProductSharingPolicyArgs, opts ...pulumi.InvokeOption) (*LookupProductSharingPolicyResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv LookupProductSharingPolicyResult
@@ -24,12 +24,12 @@ func LookupProductSharingPolicy(ctx *pulumi.Context, args *LookupProductSharingP
 }
 
 type LookupProductSharingPolicyArgs struct {
-	// The identifier of the parent Product. Singleton key for this CFN type.
+	// The identifier of the product.
 	ProductId string `pulumi:"productId"`
 }
 
 type LookupProductSharingPolicyResult struct {
-	// JSON IAM-style resource-based policy document. Size limit raised to 409,600 chars per RAM's recommended public-policy onboarding guidance.
+	// The sharing policy as a JSON resource policy document.
 	PolicyDocument *string `pulumi:"policyDocument"`
 	// The tags associated with the product sharing policy.
 	Tags []aws.Tag `pulumi:"tags"`
@@ -41,7 +41,7 @@ func LookupProductSharingPolicyOutput(ctx *pulumi.Context, args LookupProductSha
 }
 
 type LookupProductSharingPolicyOutputArgs struct {
-	// The identifier of the parent Product. Singleton key for this CFN type.
+	// The identifier of the product.
 	ProductId pulumi.StringInput `pulumi:"productId"`
 }
 
@@ -63,7 +63,7 @@ func (o LookupProductSharingPolicyResultOutput) ToLookupProductSharingPolicyResu
 	return o
 }
 
-// JSON IAM-style resource-based policy document. Size limit raised to 409,600 chars per RAM's recommended public-policy onboarding guidance.
+// The sharing policy as a JSON resource policy document.
 func (o LookupProductSharingPolicyResultOutput) PolicyDocument() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupProductSharingPolicyResult) *string { return v.PolicyDocument }).(pulumi.StringPtrOutput)
 }

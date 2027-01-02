@@ -86,7 +86,7 @@ export const PortalAuthorizationFineGrainedAccessControl = {
 } as const;
 
 /**
- * Whether fine-grained access control is enforced for the portal. No default: the template states the posture explicitly.
+ * Whether access to individual products in the portal is controlled per reader.
  */
 export type PortalAuthorizationFineGrainedAccessControl = (typeof PortalAuthorizationFineGrainedAccessControl)[keyof typeof PortalAuthorizationFineGrainedAccessControl];
 
@@ -100,7 +100,7 @@ export const PortalPublishStatus = {
 } as const;
 
 /**
- * The current publishing status of the portal.
+ * The publish status of the portal. Absent if the portal has never been published.
  */
 export type PortalPublishStatus = (typeof PortalPublishStatus)[keyof typeof PortalPublishStatus];
 
@@ -123,7 +123,7 @@ export const ProductApiPageStatus = {
 } as const;
 
 /**
- * Provisioning status of the API documentation.
+ * The status of the page content: IN_PROGRESS while it is generated, then AVAILABLE or FAILED.
  */
 export type ProductApiPageStatus = (typeof ProductApiPageStatus)[keyof typeof ProductApiPageStatus];
 
@@ -133,7 +133,7 @@ export const ProductApiPageTryItState = {
 } as const;
 
 /**
- * Whether the interactive TryIt UI is enabled for this API.
+ * Whether Try-It is enabled on the page.
  */
 export type ProductApiPageTryItState = (typeof ProductApiPageTryItState)[keyof typeof ProductApiPageTryItState];
 
@@ -160,3 +160,14 @@ export const ProductRuleFilterKey = {
  * The Managed API attribute to match on.
  */
 export type ProductRuleFilterKey = (typeof ProductRuleFilterKey)[keyof typeof ProductRuleFilterKey];
+
+export const ProductStatus = {
+    Active: "ACTIVE",
+    InProgress: "IN_PROGRESS",
+    Failed: "FAILED",
+} as const;
+
+/**
+ * Whether the product's member APIs match its ApiSelectionConfiguration.
+ */
+export type ProductStatus = (typeof ProductStatus)[keyof typeof ProductStatus];

@@ -10,10 +10,12 @@ from ._enums import *
 from .data_cells_filter import *
 from .data_lake_settings import *
 from .get_data_lake_settings import *
+from .get_permissions import *
 from .get_principal_permissions import *
 from .get_resource import *
 from .get_tag import *
 from .get_tag_association import *
+from .permissions import *
 from .principal_permissions import *
 from .resource import *
 from .tag import *

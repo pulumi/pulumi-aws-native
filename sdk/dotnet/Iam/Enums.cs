@@ -37,4 +37,97 @@ namespace Pulumi.AwsNative.Iam
 
         public override string ToString() => _value;
     }
+
+    /// <summary>
+    /// The scope the provider is created at, which is fixed at creation. ACCOUNT is your account and ORGANIZATION is your organization. IAM defaults an omitted value to ACCOUNT.
+    /// </summary>
+    [EnumType]
+    public readonly struct WorkloadIdentityProviderResourceScope : IEquatable<WorkloadIdentityProviderResourceScope>
+    {
+        private readonly string _value;
+
+        private WorkloadIdentityProviderResourceScope(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static WorkloadIdentityProviderResourceScope Account { get; } = new WorkloadIdentityProviderResourceScope("ACCOUNT");
+        public static WorkloadIdentityProviderResourceScope Organization { get; } = new WorkloadIdentityProviderResourceScope("ORGANIZATION");
+
+        public static bool operator ==(WorkloadIdentityProviderResourceScope left, WorkloadIdentityProviderResourceScope right) => left.Equals(right);
+        public static bool operator !=(WorkloadIdentityProviderResourceScope left, WorkloadIdentityProviderResourceScope right) => !left.Equals(right);
+
+        public static explicit operator string(WorkloadIdentityProviderResourceScope value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is WorkloadIdentityProviderResourceScope other && Equals(other);
+        public bool Equals(WorkloadIdentityProviderResourceScope other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The naming scheme of the identifiers minted under the provider. SPIFFE renders the identifier in the form defined by SPIFFE (Secure Production Identity Framework For Everyone), an open standard for workload identity, rooted at the provider's WorkloadIdentityDomain. NONE renders the path alone, with neither the spiffe:// prefix nor the domain. SPIFFE input requires WorkloadIdentityDomain; NONE input forbids it.
+    /// </summary>
+    [EnumType]
+    public readonly struct WorkloadIdentityProviderScheme : IEquatable<WorkloadIdentityProviderScheme>
+    {
+        private readonly string _value;
+
+        private WorkloadIdentityProviderScheme(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static WorkloadIdentityProviderScheme None { get; } = new WorkloadIdentityProviderScheme("NONE");
+        public static WorkloadIdentityProviderScheme Spiffe { get; } = new WorkloadIdentityProviderScheme("SPIFFE");
+
+        public static bool operator ==(WorkloadIdentityProviderScheme left, WorkloadIdentityProviderScheme right) => left.Equals(right);
+        public static bool operator !=(WorkloadIdentityProviderScheme left, WorkloadIdentityProviderScheme right) => !left.Equals(right);
+
+        public static explicit operator string(WorkloadIdentityProviderScheme value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is WorkloadIdentityProviderScheme other && Equals(other);
+        public bool Equals(WorkloadIdentityProviderScheme other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The scope the workload identity template is created at. ACCOUNT is your account and ORGANIZATION is your organization. IAM defaults an omitted value to ACCOUNT. Not accepted with TemplateDefinition.
+    /// </summary>
+    [EnumType]
+    public readonly struct WorkloadIdentityTemplateResourceScope : IEquatable<WorkloadIdentityTemplateResourceScope>
+    {
+        private readonly string _value;
+
+        private WorkloadIdentityTemplateResourceScope(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static WorkloadIdentityTemplateResourceScope Account { get; } = new WorkloadIdentityTemplateResourceScope("ACCOUNT");
+        public static WorkloadIdentityTemplateResourceScope Organization { get; } = new WorkloadIdentityTemplateResourceScope("ORGANIZATION");
+
+        public static bool operator ==(WorkloadIdentityTemplateResourceScope left, WorkloadIdentityTemplateResourceScope right) => left.Equals(right);
+        public static bool operator !=(WorkloadIdentityTemplateResourceScope left, WorkloadIdentityTemplateResourceScope right) => !left.Equals(right);
+
+        public static explicit operator string(WorkloadIdentityTemplateResourceScope value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is WorkloadIdentityTemplateResourceScope other && Equals(other);
+        public bool Equals(WorkloadIdentityTemplateResourceScope other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
 }

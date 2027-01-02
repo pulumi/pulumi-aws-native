@@ -15,23 +15,26 @@ namespace Pulumi.AwsNative.ApiPortal
     [AwsNativeResourceType("aws-native:apiportal:ManagedApi")]
     public partial class ManagedApi : global::Pulumi.CustomResource
     {
+        /// <summary>
+        /// The attributes that identify the API.
+        /// </summary>
         [Output("apiSignature")]
         public Output<Outputs.ManagedApiApiSignature> ApiSignature { get; private set; } = null!;
 
         /// <summary>
-        /// The timestamp when the managed API was created.
+        /// When the resource was created.
         /// </summary>
         [Output("createdAt")]
         public Output<string> CreatedAt { get; private set; } = null!;
 
         /// <summary>
-        /// The ARN of the managed API.
+        /// The ARN of the Managed API.
         /// </summary>
         [Output("managedApiArn")]
         public Output<string> ManagedApiArn { get; private set; } = null!;
 
         /// <summary>
-        /// The managed API identifier.
+        /// The identifier of the Managed API.
         /// </summary>
         [Output("managedApiId")]
         public Output<string> ManagedApiId { get; private set; } = null!;
@@ -43,7 +46,7 @@ namespace Pulumi.AwsNative.ApiPortal
         public Output<ImmutableArray<Pulumi.AwsNative.Outputs.Tag>> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// The timestamp when the managed API was last modified.
+        /// When the resource was last updated.
         /// </summary>
         [Output("updatedAt")]
         public Output<string> UpdatedAt { get; private set; } = null!;
@@ -97,6 +100,9 @@ namespace Pulumi.AwsNative.ApiPortal
 
     public sealed class ManagedApiArgs : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// The attributes that identify the API.
+        /// </summary>
         [Input("apiSignature", required: true)]
         public Input<Inputs.ManagedApiApiSignatureArgs> ApiSignature { get; set; } = null!;
 

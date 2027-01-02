@@ -119,6 +119,10 @@ namespace Pulumi.AwsNative.AppStream
         /// The actions that are enabled or disabled for users during their streaming sessions. By default, these actions are enabled.
         /// </summary>
         public readonly ImmutableArray<Outputs.StackUserSetting> UserSettings;
+        /// <summary>
+        /// The WebAuthn redirection settings for the stack. With WebAuthn redirection, your users can complete passkey and security-key authentication from a streaming session by using an authenticator attached to their local device.
+        /// </summary>
+        public readonly Outputs.StackWebAuthnRedirection? WebAuthnRedirection;
 
         [OutputConstructor]
         private GetStackResult(
@@ -148,7 +152,9 @@ namespace Pulumi.AwsNative.AppStream
 
             ImmutableArray<Pulumi.AwsNative.Outputs.Tag> tags,
 
-            ImmutableArray<Outputs.StackUserSetting> userSettings)
+            ImmutableArray<Outputs.StackUserSetting> userSettings,
+
+            Outputs.StackWebAuthnRedirection? webAuthnRedirection)
         {
             AccessEndpoints = accessEndpoints;
             AgentAccessConfig = agentAccessConfig;
@@ -164,6 +170,7 @@ namespace Pulumi.AwsNative.AppStream
             StreamingExperienceSettings = streamingExperienceSettings;
             Tags = tags;
             UserSettings = userSettings;
+            WebAuthnRedirection = webAuthnRedirection;
         }
     }
 }

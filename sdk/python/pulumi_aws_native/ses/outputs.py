@@ -27,6 +27,7 @@ __all__ = [
     'ConfigurationSetEventDestinationKinesisFirehoseDestination',
     'ConfigurationSetEventDestinationSnsDestination',
     'ConfigurationSetGuardianOptions',
+    'ConfigurationSetMessageThreading',
     'ConfigurationSetReputationOptions',
     'ConfigurationSetSendingOptions',
     'ConfigurationSetSuppressionOptions',
@@ -55,6 +56,8 @@ __all__ = [
     'MailManagerRelayRelayAuthentication0Properties',
     'MailManagerRelayRelayAuthentication1Properties',
     'MailManagerRuleSetAddHeaderAction',
+    'MailManagerRuleSetAgentCoreHarnessReplyEngine',
+    'MailManagerRuleSetAgentCoreRuntimeReplyEngine',
     'MailManagerRuleSetAnalysis',
     'MailManagerRuleSetArchiveAction',
     'MailManagerRuleSetBounceAction',
@@ -62,12 +65,18 @@ __all__ = [
     'MailManagerRuleSetDeliverToQBusinessAction',
     'MailManagerRuleSetDropAction',
     'MailManagerRuleSetInvokeLambdaAction',
+    'MailManagerRuleSetLambdaReplyEngine',
     'MailManagerRuleSetRelayAction',
     'MailManagerRuleSetReplaceRecipientAction',
+    'MailManagerRuleSetReplyAction',
+    'MailManagerRuleSetReplyEngine0Properties',
+    'MailManagerRuleSetReplyEngine1Properties',
+    'MailManagerRuleSetReplyEngine2Properties',
     'MailManagerRuleSetRule',
     'MailManagerRuleSetRuleAction0Properties',
     'MailManagerRuleSetRuleAction10Properties',
     'MailManagerRuleSetRuleAction11Properties',
+    'MailManagerRuleSetRuleAction12Properties',
     'MailManagerRuleSetRuleAction1Properties',
     'MailManagerRuleSetRuleAction2Properties',
     'MailManagerRuleSetRuleAction3Properties',
@@ -697,6 +706,86 @@ class ConfigurationSetGuardianOptions(dict):
 
 
 @pulumi.output_type
+class ConfigurationSetMessageThreading(dict):
+    """
+    An object that defines the message threading options for emails that you send using the configuration set. When message threading is enabled, replies from your recipients go to the Mail Manager rule set that you specify.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "replyRuleSetArn":
+            suggest = "reply_rule_set_arn"
+        elif key == "replyToDisplayName":
+            suggest = "reply_to_display_name"
+        elif key == "replyToLocalPartPrefix":
+            suggest = "reply_to_local_part_prefix"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ConfigurationSetMessageThreading. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ConfigurationSetMessageThreading.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ConfigurationSetMessageThreading.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 status: 'ConfigurationSetMessageThreadingStatus',
+                 reply_rule_set_arn: Optional[_builtins.str] = None,
+                 reply_to_display_name: Optional[_builtins.str] = None,
+                 reply_to_local_part_prefix: Optional[_builtins.str] = None):
+        """
+        An object that defines the message threading options for emails that you send using the configuration set. When message threading is enabled, replies from your recipients go to the Mail Manager rule set that you specify.
+
+        :param 'ConfigurationSetMessageThreadingStatus' status: Specifies whether message threading is enabled for the configuration set.
+        :param _builtins.str reply_rule_set_arn: The ARN of the Mail Manager rule set that processes the replies. This value is required when Status is ENABLED.
+        :param _builtins.str reply_to_display_name: The display name of the Reply-To address.
+        :param _builtins.str reply_to_local_part_prefix: The prefix of the local part of the Reply-To address. It must start and end with a letter or digit.
+        """
+        pulumi.set(__self__, "status", status)
+        if reply_rule_set_arn is not None:
+            pulumi.set(__self__, "reply_rule_set_arn", reply_rule_set_arn)
+        if reply_to_display_name is not None:
+            pulumi.set(__self__, "reply_to_display_name", reply_to_display_name)
+        if reply_to_local_part_prefix is not None:
+            pulumi.set(__self__, "reply_to_local_part_prefix", reply_to_local_part_prefix)
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> 'ConfigurationSetMessageThreadingStatus':
+        """
+        Specifies whether message threading is enabled for the configuration set.
+        """
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter(name="replyRuleSetArn")
+    def reply_rule_set_arn(self) -> Optional[_builtins.str]:
+        """
+        The ARN of the Mail Manager rule set that processes the replies. This value is required when Status is ENABLED.
+        """
+        return pulumi.get(self, "reply_rule_set_arn")
+
+    @_builtins.property
+    @pulumi.getter(name="replyToDisplayName")
+    def reply_to_display_name(self) -> Optional[_builtins.str]:
+        """
+        The display name of the Reply-To address.
+        """
+        return pulumi.get(self, "reply_to_display_name")
+
+    @_builtins.property
+    @pulumi.getter(name="replyToLocalPartPrefix")
+    def reply_to_local_part_prefix(self) -> Optional[_builtins.str]:
+        """
+        The prefix of the local part of the Reply-To address. It must start and end with a letter or digit.
+        """
+        return pulumi.get(self, "reply_to_local_part_prefix")
+
+
+@pulumi.output_type
 class ConfigurationSetReputationOptions(dict):
     """
     An object that defines whether or not Amazon SES collects reputation metrics for the emails that you send that use the configuration set.
@@ -979,6 +1068,8 @@ class ConfigurationSetTrackingOptions(dict):
             suggest = "custom_redirect_domain"
         elif key == "httpsPolicy":
             suggest = "https_policy"
+        elif key == "messageThreading":
+            suggest = "message_threading"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in ConfigurationSetTrackingOptions. Access the value via the '{suggest}' property getter instead.")
@@ -993,7 +1084,8 @@ class ConfigurationSetTrackingOptions(dict):
 
     def __init__(__self__, *,
                  custom_redirect_domain: Optional[_builtins.str] = None,
-                 https_policy: Optional[_builtins.str] = None):
+                 https_policy: Optional[_builtins.str] = None,
+                 message_threading: Optional['outputs.ConfigurationSetMessageThreading'] = None):
         """
         An object that defines the open and click tracking options for emails that you send using the configuration set.
 
@@ -1004,6 +1096,8 @@ class ConfigurationSetTrackingOptions(dict):
             pulumi.set(__self__, "custom_redirect_domain", custom_redirect_domain)
         if https_policy is not None:
             pulumi.set(__self__, "https_policy", https_policy)
+        if message_threading is not None:
+            pulumi.set(__self__, "message_threading", message_threading)
 
     @_builtins.property
     @pulumi.getter(name="customRedirectDomain")
@@ -1020,6 +1114,11 @@ class ConfigurationSetTrackingOptions(dict):
         The https policy to use for tracking open and click events.
         """
         return pulumi.get(self, "https_policy")
+
+    @_builtins.property
+    @pulumi.getter(name="messageThreading")
+    def message_threading(self) -> Optional['outputs.ConfigurationSetMessageThreading']:
+        return pulumi.get(self, "message_threading")
 
 
 @pulumi.output_type
@@ -1810,6 +1909,84 @@ class MailManagerRuleSetAddHeaderAction(dict):
 
 
 @pulumi.output_type
+class MailManagerRuleSetAgentCoreHarnessReplyEngine(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "agentHarnessArn":
+            suggest = "agent_harness_arn"
+        elif key == "harnessQualifier":
+            suggest = "harness_qualifier"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in MailManagerRuleSetAgentCoreHarnessReplyEngine. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        MailManagerRuleSetAgentCoreHarnessReplyEngine.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        MailManagerRuleSetAgentCoreHarnessReplyEngine.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 agent_harness_arn: _builtins.str,
+                 harness_qualifier: Optional[_builtins.str] = None):
+        pulumi.set(__self__, "agent_harness_arn", agent_harness_arn)
+        if harness_qualifier is not None:
+            pulumi.set(__self__, "harness_qualifier", harness_qualifier)
+
+    @_builtins.property
+    @pulumi.getter(name="agentHarnessArn")
+    def agent_harness_arn(self) -> _builtins.str:
+        return pulumi.get(self, "agent_harness_arn")
+
+    @_builtins.property
+    @pulumi.getter(name="harnessQualifier")
+    def harness_qualifier(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "harness_qualifier")
+
+
+@pulumi.output_type
+class MailManagerRuleSetAgentCoreRuntimeReplyEngine(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "agentRuntimeArn":
+            suggest = "agent_runtime_arn"
+        elif key == "runtimeQualifier":
+            suggest = "runtime_qualifier"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in MailManagerRuleSetAgentCoreRuntimeReplyEngine. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        MailManagerRuleSetAgentCoreRuntimeReplyEngine.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        MailManagerRuleSetAgentCoreRuntimeReplyEngine.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 agent_runtime_arn: _builtins.str,
+                 runtime_qualifier: Optional[_builtins.str] = None):
+        pulumi.set(__self__, "agent_runtime_arn", agent_runtime_arn)
+        if runtime_qualifier is not None:
+            pulumi.set(__self__, "runtime_qualifier", runtime_qualifier)
+
+    @_builtins.property
+    @pulumi.getter(name="agentRuntimeArn")
+    def agent_runtime_arn(self) -> _builtins.str:
+        return pulumi.get(self, "agent_runtime_arn")
+
+    @_builtins.property
+    @pulumi.getter(name="runtimeQualifier")
+    def runtime_qualifier(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "runtime_qualifier")
+
+
+@pulumi.output_type
 class MailManagerRuleSetAnalysis(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -2144,6 +2321,35 @@ class MailManagerRuleSetInvokeLambdaAction(dict):
 
 
 @pulumi.output_type
+class MailManagerRuleSetLambdaReplyEngine(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "functionArn":
+            suggest = "function_arn"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in MailManagerRuleSetLambdaReplyEngine. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        MailManagerRuleSetLambdaReplyEngine.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        MailManagerRuleSetLambdaReplyEngine.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 function_arn: _builtins.str):
+        pulumi.set(__self__, "function_arn", function_arn)
+
+    @_builtins.property
+    @pulumi.getter(name="functionArn")
+    def function_arn(self) -> _builtins.str:
+        return pulumi.get(self, "function_arn")
+
+
+@pulumi.output_type
 class MailManagerRuleSetRelayAction(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -2221,14 +2427,176 @@ class MailManagerRuleSetReplaceRecipientAction(dict):
 
 
 @pulumi.output_type
+class MailManagerRuleSetReplyAction(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "fromEmailAddress":
+            suggest = "from_email_address"
+        elif key == "roleArn":
+            suggest = "role_arn"
+        elif key == "actionFailurePolicy":
+            suggest = "action_failure_policy"
+        elif key == "configurationSetName":
+            suggest = "configuration_set_name"
+        elif key == "retryTimeMinutes":
+            suggest = "retry_time_minutes"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in MailManagerRuleSetReplyAction. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        MailManagerRuleSetReplyAction.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        MailManagerRuleSetReplyAction.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 engine: Union['outputs.MailManagerRuleSetReplyEngine0Properties', 'outputs.MailManagerRuleSetReplyEngine1Properties', 'outputs.MailManagerRuleSetReplyEngine2Properties'],
+                 from_email_address: _builtins.str,
+                 role_arn: _builtins.str,
+                 action_failure_policy: Optional['MailManagerRuleSetActionFailurePolicy'] = None,
+                 configuration_set_name: Optional[_builtins.str] = None,
+                 retry_time_minutes: Optional[_builtins.int] = None):
+        pulumi.set(__self__, "engine", engine)
+        pulumi.set(__self__, "from_email_address", from_email_address)
+        pulumi.set(__self__, "role_arn", role_arn)
+        if action_failure_policy is not None:
+            pulumi.set(__self__, "action_failure_policy", action_failure_policy)
+        if configuration_set_name is not None:
+            pulumi.set(__self__, "configuration_set_name", configuration_set_name)
+        if retry_time_minutes is not None:
+            pulumi.set(__self__, "retry_time_minutes", retry_time_minutes)
+
+    @_builtins.property
+    @pulumi.getter
+    def engine(self) -> Union['outputs.MailManagerRuleSetReplyEngine0Properties', 'outputs.MailManagerRuleSetReplyEngine1Properties', 'outputs.MailManagerRuleSetReplyEngine2Properties']:
+        return pulumi.get(self, "engine")
+
+    @_builtins.property
+    @pulumi.getter(name="fromEmailAddress")
+    def from_email_address(self) -> _builtins.str:
+        return pulumi.get(self, "from_email_address")
+
+    @_builtins.property
+    @pulumi.getter(name="roleArn")
+    def role_arn(self) -> _builtins.str:
+        return pulumi.get(self, "role_arn")
+
+    @_builtins.property
+    @pulumi.getter(name="actionFailurePolicy")
+    def action_failure_policy(self) -> Optional['MailManagerRuleSetActionFailurePolicy']:
+        return pulumi.get(self, "action_failure_policy")
+
+    @_builtins.property
+    @pulumi.getter(name="configurationSetName")
+    def configuration_set_name(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "configuration_set_name")
+
+    @_builtins.property
+    @pulumi.getter(name="retryTimeMinutes")
+    def retry_time_minutes(self) -> Optional[_builtins.int]:
+        return pulumi.get(self, "retry_time_minutes")
+
+
+@pulumi.output_type
+class MailManagerRuleSetReplyEngine0Properties(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "lambda":
+            suggest = "lambda_"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in MailManagerRuleSetReplyEngine0Properties. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        MailManagerRuleSetReplyEngine0Properties.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        MailManagerRuleSetReplyEngine0Properties.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 lambda_: 'outputs.MailManagerRuleSetLambdaReplyEngine'):
+        pulumi.set(__self__, "lambda_", lambda_)
+
+    @_builtins.property
+    @pulumi.getter(name="lambda")
+    def lambda_(self) -> 'outputs.MailManagerRuleSetLambdaReplyEngine':
+        return pulumi.get(self, "lambda_")
+
+
+@pulumi.output_type
+class MailManagerRuleSetReplyEngine1Properties(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "agentCoreRuntime":
+            suggest = "agent_core_runtime"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in MailManagerRuleSetReplyEngine1Properties. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        MailManagerRuleSetReplyEngine1Properties.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        MailManagerRuleSetReplyEngine1Properties.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 agent_core_runtime: 'outputs.MailManagerRuleSetAgentCoreRuntimeReplyEngine'):
+        pulumi.set(__self__, "agent_core_runtime", agent_core_runtime)
+
+    @_builtins.property
+    @pulumi.getter(name="agentCoreRuntime")
+    def agent_core_runtime(self) -> 'outputs.MailManagerRuleSetAgentCoreRuntimeReplyEngine':
+        return pulumi.get(self, "agent_core_runtime")
+
+
+@pulumi.output_type
+class MailManagerRuleSetReplyEngine2Properties(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "agentCoreHarness":
+            suggest = "agent_core_harness"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in MailManagerRuleSetReplyEngine2Properties. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        MailManagerRuleSetReplyEngine2Properties.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        MailManagerRuleSetReplyEngine2Properties.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 agent_core_harness: 'outputs.MailManagerRuleSetAgentCoreHarnessReplyEngine'):
+        pulumi.set(__self__, "agent_core_harness", agent_core_harness)
+
+    @_builtins.property
+    @pulumi.getter(name="agentCoreHarness")
+    def agent_core_harness(self) -> 'outputs.MailManagerRuleSetAgentCoreHarnessReplyEngine':
+        return pulumi.get(self, "agent_core_harness")
+
+
+@pulumi.output_type
 class MailManagerRuleSetRule(dict):
     def __init__(__self__, *,
-                 actions: Sequence[Union['outputs.MailManagerRuleSetRuleAction0Properties', 'outputs.MailManagerRuleSetRuleAction1Properties', 'outputs.MailManagerRuleSetRuleAction2Properties', 'outputs.MailManagerRuleSetRuleAction3Properties', 'outputs.MailManagerRuleSetRuleAction4Properties', 'outputs.MailManagerRuleSetRuleAction5Properties', 'outputs.MailManagerRuleSetRuleAction6Properties', 'outputs.MailManagerRuleSetRuleAction7Properties', 'outputs.MailManagerRuleSetRuleAction8Properties', 'outputs.MailManagerRuleSetRuleAction9Properties', 'outputs.MailManagerRuleSetRuleAction10Properties', 'outputs.MailManagerRuleSetRuleAction11Properties']],
+                 actions: Sequence[Union['outputs.MailManagerRuleSetRuleAction0Properties', 'outputs.MailManagerRuleSetRuleAction1Properties', 'outputs.MailManagerRuleSetRuleAction2Properties', 'outputs.MailManagerRuleSetRuleAction3Properties', 'outputs.MailManagerRuleSetRuleAction4Properties', 'outputs.MailManagerRuleSetRuleAction5Properties', 'outputs.MailManagerRuleSetRuleAction6Properties', 'outputs.MailManagerRuleSetRuleAction7Properties', 'outputs.MailManagerRuleSetRuleAction8Properties', 'outputs.MailManagerRuleSetRuleAction9Properties', 'outputs.MailManagerRuleSetRuleAction10Properties', 'outputs.MailManagerRuleSetRuleAction11Properties', 'outputs.MailManagerRuleSetRuleAction12Properties']],
                  conditions: Optional[Sequence[Union['outputs.MailManagerRuleSetRuleCondition0Properties', 'outputs.MailManagerRuleSetRuleCondition1Properties', 'outputs.MailManagerRuleSetRuleCondition2Properties', 'outputs.MailManagerRuleSetRuleCondition3Properties', 'outputs.MailManagerRuleSetRuleCondition4Properties', 'outputs.MailManagerRuleSetRuleCondition5Properties']]] = None,
                  name: Optional[_builtins.str] = None,
                  unless: Optional[Sequence[Union['outputs.MailManagerRuleSetRuleCondition0Properties', 'outputs.MailManagerRuleSetRuleCondition1Properties', 'outputs.MailManagerRuleSetRuleCondition2Properties', 'outputs.MailManagerRuleSetRuleCondition3Properties', 'outputs.MailManagerRuleSetRuleCondition4Properties', 'outputs.MailManagerRuleSetRuleCondition5Properties']]] = None):
         """
-        :param Sequence[Union['MailManagerRuleSetRuleAction0Properties', 'MailManagerRuleSetRuleAction1Properties', 'MailManagerRuleSetRuleAction2Properties', 'MailManagerRuleSetRuleAction3Properties', 'MailManagerRuleSetRuleAction4Properties', 'MailManagerRuleSetRuleAction5Properties', 'MailManagerRuleSetRuleAction6Properties', 'MailManagerRuleSetRuleAction7Properties', 'MailManagerRuleSetRuleAction8Properties', 'MailManagerRuleSetRuleAction9Properties', 'MailManagerRuleSetRuleAction10Properties', 'MailManagerRuleSetRuleAction11Properties']] actions: The list of actions to execute when the conditions match the incoming email, and none of the "unless conditions" match.
+        :param Sequence[Union['MailManagerRuleSetRuleAction0Properties', 'MailManagerRuleSetRuleAction1Properties', 'MailManagerRuleSetRuleAction2Properties', 'MailManagerRuleSetRuleAction3Properties', 'MailManagerRuleSetRuleAction4Properties', 'MailManagerRuleSetRuleAction5Properties', 'MailManagerRuleSetRuleAction6Properties', 'MailManagerRuleSetRuleAction7Properties', 'MailManagerRuleSetRuleAction8Properties', 'MailManagerRuleSetRuleAction9Properties', 'MailManagerRuleSetRuleAction10Properties', 'MailManagerRuleSetRuleAction11Properties', 'MailManagerRuleSetRuleAction12Properties']] actions: The list of actions to execute when the conditions match the incoming email, and none of the "unless conditions" match.
         :param Sequence[Union['MailManagerRuleSetRuleCondition0Properties', 'MailManagerRuleSetRuleCondition1Properties', 'MailManagerRuleSetRuleCondition2Properties', 'MailManagerRuleSetRuleCondition3Properties', 'MailManagerRuleSetRuleCondition4Properties', 'MailManagerRuleSetRuleCondition5Properties']] conditions: The conditions of this rule. All conditions must match the email for the actions to be executed. An empty list of conditions means that all emails match, but are still subject to any "unless conditions"
         :param _builtins.str name: The user-friendly name of the rule.
         :param Sequence[Union['MailManagerRuleSetRuleCondition0Properties', 'MailManagerRuleSetRuleCondition1Properties', 'MailManagerRuleSetRuleCondition2Properties', 'MailManagerRuleSetRuleCondition3Properties', 'MailManagerRuleSetRuleCondition4Properties', 'MailManagerRuleSetRuleCondition5Properties']] unless: The "unless conditions" of this rule. None of the conditions can match the email for the actions to be executed. If any of these conditions do match the email, then the actions are not executed.
@@ -2243,7 +2611,7 @@ class MailManagerRuleSetRule(dict):
 
     @_builtins.property
     @pulumi.getter
-    def actions(self) -> Sequence[Union['outputs.MailManagerRuleSetRuleAction0Properties', 'outputs.MailManagerRuleSetRuleAction1Properties', 'outputs.MailManagerRuleSetRuleAction2Properties', 'outputs.MailManagerRuleSetRuleAction3Properties', 'outputs.MailManagerRuleSetRuleAction4Properties', 'outputs.MailManagerRuleSetRuleAction5Properties', 'outputs.MailManagerRuleSetRuleAction6Properties', 'outputs.MailManagerRuleSetRuleAction7Properties', 'outputs.MailManagerRuleSetRuleAction8Properties', 'outputs.MailManagerRuleSetRuleAction9Properties', 'outputs.MailManagerRuleSetRuleAction10Properties', 'outputs.MailManagerRuleSetRuleAction11Properties']]:
+    def actions(self) -> Sequence[Union['outputs.MailManagerRuleSetRuleAction0Properties', 'outputs.MailManagerRuleSetRuleAction1Properties', 'outputs.MailManagerRuleSetRuleAction2Properties', 'outputs.MailManagerRuleSetRuleAction3Properties', 'outputs.MailManagerRuleSetRuleAction4Properties', 'outputs.MailManagerRuleSetRuleAction5Properties', 'outputs.MailManagerRuleSetRuleAction6Properties', 'outputs.MailManagerRuleSetRuleAction7Properties', 'outputs.MailManagerRuleSetRuleAction8Properties', 'outputs.MailManagerRuleSetRuleAction9Properties', 'outputs.MailManagerRuleSetRuleAction10Properties', 'outputs.MailManagerRuleSetRuleAction11Properties', 'outputs.MailManagerRuleSetRuleAction12Properties']]:
         """
         The list of actions to execute when the conditions match the incoming email, and none of the "unless conditions" match.
         """
@@ -2325,6 +2693,18 @@ class MailManagerRuleSetRuleAction11Properties(dict):
     @pulumi.getter(name="invokeLambda")
     def invoke_lambda(self) -> 'outputs.MailManagerRuleSetInvokeLambdaAction':
         return pulumi.get(self, "invoke_lambda")
+
+
+@pulumi.output_type
+class MailManagerRuleSetRuleAction12Properties(dict):
+    def __init__(__self__, *,
+                 reply: 'outputs.MailManagerRuleSetReplyAction'):
+        pulumi.set(__self__, "reply", reply)
+
+    @_builtins.property
+    @pulumi.getter
+    def reply(self) -> 'outputs.MailManagerRuleSetReplyAction':
+        return pulumi.get(self, "reply")
 
 
 @pulumi.output_type

@@ -17,24 +17,26 @@ import (
 type ProductApiPage struct {
 	pulumi.CustomResourceState
 
-	ApiId          ProductApiPageApiIdOutput             `pulumi:"apiId"`
+	// The API the page documents.
+	ApiId ProductApiPageApiIdOutput `pulumi:"apiId"`
+	// The content shown on the page.
 	DisplayContent ProductApiPageDisplayContentPtrOutput `pulumi:"displayContent"`
-	// Identifier of the Managed API this page documents.
+	// The identifier of the Managed API.
 	ManagedApiId pulumi.StringPtrOutput `pulumi:"managedApiId"`
-	// The ARN of the product API page.
+	// The ARN of the API page.
 	ProductApiPageArn pulumi.StringOutput `pulumi:"productApiPageArn"`
-	// The product API page identifier.
+	// The identifier of the API page.
 	ProductApiPageId pulumi.StringOutput `pulumi:"productApiPageId"`
-	// The identifier of the parent Product.
+	// The identifier of the product.
 	ProductId pulumi.StringOutput `pulumi:"productId"`
-	// Provisioning status of the API documentation.
+	// The status of the page content: IN_PROGRESS while it is generated, then AVAILABLE or FAILED.
 	Status          ProductApiPageStatusOutput          `pulumi:"status"`
 	StatusException ProductApiPageStatusExceptionOutput `pulumi:"statusException"`
 	// The tags associated with the product API page.
 	Tags aws.TagArrayOutput `pulumi:"tags"`
-	// Whether the interactive TryIt UI is enabled for this API.
+	// Whether Try-It is enabled on the page.
 	TryItState ProductApiPageTryItStatePtrOutput `pulumi:"tryItState"`
-	// The timestamp when the product API page was last modified.
+	// When the resource was last updated.
 	UpdatedAt pulumi.StringOutput `pulumi:"updatedAt"`
 }
 
@@ -92,27 +94,29 @@ func ProductApiPageExists(ctx *pulumi.Context,
 }
 
 type productApiPageArgs struct {
+	// The content shown on the page.
 	DisplayContent *ProductApiPageDisplayContent `pulumi:"displayContent"`
-	// Identifier of the Managed API this page documents.
+	// The identifier of the Managed API.
 	ManagedApiId *string `pulumi:"managedApiId"`
-	// The identifier of the parent Product.
+	// The identifier of the product.
 	ProductId string `pulumi:"productId"`
 	// The tags associated with the product API page.
 	Tags []aws.Tag `pulumi:"tags"`
-	// Whether the interactive TryIt UI is enabled for this API.
+	// Whether Try-It is enabled on the page.
 	TryItState *ProductApiPageTryItState `pulumi:"tryItState"`
 }
 
 // The set of arguments for constructing a ProductApiPage resource.
 type ProductApiPageArgs struct {
+	// The content shown on the page.
 	DisplayContent ProductApiPageDisplayContentPtrInput
-	// Identifier of the Managed API this page documents.
+	// The identifier of the Managed API.
 	ManagedApiId pulumi.StringPtrInput
-	// The identifier of the parent Product.
+	// The identifier of the product.
 	ProductId pulumi.StringInput
 	// The tags associated with the product API page.
 	Tags aws.TagArrayInput
-	// Whether the interactive TryIt UI is enabled for this API.
+	// Whether Try-It is enabled on the page.
 	TryItState ProductApiPageTryItStatePtrInput
 }
 
@@ -153,35 +157,37 @@ func (o ProductApiPageOutput) ToProductApiPageOutputWithContext(ctx context.Cont
 	return o
 }
 
+// The API the page documents.
 func (o ProductApiPageOutput) ApiId() ProductApiPageApiIdOutput {
 	return o.ApplyT(func(v *ProductApiPage) ProductApiPageApiIdOutput { return v.ApiId }).(ProductApiPageApiIdOutput)
 }
 
+// The content shown on the page.
 func (o ProductApiPageOutput) DisplayContent() ProductApiPageDisplayContentPtrOutput {
 	return o.ApplyT(func(v *ProductApiPage) ProductApiPageDisplayContentPtrOutput { return v.DisplayContent }).(ProductApiPageDisplayContentPtrOutput)
 }
 
-// Identifier of the Managed API this page documents.
+// The identifier of the Managed API.
 func (o ProductApiPageOutput) ManagedApiId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ProductApiPage) pulumi.StringPtrOutput { return v.ManagedApiId }).(pulumi.StringPtrOutput)
 }
 
-// The ARN of the product API page.
+// The ARN of the API page.
 func (o ProductApiPageOutput) ProductApiPageArn() pulumi.StringOutput {
 	return o.ApplyT(func(v *ProductApiPage) pulumi.StringOutput { return v.ProductApiPageArn }).(pulumi.StringOutput)
 }
 
-// The product API page identifier.
+// The identifier of the API page.
 func (o ProductApiPageOutput) ProductApiPageId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ProductApiPage) pulumi.StringOutput { return v.ProductApiPageId }).(pulumi.StringOutput)
 }
 
-// The identifier of the parent Product.
+// The identifier of the product.
 func (o ProductApiPageOutput) ProductId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ProductApiPage) pulumi.StringOutput { return v.ProductId }).(pulumi.StringOutput)
 }
 
-// Provisioning status of the API documentation.
+// The status of the page content: IN_PROGRESS while it is generated, then AVAILABLE or FAILED.
 func (o ProductApiPageOutput) Status() ProductApiPageStatusOutput {
 	return o.ApplyT(func(v *ProductApiPage) ProductApiPageStatusOutput { return v.Status }).(ProductApiPageStatusOutput)
 }
@@ -195,12 +201,12 @@ func (o ProductApiPageOutput) Tags() aws.TagArrayOutput {
 	return o.ApplyT(func(v *ProductApiPage) aws.TagArrayOutput { return v.Tags }).(aws.TagArrayOutput)
 }
 
-// Whether the interactive TryIt UI is enabled for this API.
+// Whether Try-It is enabled on the page.
 func (o ProductApiPageOutput) TryItState() ProductApiPageTryItStatePtrOutput {
 	return o.ApplyT(func(v *ProductApiPage) ProductApiPageTryItStatePtrOutput { return v.TryItState }).(ProductApiPageTryItStatePtrOutput)
 }
 
-// The timestamp when the product API page was last modified.
+// When the resource was last updated.
 func (o ProductApiPageOutput) UpdatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *ProductApiPage) pulumi.StringOutput { return v.UpdatedAt }).(pulumi.StringOutput)
 }

@@ -22,7 +22,7 @@ namespace Pulumi.AwsNative.HealthLake.Inputs
         public Input<Pulumi.AwsNative.HealthLake.FhirDatastoreKmsEncryptionConfigCmkType> CmkType { get; set; } = null!;
 
         /// <summary>
-        /// The KMS encryption key id/alias used to encrypt the Data Store contents at rest.
+        /// The ARN of the KMS key used to encrypt the Data Store contents at rest. A key ID or alias is also accepted, but the Data Store always returns the key ARN, so specify the ARN to avoid drift.
         /// </summary>
         [Input("kmsKeyId")]
         public Input<string>? KmsKeyId { get; set; }

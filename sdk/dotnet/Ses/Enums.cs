@@ -7,6 +7,37 @@ using Pulumi;
 
 namespace Pulumi.AwsNative.Ses
 {
+    /// <summary>
+    /// Specifies whether message threading is enabled for the configuration set.
+    /// </summary>
+    [EnumType]
+    public readonly struct ConfigurationSetMessageThreadingStatus : IEquatable<ConfigurationSetMessageThreadingStatus>
+    {
+        private readonly string _value;
+
+        private ConfigurationSetMessageThreadingStatus(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static ConfigurationSetMessageThreadingStatus Enabled { get; } = new ConfigurationSetMessageThreadingStatus("ENABLED");
+        public static ConfigurationSetMessageThreadingStatus Disabled { get; } = new ConfigurationSetMessageThreadingStatus("DISABLED");
+
+        public static bool operator ==(ConfigurationSetMessageThreadingStatus left, ConfigurationSetMessageThreadingStatus right) => left.Equals(right);
+        public static bool operator !=(ConfigurationSetMessageThreadingStatus left, ConfigurationSetMessageThreadingStatus right) => !left.Equals(right);
+
+        public static explicit operator string(ConfigurationSetMessageThreadingStatus value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is ConfigurationSetMessageThreadingStatus other && Equals(other);
+        public bool Equals(ConfigurationSetMessageThreadingStatus other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
     [EnumType]
     public readonly struct MailManagerArchiveArchiveState : IEquatable<MailManagerArchiveArchiveState>
     {

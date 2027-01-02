@@ -11,7 +11,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Resource Type definition for AWS::APIPortal::ProductDisplayOrder. Singleton sub-property of an AWS::APIPortal::Product capturing its display layout (overview page, top-level ProductPage ordering, and sectioned ProductApiPage arrangement).
+// Resource Type definition for AWS::APIPortal::ProductDisplayOrder
 func LookupProductDisplayOrder(ctx *pulumi.Context, args *LookupProductDisplayOrderArgs, opts ...pulumi.InvokeOption) (*LookupProductDisplayOrderResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv LookupProductDisplayOrderResult
@@ -23,16 +23,14 @@ func LookupProductDisplayOrder(ctx *pulumi.Context, args *LookupProductDisplayOr
 }
 
 type LookupProductDisplayOrderArgs struct {
-	// The identifier of the parent Product. Singleton key for this CFN type.
+	// The identifier of the product.
 	ProductId string `pulumi:"productId"`
 }
 
 type LookupProductDisplayOrderResult struct {
-	// Sectioned arrangement of ProductApiPage ARNs.
 	Contents []ProductDisplayOrderSection `pulumi:"contents"`
-	// ARN of the ProductPage rendered as the overview/landing page.
-	OverviewPageArn *string `pulumi:"overviewPageArn"`
-	// Top-level ProductPage ARNs in display order.
+	// The ARN of the product page shown as the product overview.
+	OverviewPageArn *string  `pulumi:"overviewPageArn"`
 	ProductPageArns []string `pulumi:"productPageArns"`
 }
 
@@ -42,7 +40,7 @@ func LookupProductDisplayOrderOutput(ctx *pulumi.Context, args LookupProductDisp
 }
 
 type LookupProductDisplayOrderOutputArgs struct {
-	// The identifier of the parent Product. Singleton key for this CFN type.
+	// The identifier of the product.
 	ProductId pulumi.StringInput `pulumi:"productId"`
 }
 
@@ -64,17 +62,15 @@ func (o LookupProductDisplayOrderResultOutput) ToLookupProductDisplayOrderResult
 	return o
 }
 
-// Sectioned arrangement of ProductApiPage ARNs.
 func (o LookupProductDisplayOrderResultOutput) Contents() ProductDisplayOrderSectionArrayOutput {
 	return o.ApplyT(func(v LookupProductDisplayOrderResult) []ProductDisplayOrderSection { return v.Contents }).(ProductDisplayOrderSectionArrayOutput)
 }
 
-// ARN of the ProductPage rendered as the overview/landing page.
+// The ARN of the product page shown as the product overview.
 func (o LookupProductDisplayOrderResultOutput) OverviewPageArn() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupProductDisplayOrderResult) *string { return v.OverviewPageArn }).(pulumi.StringPtrOutput)
 }
 
-// Top-level ProductPage ARNs in display order.
 func (o LookupProductDisplayOrderResultOutput) ProductPageArns() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupProductDisplayOrderResult) []string { return v.ProductPageArns }).(pulumi.StringArrayOutput)
 }

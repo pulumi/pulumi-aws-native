@@ -57,6 +57,8 @@ type LookupStackResult struct {
 	Tags []aws.Tag `pulumi:"tags"`
 	// The actions that are enabled or disabled for users during their streaming sessions. By default, these actions are enabled.
 	UserSettings []StackUserSetting `pulumi:"userSettings"`
+	// The WebAuthn redirection settings for the stack. With WebAuthn redirection, your users can complete passkey and security-key authentication from a streaming session by using an authenticator attached to their local device.
+	WebAuthnRedirection *StackWebAuthnRedirection `pulumi:"webAuthnRedirection"`
 }
 
 func LookupStackOutput(ctx *pulumi.Context, args LookupStackOutputArgs, opts ...pulumi.InvokeOption) LookupStackResultOutput {
@@ -155,6 +157,11 @@ func (o LookupStackResultOutput) Tags() aws.TagArrayOutput {
 // The actions that are enabled or disabled for users during their streaming sessions. By default, these actions are enabled.
 func (o LookupStackResultOutput) UserSettings() StackUserSettingArrayOutput {
 	return o.ApplyT(func(v LookupStackResult) []StackUserSetting { return v.UserSettings }).(StackUserSettingArrayOutput)
+}
+
+// The WebAuthn redirection settings for the stack. With WebAuthn redirection, your users can complete passkey and security-key authentication from a streaming session by using an authenticator attached to their local device.
+func (o LookupStackResultOutput) WebAuthnRedirection() StackWebAuthnRedirectionPtrOutput {
+	return o.ApplyT(func(v LookupStackResult) *StackWebAuthnRedirection { return v.WebAuthnRedirection }).(StackWebAuthnRedirectionPtrOutput)
 }
 
 func init() {

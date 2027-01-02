@@ -7,6 +7,7 @@ import (
 	"context"
 	"reflect"
 
+	"errors"
 	"github.com/pulumi/pulumi-aws-native/sdk/go/aws/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
@@ -38,7 +39,7 @@ type Environment struct {
 	// The queue ARN for the environment's [Celery Executor](https://docs.aws.amazon.com/https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/executor/celery.html) . Amazon MWAA uses a Celery Executor to distribute tasks across multiple workers. When you create an environment in a shared VPC, you must provide access to the Celery Executor queue from your VPC.
 	CeleryExecutorQueue pulumi.StringOutput `pulumi:"celeryExecutorQueue"`
 	// The relative path to the DAGs folder on your Amazon S3 bucket. For example, `dags` . To learn more, see [Adding or updating DAGs](https://docs.aws.amazon.com/mwaa/latest/userguide/configuring-dag-folder.html) .
-	DagS3Path pulumi.StringPtrOutput `pulumi:"dagS3Path"`
+	DagS3Path pulumi.StringOutput `pulumi:"dagS3Path"`
 	// The VPC endpoint for the environment's Amazon RDS database.
 	DatabaseVpcEndpointService pulumi.StringOutput `pulumi:"databaseVpcEndpointService"`
 	// Defines whether the VPC endpoints configured for the environment are created, and managed, by the customer or by Amazon MWAA. If set to `SERVICE` , Amazon MWAA will create and manage the required VPC endpoints in your VPC. If set to `CUSTOMER` , you must create, and manage, the VPC endpoints in your VPC.
@@ -46,7 +47,8 @@ type Environment struct {
 	// The environment class type. Valid values: `mw1.micro` , `mw1.small` , `mw1.medium` , `mw1.large` , `mw1.1large` , and `mw1.2large` . To learn more, see [Amazon MWAA environment class](https://docs.aws.amazon.com/mwaa/latest/userguide/environment-class.html) .
 	EnvironmentClass pulumi.StringPtrOutput `pulumi:"environmentClass"`
 	// The Amazon Resource Name (ARN) of the execution role in IAM that allows MWAA to access AWS resources in your environment. For example, `arn:aws:iam::123456789:role/my-execution-role` . To learn more, see [Amazon MWAA Execution role](https://docs.aws.amazon.com/mwaa/latest/userguide/mwaa-create-role.html) .
-	ExecutionRoleArn pulumi.StringPtrOutput `pulumi:"executionRoleArn"`
+	ExecutionRoleArn            pulumi.StringOutput                             `pulumi:"executionRoleArn"`
+	IdentityCenterConfiguration EnvironmentIdentityCenterConfigurationPtrOutput `pulumi:"identityCenterConfiguration"`
 	// The AWS Key Management Service (KMS) key to encrypt and decrypt the data in your environment. You can use an AWS KMS key managed by MWAA, or a customer-managed KMS key (advanced).
 	KmsKey pulumi.StringPtrOutput `pulumi:"kmsKey"`
 	// The Apache Airflow logs being sent to CloudWatch Logs: `DagProcessingLogs` , `SchedulerLogs` , `TaskLogs` , `WebserverLogs` , `WorkerLogs` .
@@ -66,7 +68,7 @@ type Environment struct {
 	// The name of your Amazon MWAA environment.
 	Name pulumi.StringOutput `pulumi:"name"`
 	// The VPC networking components used to secure and enable network traffic between the AWS resources for your environment. To learn more, see [About networking on Amazon MWAA](https://docs.aws.amazon.com/mwaa/latest/userguide/networking-about.html) .
-	NetworkConfiguration EnvironmentNetworkConfigurationPtrOutput `pulumi:"networkConfiguration"`
+	NetworkConfiguration EnvironmentNetworkConfigurationOutput `pulumi:"networkConfiguration"`
 	// The version of the plugins.zip file on your Amazon S3 bucket. To learn more, see [Installing custom plugins](https://docs.aws.amazon.com/mwaa/latest/userguide/configuring-dag-import-plugins.html) .
 	PluginsS3ObjectVersion pulumi.StringPtrOutput `pulumi:"pluginsS3ObjectVersion"`
 	// The relative path to the `plugins.zip` file on your Amazon S3 bucket. For example, `plugins.zip` . To learn more, see [Installing custom plugins](https://docs.aws.amazon.com/mwaa/latest/userguide/configuring-dag-import-plugins.html) .
@@ -81,7 +83,7 @@ type Environment struct {
 	// - *v1* - Accepts 1.
 	Schedulers pulumi.IntPtrOutput `pulumi:"schedulers"`
 	// The Amazon Resource Name (ARN) of the Amazon S3 bucket where your DAG code and supporting files are stored. For example, `arn:aws:s3:::my-airflow-bucket-unique-name` . To learn more, see [Create an Amazon S3 bucket for Amazon MWAA](https://docs.aws.amazon.com/mwaa/latest/userguide/mwaa-s3-bucket.html) .
-	SourceBucketArn pulumi.StringPtrOutput `pulumi:"sourceBucketArn"`
+	SourceBucketArn pulumi.StringOutput `pulumi:"sourceBucketArn"`
 	// The version of the startup shell script in your Amazon S3 bucket. You must specify the [version ID](https://docs.aws.amazon.com/AmazonS3/latest/userguide/versioning-workflows.html) that Amazon S3 assigns to the file every time you update the script.
 	//
 	// Version IDs are Unicode, UTF-8 encoded, URL-ready, opaque strings that are no more than 1,024 bytes long. The following is an example:
@@ -98,6 +100,8 @@ type Environment struct {
 	//
 	// Search the [CloudFormation User Guide](https://docs.aws.amazon.com/cloudformation/) for `AWS::MWAA::Environment` for more information about the expected schema for this property.
 	Tags pulumi.AnyOutput `pulumi:"tags"`
+	// A map of team names to their configuration, for multi-team environments (1 to 20 teams). Team names must be 3 to 50 characters, alphanumeric with hyphens and underscores.
+	Teams EnvironmentTeamConfigMapOutput `pulumi:"teams"`
 	// The Apache Airflow *Web server* access mode. To learn more, see [Apache Airflow access modes](https://docs.aws.amazon.com/mwaa/latest/userguide/configuring-networking.html) . Valid values: `PRIVATE_ONLY` or `PUBLIC_ONLY` .
 	WebserverAccessMode EnvironmentWebserverAccessModePtrOutput `pulumi:"webserverAccessMode"`
 	// The URL of your Apache Airflow UI.
@@ -115,9 +119,21 @@ type Environment struct {
 func NewEnvironment(ctx *pulumi.Context,
 	name string, args *EnvironmentArgs, opts ...pulumi.ResourceOption) (*Environment, error) {
 	if args == nil {
-		args = &EnvironmentArgs{}
+		return nil, errors.New("missing one or more required arguments")
 	}
 
+	if args.DagS3Path == nil {
+		return nil, errors.New("invalid value for required argument 'DagS3Path'")
+	}
+	if args.ExecutionRoleArn == nil {
+		return nil, errors.New("invalid value for required argument 'ExecutionRoleArn'")
+	}
+	if args.NetworkConfiguration == nil {
+		return nil, errors.New("invalid value for required argument 'NetworkConfiguration'")
+	}
+	if args.SourceBucketArn == nil {
+		return nil, errors.New("invalid value for required argument 'SourceBucketArn'")
+	}
 	replaceOnChanges := pulumi.ReplaceOnChanges([]string{
 		"endpointManagement",
 		"kmsKey",
@@ -183,13 +199,14 @@ type environmentArgs struct {
 	// *Allowed Values* : `2.7.2` | `2.8.1` | `2.9.2` | `2.10.1` | `2.10.3` | `3.0.6` (latest)
 	AirflowVersion *string `pulumi:"airflowVersion"`
 	// The relative path to the DAGs folder on your Amazon S3 bucket. For example, `dags` . To learn more, see [Adding or updating DAGs](https://docs.aws.amazon.com/mwaa/latest/userguide/configuring-dag-folder.html) .
-	DagS3Path *string `pulumi:"dagS3Path"`
+	DagS3Path string `pulumi:"dagS3Path"`
 	// Defines whether the VPC endpoints configured for the environment are created, and managed, by the customer or by Amazon MWAA. If set to `SERVICE` , Amazon MWAA will create and manage the required VPC endpoints in your VPC. If set to `CUSTOMER` , you must create, and manage, the VPC endpoints in your VPC.
 	EndpointManagement *EnvironmentEndpointManagement `pulumi:"endpointManagement"`
 	// The environment class type. Valid values: `mw1.micro` , `mw1.small` , `mw1.medium` , `mw1.large` , `mw1.1large` , and `mw1.2large` . To learn more, see [Amazon MWAA environment class](https://docs.aws.amazon.com/mwaa/latest/userguide/environment-class.html) .
 	EnvironmentClass *string `pulumi:"environmentClass"`
 	// The Amazon Resource Name (ARN) of the execution role in IAM that allows MWAA to access AWS resources in your environment. For example, `arn:aws:iam::123456789:role/my-execution-role` . To learn more, see [Amazon MWAA Execution role](https://docs.aws.amazon.com/mwaa/latest/userguide/mwaa-create-role.html) .
-	ExecutionRoleArn *string `pulumi:"executionRoleArn"`
+	ExecutionRoleArn            string                                  `pulumi:"executionRoleArn"`
+	IdentityCenterConfiguration *EnvironmentIdentityCenterConfiguration `pulumi:"identityCenterConfiguration"`
 	// The AWS Key Management Service (KMS) key to encrypt and decrypt the data in your environment. You can use an AWS KMS key managed by MWAA, or a customer-managed KMS key (advanced).
 	KmsKey *string `pulumi:"kmsKey"`
 	// The Apache Airflow logs being sent to CloudWatch Logs: `DagProcessingLogs` , `SchedulerLogs` , `TaskLogs` , `WebserverLogs` , `WorkerLogs` .
@@ -209,7 +226,7 @@ type environmentArgs struct {
 	// The name of your Amazon MWAA environment.
 	Name *string `pulumi:"name"`
 	// The VPC networking components used to secure and enable network traffic between the AWS resources for your environment. To learn more, see [About networking on Amazon MWAA](https://docs.aws.amazon.com/mwaa/latest/userguide/networking-about.html) .
-	NetworkConfiguration *EnvironmentNetworkConfiguration `pulumi:"networkConfiguration"`
+	NetworkConfiguration EnvironmentNetworkConfiguration `pulumi:"networkConfiguration"`
 	// The version of the plugins.zip file on your Amazon S3 bucket. To learn more, see [Installing custom plugins](https://docs.aws.amazon.com/mwaa/latest/userguide/configuring-dag-import-plugins.html) .
 	PluginsS3ObjectVersion *string `pulumi:"pluginsS3ObjectVersion"`
 	// The relative path to the `plugins.zip` file on your Amazon S3 bucket. For example, `plugins.zip` . To learn more, see [Installing custom plugins](https://docs.aws.amazon.com/mwaa/latest/userguide/configuring-dag-import-plugins.html) .
@@ -224,7 +241,7 @@ type environmentArgs struct {
 	// - *v1* - Accepts 1.
 	Schedulers *int `pulumi:"schedulers"`
 	// The Amazon Resource Name (ARN) of the Amazon S3 bucket where your DAG code and supporting files are stored. For example, `arn:aws:s3:::my-airflow-bucket-unique-name` . To learn more, see [Create an Amazon S3 bucket for Amazon MWAA](https://docs.aws.amazon.com/mwaa/latest/userguide/mwaa-s3-bucket.html) .
-	SourceBucketArn *string `pulumi:"sourceBucketArn"`
+	SourceBucketArn string `pulumi:"sourceBucketArn"`
 	// The version of the startup shell script in your Amazon S3 bucket. You must specify the [version ID](https://docs.aws.amazon.com/AmazonS3/latest/userguide/versioning-workflows.html) that Amazon S3 assigns to the file every time you update the script.
 	//
 	// Version IDs are Unicode, UTF-8 encoded, URL-ready, opaque strings that are no more than 1,024 bytes long. The following is an example:
@@ -241,6 +258,8 @@ type environmentArgs struct {
 	//
 	// Search the [CloudFormation User Guide](https://docs.aws.amazon.com/cloudformation/) for `AWS::MWAA::Environment` for more information about the expected schema for this property.
 	Tags interface{} `pulumi:"tags"`
+	// A map of team names to their configuration, for multi-team environments (1 to 20 teams). Team names must be 3 to 50 characters, alphanumeric with hyphens and underscores.
+	Teams map[string]EnvironmentTeamConfig `pulumi:"teams"`
 	// The Apache Airflow *Web server* access mode. To learn more, see [Apache Airflow access modes](https://docs.aws.amazon.com/mwaa/latest/userguide/configuring-networking.html) . Valid values: `PRIVATE_ONLY` or `PUBLIC_ONLY` .
 	WebserverAccessMode *EnvironmentWebserverAccessMode `pulumi:"webserverAccessMode"`
 	// The day and time of the week to start weekly maintenance updates of your environment in the following format: `DAY:HH:MM` . For example: `TUE:03:30` . You can specify a start time in 30 minute increments only. Supported input includes the following:
@@ -271,13 +290,14 @@ type EnvironmentArgs struct {
 	// *Allowed Values* : `2.7.2` | `2.8.1` | `2.9.2` | `2.10.1` | `2.10.3` | `3.0.6` (latest)
 	AirflowVersion pulumi.StringPtrInput
 	// The relative path to the DAGs folder on your Amazon S3 bucket. For example, `dags` . To learn more, see [Adding or updating DAGs](https://docs.aws.amazon.com/mwaa/latest/userguide/configuring-dag-folder.html) .
-	DagS3Path pulumi.StringPtrInput
+	DagS3Path pulumi.StringInput
 	// Defines whether the VPC endpoints configured for the environment are created, and managed, by the customer or by Amazon MWAA. If set to `SERVICE` , Amazon MWAA will create and manage the required VPC endpoints in your VPC. If set to `CUSTOMER` , you must create, and manage, the VPC endpoints in your VPC.
 	EndpointManagement EnvironmentEndpointManagementPtrInput
 	// The environment class type. Valid values: `mw1.micro` , `mw1.small` , `mw1.medium` , `mw1.large` , `mw1.1large` , and `mw1.2large` . To learn more, see [Amazon MWAA environment class](https://docs.aws.amazon.com/mwaa/latest/userguide/environment-class.html) .
 	EnvironmentClass pulumi.StringPtrInput
 	// The Amazon Resource Name (ARN) of the execution role in IAM that allows MWAA to access AWS resources in your environment. For example, `arn:aws:iam::123456789:role/my-execution-role` . To learn more, see [Amazon MWAA Execution role](https://docs.aws.amazon.com/mwaa/latest/userguide/mwaa-create-role.html) .
-	ExecutionRoleArn pulumi.StringPtrInput
+	ExecutionRoleArn            pulumi.StringInput
+	IdentityCenterConfiguration EnvironmentIdentityCenterConfigurationPtrInput
 	// The AWS Key Management Service (KMS) key to encrypt and decrypt the data in your environment. You can use an AWS KMS key managed by MWAA, or a customer-managed KMS key (advanced).
 	KmsKey pulumi.StringPtrInput
 	// The Apache Airflow logs being sent to CloudWatch Logs: `DagProcessingLogs` , `SchedulerLogs` , `TaskLogs` , `WebserverLogs` , `WorkerLogs` .
@@ -297,7 +317,7 @@ type EnvironmentArgs struct {
 	// The name of your Amazon MWAA environment.
 	Name pulumi.StringPtrInput
 	// The VPC networking components used to secure and enable network traffic between the AWS resources for your environment. To learn more, see [About networking on Amazon MWAA](https://docs.aws.amazon.com/mwaa/latest/userguide/networking-about.html) .
-	NetworkConfiguration EnvironmentNetworkConfigurationPtrInput
+	NetworkConfiguration EnvironmentNetworkConfigurationInput
 	// The version of the plugins.zip file on your Amazon S3 bucket. To learn more, see [Installing custom plugins](https://docs.aws.amazon.com/mwaa/latest/userguide/configuring-dag-import-plugins.html) .
 	PluginsS3ObjectVersion pulumi.StringPtrInput
 	// The relative path to the `plugins.zip` file on your Amazon S3 bucket. For example, `plugins.zip` . To learn more, see [Installing custom plugins](https://docs.aws.amazon.com/mwaa/latest/userguide/configuring-dag-import-plugins.html) .
@@ -312,7 +332,7 @@ type EnvironmentArgs struct {
 	// - *v1* - Accepts 1.
 	Schedulers pulumi.IntPtrInput
 	// The Amazon Resource Name (ARN) of the Amazon S3 bucket where your DAG code and supporting files are stored. For example, `arn:aws:s3:::my-airflow-bucket-unique-name` . To learn more, see [Create an Amazon S3 bucket for Amazon MWAA](https://docs.aws.amazon.com/mwaa/latest/userguide/mwaa-s3-bucket.html) .
-	SourceBucketArn pulumi.StringPtrInput
+	SourceBucketArn pulumi.StringInput
 	// The version of the startup shell script in your Amazon S3 bucket. You must specify the [version ID](https://docs.aws.amazon.com/AmazonS3/latest/userguide/versioning-workflows.html) that Amazon S3 assigns to the file every time you update the script.
 	//
 	// Version IDs are Unicode, UTF-8 encoded, URL-ready, opaque strings that are no more than 1,024 bytes long. The following is an example:
@@ -329,6 +349,8 @@ type EnvironmentArgs struct {
 	//
 	// Search the [CloudFormation User Guide](https://docs.aws.amazon.com/cloudformation/) for `AWS::MWAA::Environment` for more information about the expected schema for this property.
 	Tags pulumi.Input
+	// A map of team names to their configuration, for multi-team environments (1 to 20 teams). Team names must be 3 to 50 characters, alphanumeric with hyphens and underscores.
+	Teams EnvironmentTeamConfigMapInput
 	// The Apache Airflow *Web server* access mode. To learn more, see [Apache Airflow access modes](https://docs.aws.amazon.com/mwaa/latest/userguide/configuring-networking.html) . Valid values: `PRIVATE_ONLY` or `PUBLIC_ONLY` .
 	WebserverAccessMode EnvironmentWebserverAccessModePtrInput
 	// The day and time of the week to start weekly maintenance updates of your environment in the following format: `DAY:HH:MM` . For example: `TUE:03:30` . You can specify a start time in 30 minute increments only. Supported input includes the following:
@@ -411,8 +433,8 @@ func (o EnvironmentOutput) CeleryExecutorQueue() pulumi.StringOutput {
 }
 
 // The relative path to the DAGs folder on your Amazon S3 bucket. For example, `dags` . To learn more, see [Adding or updating DAGs](https://docs.aws.amazon.com/mwaa/latest/userguide/configuring-dag-folder.html) .
-func (o EnvironmentOutput) DagS3Path() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *Environment) pulumi.StringPtrOutput { return v.DagS3Path }).(pulumi.StringPtrOutput)
+func (o EnvironmentOutput) DagS3Path() pulumi.StringOutput {
+	return o.ApplyT(func(v *Environment) pulumi.StringOutput { return v.DagS3Path }).(pulumi.StringOutput)
 }
 
 // The VPC endpoint for the environment's Amazon RDS database.
@@ -431,8 +453,14 @@ func (o EnvironmentOutput) EnvironmentClass() pulumi.StringPtrOutput {
 }
 
 // The Amazon Resource Name (ARN) of the execution role in IAM that allows MWAA to access AWS resources in your environment. For example, `arn:aws:iam::123456789:role/my-execution-role` . To learn more, see [Amazon MWAA Execution role](https://docs.aws.amazon.com/mwaa/latest/userguide/mwaa-create-role.html) .
-func (o EnvironmentOutput) ExecutionRoleArn() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *Environment) pulumi.StringPtrOutput { return v.ExecutionRoleArn }).(pulumi.StringPtrOutput)
+func (o EnvironmentOutput) ExecutionRoleArn() pulumi.StringOutput {
+	return o.ApplyT(func(v *Environment) pulumi.StringOutput { return v.ExecutionRoleArn }).(pulumi.StringOutput)
+}
+
+func (o EnvironmentOutput) IdentityCenterConfiguration() EnvironmentIdentityCenterConfigurationPtrOutput {
+	return o.ApplyT(func(v *Environment) EnvironmentIdentityCenterConfigurationPtrOutput {
+		return v.IdentityCenterConfiguration
+	}).(EnvironmentIdentityCenterConfigurationPtrOutput)
 }
 
 // The AWS Key Management Service (KMS) key to encrypt and decrypt the data in your environment. You can use an AWS KMS key managed by MWAA, or a customer-managed KMS key (advanced).
@@ -475,8 +503,8 @@ func (o EnvironmentOutput) Name() pulumi.StringOutput {
 }
 
 // The VPC networking components used to secure and enable network traffic between the AWS resources for your environment. To learn more, see [About networking on Amazon MWAA](https://docs.aws.amazon.com/mwaa/latest/userguide/networking-about.html) .
-func (o EnvironmentOutput) NetworkConfiguration() EnvironmentNetworkConfigurationPtrOutput {
-	return o.ApplyT(func(v *Environment) EnvironmentNetworkConfigurationPtrOutput { return v.NetworkConfiguration }).(EnvironmentNetworkConfigurationPtrOutput)
+func (o EnvironmentOutput) NetworkConfiguration() EnvironmentNetworkConfigurationOutput {
+	return o.ApplyT(func(v *Environment) EnvironmentNetworkConfigurationOutput { return v.NetworkConfiguration }).(EnvironmentNetworkConfigurationOutput)
 }
 
 // The version of the plugins.zip file on your Amazon S3 bucket. To learn more, see [Installing custom plugins](https://docs.aws.amazon.com/mwaa/latest/userguide/configuring-dag-import-plugins.html) .
@@ -508,8 +536,8 @@ func (o EnvironmentOutput) Schedulers() pulumi.IntPtrOutput {
 }
 
 // The Amazon Resource Name (ARN) of the Amazon S3 bucket where your DAG code and supporting files are stored. For example, `arn:aws:s3:::my-airflow-bucket-unique-name` . To learn more, see [Create an Amazon S3 bucket for Amazon MWAA](https://docs.aws.amazon.com/mwaa/latest/userguide/mwaa-s3-bucket.html) .
-func (o EnvironmentOutput) SourceBucketArn() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *Environment) pulumi.StringPtrOutput { return v.SourceBucketArn }).(pulumi.StringPtrOutput)
+func (o EnvironmentOutput) SourceBucketArn() pulumi.StringOutput {
+	return o.ApplyT(func(v *Environment) pulumi.StringOutput { return v.SourceBucketArn }).(pulumi.StringOutput)
 }
 
 // The version of the startup shell script in your Amazon S3 bucket. You must specify the [version ID](https://docs.aws.amazon.com/AmazonS3/latest/userguide/versioning-workflows.html) that Amazon S3 assigns to the file every time you update the script.
@@ -535,6 +563,11 @@ func (o EnvironmentOutput) StartupScriptS3Path() pulumi.StringPtrOutput {
 // Search the [CloudFormation User Guide](https://docs.aws.amazon.com/cloudformation/) for `AWS::MWAA::Environment` for more information about the expected schema for this property.
 func (o EnvironmentOutput) Tags() pulumi.AnyOutput {
 	return o.ApplyT(func(v *Environment) pulumi.AnyOutput { return v.Tags }).(pulumi.AnyOutput)
+}
+
+// A map of team names to their configuration, for multi-team environments (1 to 20 teams). Team names must be 3 to 50 characters, alphanumeric with hyphens and underscores.
+func (o EnvironmentOutput) Teams() EnvironmentTeamConfigMapOutput {
+	return o.ApplyT(func(v *Environment) EnvironmentTeamConfigMapOutput { return v.Teams }).(EnvironmentTeamConfigMapOutput)
 }
 
 // The Apache Airflow *Web server* access mode. To learn more, see [Apache Airflow access modes](https://docs.aws.amazon.com/mwaa/latest/userguide/configuring-networking.html) . Valid values: `PRIVATE_ONLY` or `PUBLIC_ONLY` .

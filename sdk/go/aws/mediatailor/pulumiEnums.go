@@ -758,6 +758,214 @@ func (in *channelTierPtr) ToChannelTierPtrOutputWithContext(ctx context.Context)
 	return pulumi.ToOutputWithContext(ctx, in).(ChannelTierPtrOutput)
 }
 
+type FunctionHlsTagProcessorConfigurationTagFilterItem string
+
+const (
+	FunctionHlsTagProcessorConfigurationTagFilterItemExtXDaterange = FunctionHlsTagProcessorConfigurationTagFilterItem("EXT-X-DATERANGE")
+)
+
+func (FunctionHlsTagProcessorConfigurationTagFilterItem) ElementType() reflect.Type {
+	return reflect.TypeOf((*FunctionHlsTagProcessorConfigurationTagFilterItem)(nil)).Elem()
+}
+
+func (e FunctionHlsTagProcessorConfigurationTagFilterItem) ToFunctionHlsTagProcessorConfigurationTagFilterItemOutput() FunctionHlsTagProcessorConfigurationTagFilterItemOutput {
+	return pulumi.ToOutput(e).(FunctionHlsTagProcessorConfigurationTagFilterItemOutput)
+}
+
+func (e FunctionHlsTagProcessorConfigurationTagFilterItem) ToFunctionHlsTagProcessorConfigurationTagFilterItemOutputWithContext(ctx context.Context) FunctionHlsTagProcessorConfigurationTagFilterItemOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(FunctionHlsTagProcessorConfigurationTagFilterItemOutput)
+}
+
+func (e FunctionHlsTagProcessorConfigurationTagFilterItem) ToFunctionHlsTagProcessorConfigurationTagFilterItemPtrOutput() FunctionHlsTagProcessorConfigurationTagFilterItemPtrOutput {
+	return e.ToFunctionHlsTagProcessorConfigurationTagFilterItemPtrOutputWithContext(context.Background())
+}
+
+func (e FunctionHlsTagProcessorConfigurationTagFilterItem) ToFunctionHlsTagProcessorConfigurationTagFilterItemPtrOutputWithContext(ctx context.Context) FunctionHlsTagProcessorConfigurationTagFilterItemPtrOutput {
+	return FunctionHlsTagProcessorConfigurationTagFilterItem(e).ToFunctionHlsTagProcessorConfigurationTagFilterItemOutputWithContext(ctx).ToFunctionHlsTagProcessorConfigurationTagFilterItemPtrOutputWithContext(ctx)
+}
+
+func (e FunctionHlsTagProcessorConfigurationTagFilterItem) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e FunctionHlsTagProcessorConfigurationTagFilterItem) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e FunctionHlsTagProcessorConfigurationTagFilterItem) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e FunctionHlsTagProcessorConfigurationTagFilterItem) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type FunctionHlsTagProcessorConfigurationTagFilterItemOutput struct{ *pulumi.OutputState }
+
+func (FunctionHlsTagProcessorConfigurationTagFilterItemOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*FunctionHlsTagProcessorConfigurationTagFilterItem)(nil)).Elem()
+}
+
+func (o FunctionHlsTagProcessorConfigurationTagFilterItemOutput) ToFunctionHlsTagProcessorConfigurationTagFilterItemOutput() FunctionHlsTagProcessorConfigurationTagFilterItemOutput {
+	return o
+}
+
+func (o FunctionHlsTagProcessorConfigurationTagFilterItemOutput) ToFunctionHlsTagProcessorConfigurationTagFilterItemOutputWithContext(ctx context.Context) FunctionHlsTagProcessorConfigurationTagFilterItemOutput {
+	return o
+}
+
+func (o FunctionHlsTagProcessorConfigurationTagFilterItemOutput) ToFunctionHlsTagProcessorConfigurationTagFilterItemPtrOutput() FunctionHlsTagProcessorConfigurationTagFilterItemPtrOutput {
+	return o.ToFunctionHlsTagProcessorConfigurationTagFilterItemPtrOutputWithContext(context.Background())
+}
+
+func (o FunctionHlsTagProcessorConfigurationTagFilterItemOutput) ToFunctionHlsTagProcessorConfigurationTagFilterItemPtrOutputWithContext(ctx context.Context) FunctionHlsTagProcessorConfigurationTagFilterItemPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v FunctionHlsTagProcessorConfigurationTagFilterItem) *FunctionHlsTagProcessorConfigurationTagFilterItem {
+		return &v
+	}).(FunctionHlsTagProcessorConfigurationTagFilterItemPtrOutput)
+}
+
+func (o FunctionHlsTagProcessorConfigurationTagFilterItemOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o FunctionHlsTagProcessorConfigurationTagFilterItemOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e FunctionHlsTagProcessorConfigurationTagFilterItem) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o FunctionHlsTagProcessorConfigurationTagFilterItemOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o FunctionHlsTagProcessorConfigurationTagFilterItemOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e FunctionHlsTagProcessorConfigurationTagFilterItem) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type FunctionHlsTagProcessorConfigurationTagFilterItemPtrOutput struct{ *pulumi.OutputState }
+
+func (FunctionHlsTagProcessorConfigurationTagFilterItemPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**FunctionHlsTagProcessorConfigurationTagFilterItem)(nil)).Elem()
+}
+
+func (o FunctionHlsTagProcessorConfigurationTagFilterItemPtrOutput) ToFunctionHlsTagProcessorConfigurationTagFilterItemPtrOutput() FunctionHlsTagProcessorConfigurationTagFilterItemPtrOutput {
+	return o
+}
+
+func (o FunctionHlsTagProcessorConfigurationTagFilterItemPtrOutput) ToFunctionHlsTagProcessorConfigurationTagFilterItemPtrOutputWithContext(ctx context.Context) FunctionHlsTagProcessorConfigurationTagFilterItemPtrOutput {
+	return o
+}
+
+func (o FunctionHlsTagProcessorConfigurationTagFilterItemPtrOutput) Elem() FunctionHlsTagProcessorConfigurationTagFilterItemOutput {
+	return o.ApplyT(func(v *FunctionHlsTagProcessorConfigurationTagFilterItem) FunctionHlsTagProcessorConfigurationTagFilterItem {
+		if v != nil {
+			return *v
+		}
+		var ret FunctionHlsTagProcessorConfigurationTagFilterItem
+		return ret
+	}).(FunctionHlsTagProcessorConfigurationTagFilterItemOutput)
+}
+
+func (o FunctionHlsTagProcessorConfigurationTagFilterItemPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o FunctionHlsTagProcessorConfigurationTagFilterItemPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *FunctionHlsTagProcessorConfigurationTagFilterItem) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// FunctionHlsTagProcessorConfigurationTagFilterItemInput is an input type that accepts values of the FunctionHlsTagProcessorConfigurationTagFilterItem enum
+// A concrete instance of `FunctionHlsTagProcessorConfigurationTagFilterItemInput` can be one of the following:
+//
+//	FunctionHlsTagProcessorConfigurationTagFilterItemExtXDaterange
+type FunctionHlsTagProcessorConfigurationTagFilterItemInput interface {
+	pulumi.Input
+
+	ToFunctionHlsTagProcessorConfigurationTagFilterItemOutput() FunctionHlsTagProcessorConfigurationTagFilterItemOutput
+	ToFunctionHlsTagProcessorConfigurationTagFilterItemOutputWithContext(context.Context) FunctionHlsTagProcessorConfigurationTagFilterItemOutput
+}
+
+var functionHlsTagProcessorConfigurationTagFilterItemPtrType = reflect.TypeOf((**FunctionHlsTagProcessorConfigurationTagFilterItem)(nil)).Elem()
+
+type FunctionHlsTagProcessorConfigurationTagFilterItemPtrInput interface {
+	pulumi.Input
+
+	ToFunctionHlsTagProcessorConfigurationTagFilterItemPtrOutput() FunctionHlsTagProcessorConfigurationTagFilterItemPtrOutput
+	ToFunctionHlsTagProcessorConfigurationTagFilterItemPtrOutputWithContext(context.Context) FunctionHlsTagProcessorConfigurationTagFilterItemPtrOutput
+}
+
+type functionHlsTagProcessorConfigurationTagFilterItemPtr string
+
+func FunctionHlsTagProcessorConfigurationTagFilterItemPtr(v string) FunctionHlsTagProcessorConfigurationTagFilterItemPtrInput {
+	return (*functionHlsTagProcessorConfigurationTagFilterItemPtr)(&v)
+}
+
+func (*functionHlsTagProcessorConfigurationTagFilterItemPtr) ElementType() reflect.Type {
+	return functionHlsTagProcessorConfigurationTagFilterItemPtrType
+}
+
+func (in *functionHlsTagProcessorConfigurationTagFilterItemPtr) ToFunctionHlsTagProcessorConfigurationTagFilterItemPtrOutput() FunctionHlsTagProcessorConfigurationTagFilterItemPtrOutput {
+	return pulumi.ToOutput(in).(FunctionHlsTagProcessorConfigurationTagFilterItemPtrOutput)
+}
+
+func (in *functionHlsTagProcessorConfigurationTagFilterItemPtr) ToFunctionHlsTagProcessorConfigurationTagFilterItemPtrOutputWithContext(ctx context.Context) FunctionHlsTagProcessorConfigurationTagFilterItemPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(FunctionHlsTagProcessorConfigurationTagFilterItemPtrOutput)
+}
+
+// FunctionHlsTagProcessorConfigurationTagFilterItemArrayInput is an input type that accepts FunctionHlsTagProcessorConfigurationTagFilterItemArray and FunctionHlsTagProcessorConfigurationTagFilterItemArrayOutput values.
+// You can construct a concrete instance of `FunctionHlsTagProcessorConfigurationTagFilterItemArrayInput` via:
+//
+//	FunctionHlsTagProcessorConfigurationTagFilterItemArray{ FunctionHlsTagProcessorConfigurationTagFilterItemArgs{...} }
+type FunctionHlsTagProcessorConfigurationTagFilterItemArrayInput interface {
+	pulumi.Input
+
+	ToFunctionHlsTagProcessorConfigurationTagFilterItemArrayOutput() FunctionHlsTagProcessorConfigurationTagFilterItemArrayOutput
+	ToFunctionHlsTagProcessorConfigurationTagFilterItemArrayOutputWithContext(context.Context) FunctionHlsTagProcessorConfigurationTagFilterItemArrayOutput
+}
+
+type FunctionHlsTagProcessorConfigurationTagFilterItemArray []FunctionHlsTagProcessorConfigurationTagFilterItem
+
+func (FunctionHlsTagProcessorConfigurationTagFilterItemArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]FunctionHlsTagProcessorConfigurationTagFilterItem)(nil)).Elem()
+}
+
+func (i FunctionHlsTagProcessorConfigurationTagFilterItemArray) ToFunctionHlsTagProcessorConfigurationTagFilterItemArrayOutput() FunctionHlsTagProcessorConfigurationTagFilterItemArrayOutput {
+	return i.ToFunctionHlsTagProcessorConfigurationTagFilterItemArrayOutputWithContext(context.Background())
+}
+
+func (i FunctionHlsTagProcessorConfigurationTagFilterItemArray) ToFunctionHlsTagProcessorConfigurationTagFilterItemArrayOutputWithContext(ctx context.Context) FunctionHlsTagProcessorConfigurationTagFilterItemArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FunctionHlsTagProcessorConfigurationTagFilterItemArrayOutput)
+}
+
+type FunctionHlsTagProcessorConfigurationTagFilterItemArrayOutput struct{ *pulumi.OutputState }
+
+func (FunctionHlsTagProcessorConfigurationTagFilterItemArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]FunctionHlsTagProcessorConfigurationTagFilterItem)(nil)).Elem()
+}
+
+func (o FunctionHlsTagProcessorConfigurationTagFilterItemArrayOutput) ToFunctionHlsTagProcessorConfigurationTagFilterItemArrayOutput() FunctionHlsTagProcessorConfigurationTagFilterItemArrayOutput {
+	return o
+}
+
+func (o FunctionHlsTagProcessorConfigurationTagFilterItemArrayOutput) ToFunctionHlsTagProcessorConfigurationTagFilterItemArrayOutputWithContext(ctx context.Context) FunctionHlsTagProcessorConfigurationTagFilterItemArrayOutput {
+	return o
+}
+
+func (o FunctionHlsTagProcessorConfigurationTagFilterItemArrayOutput) Index(i pulumi.IntInput) FunctionHlsTagProcessorConfigurationTagFilterItemOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) FunctionHlsTagProcessorConfigurationTagFilterItem {
+		return vs[0].([]FunctionHlsTagProcessorConfigurationTagFilterItem)[vs[1].(int)]
+	}).(FunctionHlsTagProcessorConfigurationTagFilterItemOutput)
+}
+
 type FunctionMethodType string
 
 const (
@@ -1096,6 +1304,7 @@ const (
 	FunctionTypeConcurrentExecutor = FunctionType("CONCURRENT_EXECUTOR")
 	FunctionTypeSequentialExecutor = FunctionType("SEQUENTIAL_EXECUTOR")
 	FunctionTypeVastRequest        = FunctionType("VAST_REQUEST")
+	FunctionTypeHlsTagProcessor    = FunctionType("HLS_TAG_PROCESSOR")
 )
 
 func (FunctionType) ElementType() reflect.Type {
@@ -1226,6 +1435,7 @@ func (o FunctionTypePtrOutput) ToStringPtrOutputWithContext(ctx context.Context)
 //	FunctionTypeConcurrentExecutor
 //	FunctionTypeSequentialExecutor
 //	FunctionTypeVastRequest
+//	FunctionTypeHlsTagProcessor
 type FunctionTypeInput interface {
 	pulumi.Input
 
@@ -2800,6 +3010,498 @@ func (in *playbackConfigurationInsertionModePtr) ToPlaybackConfigurationInsertio
 
 func (in *playbackConfigurationInsertionModePtr) ToPlaybackConfigurationInsertionModePtrOutputWithContext(ctx context.Context) PlaybackConfigurationInsertionModePtrOutput {
 	return pulumi.ToOutputWithContext(ctx, in).(PlaybackConfigurationInsertionModePtrOutput)
+}
+
+type PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem string
+
+const (
+	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemGeneratedManifest                   = PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("GENERATED_MANIFEST")
+	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemOriginManifest                      = PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("ORIGIN_MANIFEST")
+	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemSessionInitialized                  = PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("SESSION_INITIALIZED")
+	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemTrackingResponse                    = PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("TRACKING_RESPONSE")
+	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemConfigSyntaxError                   = PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("CONFIG_SYNTAX_ERROR")
+	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemConfigSecurityError                 = PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("CONFIG_SECURITY_ERROR")
+	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemUnknownHost                         = PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("UNKNOWN_HOST")
+	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemTimeoutError                        = PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("TIMEOUT_ERROR")
+	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemConnectionError                     = PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("CONNECTION_ERROR")
+	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemIoError                             = PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("IO_ERROR")
+	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemUnknownError                        = PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("UNKNOWN_ERROR")
+	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemHostDisallowed                      = PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("HOST_DISALLOWED")
+	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemParsingError                        = PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("PARSING_ERROR")
+	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemManifestError                       = PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("MANIFEST_ERROR")
+	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemNoMasterOrMediaPlaylist             = PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("NO_MASTER_OR_MEDIA_PLAYLIST")
+	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemNoMasterPlaylist                    = PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("NO_MASTER_PLAYLIST")
+	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemNoMediaPlaylist                     = PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("NO_MEDIA_PLAYLIST")
+	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemIncompatibleHlsVersion              = PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("INCOMPATIBLE_HLS_VERSION")
+	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemScte35ParsingError                  = PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("SCTE35_PARSING_ERROR")
+	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemInvalidSinglePeriodDashManifest     = PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("INVALID_SINGLE_PERIOD_DASH_MANIFEST")
+	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemUnsupportedSinglePeriodDashManifest = PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("UNSUPPORTED_SINGLE_PERIOD_DASH_MANIFEST")
+	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemLastPeriodMissingAudio              = PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("LAST_PERIOD_MISSING_AUDIO")
+	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemLastPeriodMissingAudioWarning       = PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("LAST_PERIOD_MISSING_AUDIO_WARNING")
+	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemErrorOriginPrefixInterpolation      = PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("ERROR_ORIGIN_PREFIX_INTERPOLATION")
+	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemErrorAdsInterpolation               = PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("ERROR_ADS_INTERPOLATION")
+	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemErrorLivePreRollAdsInterpolation    = PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("ERROR_LIVE_PRE_ROLL_ADS_INTERPOLATION")
+	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemErrorCdnAdSegmentInterpolation      = PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("ERROR_CDN_AD_SEGMENT_INTERPOLATION")
+	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemErrorCdnContentSegmentInterpolation = PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("ERROR_CDN_CONTENT_SEGMENT_INTERPOLATION")
+	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemErrorSlateAdUrlInterpolation        = PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("ERROR_SLATE_AD_URL_INTERPOLATION")
+	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemErrorProfileNameInterpolation       = PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("ERROR_PROFILE_NAME_INTERPOLATION")
+	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemErrorBumperStartInterpolation       = PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("ERROR_BUMPER_START_INTERPOLATION")
+	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemErrorBumperEndInterpolation         = PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("ERROR_BUMPER_END_INTERPOLATION")
+	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemPreSessionInitHookError             = PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("PRE_SESSION_INIT_HOOK_ERROR")
+	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemPreSessionInitFunctionError         = PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("PRE_SESSION_INIT_FUNCTION_ERROR")
+	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemPostOriginResponseHookError         = PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("POST_ORIGIN_RESPONSE_HOOK_ERROR")
+	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemPostOriginResponseFunctionError     = PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("POST_ORIGIN_RESPONSE_FUNCTION_ERROR")
+)
+
+func (PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem) ElementType() reflect.Type {
+	return reflect.TypeOf((*PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem)(nil)).Elem()
+}
+
+func (e PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem) ToPlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemOutput() PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemOutput {
+	return pulumi.ToOutput(e).(PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemOutput)
+}
+
+func (e PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem) ToPlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemOutputWithContext(ctx context.Context) PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemOutput)
+}
+
+func (e PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem) ToPlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemPtrOutput() PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemPtrOutput {
+	return e.ToPlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemPtrOutputWithContext(context.Background())
+}
+
+func (e PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem) ToPlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemPtrOutputWithContext(ctx context.Context) PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemPtrOutput {
+	return PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem(e).ToPlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemOutputWithContext(ctx).ToPlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemPtrOutputWithContext(ctx)
+}
+
+func (e PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemOutput struct{ *pulumi.OutputState }
+
+func (PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem)(nil)).Elem()
+}
+
+func (o PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemOutput) ToPlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemOutput() PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemOutput {
+	return o
+}
+
+func (o PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemOutput) ToPlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemOutputWithContext(ctx context.Context) PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemOutput {
+	return o
+}
+
+func (o PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemOutput) ToPlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemPtrOutput() PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemPtrOutput {
+	return o.ToPlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemPtrOutputWithContext(context.Background())
+}
+
+func (o PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemOutput) ToPlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemPtrOutputWithContext(ctx context.Context) PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem) *PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem {
+		return &v
+	}).(PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemPtrOutput)
+}
+
+func (o PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemPtrOutput struct{ *pulumi.OutputState }
+
+func (PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem)(nil)).Elem()
+}
+
+func (o PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemPtrOutput) ToPlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemPtrOutput() PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemPtrOutput {
+	return o
+}
+
+func (o PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemPtrOutput) ToPlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemPtrOutputWithContext(ctx context.Context) PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemPtrOutput {
+	return o
+}
+
+func (o PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemPtrOutput) Elem() PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemOutput {
+	return o.ApplyT(func(v *PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem) PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem {
+		if v != nil {
+			return *v
+		}
+		var ret PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem
+		return ret
+	}).(PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemOutput)
+}
+
+func (o PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemInput is an input type that accepts values of the PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem enum
+// A concrete instance of `PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemInput` can be one of the following:
+//
+//	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemGeneratedManifest
+//	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemOriginManifest
+//	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemSessionInitialized
+//	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemTrackingResponse
+//	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemConfigSyntaxError
+//	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemConfigSecurityError
+//	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemUnknownHost
+//	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemTimeoutError
+//	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemConnectionError
+//	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemIoError
+//	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemUnknownError
+//	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemHostDisallowed
+//	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemParsingError
+//	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemManifestError
+//	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemNoMasterOrMediaPlaylist
+//	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemNoMasterPlaylist
+//	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemNoMediaPlaylist
+//	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemIncompatibleHlsVersion
+//	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemScte35ParsingError
+//	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemInvalidSinglePeriodDashManifest
+//	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemUnsupportedSinglePeriodDashManifest
+//	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemLastPeriodMissingAudio
+//	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemLastPeriodMissingAudioWarning
+//	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemErrorOriginPrefixInterpolation
+//	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemErrorAdsInterpolation
+//	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemErrorLivePreRollAdsInterpolation
+//	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemErrorCdnAdSegmentInterpolation
+//	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemErrorCdnContentSegmentInterpolation
+//	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemErrorSlateAdUrlInterpolation
+//	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemErrorProfileNameInterpolation
+//	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemErrorBumperStartInterpolation
+//	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemErrorBumperEndInterpolation
+//	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemPreSessionInitHookError
+//	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemPreSessionInitFunctionError
+//	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemPostOriginResponseHookError
+//	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemPostOriginResponseFunctionError
+type PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemInput interface {
+	pulumi.Input
+
+	ToPlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemOutput() PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemOutput
+	ToPlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemOutputWithContext(context.Context) PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemOutput
+}
+
+var playbackConfigurationManifestServiceInteractionLogExcludeEventTypesItemPtrType = reflect.TypeOf((**PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem)(nil)).Elem()
+
+type PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemPtrInput interface {
+	pulumi.Input
+
+	ToPlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemPtrOutput() PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemPtrOutput
+	ToPlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemPtrOutputWithContext(context.Context) PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemPtrOutput
+}
+
+type playbackConfigurationManifestServiceInteractionLogExcludeEventTypesItemPtr string
+
+func PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemPtr(v string) PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemPtrInput {
+	return (*playbackConfigurationManifestServiceInteractionLogExcludeEventTypesItemPtr)(&v)
+}
+
+func (*playbackConfigurationManifestServiceInteractionLogExcludeEventTypesItemPtr) ElementType() reflect.Type {
+	return playbackConfigurationManifestServiceInteractionLogExcludeEventTypesItemPtrType
+}
+
+func (in *playbackConfigurationManifestServiceInteractionLogExcludeEventTypesItemPtr) ToPlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemPtrOutput() PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemPtrOutput {
+	return pulumi.ToOutput(in).(PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemPtrOutput)
+}
+
+func (in *playbackConfigurationManifestServiceInteractionLogExcludeEventTypesItemPtr) ToPlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemPtrOutputWithContext(ctx context.Context) PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemPtrOutput)
+}
+
+// PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemArrayInput is an input type that accepts PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemArray and PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemArrayOutput values.
+// You can construct a concrete instance of `PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemArrayInput` via:
+//
+//	PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemArray{ PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemArgs{...} }
+type PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemArrayInput interface {
+	pulumi.Input
+
+	ToPlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemArrayOutput() PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemArrayOutput
+	ToPlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemArrayOutputWithContext(context.Context) PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemArrayOutput
+}
+
+type PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemArray []PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem
+
+func (PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem)(nil)).Elem()
+}
+
+func (i PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemArray) ToPlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemArrayOutput() PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemArrayOutput {
+	return i.ToPlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemArrayOutputWithContext(context.Background())
+}
+
+func (i PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemArray) ToPlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemArrayOutputWithContext(ctx context.Context) PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemArrayOutput)
+}
+
+type PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemArrayOutput struct{ *pulumi.OutputState }
+
+func (PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem)(nil)).Elem()
+}
+
+func (o PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemArrayOutput) ToPlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemArrayOutput() PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemArrayOutput {
+	return o
+}
+
+func (o PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemArrayOutput) ToPlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemArrayOutputWithContext(ctx context.Context) PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemArrayOutput {
+	return o
+}
+
+func (o PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemArrayOutput) Index(i pulumi.IntInput) PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem {
+		return vs[0].([]PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem)[vs[1].(int)]
+	}).(PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemOutput)
+}
+
+type PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem string
+
+const (
+	PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemPreSessionInitHookSummary           = PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem("PRE_SESSION_INIT_HOOK_SUMMARY")
+	PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemPreSessionInitFunctionCompleted     = PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem("PRE_SESSION_INIT_FUNCTION_COMPLETED")
+	PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemPostOriginResponseHookSummary       = PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem("POST_ORIGIN_RESPONSE_HOOK_SUMMARY")
+	PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemPostOriginResponseFunctionCompleted = PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem("POST_ORIGIN_RESPONSE_FUNCTION_COMPLETED")
+)
+
+func (PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem) ElementType() reflect.Type {
+	return reflect.TypeOf((*PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem)(nil)).Elem()
+}
+
+func (e PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem) ToPlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemOutput() PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemOutput {
+	return pulumi.ToOutput(e).(PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemOutput)
+}
+
+func (e PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem) ToPlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemOutputWithContext(ctx context.Context) PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemOutput)
+}
+
+func (e PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem) ToPlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemPtrOutput() PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemPtrOutput {
+	return e.ToPlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemPtrOutputWithContext(context.Background())
+}
+
+func (e PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem) ToPlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemPtrOutputWithContext(ctx context.Context) PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemPtrOutput {
+	return PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem(e).ToPlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemOutputWithContext(ctx).ToPlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemPtrOutputWithContext(ctx)
+}
+
+func (e PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemOutput struct{ *pulumi.OutputState }
+
+func (PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem)(nil)).Elem()
+}
+
+func (o PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemOutput) ToPlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemOutput() PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemOutput {
+	return o
+}
+
+func (o PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemOutput) ToPlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemOutputWithContext(ctx context.Context) PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemOutput {
+	return o
+}
+
+func (o PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemOutput) ToPlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemPtrOutput() PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemPtrOutput {
+	return o.ToPlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemPtrOutputWithContext(context.Background())
+}
+
+func (o PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemOutput) ToPlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemPtrOutputWithContext(ctx context.Context) PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem) *PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem {
+		return &v
+	}).(PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemPtrOutput)
+}
+
+func (o PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemPtrOutput struct{ *pulumi.OutputState }
+
+func (PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem)(nil)).Elem()
+}
+
+func (o PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemPtrOutput) ToPlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemPtrOutput() PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemPtrOutput {
+	return o
+}
+
+func (o PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemPtrOutput) ToPlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemPtrOutputWithContext(ctx context.Context) PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemPtrOutput {
+	return o
+}
+
+func (o PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemPtrOutput) Elem() PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemOutput {
+	return o.ApplyT(func(v *PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem) PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem {
+		if v != nil {
+			return *v
+		}
+		var ret PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem
+		return ret
+	}).(PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemOutput)
+}
+
+func (o PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemInput is an input type that accepts values of the PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem enum
+// A concrete instance of `PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemInput` can be one of the following:
+//
+//	PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemPreSessionInitHookSummary
+//	PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemPreSessionInitFunctionCompleted
+//	PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemPostOriginResponseHookSummary
+//	PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemPostOriginResponseFunctionCompleted
+type PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemInput interface {
+	pulumi.Input
+
+	ToPlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemOutput() PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemOutput
+	ToPlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemOutputWithContext(context.Context) PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemOutput
+}
+
+var playbackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemPtrType = reflect.TypeOf((**PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem)(nil)).Elem()
+
+type PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemPtrInput interface {
+	pulumi.Input
+
+	ToPlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemPtrOutput() PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemPtrOutput
+	ToPlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemPtrOutputWithContext(context.Context) PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemPtrOutput
+}
+
+type playbackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemPtr string
+
+func PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemPtr(v string) PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemPtrInput {
+	return (*playbackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemPtr)(&v)
+}
+
+func (*playbackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemPtr) ElementType() reflect.Type {
+	return playbackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemPtrType
+}
+
+func (in *playbackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemPtr) ToPlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemPtrOutput() PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemPtrOutput {
+	return pulumi.ToOutput(in).(PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemPtrOutput)
+}
+
+func (in *playbackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemPtr) ToPlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemPtrOutputWithContext(ctx context.Context) PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemPtrOutput)
+}
+
+// PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemArrayInput is an input type that accepts PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemArray and PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemArrayOutput values.
+// You can construct a concrete instance of `PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemArrayInput` via:
+//
+//	PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemArray{ PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemArgs{...} }
+type PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemArrayInput interface {
+	pulumi.Input
+
+	ToPlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemArrayOutput() PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemArrayOutput
+	ToPlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemArrayOutputWithContext(context.Context) PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemArrayOutput
+}
+
+type PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemArray []PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem
+
+func (PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem)(nil)).Elem()
+}
+
+func (i PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemArray) ToPlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemArrayOutput() PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemArrayOutput {
+	return i.ToPlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemArrayOutputWithContext(context.Background())
+}
+
+func (i PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemArray) ToPlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemArrayOutputWithContext(ctx context.Context) PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemArrayOutput)
+}
+
+type PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemArrayOutput struct{ *pulumi.OutputState }
+
+func (PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem)(nil)).Elem()
+}
+
+func (o PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemArrayOutput) ToPlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemArrayOutput() PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemArrayOutput {
+	return o
+}
+
+func (o PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemArrayOutput) ToPlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemArrayOutputWithContext(ctx context.Context) PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemArrayOutput {
+	return o
+}
+
+func (o PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemArrayOutput) Index(i pulumi.IntInput) PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem {
+		return vs[0].([]PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem)[vs[1].(int)]
+	}).(PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemOutput)
 }
 
 // Determines how MediaTailor sequences ads returned in the pre-roll VAST response.
@@ -4640,6 +5342,9 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ChannelPlaybackModePtrInput)(nil)).Elem(), ChannelPlaybackMode("LOOP"))
 	pulumi.RegisterInputType(reflect.TypeOf((*ChannelTierInput)(nil)).Elem(), ChannelTier("BASIC"))
 	pulumi.RegisterInputType(reflect.TypeOf((*ChannelTierPtrInput)(nil)).Elem(), ChannelTier("BASIC"))
+	pulumi.RegisterInputType(reflect.TypeOf((*FunctionHlsTagProcessorConfigurationTagFilterItemInput)(nil)).Elem(), FunctionHlsTagProcessorConfigurationTagFilterItem("EXT-X-DATERANGE"))
+	pulumi.RegisterInputType(reflect.TypeOf((*FunctionHlsTagProcessorConfigurationTagFilterItemPtrInput)(nil)).Elem(), FunctionHlsTagProcessorConfigurationTagFilterItem("EXT-X-DATERANGE"))
+	pulumi.RegisterInputType(reflect.TypeOf((*FunctionHlsTagProcessorConfigurationTagFilterItemArrayInput)(nil)).Elem(), FunctionHlsTagProcessorConfigurationTagFilterItemArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FunctionMethodTypeInput)(nil)).Elem(), FunctionMethodType("GET"))
 	pulumi.RegisterInputType(reflect.TypeOf((*FunctionMethodTypePtrInput)(nil)).Elem(), FunctionMethodType("GET"))
 	pulumi.RegisterInputType(reflect.TypeOf((*FunctionRuntimeTypeInput)(nil)).Elem(), FunctionRuntimeType("JSONATA"))
@@ -4665,6 +5370,12 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*PlaybackConfigurationHttpRequestHttpMethodPtrInput)(nil)).Elem(), PlaybackConfigurationHttpRequestHttpMethod("GET"))
 	pulumi.RegisterInputType(reflect.TypeOf((*PlaybackConfigurationInsertionModeInput)(nil)).Elem(), PlaybackConfigurationInsertionMode("STITCHED_ONLY"))
 	pulumi.RegisterInputType(reflect.TypeOf((*PlaybackConfigurationInsertionModePtrInput)(nil)).Elem(), PlaybackConfigurationInsertionMode("STITCHED_ONLY"))
+	pulumi.RegisterInputType(reflect.TypeOf((*PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemInput)(nil)).Elem(), PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("GENERATED_MANIFEST"))
+	pulumi.RegisterInputType(reflect.TypeOf((*PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemPtrInput)(nil)).Elem(), PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem("GENERATED_MANIFEST"))
+	pulumi.RegisterInputType(reflect.TypeOf((*PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemArrayInput)(nil)).Elem(), PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemInput)(nil)).Elem(), PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem("PRE_SESSION_INIT_HOOK_SUMMARY"))
+	pulumi.RegisterInputType(reflect.TypeOf((*PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemPtrInput)(nil)).Elem(), PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem("PRE_SESSION_INIT_HOOK_SUMMARY"))
+	pulumi.RegisterInputType(reflect.TypeOf((*PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemArrayInput)(nil)).Elem(), PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PlaybackConfigurationPreRollVastResponseAdSequencingModeInput)(nil)).Elem(), PlaybackConfigurationPreRollVastResponseAdSequencingMode("FOLLOW_AD_SEQUENCE"))
 	pulumi.RegisterInputType(reflect.TypeOf((*PlaybackConfigurationPreRollVastResponseAdSequencingModePtrInput)(nil)).Elem(), PlaybackConfigurationPreRollVastResponseAdSequencingMode("FOLLOW_AD_SEQUENCE"))
 	pulumi.RegisterInputType(reflect.TypeOf((*PlaybackConfigurationStreamingMediaFileConditioningInput)(nil)).Elem(), PlaybackConfigurationStreamingMediaFileConditioning("TRANSCODE"))
@@ -4697,6 +5408,9 @@ func init() {
 	pulumi.RegisterOutputType(ChannelPlaybackModePtrOutput{})
 	pulumi.RegisterOutputType(ChannelTierOutput{})
 	pulumi.RegisterOutputType(ChannelTierPtrOutput{})
+	pulumi.RegisterOutputType(FunctionHlsTagProcessorConfigurationTagFilterItemOutput{})
+	pulumi.RegisterOutputType(FunctionHlsTagProcessorConfigurationTagFilterItemPtrOutput{})
+	pulumi.RegisterOutputType(FunctionHlsTagProcessorConfigurationTagFilterItemArrayOutput{})
 	pulumi.RegisterOutputType(FunctionMethodTypeOutput{})
 	pulumi.RegisterOutputType(FunctionMethodTypePtrOutput{})
 	pulumi.RegisterOutputType(FunctionRuntimeTypeOutput{})
@@ -4722,6 +5436,12 @@ func init() {
 	pulumi.RegisterOutputType(PlaybackConfigurationHttpRequestHttpMethodPtrOutput{})
 	pulumi.RegisterOutputType(PlaybackConfigurationInsertionModeOutput{})
 	pulumi.RegisterOutputType(PlaybackConfigurationInsertionModePtrOutput{})
+	pulumi.RegisterOutputType(PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemOutput{})
+	pulumi.RegisterOutputType(PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemPtrOutput{})
+	pulumi.RegisterOutputType(PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItemArrayOutput{})
+	pulumi.RegisterOutputType(PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemOutput{})
+	pulumi.RegisterOutputType(PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemPtrOutput{})
+	pulumi.RegisterOutputType(PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItemArrayOutput{})
 	pulumi.RegisterOutputType(PlaybackConfigurationPreRollVastResponseAdSequencingModeOutput{})
 	pulumi.RegisterOutputType(PlaybackConfigurationPreRollVastResponseAdSequencingModePtrOutput{})
 	pulumi.RegisterOutputType(PlaybackConfigurationStreamingMediaFileConditioningOutput{})

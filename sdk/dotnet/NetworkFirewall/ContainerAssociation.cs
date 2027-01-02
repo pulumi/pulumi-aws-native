@@ -28,7 +28,7 @@ namespace Pulumi.AwsNative.NetworkFirewall
         public Output<string> ContainerAssociationName { get; private set; } = null!;
 
         /// <summary>
-        /// The monitoring configurations for the container association. Each configuration specifies an Amazon ECS or Amazon EKS cluster to monitor and optional attribute filters to narrow which containers are tracked.
+        /// The monitoring configurations for the container association. Each configuration specifies an Amazon ECS or Amazon EKS cluster to monitor and optional attribute filters or attribute filter groups to narrow which containers are tracked.
         /// </summary>
         [Output("containerMonitoringConfigurations")]
         public Output<ImmutableArray<Outputs.ContainerAssociationContainerMonitoringConfiguration>> ContainerMonitoringConfigurations { get; private set; } = null!;
@@ -123,7 +123,7 @@ namespace Pulumi.AwsNative.NetworkFirewall
         private InputList<Inputs.ContainerAssociationContainerMonitoringConfigurationArgs>? _containerMonitoringConfigurations;
 
         /// <summary>
-        /// The monitoring configurations for the container association. Each configuration specifies an Amazon ECS or Amazon EKS cluster to monitor and optional attribute filters to narrow which containers are tracked.
+        /// The monitoring configurations for the container association. Each configuration specifies an Amazon ECS or Amazon EKS cluster to monitor and optional attribute filters or attribute filter groups to narrow which containers are tracked.
         /// </summary>
         public InputList<Inputs.ContainerAssociationContainerMonitoringConfigurationArgs> ContainerMonitoringConfigurations
         {

@@ -33,6 +33,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &EventTrigger{}
 	case "aws-native:customerprofiles:Integration":
 		r = &Integration{}
+	case "aws-native:customerprofiles:IntentDefinition":
+		r = &IntentDefinition{}
 	case "aws-native:customerprofiles:ObjectType":
 		r = &ObjectType{}
 	case "aws-native:customerprofiles:Recommender":

@@ -11,12 +11,12 @@ namespace Pulumi.AwsNative.ApiPortal.Inputs
 {
 
     /// <summary>
-    /// Identifies a discovered API by its source resource, method, hostname, port, and path.
+    /// The attributes that identify an API.
     /// </summary>
     public sealed class ManagedApiApiSignatureArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The front-door hostname of the API.
+        /// The host name the API is served on.
         /// </summary>
         [Input("hostname", required: true)]
         public Input<string> Hostname { get; set; } = null!;
@@ -28,19 +28,19 @@ namespace Pulumi.AwsNative.ApiPortal.Inputs
         public Input<Pulumi.AwsNative.ApiPortal.ManagedApiApiSignatureMethod> Method { get; set; } = null!;
 
         /// <summary>
-        /// The route path of the API.
+        /// The request path of the API.
         /// </summary>
         [Input("path", required: true)]
         public Input<string> Path { get; set; } = null!;
 
         /// <summary>
-        /// The port the API is served on.
+        /// The port the API listens on, from 0 to 65535.
         /// </summary>
         [Input("port", required: true)]
         public Input<int> Port { get; set; } = null!;
 
         /// <summary>
-        /// ARN of the source-service resource (API Gateway stage, load balancer, or CloudFront distribution).
+        /// The ARN of the resource that serves the API.
         /// </summary>
         [Input("resourceArn", required: true)]
         public Input<string> ResourceArn { get; set; } = null!;

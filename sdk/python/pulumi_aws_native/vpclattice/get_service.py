@@ -26,7 +26,7 @@ __all__ = [
 
 @pulumi.output_type
 class GetServiceResult:
-    def __init__(__self__, arn=None, auth_type=None, certificate_arn=None, created_at=None, dns_entry=None, id=None, idle_timeout_seconds=None, last_updated_at=None, status=None, tags=None):
+    def __init__(__self__, arn=None, auth_type=None, certificate_arn=None, created_at=None, dns_entry=None, id=None, idle_timeout_seconds=None, last_updated_at=None, max_request_duration_seconds=None, status=None, tags=None):
         if arn and not isinstance(arn, str):
             raise TypeError("Expected argument 'arn' to be a str")
         pulumi.set(__self__, "arn", arn)
@@ -51,6 +51,9 @@ class GetServiceResult:
         if last_updated_at and not isinstance(last_updated_at, str):
             raise TypeError("Expected argument 'last_updated_at' to be a str")
         pulumi.set(__self__, "last_updated_at", last_updated_at)
+        if max_request_duration_seconds and not isinstance(max_request_duration_seconds, int):
+            raise TypeError("Expected argument 'max_request_duration_seconds' to be a int")
+        pulumi.set(__self__, "max_request_duration_seconds", max_request_duration_seconds)
         if status and not isinstance(status, str):
             raise TypeError("Expected argument 'status' to be a str")
         pulumi.set(__self__, "status", status)
@@ -123,6 +126,14 @@ class GetServiceResult:
         return pulumi.get(self, "last_updated_at")
 
     @_builtins.property
+    @pulumi.getter(name="maxRequestDurationSeconds")
+    def max_request_duration_seconds(self) -> Optional[_builtins.int]:
+        """
+        The maximum amount of time, in seconds, that a request to the service can take, including a streamed response, before VPC Lattice ends it. Applies to HTTP and HTTPS listeners. Removing this property doesn't reset the value.
+        """
+        return pulumi.get(self, "max_request_duration_seconds")
+
+    @_builtins.property
     @pulumi.getter
     def status(self) -> Optional['ServiceStatus']:
         """
@@ -153,6 +164,7 @@ class AwaitableGetServiceResult(GetServiceResult):
             id=self.id,
             idle_timeout_seconds=self.idle_timeout_seconds,
             last_updated_at=self.last_updated_at,
+            max_request_duration_seconds=self.max_request_duration_seconds,
             status=self.status,
             tags=self.tags)
 
@@ -178,6 +190,7 @@ def get_service(arn: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         idle_timeout_seconds=pulumi.get(__ret__, 'idle_timeout_seconds'),
         last_updated_at=pulumi.get(__ret__, 'last_updated_at'),
+        max_request_duration_seconds=pulumi.get(__ret__, 'max_request_duration_seconds'),
         status=pulumi.get(__ret__, 'status'),
         tags=pulumi.get(__ret__, 'tags'))
 def get_service_output(arn: pulumi.Input[Optional[_builtins.str]] = None,
@@ -200,5 +213,6 @@ def get_service_output(arn: pulumi.Input[Optional[_builtins.str]] = None,
         id=pulumi.get(__response__, 'id'),
         idle_timeout_seconds=pulumi.get(__response__, 'idle_timeout_seconds'),
         last_updated_at=pulumi.get(__response__, 'last_updated_at'),
+        max_request_duration_seconds=pulumi.get(__response__, 'max_request_duration_seconds'),
         status=pulumi.get(__response__, 'status'),
         tags=pulumi.get(__response__, 'tags')))

@@ -16,13 +16,54 @@ from .. import _utilities
 from ._enums import *
 
 __all__ = [
+    'EnvironmentIdentityCenterConfigurationArgs',
+    'EnvironmentIdentityCenterConfigurationArgsDict',
     'EnvironmentLoggingConfigurationArgs',
     'EnvironmentLoggingConfigurationArgsDict',
     'EnvironmentModuleLoggingConfigurationArgs',
     'EnvironmentModuleLoggingConfigurationArgsDict',
     'EnvironmentNetworkConfigurationArgs',
     'EnvironmentNetworkConfigurationArgsDict',
+    'EnvironmentTeamConfigArgs',
+    'EnvironmentTeamConfigArgsDict',
 ]
+
+class EnvironmentIdentityCenterConfigurationArgsDict(TypedDict):
+    """
+    The AWS IAM Identity Center (IdC) configuration for the environment.
+    """
+    identity_store_id: pulumi.Input[_builtins.str]
+    start_url: pulumi.Input[_builtins.str]
+
+@pulumi.input_type
+class EnvironmentIdentityCenterConfigurationArgs:
+    def __init__(__self__, *,
+                 identity_store_id: pulumi.Input[_builtins.str],
+                 start_url: pulumi.Input[_builtins.str]):
+        """
+        The AWS IAM Identity Center (IdC) configuration for the environment.
+        """
+        pulumi.set(__self__, "identity_store_id", identity_store_id)
+        pulumi.set(__self__, "start_url", start_url)
+
+    @_builtins.property
+    @pulumi.getter(name="identityStoreId")
+    def identity_store_id(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "identity_store_id")
+
+    @identity_store_id.setter
+    def identity_store_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "identity_store_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="startUrl")
+    def start_url(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "start_url")
+
+    @start_url.setter
+    def start_url(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "start_url", value)
+
 
 class EnvironmentLoggingConfigurationArgsDict(TypedDict):
     """
@@ -142,42 +183,64 @@ class EnvironmentModuleLoggingConfigurationArgsDict(TypedDict):
     """
     Logging configuration for a specific airflow component.
     """
+    enabled: pulumi.Input[_builtins.bool]
+    """
+    Indicates whether to enable the Apache Airflow log type (e.g. `DagProcessingLogs` ) in CloudWatch Logs.
+    """
+    log_level: pulumi.Input['EnvironmentLoggingLevel']
+    """
+    Defines the Apache Airflow logs to send for the log type (e.g. `DagProcessingLogs` ) to CloudWatch Logs.
+    """
     cloud_watch_log_group_arn: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The ARN of the CloudWatch Logs log group for each type of Apache Airflow log type that you have enabled.
 
     > `CloudWatchLogGroupArn` is available only as a return value, accessible when specified as an attribute in the [`Fn:GetAtt`](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-mwaa-environment.html#aws-resource-mwaa-environment-return-values) intrinsic function. Any value you provide for `CloudWatchLogGroupArn` is discarded by Amazon MWAA.
     """
-    enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
-    """
-    Indicates whether to enable the Apache Airflow log type (e.g. `DagProcessingLogs` ) in CloudWatch Logs.
-    """
-    log_level: NotRequired[pulumi.Input[Optional['EnvironmentLoggingLevel']]]
-    """
-    Defines the Apache Airflow logs to send for the log type (e.g. `DagProcessingLogs` ) to CloudWatch Logs.
-    """
 
 @pulumi.input_type
 class EnvironmentModuleLoggingConfigurationArgs:
     def __init__(__self__, *,
-                 cloud_watch_log_group_arn: pulumi.Input[Optional[_builtins.str]] = None,
-                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 log_level: pulumi.Input[Optional['EnvironmentLoggingLevel']] = None):
+                 enabled: pulumi.Input[_builtins.bool],
+                 log_level: pulumi.Input['EnvironmentLoggingLevel'],
+                 cloud_watch_log_group_arn: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Logging configuration for a specific airflow component.
 
+        :param pulumi.Input[_builtins.bool] enabled: Indicates whether to enable the Apache Airflow log type (e.g. `DagProcessingLogs` ) in CloudWatch Logs.
+        :param pulumi.Input['EnvironmentLoggingLevel'] log_level: Defines the Apache Airflow logs to send for the log type (e.g. `DagProcessingLogs` ) to CloudWatch Logs.
         :param pulumi.Input[_builtins.str] cloud_watch_log_group_arn: The ARN of the CloudWatch Logs log group for each type of Apache Airflow log type that you have enabled.
                
                > `CloudWatchLogGroupArn` is available only as a return value, accessible when specified as an attribute in the [`Fn:GetAtt`](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-mwaa-environment.html#aws-resource-mwaa-environment-return-values) intrinsic function. Any value you provide for `CloudWatchLogGroupArn` is discarded by Amazon MWAA.
-        :param pulumi.Input[_builtins.bool] enabled: Indicates whether to enable the Apache Airflow log type (e.g. `DagProcessingLogs` ) in CloudWatch Logs.
-        :param pulumi.Input['EnvironmentLoggingLevel'] log_level: Defines the Apache Airflow logs to send for the log type (e.g. `DagProcessingLogs` ) to CloudWatch Logs.
         """
+        pulumi.set(__self__, "enabled", enabled)
+        pulumi.set(__self__, "log_level", log_level)
         if cloud_watch_log_group_arn is not None:
             pulumi.set(__self__, "cloud_watch_log_group_arn", cloud_watch_log_group_arn)
-        if enabled is not None:
-            pulumi.set(__self__, "enabled", enabled)
-        if log_level is not None:
-            pulumi.set(__self__, "log_level", log_level)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> pulumi.Input[_builtins.bool]:
+        """
+        Indicates whether to enable the Apache Airflow log type (e.g. `DagProcessingLogs` ) in CloudWatch Logs.
+        """
+        return pulumi.get(self, "enabled")
+
+    @enabled.setter
+    def enabled(self, value: pulumi.Input[_builtins.bool]):
+        pulumi.set(self, "enabled", value)
+
+    @_builtins.property
+    @pulumi.getter(name="logLevel")
+    def log_level(self) -> pulumi.Input['EnvironmentLoggingLevel']:
+        """
+        Defines the Apache Airflow logs to send for the log type (e.g. `DagProcessingLogs` ) to CloudWatch Logs.
+        """
+        return pulumi.get(self, "log_level")
+
+    @log_level.setter
+    def log_level(self, value: pulumi.Input['EnvironmentLoggingLevel']):
+        pulumi.set(self, "log_level", value)
 
     @_builtins.property
     @pulumi.getter(name="cloudWatchLogGroupArn")
@@ -192,30 +255,6 @@ class EnvironmentModuleLoggingConfigurationArgs:
     @cloud_watch_log_group_arn.setter
     def cloud_watch_log_group_arn(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "cloud_watch_log_group_arn", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        """
-        Indicates whether to enable the Apache Airflow log type (e.g. `DagProcessingLogs` ) in CloudWatch Logs.
-        """
-        return pulumi.get(self, "enabled")
-
-    @enabled.setter
-    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "enabled", value)
-
-    @_builtins.property
-    @pulumi.getter(name="logLevel")
-    def log_level(self) -> pulumi.Input[Optional['EnvironmentLoggingLevel']]:
-        """
-        Defines the Apache Airflow logs to send for the log type (e.g. `DagProcessingLogs` ) to CloudWatch Logs.
-        """
-        return pulumi.get(self, "log_level")
-
-    @log_level.setter
-    def log_level(self, value: pulumi.Input[Optional['EnvironmentLoggingLevel']]):
-        pulumi.set(self, "log_level", value)
 
 
 class EnvironmentNetworkConfigurationArgsDict(TypedDict):
@@ -270,5 +309,42 @@ class EnvironmentNetworkConfigurationArgs:
     @subnet_ids.setter
     def subnet_ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "subnet_ids", value)
+
+
+class EnvironmentTeamConfigArgsDict(TypedDict):
+    """
+    The configuration of a single team in a multi-team environment.
+    """
+    dag_s3_path: pulumi.Input[_builtins.str]
+    source_bucket_arn: pulumi.Input[_builtins.str]
+
+@pulumi.input_type
+class EnvironmentTeamConfigArgs:
+    def __init__(__self__, *,
+                 dag_s3_path: pulumi.Input[_builtins.str],
+                 source_bucket_arn: pulumi.Input[_builtins.str]):
+        """
+        The configuration of a single team in a multi-team environment.
+        """
+        pulumi.set(__self__, "dag_s3_path", dag_s3_path)
+        pulumi.set(__self__, "source_bucket_arn", source_bucket_arn)
+
+    @_builtins.property
+    @pulumi.getter(name="dagS3Path")
+    def dag_s3_path(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "dag_s3_path")
+
+    @dag_s3_path.setter
+    def dag_s3_path(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "dag_s3_path", value)
+
+    @_builtins.property
+    @pulumi.getter(name="sourceBucketArn")
+    def source_bucket_arn(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "source_bucket_arn")
+
+    @source_bucket_arn.setter
+    def source_bucket_arn(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "source_bucket_arn", value)
 
 

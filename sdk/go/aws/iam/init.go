@@ -47,6 +47,10 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &UserPolicy{}
 	case "aws-native:iam:VirtualMfaDevice":
 		r = &VirtualMfaDevice{}
+	case "aws-native:iam:WorkloadIdentityProvider":
+		r = &WorkloadIdentityProvider{}
+	case "aws-native:iam:WorkloadIdentityTemplate":
+		r = &WorkloadIdentityTemplate{}
 	default:
 		return nil, fmt.Errorf("unknown resource type: %s", typ)
 	}

@@ -16,12 +16,20 @@ namespace Pulumi.AwsNative.MediaTailor.Outputs
         /// <summary>
         /// Indicates that MediaTailor won't emit the selected events in the logs for playback sessions that are initialized with this configuration.
         /// </summary>
-        public readonly ImmutableArray<string> ExcludeEventTypes;
+        public readonly ImmutableArray<Pulumi.AwsNative.MediaTailor.PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem> ExcludeEventTypes;
+        /// <summary>
+        /// The event types that MediaTailor emits only when explicitly enabled.
+        /// </summary>
+        public readonly ImmutableArray<Pulumi.AwsNative.MediaTailor.PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem> PublishOptInEventTypes;
 
         [OutputConstructor]
-        private PlaybackConfigurationManifestServiceInteractionLog(ImmutableArray<string> excludeEventTypes)
+        private PlaybackConfigurationManifestServiceInteractionLog(
+            ImmutableArray<Pulumi.AwsNative.MediaTailor.PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem> excludeEventTypes,
+
+            ImmutableArray<Pulumi.AwsNative.MediaTailor.PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem> publishOptInEventTypes)
         {
             ExcludeEventTypes = excludeEventTypes;
+            PublishOptInEventTypes = publishOptInEventTypes;
         }
     }
 }

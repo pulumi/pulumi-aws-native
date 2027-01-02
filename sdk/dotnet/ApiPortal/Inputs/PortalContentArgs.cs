@@ -11,22 +11,25 @@ namespace Pulumi.AwsNative.ApiPortal.Inputs
 {
 
     /// <summary>
-    /// Contains the content that is visible to portal consumers including the themes, display names, and description.
+    /// The display settings of a portal.
     /// </summary>
     public sealed class PortalContentArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// A description of the portal.
+        /// A description of the portal, up to 1024 characters.
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The display name for the portal.
+        /// The name shown in the portal, from 3 to 255 characters.
         /// </summary>
         [Input("displayName", required: true)]
         public Input<string> DisplayName { get; set; } = null!;
 
+        /// <summary>
+        /// The colors and logo of the portal.
+        /// </summary>
         [Input("theme", required: true)]
         public Input<Inputs.PortalThemeArgs> Theme { get; set; } = null!;
 

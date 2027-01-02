@@ -14,6 +14,7 @@ else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from .. import _utilities
 from . import outputs
+from ._enums import *
 
 __all__ = [
     'DeploymentConfigMinimumHealthyHosts',
@@ -28,6 +29,7 @@ __all__ = [
     'DeploymentGroupBlueGreenDeploymentConfiguration',
     'DeploymentGroupBlueInstanceTerminationOption',
     'DeploymentGroupDeployment',
+    'DeploymentGroupDeploymentQueue',
     'DeploymentGroupDeploymentReadyOption',
     'DeploymentGroupDeploymentStyle',
     'DeploymentGroupEc2DeploymentOptions',
@@ -672,6 +674,29 @@ class DeploymentGroupDeployment(dict):
         If true, then if an ApplicationStop, BeforeBlockTraffic, or AfterBlockTraffic deployment lifecycle event to an instance fails, then the deployment continues to the next deployment lifecycle event. If false or not specified, then if a lifecycle event fails during a deployment to an instance, that deployment fails. If deployment to that instance is part of an overall deployment and the number of healthy hosts is not less than the minimum number of healthy hosts, then a deployment to the next instance is attempted.
         """
         return pulumi.get(self, "ignore_application_stop_failures")
+
+
+@pulumi.output_type
+class DeploymentGroupDeploymentQueue(dict):
+    """
+    Information about deployment queuing for the deployment group.
+    """
+    def __init__(__self__, *,
+                 status: 'DeploymentGroupDeploymentQueueStatus'):
+        """
+        Information about deployment queuing for the deployment group.
+
+        :param 'DeploymentGroupDeploymentQueueStatus' status: Indicates whether deployment queuing is turned on for the deployment group. If this option is set to ENABLED, a deployment created while another deployment is in progress in the deployment group can wait with status Queued and start when the deployment group is free, instead of failing with DeploymentLimitExceededException. If this option is set to DISABLED, such a deployment fails with DeploymentLimitExceededException. Removing the DeploymentQueue property from a template sets it to DISABLED.
+        """
+        pulumi.set(__self__, "status", status)
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> 'DeploymentGroupDeploymentQueueStatus':
+        """
+        Indicates whether deployment queuing is turned on for the deployment group. If this option is set to ENABLED, a deployment created while another deployment is in progress in the deployment group can wait with status Queued and start when the deployment group is free, instead of failing with DeploymentLimitExceededException. If this option is set to DISABLED, such a deployment fails with DeploymentLimitExceededException. Removing the DeploymentQueue property from a template sets it to DISABLED.
+        """
+        return pulumi.get(self, "status")
 
 
 @pulumi.output_type

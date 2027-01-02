@@ -20,8 +20,9 @@ __all__ = [
     'InfluxDbClusterDeploymentType',
     'InfluxDbClusterEngineType',
     'InfluxDbClusterFailoverMode',
-    'InfluxDbClusterMemberModeCountMode',
+    'InfluxDbClusterInstanceMode',
     'InfluxDbClusterNetworkType',
+    'InfluxDbClusterNodeGroupInstanceType',
     'InfluxDbClusterStatus',
     'InfluxDbInstanceDbInstanceType',
     'InfluxDbInstanceDbStorageType',
@@ -180,10 +181,10 @@ class InfluxDbClusterFailoverMode(_builtins.str, Enum):
     NO_FAILOVER = "NO_FAILOVER"
 
 
-@pulumi.type_token("aws-native:timestream:InfluxDbClusterMemberModeCountMode")
-class InfluxDbClusterMemberModeCountMode(_builtins.str, Enum):
+@pulumi.type_token("aws-native:timestream:InfluxDbClusterInstanceMode")
+class InfluxDbClusterInstanceMode(_builtins.str, Enum):
     """
-    The instance mode reported by DB cluster members.
+    A role performed by a Timestream for InfluxDB DB cluster member.
     """
     PRIMARY = "PRIMARY"
     STANDBY = "STANDBY"
@@ -201,6 +202,22 @@ class InfluxDbClusterNetworkType(_builtins.str, Enum):
     """
     IPV4 = "IPV4"
     DUAL = "DUAL"
+
+
+@pulumi.type_token("aws-native:timestream:InfluxDbClusterNodeGroupInstanceType")
+class InfluxDbClusterNodeGroupInstanceType(_builtins.str, Enum):
+    """
+    The compute instance type used by nodes in this group.
+    """
+    DB_INFLUX_MEDIUM = "db.influx.medium"
+    DB_INFLUX_LARGE = "db.influx.large"
+    DB_INFLUX_XLARGE = "db.influx.xlarge"
+    DB_INFLUX2XLARGE = "db.influx.2xlarge"
+    DB_INFLUX4XLARGE = "db.influx.4xlarge"
+    DB_INFLUX8XLARGE = "db.influx.8xlarge"
+    DB_INFLUX12XLARGE = "db.influx.12xlarge"
+    DB_INFLUX16XLARGE = "db.influx.16xlarge"
+    DB_INFLUX24XLARGE = "db.influx.24xlarge"
 
 
 @pulumi.type_token("aws-native:timestream:InfluxDbClusterStatus")

@@ -11,27 +11,33 @@ namespace Pulumi.AwsNative.ApiPortal.Outputs
 {
 
     /// <summary>
-    /// Represents an endpoint configuration for a portal.
+    /// The domains a portal is served on.
     /// </summary>
     [OutputType]
     public sealed class PortalEndpointConfiguration
     {
+        /// <summary>
+        /// Serve the portal on your own domain, using a certificate from AWS Certificate Manager.
+        /// </summary>
         public readonly Outputs.PortalAcmManaged? AcmManaged;
         /// <summary>
-        /// The ARN of the ACM certificate.
+        /// The ARN of the ACM certificate for the custom domain. Absent if the portal has no custom domain.
         /// </summary>
         public readonly string? CertificateArn;
         /// <summary>
         /// The domain name.
         /// </summary>
         public readonly string? DomainName;
+        /// <summary>
+        /// Serve the portal only on its default domain.
+        /// </summary>
         public readonly Outputs.PortalNone? None;
         /// <summary>
-        /// The portal default domain name. Generated and managed by API Portal.
+        /// The default domain name assigned to the portal.
         /// </summary>
         public readonly string? PortalDefaultDomainName;
         /// <summary>
-        /// The portal domain hosted zone identifier.
+        /// The ID of the hosted zone for the portal's distribution. Use it to create an alias record for a custom domain.
         /// </summary>
         public readonly string? PortalDomainHostedZoneId;
 

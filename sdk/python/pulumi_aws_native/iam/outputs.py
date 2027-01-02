@@ -24,8 +24,16 @@ __all__ = [
     'SamlProviderContextProvider',
     'SamlProviderContextProviderKeyDefinition',
     'SamlProviderSamlPrivateKey',
+    'TemplateDefinitionProperties',
+    'TemplateDefinitionPropertiesReplacementValuesValueProperties',
     'UserLoginProfile',
     'UserPolicy',
+    'WorkloadIdentityProviderJwtVerifier',
+    'WorkloadIdentityProviderOutboundSigners',
+    'WorkloadIdentityProviderVerifiers',
+    'WorkloadIdentityProviderX509',
+    'WorkloadIdentityProviderX509Signer',
+    'WorkloadIdentityProviderX509Verifier',
 ]
 
 @pulumi.output_type
@@ -466,6 +474,77 @@ class SamlProviderSamlPrivateKey(dict):
 
 
 @pulumi.output_type
+class TemplateDefinitionProperties(dict):
+    """
+    Names a service-owned template definition and carries only the values that definition leaves open. Supplying it selects the template definition mode, in which IAM renders PathPattern and AttestationPolicy from the definition, so you author neither. There is no Tags member here: Tags is the top-level Tags property in both modes, and ReplacementValues is never a channel for tags. Not accepted with Name, WorkloadIdentityProviderArn, PathPattern, PathPrefix, Description, ResourceScope, or AttestationPolicy.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "replacementValues":
+            suggest = "replacement_values"
+        elif key == "templateDefinitionArn":
+            suggest = "template_definition_arn"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in TemplateDefinitionProperties. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        TemplateDefinitionProperties.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        TemplateDefinitionProperties.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 replacement_values: Mapping[str, 'outputs.TemplateDefinitionPropertiesReplacementValuesValueProperties'],
+                 template_definition_arn: _builtins.str):
+        """
+        Names a service-owned template definition and carries only the values that definition leaves open. Supplying it selects the template definition mode, in which IAM renders PathPattern and AttestationPolicy from the definition, so you author neither. There is no Tags member here: Tags is the top-level Tags property in both modes, and ReplacementValues is never a channel for tags. Not accepted with Name, WorkloadIdentityProviderArn, PathPattern, PathPrefix, Description, ResourceScope, or AttestationPolicy.
+
+        :param Mapping[str, 'TemplateDefinitionPropertiesReplacementValuesValueProperties'] replacement_values: The values the definition leaves open, keyed by the name the definition gives each one.
+        :param _builtins.str template_definition_arn: The Amazon Resource Name (ARN) of the service-owned workload identity template definition to render from.
+        """
+        pulumi.set(__self__, "replacement_values", replacement_values)
+        pulumi.set(__self__, "template_definition_arn", template_definition_arn)
+
+    @_builtins.property
+    @pulumi.getter(name="replacementValues")
+    def replacement_values(self) -> Mapping[str, 'outputs.TemplateDefinitionPropertiesReplacementValuesValueProperties']:
+        """
+        The values the definition leaves open, keyed by the name the definition gives each one.
+        """
+        return pulumi.get(self, "replacement_values")
+
+    @_builtins.property
+    @pulumi.getter(name="templateDefinitionArn")
+    def template_definition_arn(self) -> _builtins.str:
+        """
+        The Amazon Resource Name (ARN) of the service-owned workload identity template definition to render from.
+        """
+        return pulumi.get(self, "template_definition_arn")
+
+
+@pulumi.output_type
+class TemplateDefinitionPropertiesReplacementValuesValueProperties(dict):
+    def __init__(__self__, *,
+                 values: Sequence[_builtins.str]):
+        """
+        :param Sequence[_builtins.str] values: One to 20 values this entry supplies to the template definition. The value is a list rather than a single string because a policy condition routinely takes several values.
+        """
+        pulumi.set(__self__, "values", values)
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> Sequence[_builtins.str]:
+        """
+        One to 20 values this entry supplies to the template definition. The value is a list rather than a single string because a policy condition routinely takes several values.
+        """
+        return pulumi.get(self, "values")
+
+
+@pulumi.output_type
 class UserLoginProfile(dict):
     """
     Creates a password for the specified user, giving the user the ability to access AWS services through the console. For more information about managing passwords, see [Managing Passwords](https://docs.aws.amazon.com/IAM/latest/UserGuide/Using_ManagingLogins.html) in the *User Guide*.
@@ -473,7 +552,9 @@ class UserLoginProfile(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "passwordResetRequired":
+        if key == "maxSigninSessionDuration":
+            suggest = "max_signin_session_duration"
+        elif key == "passwordResetRequired":
             suggest = "password_reset_required"
 
         if suggest:
@@ -489,6 +570,7 @@ class UserLoginProfile(dict):
 
     def __init__(__self__, *,
                  password: _builtins.str,
+                 max_signin_session_duration: Optional[_builtins.int] = None,
                  password_reset_required: Optional[_builtins.bool] = None):
         """
         Creates a password for the specified user, giving the user the ability to access AWS services through the console. For more information about managing passwords, see [Managing Passwords](https://docs.aws.amazon.com/IAM/latest/UserGuide/Using_ManagingLogins.html) in the *User Guide*.
@@ -497,6 +579,8 @@ class UserLoginProfile(dict):
         :param _builtins.bool password_reset_required: Specifies whether the user is required to set a new password on next sign-in.
         """
         pulumi.set(__self__, "password", password)
+        if max_signin_session_duration is not None:
+            pulumi.set(__self__, "max_signin_session_duration", max_signin_session_duration)
         if password_reset_required is not None:
             pulumi.set(__self__, "password_reset_required", password_reset_required)
 
@@ -507,6 +591,11 @@ class UserLoginProfile(dict):
         The user's password.
         """
         return pulumi.get(self, "password")
+
+    @_builtins.property
+    @pulumi.getter(name="maxSigninSessionDuration")
+    def max_signin_session_duration(self) -> Optional[_builtins.int]:
+        return pulumi.get(self, "max_signin_session_duration")
 
     @_builtins.property
     @pulumi.getter(name="passwordResetRequired")
@@ -572,5 +661,273 @@ class UserPolicy(dict):
         The friendly name (not ARN) identifying the policy.
         """
         return pulumi.get(self, "policy_name")
+
+
+@pulumi.output_type
+class WorkloadIdentityProviderJwtVerifier(dict):
+    """
+    The read-only OpenID Connect verifier endpoints for JWT workload credentials.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "jwksUri":
+            suggest = "jwks_uri"
+        elif key == "oidcDiscoveryUri":
+            suggest = "oidc_discovery_uri"
+        elif key == "oidcIssuerUri":
+            suggest = "oidc_issuer_uri"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in WorkloadIdentityProviderJwtVerifier. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        WorkloadIdentityProviderJwtVerifier.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        WorkloadIdentityProviderJwtVerifier.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 jwks_uri: _builtins.str,
+                 oidc_discovery_uri: _builtins.str,
+                 oidc_issuer_uri: _builtins.str):
+        """
+        The read-only OpenID Connect verifier endpoints for JWT workload credentials.
+
+        :param _builtins.str jwks_uri: The JSON Web Key Set endpoint derived from the issuer URI.
+        :param _builtins.str oidc_discovery_uri: The OpenID Connect discovery URI derived from the issuer URI.
+        :param _builtins.str oidc_issuer_uri: The stable issuer URI that appears in JWT iss claims.
+        """
+        pulumi.set(__self__, "jwks_uri", jwks_uri)
+        pulumi.set(__self__, "oidc_discovery_uri", oidc_discovery_uri)
+        pulumi.set(__self__, "oidc_issuer_uri", oidc_issuer_uri)
+
+    @_builtins.property
+    @pulumi.getter(name="jwksUri")
+    def jwks_uri(self) -> _builtins.str:
+        """
+        The JSON Web Key Set endpoint derived from the issuer URI.
+        """
+        return pulumi.get(self, "jwks_uri")
+
+    @_builtins.property
+    @pulumi.getter(name="oidcDiscoveryUri")
+    def oidc_discovery_uri(self) -> _builtins.str:
+        """
+        The OpenID Connect discovery URI derived from the issuer URI.
+        """
+        return pulumi.get(self, "oidc_discovery_uri")
+
+    @_builtins.property
+    @pulumi.getter(name="oidcIssuerUri")
+    def oidc_issuer_uri(self) -> _builtins.str:
+        """
+        The stable issuer URI that appears in JWT iss claims.
+        """
+        return pulumi.get(self, "oidc_issuer_uri")
+
+
+@pulumi.output_type
+class WorkloadIdentityProviderOutboundSigners(dict):
+    """
+    The outbound signer types that this resource manages. X509 configures one desired AWS Private CA per exact key-algorithm slot.
+    """
+    def __init__(__self__, *,
+                 x509: Optional['outputs.WorkloadIdentityProviderX509'] = None):
+        """
+        The outbound signer types that this resource manages. X509 configures one desired AWS Private CA per exact key-algorithm slot.
+        """
+        if x509 is not None:
+            pulumi.set(__self__, "x509", x509)
+
+    @_builtins.property
+    @pulumi.getter
+    def x509(self) -> Optional['outputs.WorkloadIdentityProviderX509']:
+        return pulumi.get(self, "x509")
+
+
+@pulumi.output_type
+class WorkloadIdentityProviderVerifiers(dict):
+    """
+    Read-only verifier endpoints for credentials issued under the provider. The resource returns endpoint URIs, not discovery documents, key sets, or certificate bundles.
+    """
+    def __init__(__self__, *,
+                 jwt: Optional['outputs.WorkloadIdentityProviderJwtVerifier'] = None,
+                 x509: Optional['outputs.WorkloadIdentityProviderX509Verifier'] = None):
+        """
+        Read-only verifier endpoints for credentials issued under the provider. The resource returns endpoint URIs, not discovery documents, key sets, or certificate bundles.
+        """
+        if jwt is not None:
+            pulumi.set(__self__, "jwt", jwt)
+        if x509 is not None:
+            pulumi.set(__self__, "x509", x509)
+
+    @_builtins.property
+    @pulumi.getter
+    def jwt(self) -> Optional['outputs.WorkloadIdentityProviderJwtVerifier']:
+        return pulumi.get(self, "jwt")
+
+    @_builtins.property
+    @pulumi.getter
+    def x509(self) -> Optional['outputs.WorkloadIdentityProviderX509Verifier']:
+        return pulumi.get(self, "x509")
+
+
+@pulumi.output_type
+class WorkloadIdentityProviderX509(dict):
+    """
+    The desired X.509 outbound signer set. Enabled applies to the complete X.509 signer type. Create accepts true or omission only; Update can disable or re-enable the complete set.
+    """
+    def __init__(__self__, *,
+                 signers: Sequence['outputs.WorkloadIdentityProviderX509Signer'],
+                 enabled: Optional[_builtins.bool] = None):
+        """
+        The desired X.509 outbound signer set. Enabled applies to the complete X.509 signer type. Create accepts true or omission only; Update can disable or re-enable the complete set.
+
+        :param Sequence['WorkloadIdentityProviderX509Signer'] signers: The desired X.509 signers. Each certificate authority must use a distinct exact key algorithm. The list is order-insensitive.
+        :param _builtins.bool enabled: Whether the complete X.509 outbound signer type is enabled. Defaults to true. Create rejects false because a newly attached signer cannot usefully be created disabled.
+        """
+        pulumi.set(__self__, "signers", signers)
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+
+    @_builtins.property
+    @pulumi.getter
+    def signers(self) -> Sequence['outputs.WorkloadIdentityProviderX509Signer']:
+        """
+        The desired X.509 signers. Each certificate authority must use a distinct exact key algorithm. The list is order-insensitive.
+        """
+        return pulumi.get(self, "signers")
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> Optional[_builtins.bool]:
+        """
+        Whether the complete X.509 outbound signer type is enabled. Defaults to true. Create rejects false because a newly attached signer cannot usefully be created disabled.
+        """
+        return pulumi.get(self, "enabled")
+
+
+@pulumi.output_type
+class WorkloadIdentityProviderX509Signer(dict):
+    """
+    One desired AWS Private CA signer. CertificateAuthorityId and AccountId identify the authority. KeyAlgorithm is resolved and returned by the handler; customers cannot set it.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "accountId":
+            suggest = "account_id"
+        elif key == "certificateAuthorityId":
+            suggest = "certificate_authority_id"
+        elif key == "keyAlgorithm":
+            suggest = "key_algorithm"
+        elif key == "signingDelayInHours":
+            suggest = "signing_delay_in_hours"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in WorkloadIdentityProviderX509Signer. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        WorkloadIdentityProviderX509Signer.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        WorkloadIdentityProviderX509Signer.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 account_id: _builtins.str,
+                 certificate_authority_id: _builtins.str,
+                 key_algorithm: Optional[_builtins.str] = None,
+                 signing_delay_in_hours: Optional[_builtins.int] = None):
+        """
+        One desired AWS Private CA signer. CertificateAuthorityId and AccountId identify the authority. KeyAlgorithm is resolved and returned by the handler; customers cannot set it.
+
+        :param _builtins.str account_id: The 12-digit account ID that owns the certificate authority, including for a same-account authority.
+        :param _builtins.str certificate_authority_id: The certificate authority ID, which is the final segment of its ARN. The authority must exist in IAM's signing Region for the partition, such as us-east-1 for commercial AWS, and can be owned by another account.
+        :param _builtins.str key_algorithm: The exact key algorithm reported by AWS Private CA, such as RSA_2048 or EC_prime256v1. Read-only and used as the signer slot key.
+        :param _builtins.int signing_delay_in_hours: The delay before this authority begins signing when it is attached or rotated. CloudFormation defaults this value to 1 hour and sends that value for Create and rotation; this intentionally differs from IAM Update's omitted-value default. Write-only.
+        """
+        pulumi.set(__self__, "account_id", account_id)
+        pulumi.set(__self__, "certificate_authority_id", certificate_authority_id)
+        if key_algorithm is not None:
+            pulumi.set(__self__, "key_algorithm", key_algorithm)
+        if signing_delay_in_hours is not None:
+            pulumi.set(__self__, "signing_delay_in_hours", signing_delay_in_hours)
+
+    @_builtins.property
+    @pulumi.getter(name="accountId")
+    def account_id(self) -> _builtins.str:
+        """
+        The 12-digit account ID that owns the certificate authority, including for a same-account authority.
+        """
+        return pulumi.get(self, "account_id")
+
+    @_builtins.property
+    @pulumi.getter(name="certificateAuthorityId")
+    def certificate_authority_id(self) -> _builtins.str:
+        """
+        The certificate authority ID, which is the final segment of its ARN. The authority must exist in IAM's signing Region for the partition, such as us-east-1 for commercial AWS, and can be owned by another account.
+        """
+        return pulumi.get(self, "certificate_authority_id")
+
+    @_builtins.property
+    @pulumi.getter(name="keyAlgorithm")
+    def key_algorithm(self) -> Optional[_builtins.str]:
+        """
+        The exact key algorithm reported by AWS Private CA, such as RSA_2048 or EC_prime256v1. Read-only and used as the signer slot key.
+        """
+        return pulumi.get(self, "key_algorithm")
+
+    @_builtins.property
+    @pulumi.getter(name="signingDelayInHours")
+    def signing_delay_in_hours(self) -> Optional[_builtins.int]:
+        """
+        The delay before this authority begins signing when it is attached or rotated. CloudFormation defaults this value to 1 hour and sends that value for Create and rotation; this intentionally differs from IAM Update's omitted-value default. Write-only.
+        """
+        return pulumi.get(self, "signing_delay_in_hours")
+
+
+@pulumi.output_type
+class WorkloadIdentityProviderX509Verifier(dict):
+    """
+    The read-only trust bundle endpoint for X.509 workload credentials.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "bundleEndpointUrl":
+            suggest = "bundle_endpoint_url"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in WorkloadIdentityProviderX509Verifier. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        WorkloadIdentityProviderX509Verifier.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        WorkloadIdentityProviderX509Verifier.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 bundle_endpoint_url: _builtins.str):
+        """
+        The read-only trust bundle endpoint for X.509 workload credentials.
+
+        :param _builtins.str bundle_endpoint_url: The stable SPIFFE trust bundle endpoint returned by IAM.
+        """
+        pulumi.set(__self__, "bundle_endpoint_url", bundle_endpoint_url)
+
+    @_builtins.property
+    @pulumi.getter(name="bundleEndpointUrl")
+    def bundle_endpoint_url(self) -> _builtins.str:
+        """
+        The stable SPIFFE trust bundle endpoint returned by IAM.
+        """
+        return pulumi.get(self, "bundle_endpoint_url")
 
 

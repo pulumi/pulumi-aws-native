@@ -40,10 +40,8 @@ type Gateway struct {
 	// The protocol configuration for the gateway target.
 	ProtocolConfiguration GatewayProtocolConfigurationPropertiesPtrOutput `pulumi:"protocolConfiguration"`
 	// The protocol type for the gateway target.
-	//
-	// Search the [CloudFormation User Guide](https://docs.aws.amazon.com/cloudformation/) for `AWS::BedrockAgentCore::Gateway` for more information about the expected schema for this property.
-	ProtocolType pulumi.AnyOutput    `pulumi:"protocolType"`
-	RoleArn      pulumi.StringOutput `pulumi:"roleArn"`
+	ProtocolType GatewayProtocolTypePtrOutput `pulumi:"protocolType"`
+	RoleArn      pulumi.StringOutput          `pulumi:"roleArn"`
 	// The status for the gateway.
 	Status GatewayStatusOutput `pulumi:"status"`
 	// The status reasons for the gateway.
@@ -126,10 +124,8 @@ type gatewayArgs struct {
 	// The protocol configuration for the gateway target.
 	ProtocolConfiguration *GatewayProtocolConfigurationProperties `pulumi:"protocolConfiguration"`
 	// The protocol type for the gateway target.
-	//
-	// Search the [CloudFormation User Guide](https://docs.aws.amazon.com/cloudformation/) for `AWS::BedrockAgentCore::Gateway` for more information about the expected schema for this property.
-	ProtocolType interface{} `pulumi:"protocolType"`
-	RoleArn      string      `pulumi:"roleArn"`
+	ProtocolType *GatewayProtocolType `pulumi:"protocolType"`
+	RoleArn      string               `pulumi:"roleArn"`
 	// The tags for the gateway.
 	Tags                        map[string]string        `pulumi:"tags"`
 	WafConfiguration            *GatewayWafConfiguration `pulumi:"wafConfiguration"`
@@ -155,9 +151,7 @@ type GatewayArgs struct {
 	// The protocol configuration for the gateway target.
 	ProtocolConfiguration GatewayProtocolConfigurationPropertiesPtrInput
 	// The protocol type for the gateway target.
-	//
-	// Search the [CloudFormation User Guide](https://docs.aws.amazon.com/cloudformation/) for `AWS::BedrockAgentCore::Gateway` for more information about the expected schema for this property.
-	ProtocolType pulumi.Input
+	ProtocolType GatewayProtocolTypePtrInput
 	RoleArn      pulumi.StringInput
 	// The tags for the gateway.
 	Tags                        pulumi.StringMapInput
@@ -268,10 +262,8 @@ func (o GatewayOutput) ProtocolConfiguration() GatewayProtocolConfigurationPrope
 }
 
 // The protocol type for the gateway target.
-//
-// Search the [CloudFormation User Guide](https://docs.aws.amazon.com/cloudformation/) for `AWS::BedrockAgentCore::Gateway` for more information about the expected schema for this property.
-func (o GatewayOutput) ProtocolType() pulumi.AnyOutput {
-	return o.ApplyT(func(v *Gateway) pulumi.AnyOutput { return v.ProtocolType }).(pulumi.AnyOutput)
+func (o GatewayOutput) ProtocolType() GatewayProtocolTypePtrOutput {
+	return o.ApplyT(func(v *Gateway) GatewayProtocolTypePtrOutput { return v.ProtocolType }).(GatewayProtocolTypePtrOutput)
 }
 
 func (o GatewayOutput) RoleArn() pulumi.StringOutput {

@@ -8,7 +8,7 @@ import * as enums from "../types/enums";
 import * as utilities from "../utilities";
 
 /**
- * Resource Type definition for AWS::APIPortal::DiscoveryConfiguration. Represents an API discovery configuration that controls how APIs are discovered in the account
+ * Resource Type definition for AWS::APIPortal::DiscoveryConfiguration
  */
 export function getDiscoveryConfiguration(args: GetDiscoveryConfigurationArgs, opts?: pulumi.InvokeOptions): Promise<GetDiscoveryConfigurationResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -30,7 +30,7 @@ export interface GetDiscoveryConfigurationResult {
      */
     readonly arn?: string;
     /**
-     * The timestamp when the discovery configuration was created.
+     * When the resource was created.
      */
     readonly createdAt?: string;
     /**
@@ -42,11 +42,11 @@ export interface GetDiscoveryConfigurationResult {
      */
     readonly discoveryFeatures?: enums.apiportal.DiscoveryConfigurationDiscoveryFeature[];
     /**
-     * The AWS services whose resources are scanned to discover APIs.
+     * The sources APIs are discovered from.
      */
     readonly discoverySources?: enums.apiportal.DiscoveryConfigurationDiscoverySource[];
     /**
-     * ARNs of resources to exclude from discovery.
+     * The ARNs of resources left out of discovery.
      */
     readonly excludedResources?: string[];
     /**
@@ -54,12 +54,12 @@ export interface GetDiscoveryConfigurationResult {
      */
     readonly tags?: outputs.Tag[];
     /**
-     * The timestamp when the discovery configuration was last modified.
+     * When the resource was last updated.
      */
     readonly updatedAt?: string;
 }
 /**
- * Resource Type definition for AWS::APIPortal::DiscoveryConfiguration. Represents an API discovery configuration that controls how APIs are discovered in the account
+ * Resource Type definition for AWS::APIPortal::DiscoveryConfiguration
  */
 export function getDiscoveryConfigurationOutput(args: GetDiscoveryConfigurationOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetDiscoveryConfigurationResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});

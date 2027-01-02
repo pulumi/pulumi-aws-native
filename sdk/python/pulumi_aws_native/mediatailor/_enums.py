@@ -11,6 +11,7 @@ __all__ = [
     'ChannelLogType',
     'ChannelPlaybackMode',
     'ChannelTier',
+    'FunctionHlsTagProcessorConfigurationTagFilterItem',
     'FunctionMethodType',
     'FunctionRuntimeType',
     'FunctionType',
@@ -23,6 +24,8 @@ __all__ = [
     'PlaybackConfigurationHttpRequestCompressRequest',
     'PlaybackConfigurationHttpRequestHttpMethod',
     'PlaybackConfigurationInsertionMode',
+    'PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem',
+    'PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem',
     'PlaybackConfigurationPreRollVastResponseAdSequencingMode',
     'PlaybackConfigurationStreamingMediaFileConditioning',
     'PlaybackConfigurationVastResponseAdSequencingMode',
@@ -60,6 +63,11 @@ class ChannelTier(_builtins.str, Enum):
     STANDARD = "STANDARD"
 
 
+@pulumi.type_token("aws-native:mediatailor:FunctionHlsTagProcessorConfigurationTagFilterItem")
+class FunctionHlsTagProcessorConfigurationTagFilterItem(_builtins.str, Enum):
+    EXT_X_DATERANGE = "EXT-X-DATERANGE"
+
+
 @pulumi.type_token("aws-native:mediatailor:FunctionMethodType")
 class FunctionMethodType(_builtins.str, Enum):
     GET = "GET"
@@ -82,6 +90,7 @@ class FunctionType(_builtins.str, Enum):
     CONCURRENT_EXECUTOR = "CONCURRENT_EXECUTOR"
     SEQUENTIAL_EXECUTOR = "SEQUENTIAL_EXECUTOR"
     VAST_REQUEST = "VAST_REQUEST"
+    HLS_TAG_PROCESSOR = "HLS_TAG_PROCESSOR"
 
 
 @pulumi.type_token("aws-native:mediatailor:LiveSourceType")
@@ -157,6 +166,54 @@ class PlaybackConfigurationHttpRequestHttpMethod(_builtins.str, Enum):
 class PlaybackConfigurationInsertionMode(_builtins.str, Enum):
     STITCHED_ONLY = "STITCHED_ONLY"
     PLAYER_SELECT = "PLAYER_SELECT"
+
+
+@pulumi.type_token("aws-native:mediatailor:PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem")
+class PlaybackConfigurationManifestServiceInteractionLogExcludeEventTypesItem(_builtins.str, Enum):
+    GENERATED_MANIFEST = "GENERATED_MANIFEST"
+    ORIGIN_MANIFEST = "ORIGIN_MANIFEST"
+    SESSION_INITIALIZED = "SESSION_INITIALIZED"
+    TRACKING_RESPONSE = "TRACKING_RESPONSE"
+    CONFIG_SYNTAX_ERROR = "CONFIG_SYNTAX_ERROR"
+    CONFIG_SECURITY_ERROR = "CONFIG_SECURITY_ERROR"
+    UNKNOWN_HOST = "UNKNOWN_HOST"
+    TIMEOUT_ERROR = "TIMEOUT_ERROR"
+    CONNECTION_ERROR = "CONNECTION_ERROR"
+    IO_ERROR = "IO_ERROR"
+    UNKNOWN_ERROR = "UNKNOWN_ERROR"
+    HOST_DISALLOWED = "HOST_DISALLOWED"
+    PARSING_ERROR = "PARSING_ERROR"
+    MANIFEST_ERROR = "MANIFEST_ERROR"
+    NO_MASTER_OR_MEDIA_PLAYLIST = "NO_MASTER_OR_MEDIA_PLAYLIST"
+    NO_MASTER_PLAYLIST = "NO_MASTER_PLAYLIST"
+    NO_MEDIA_PLAYLIST = "NO_MEDIA_PLAYLIST"
+    INCOMPATIBLE_HLS_VERSION = "INCOMPATIBLE_HLS_VERSION"
+    SCTE35_PARSING_ERROR = "SCTE35_PARSING_ERROR"
+    INVALID_SINGLE_PERIOD_DASH_MANIFEST = "INVALID_SINGLE_PERIOD_DASH_MANIFEST"
+    UNSUPPORTED_SINGLE_PERIOD_DASH_MANIFEST = "UNSUPPORTED_SINGLE_PERIOD_DASH_MANIFEST"
+    LAST_PERIOD_MISSING_AUDIO = "LAST_PERIOD_MISSING_AUDIO"
+    LAST_PERIOD_MISSING_AUDIO_WARNING = "LAST_PERIOD_MISSING_AUDIO_WARNING"
+    ERROR_ORIGIN_PREFIX_INTERPOLATION = "ERROR_ORIGIN_PREFIX_INTERPOLATION"
+    ERROR_ADS_INTERPOLATION = "ERROR_ADS_INTERPOLATION"
+    ERROR_LIVE_PRE_ROLL_ADS_INTERPOLATION = "ERROR_LIVE_PRE_ROLL_ADS_INTERPOLATION"
+    ERROR_CDN_AD_SEGMENT_INTERPOLATION = "ERROR_CDN_AD_SEGMENT_INTERPOLATION"
+    ERROR_CDN_CONTENT_SEGMENT_INTERPOLATION = "ERROR_CDN_CONTENT_SEGMENT_INTERPOLATION"
+    ERROR_SLATE_AD_URL_INTERPOLATION = "ERROR_SLATE_AD_URL_INTERPOLATION"
+    ERROR_PROFILE_NAME_INTERPOLATION = "ERROR_PROFILE_NAME_INTERPOLATION"
+    ERROR_BUMPER_START_INTERPOLATION = "ERROR_BUMPER_START_INTERPOLATION"
+    ERROR_BUMPER_END_INTERPOLATION = "ERROR_BUMPER_END_INTERPOLATION"
+    PRE_SESSION_INIT_HOOK_ERROR = "PRE_SESSION_INIT_HOOK_ERROR"
+    PRE_SESSION_INIT_FUNCTION_ERROR = "PRE_SESSION_INIT_FUNCTION_ERROR"
+    POST_ORIGIN_RESPONSE_HOOK_ERROR = "POST_ORIGIN_RESPONSE_HOOK_ERROR"
+    POST_ORIGIN_RESPONSE_FUNCTION_ERROR = "POST_ORIGIN_RESPONSE_FUNCTION_ERROR"
+
+
+@pulumi.type_token("aws-native:mediatailor:PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem")
+class PlaybackConfigurationManifestServiceInteractionLogPublishOptInEventTypesItem(_builtins.str, Enum):
+    PRE_SESSION_INIT_HOOK_SUMMARY = "PRE_SESSION_INIT_HOOK_SUMMARY"
+    PRE_SESSION_INIT_FUNCTION_COMPLETED = "PRE_SESSION_INIT_FUNCTION_COMPLETED"
+    POST_ORIGIN_RESPONSE_HOOK_SUMMARY = "POST_ORIGIN_RESPONSE_HOOK_SUMMARY"
+    POST_ORIGIN_RESPONSE_FUNCTION_COMPLETED = "POST_ORIGIN_RESPONSE_FUNCTION_COMPLETED"
 
 
 @pulumi.type_token("aws-native:mediatailor:PlaybackConfigurationPreRollVastResponseAdSequencingMode")

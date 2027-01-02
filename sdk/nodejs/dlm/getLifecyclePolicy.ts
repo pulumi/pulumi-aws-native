@@ -37,6 +37,7 @@ export interface GetLifecyclePolicyResult {
      * **[Default policies only]** Specifies how often the policy should run and create snapshots or AMIs. The creation frequency can range from 1 to 7 days.
      */
     readonly createInterval?: number;
+    readonly crossRegionCopyConfiguration?: outputs.dlm.LifecyclePolicyCrossRegionCopyConfiguration;
     /**
      * *[Default policies only]* Specifies destination Regions for snapshot or AMI copies. You can specify up to 3 destination Regions. If you do not want to create cross-Region copies, omit this parameter.
      */

@@ -34,6 +34,10 @@ export interface GetSecurityGroupResult {
      */
     readonly id?: string;
     /**
+     * Overrides the account-level quota for the maximum number of inbound or outbound rules in this security group.
+     */
+    readonly maxRules?: number;
+    /**
      * [VPC only] The outbound rules associated with the security group. There is a short interruption during which you cannot connect to the security group.
      */
     readonly securityGroupEgress?: outputs.ec2.SecurityGroupEgress[];

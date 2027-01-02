@@ -244,11 +244,13 @@ namespace Pulumi.AwsNative.Rds
         ///  Valid for: Aurora DB clusters only
         /// </summary>
         public readonly bool? EnableIamDatabaseAuthentication;
+        public readonly bool? EnableInternetAccessGateway;
         /// <summary>
         /// Specifies whether read replicas can forward write operations to the writer DB instance in the DB cluster. By default, write operations aren't allowed on reader DB instances.
         ///  Valid for: Aurora DB clusters only
         /// </summary>
         public readonly bool? EnableLocalWriteForwarding;
+        public readonly bool? EnableVpcNetworking;
         public readonly Outputs.DbClusterEndpoint? Endpoint;
         /// <summary>
         /// The name of the database engine to be used for this DB cluster.
@@ -507,7 +509,11 @@ namespace Pulumi.AwsNative.Rds
 
             bool? enableIamDatabaseAuthentication,
 
+            bool? enableInternetAccessGateway,
+
             bool? enableLocalWriteForwarding,
+
+            bool? enableVpcNetworking,
 
             Outputs.DbClusterEndpoint? endpoint,
 
@@ -582,7 +588,9 @@ namespace Pulumi.AwsNative.Rds
             EnableGlobalWriteForwarding = enableGlobalWriteForwarding;
             EnableHttpEndpoint = enableHttpEndpoint;
             EnableIamDatabaseAuthentication = enableIamDatabaseAuthentication;
+            EnableInternetAccessGateway = enableInternetAccessGateway;
             EnableLocalWriteForwarding = enableLocalWriteForwarding;
+            EnableVpcNetworking = enableVpcNetworking;
             Endpoint = endpoint;
             Engine = engine;
             EngineLifecycleSupport = engineLifecycleSupport;

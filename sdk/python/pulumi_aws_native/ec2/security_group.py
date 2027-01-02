@@ -25,6 +25,7 @@ class SecurityGroupArgs:
     def __init__(__self__, *,
                  group_description: pulumi.Input[_builtins.str],
                  group_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 max_rules: pulumi.Input[Optional[_builtins.int]] = None,
                  security_group_egress: pulumi.Input[Optional[Sequence[pulumi.Input['SecurityGroupEgressArgs']]]] = None,
                  security_group_ingress: pulumi.Input[Optional[Sequence[pulumi.Input['SecurityGroupIngressArgs']]]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input['_root_inputs.TagArgs']]]] = None,
@@ -34,6 +35,7 @@ class SecurityGroupArgs:
 
         :param pulumi.Input[_builtins.str] group_description: A description for the security group.
         :param pulumi.Input[_builtins.str] group_name: The name of the security group.
+        :param pulumi.Input[_builtins.int] max_rules: Overrides the account-level quota for the maximum number of inbound or outbound rules in this security group.
         :param pulumi.Input[Sequence[pulumi.Input['SecurityGroupEgressArgs']]] security_group_egress: [VPC only] The outbound rules associated with the security group. There is a short interruption during which you cannot connect to the security group.
         :param pulumi.Input[Sequence[pulumi.Input['SecurityGroupIngressArgs']]] security_group_ingress: The inbound rules associated with the security group. There is a short interruption during which you cannot connect to the security group.
         :param pulumi.Input[Sequence[pulumi.Input['_root_inputs.TagArgs']]] tags: Any tags assigned to the security group.
@@ -42,6 +44,8 @@ class SecurityGroupArgs:
         pulumi.set(__self__, "group_description", group_description)
         if group_name is not None:
             pulumi.set(__self__, "group_name", group_name)
+        if max_rules is not None:
+            pulumi.set(__self__, "max_rules", max_rules)
         if security_group_egress is not None:
             pulumi.set(__self__, "security_group_egress", security_group_egress)
         if security_group_ingress is not None:
@@ -74,6 +78,18 @@ class SecurityGroupArgs:
     @group_name.setter
     def group_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "group_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="maxRules")
+    def max_rules(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Overrides the account-level quota for the maximum number of inbound or outbound rules in this security group.
+        """
+        return pulumi.get(self, "max_rules")
+
+    @max_rules.setter
+    def max_rules(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "max_rules", value)
 
     @_builtins.property
     @pulumi.getter(name="securityGroupEgress")
@@ -132,6 +148,7 @@ class SecurityGroup(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  group_description: pulumi.Input[Optional[_builtins.str]] = None,
                  group_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 max_rules: pulumi.Input[Optional[_builtins.int]] = None,
                  security_group_egress: pulumi.Input[Optional[Sequence[pulumi.Input[Union['SecurityGroupEgressArgs', 'SecurityGroupEgressArgsDict', 'outputs.SecurityGroupEgress']]]]] = None,
                  security_group_ingress: pulumi.Input[Optional[Sequence[pulumi.Input[Union['SecurityGroupIngressArgs', 'SecurityGroupIngressArgsDict', 'outputs.SecurityGroupIngress']]]]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]]] = None,
@@ -144,6 +161,7 @@ class SecurityGroup(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] group_description: A description for the security group.
         :param pulumi.Input[_builtins.str] group_name: The name of the security group.
+        :param pulumi.Input[_builtins.int] max_rules: Overrides the account-level quota for the maximum number of inbound or outbound rules in this security group.
         :param pulumi.Input[Sequence[pulumi.Input[Union['SecurityGroupEgressArgs', 'SecurityGroupEgressArgsDict', 'outputs.SecurityGroupEgress']]]] security_group_egress: [VPC only] The outbound rules associated with the security group. There is a short interruption during which you cannot connect to the security group.
         :param pulumi.Input[Sequence[pulumi.Input[Union['SecurityGroupIngressArgs', 'SecurityGroupIngressArgsDict', 'outputs.SecurityGroupIngress']]]] security_group_ingress: The inbound rules associated with the security group. There is a short interruption during which you cannot connect to the security group.
         :param pulumi.Input[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]] tags: Any tags assigned to the security group.
@@ -175,6 +193,7 @@ class SecurityGroup(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  group_description: pulumi.Input[Optional[_builtins.str]] = None,
                  group_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 max_rules: pulumi.Input[Optional[_builtins.int]] = None,
                  security_group_egress: pulumi.Input[Optional[Sequence[pulumi.Input[Union['SecurityGroupEgressArgs', 'SecurityGroupEgressArgsDict', 'outputs.SecurityGroupEgress']]]]] = None,
                  security_group_ingress: pulumi.Input[Optional[Sequence[pulumi.Input[Union['SecurityGroupIngressArgs', 'SecurityGroupIngressArgsDict', 'outputs.SecurityGroupIngress']]]]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]]] = None,
@@ -192,6 +211,7 @@ class SecurityGroup(pulumi.CustomResource):
                 raise TypeError("Missing required property 'group_description'")
             __props__.__dict__["group_description"] = group_description
             __props__.__dict__["group_name"] = group_name
+            __props__.__dict__["max_rules"] = max_rules
             __props__.__dict__["security_group_egress"] = security_group_egress
             __props__.__dict__["security_group_ingress"] = security_group_ingress
             __props__.__dict__["tags"] = tags
@@ -226,6 +246,7 @@ class SecurityGroup(pulumi.CustomResource):
         __props__.__dict__["group_description"] = None
         __props__.__dict__["group_id"] = None
         __props__.__dict__["group_name"] = None
+        __props__.__dict__["max_rules"] = None
         __props__.__dict__["security_group_egress"] = None
         __props__.__dict__["security_group_ingress"] = None
         __props__.__dict__["tags"] = None
@@ -269,6 +290,14 @@ class SecurityGroup(pulumi.CustomResource):
         The name of the security group.
         """
         return pulumi.get(self, "group_name")
+
+    @_builtins.property
+    @pulumi.getter(name="maxRules")
+    def max_rules(self) -> pulumi.Output[Optional[_builtins.int]]:
+        """
+        Overrides the account-level quota for the maximum number of inbound or outbound rules in this security group.
+        """
+        return pulumi.get(self, "max_rules")
 
     @_builtins.property
     @pulumi.getter(name="securityGroupEgress")

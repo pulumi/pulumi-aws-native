@@ -917,7 +917,7 @@ class GlobalTableReplicaSpecification(dict):
                  deletion_protection_enabled: Optional[_builtins.bool] = None,
                  disassociation_protection_enabled: Optional[_builtins.bool] = None,
                  global_secondary_indexes: Optional[Sequence['outputs.GlobalTableReplicaGlobalSecondaryIndexSpecification']] = None,
-                 global_table_settings_replication_mode: Optional['GlobalTableReplicaSpecificationGlobalTableSettingsReplicationMode'] = None,
+                 global_table_settings_replication_mode: Optional[_builtins.str] = None,
                  kinesis_stream_specification: Optional['outputs.GlobalTableKinesisStreamSpecification'] = None,
                  point_in_time_recovery_specification: Optional['outputs.GlobalTablePointInTimeRecoverySpecification'] = None,
                  read_on_demand_throughput_settings: Optional['outputs.GlobalTableReadOnDemandThroughputSettings'] = None,
@@ -1015,7 +1015,7 @@ class GlobalTableReplicaSpecification(dict):
 
     @_builtins.property
     @pulumi.getter(name="globalTableSettingsReplicationMode")
-    def global_table_settings_replication_mode(self) -> Optional['GlobalTableReplicaSpecificationGlobalTableSettingsReplicationMode']:
+    def global_table_settings_replication_mode(self) -> Optional[_builtins.str]:
         return pulumi.get(self, "global_table_settings_replication_mode")
 
     @_builtins.property

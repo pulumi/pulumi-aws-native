@@ -17,29 +17,32 @@ import (
 type Portal struct {
 	pulumi.CustomResourceState
 
-	Authorization         PortalAuthorizationOutput         `pulumi:"authorization"`
+	// How readers sign in to the portal, and whether fine-grained access control is on.
+	Authorization PortalAuthorizationOutput `pulumi:"authorization"`
+	// The domain configuration of the portal.
 	EndpointConfiguration PortalEndpointConfigurationOutput `pulumi:"endpointConfiguration"`
-	// The ARNs of the products included in the portal.
+	// The ARNs of the products the portal includes.
 	IncludedProductArns pulumi.StringArrayOutput `pulumi:"includedProductArns"`
-	// The logo URI
+	// The S3 location of the portal logo, in the form s3://bucket/key.
 	LogoUri pulumi.StringPtrOutput `pulumi:"logoUri"`
 	// The ARN of the portal.
-	PortalArn     pulumi.StringOutput `pulumi:"portalArn"`
+	PortalArn pulumi.StringOutput `pulumi:"portalArn"`
+	// The portal's display name, description, and theme.
 	PortalContent PortalContentOutput `pulumi:"portalContent"`
-	// The portal identifier.
+	// The identifier of the portal.
 	PortalId pulumi.StringOutput `pulumi:"portalId"`
-	// A user-written description of the changes made in the last published version of the portal.
+	// The description supplied with the most recent publish request.
 	PublishDescription pulumi.StringOutput `pulumi:"publishDescription"`
-	// The current publishing status of the portal.
+	// The publish status of the portal. Absent if the portal has never been published.
 	PublishStatus PortalPublishStatusOutput `pulumi:"publishStatus"`
-	// The timestamp when the portal was last published.
+	// When the portal was last published.
 	PublishedAt pulumi.StringOutput `pulumi:"publishedAt"`
-	// The name of the Amazon CloudWatch RUM app monitor.
+	// The name of the CloudWatch RUM app monitor that collects reader telemetry for the portal.
 	RumAppMonitorName pulumi.StringPtrOutput      `pulumi:"rumAppMonitorName"`
 	StatusException   PortalStatusExceptionOutput `pulumi:"statusException"`
 	// The tags associated with a portal.
 	Tags aws.TagArrayOutput `pulumi:"tags"`
-	// The timestamp when the portal configuration was last modified.
+	// When the resource was last updated.
 	UpdatedAt pulumi.StringOutput `pulumi:"updatedAt"`
 }
 
@@ -98,14 +101,17 @@ func PortalExists(ctx *pulumi.Context,
 }
 
 type portalArgs struct {
-	Authorization         PortalAuthorization         `pulumi:"authorization"`
+	// How readers sign in to the portal, and whether fine-grained access control is on.
+	Authorization PortalAuthorization `pulumi:"authorization"`
+	// The domain configuration of the portal.
 	EndpointConfiguration PortalEndpointConfiguration `pulumi:"endpointConfiguration"`
-	// The ARNs of the products included in the portal.
+	// The ARNs of the products the portal includes.
 	IncludedProductArns []string `pulumi:"includedProductArns"`
-	// The logo URI
-	LogoUri       *string       `pulumi:"logoUri"`
+	// The S3 location of the portal logo, in the form s3://bucket/key.
+	LogoUri *string `pulumi:"logoUri"`
+	// The portal's display name, description, and theme.
 	PortalContent PortalContent `pulumi:"portalContent"`
-	// The name of the Amazon CloudWatch RUM app monitor.
+	// The name of the CloudWatch RUM app monitor that collects reader telemetry for the portal.
 	RumAppMonitorName *string `pulumi:"rumAppMonitorName"`
 	// The tags associated with a portal.
 	Tags []aws.Tag `pulumi:"tags"`
@@ -113,14 +119,17 @@ type portalArgs struct {
 
 // The set of arguments for constructing a Portal resource.
 type PortalArgs struct {
-	Authorization         PortalAuthorizationInput
+	// How readers sign in to the portal, and whether fine-grained access control is on.
+	Authorization PortalAuthorizationInput
+	// The domain configuration of the portal.
 	EndpointConfiguration PortalEndpointConfigurationInput
-	// The ARNs of the products included in the portal.
+	// The ARNs of the products the portal includes.
 	IncludedProductArns pulumi.StringArrayInput
-	// The logo URI
-	LogoUri       pulumi.StringPtrInput
+	// The S3 location of the portal logo, in the form s3://bucket/key.
+	LogoUri pulumi.StringPtrInput
+	// The portal's display name, description, and theme.
 	PortalContent PortalContentInput
-	// The name of the Amazon CloudWatch RUM app monitor.
+	// The name of the CloudWatch RUM app monitor that collects reader telemetry for the portal.
 	RumAppMonitorName pulumi.StringPtrInput
 	// The tags associated with a portal.
 	Tags aws.TagArrayInput
@@ -163,20 +172,22 @@ func (o PortalOutput) ToPortalOutputWithContext(ctx context.Context) PortalOutpu
 	return o
 }
 
+// How readers sign in to the portal, and whether fine-grained access control is on.
 func (o PortalOutput) Authorization() PortalAuthorizationOutput {
 	return o.ApplyT(func(v *Portal) PortalAuthorizationOutput { return v.Authorization }).(PortalAuthorizationOutput)
 }
 
+// The domain configuration of the portal.
 func (o PortalOutput) EndpointConfiguration() PortalEndpointConfigurationOutput {
 	return o.ApplyT(func(v *Portal) PortalEndpointConfigurationOutput { return v.EndpointConfiguration }).(PortalEndpointConfigurationOutput)
 }
 
-// The ARNs of the products included in the portal.
+// The ARNs of the products the portal includes.
 func (o PortalOutput) IncludedProductArns() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Portal) pulumi.StringArrayOutput { return v.IncludedProductArns }).(pulumi.StringArrayOutput)
 }
 
-// The logo URI
+// The S3 location of the portal logo, in the form s3://bucket/key.
 func (o PortalOutput) LogoUri() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Portal) pulumi.StringPtrOutput { return v.LogoUri }).(pulumi.StringPtrOutput)
 }
@@ -186,31 +197,32 @@ func (o PortalOutput) PortalArn() pulumi.StringOutput {
 	return o.ApplyT(func(v *Portal) pulumi.StringOutput { return v.PortalArn }).(pulumi.StringOutput)
 }
 
+// The portal's display name, description, and theme.
 func (o PortalOutput) PortalContent() PortalContentOutput {
 	return o.ApplyT(func(v *Portal) PortalContentOutput { return v.PortalContent }).(PortalContentOutput)
 }
 
-// The portal identifier.
+// The identifier of the portal.
 func (o PortalOutput) PortalId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Portal) pulumi.StringOutput { return v.PortalId }).(pulumi.StringOutput)
 }
 
-// A user-written description of the changes made in the last published version of the portal.
+// The description supplied with the most recent publish request.
 func (o PortalOutput) PublishDescription() pulumi.StringOutput {
 	return o.ApplyT(func(v *Portal) pulumi.StringOutput { return v.PublishDescription }).(pulumi.StringOutput)
 }
 
-// The current publishing status of the portal.
+// The publish status of the portal. Absent if the portal has never been published.
 func (o PortalOutput) PublishStatus() PortalPublishStatusOutput {
 	return o.ApplyT(func(v *Portal) PortalPublishStatusOutput { return v.PublishStatus }).(PortalPublishStatusOutput)
 }
 
-// The timestamp when the portal was last published.
+// When the portal was last published.
 func (o PortalOutput) PublishedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *Portal) pulumi.StringOutput { return v.PublishedAt }).(pulumi.StringOutput)
 }
 
-// The name of the Amazon CloudWatch RUM app monitor.
+// The name of the CloudWatch RUM app monitor that collects reader telemetry for the portal.
 func (o PortalOutput) RumAppMonitorName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Portal) pulumi.StringPtrOutput { return v.RumAppMonitorName }).(pulumi.StringPtrOutput)
 }
@@ -224,7 +236,7 @@ func (o PortalOutput) Tags() aws.TagArrayOutput {
 	return o.ApplyT(func(v *Portal) aws.TagArrayOutput { return v.Tags }).(aws.TagArrayOutput)
 }
 
-// The timestamp when the portal configuration was last modified.
+// When the resource was last updated.
 func (o PortalOutput) UpdatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *Portal) pulumi.StringOutput { return v.UpdatedAt }).(pulumi.StringOutput)
 }

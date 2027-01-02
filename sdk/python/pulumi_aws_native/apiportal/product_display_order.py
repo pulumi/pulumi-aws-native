@@ -28,10 +28,8 @@ class ProductDisplayOrderArgs:
         """
         The set of arguments for constructing a ProductDisplayOrder resource.
 
-        :param pulumi.Input[_builtins.str] product_id: The identifier of the parent Product. Singleton key for this CFN type.
-        :param pulumi.Input[Sequence[pulumi.Input['ProductDisplayOrderSectionArgs']]] contents: Sectioned arrangement of ProductApiPage ARNs.
-        :param pulumi.Input[_builtins.str] overview_page_arn: ARN of the ProductPage rendered as the overview/landing page.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] product_page_arns: Top-level ProductPage ARNs in display order.
+        :param pulumi.Input[_builtins.str] product_id: The identifier of the product.
+        :param pulumi.Input[_builtins.str] overview_page_arn: The ARN of the product page shown as the product overview.
         """
         pulumi.set(__self__, "product_id", product_id)
         if contents is not None:
@@ -45,7 +43,7 @@ class ProductDisplayOrderArgs:
     @pulumi.getter(name="productId")
     def product_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The identifier of the parent Product. Singleton key for this CFN type.
+        The identifier of the product.
         """
         return pulumi.get(self, "product_id")
 
@@ -56,9 +54,6 @@ class ProductDisplayOrderArgs:
     @_builtins.property
     @pulumi.getter
     def contents(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ProductDisplayOrderSectionArgs']]]]:
-        """
-        Sectioned arrangement of ProductApiPage ARNs.
-        """
         return pulumi.get(self, "contents")
 
     @contents.setter
@@ -69,7 +64,7 @@ class ProductDisplayOrderArgs:
     @pulumi.getter(name="overviewPageArn")
     def overview_page_arn(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        ARN of the ProductPage rendered as the overview/landing page.
+        The ARN of the product page shown as the product overview.
         """
         return pulumi.get(self, "overview_page_arn")
 
@@ -80,9 +75,6 @@ class ProductDisplayOrderArgs:
     @_builtins.property
     @pulumi.getter(name="productPageArns")
     def product_page_arns(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
-        """
-        Top-level ProductPage ARNs in display order.
-        """
         return pulumi.get(self, "product_page_arns")
 
     @product_page_arns.setter
@@ -102,14 +94,12 @@ class ProductDisplayOrder(pulumi.CustomResource):
                  product_page_arns: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  __props__=None):
         """
-        Resource Type definition for AWS::APIPortal::ProductDisplayOrder. Singleton sub-property of an AWS::APIPortal::Product capturing its display layout (overview page, top-level ProductPage ordering, and sectioned ProductApiPage arrangement).
+        Resource Type definition for AWS::APIPortal::ProductDisplayOrder
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ProductDisplayOrderSectionArgs', 'ProductDisplayOrderSectionArgsDict', 'outputs.ProductDisplayOrderSection']]]] contents: Sectioned arrangement of ProductApiPage ARNs.
-        :param pulumi.Input[_builtins.str] overview_page_arn: ARN of the ProductPage rendered as the overview/landing page.
-        :param pulumi.Input[_builtins.str] product_id: The identifier of the parent Product. Singleton key for this CFN type.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] product_page_arns: Top-level ProductPage ARNs in display order.
+        :param pulumi.Input[_builtins.str] overview_page_arn: The ARN of the product page shown as the product overview.
+        :param pulumi.Input[_builtins.str] product_id: The identifier of the product.
         """
         ...
     @overload
@@ -118,7 +108,7 @@ class ProductDisplayOrder(pulumi.CustomResource):
                  args: ProductDisplayOrderArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Resource Type definition for AWS::APIPortal::ProductDisplayOrder. Singleton sub-property of an AWS::APIPortal::Product capturing its display layout (overview page, top-level ProductPage ordering, and sectioned ProductApiPage arrangement).
+        Resource Type definition for AWS::APIPortal::ProductDisplayOrder
 
         :param str resource_name: The name of the resource.
         :param ProductDisplayOrderArgs args: The arguments to use to populate this resource's properties.
@@ -193,16 +183,13 @@ class ProductDisplayOrder(pulumi.CustomResource):
     @_builtins.property
     @pulumi.getter
     def contents(self) -> pulumi.Output[Optional[Sequence['outputs.ProductDisplayOrderSection']]]:
-        """
-        Sectioned arrangement of ProductApiPage ARNs.
-        """
         return pulumi.get(self, "contents")
 
     @_builtins.property
     @pulumi.getter(name="overviewPageArn")
     def overview_page_arn(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        ARN of the ProductPage rendered as the overview/landing page.
+        The ARN of the product page shown as the product overview.
         """
         return pulumi.get(self, "overview_page_arn")
 
@@ -210,15 +197,12 @@ class ProductDisplayOrder(pulumi.CustomResource):
     @pulumi.getter(name="productId")
     def product_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The identifier of the parent Product. Singleton key for this CFN type.
+        The identifier of the product.
         """
         return pulumi.get(self, "product_id")
 
     @_builtins.property
     @pulumi.getter(name="productPageArns")
     def product_page_arns(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
-        """
-        Top-level ProductPage ARNs in display order.
-        """
         return pulumi.get(self, "product_page_arns")
 
